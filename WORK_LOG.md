@@ -3,6 +3,10 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 triage role. Newest first.
 
+### 2026-11-29
+
+- **PR #211**: chore: resync installed Loom surfaces
+
 ### 2026-11-26
 
 - **PR #209**: fix: validate simulation JSON in named rerun directories
