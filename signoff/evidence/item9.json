@@ -24,14 +24,14 @@
         "role": "testbench",
         "path": "sim/gpio-probe/run.sh",
         "passed": true,
-        "content_hash": "sha256:05bdac6cb893b9ba35d9e15233ad7ccaebd740daa6031c24b5b8b718bb5a0311"
+        "content_hash": "sha256:373c2ad7e796b929770de8e36a306f85b78e0bf6b0d5667ecee45ff2bdde6e7f"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/lib/clamp_common.sh",
         "passed": true,
-        "content_hash": "sha256:0c1b3c510e1a0ec8c463bcc8eeca7288cde48767b2c7abc404ffc6bcd498aac8"
+        "content_hash": "sha256:10a9326f28ce3b2387fa0083d4895e1cf1dc05ded4f665e191fedd585d970551"
       },
       {
         "check": "present",

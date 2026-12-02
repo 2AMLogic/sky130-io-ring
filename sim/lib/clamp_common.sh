@@ -49,11 +49,10 @@ mcl|vp|gate|0|n
 
 clamp_snapshot() { # nl-dir (design/netlists); writes into ${out}, set by run_common_setup
   # The clamp subcircuits are included unchanged. Copies in the snapshot keep the
-  # record self-contained; the io netlist's absolute sch_path comment is scrubbed.
+  # record self-contained.
   local nl="$1" c
   for c in io core; do
-    sed -e "s#/[^ ]*/design/xschem/#\$REPO/design/xschem/#" "${nl}/sky130_ioring_clamp_${c}.spice" \
-      > "${out}/netlists/sky130_ioring_clamp_${c}.spice"
+    cp "${nl}/sky130_ioring_clamp_${c}.spice" "${out}/netlists/"
   done
 }
 

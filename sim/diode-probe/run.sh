@@ -35,8 +35,8 @@ nl="${repo}/design/netlists"
 cell=sky130_ioring_gpio_esd
 src="${nl}/${cell}.spice"
 # The cell is included unchanged. The copy in the snapshot keeps the record
-# self-contained; its line-1 absolute sch_path comment is scrubbed.
-sed -e "s#/[^ ]*/design/xschem/#\$REPO/design/xschem/#" "${src}" > "${out}/netlists/${cell}.spice"
+# self-contained.
+cp "${src}" "${out}/netlists/"
 
 # ---- ESD.2 stress network (spec/io-ring.md row ESD.2) and the probe grid
 hbm_v=2000; hbm_c=100p; hbm_r=1500; hbm_tau=1.5e-7
