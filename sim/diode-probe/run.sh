@@ -169,13 +169,16 @@ emit_op() { # resultprefix instancetag signprefix current vddio
   emit_diodes op "${rname}" "x${t}" "pad_${t}" "rxg_${t}" vddio
 }
 
-emit() { # libpath includepath-prefix
-  local t rail a fire peak ic bleed st dname expr dev i vd other inst mf js jsw ik ar pe cond cname sgn
+emit_header() { # libpath includepath-prefix
   echo "* diode-probe: ESD.3 pad diode forward drop at the ESD.2 current"
   echo "* single-corner probe, tt, 27 C. Diode areas are placeholders (gate G1)."
   echo ".lib $1 tt"
   echo ".temp 27"
   echo ".include $2/${cell}.spice"
+}
+
+emit_body() {
+  local t rail a fire peak ic bleed st dname expr dev i vd other inst mf js jsw ik ar pe cond cname sgn
   echo "Vddio vddio 0 ${vddio_nom}"
   echo "Vddio5 vddio5 0 ${vddio_cmp}"
   echo "* VSS is node 0 throughout."
@@ -321,9 +324,10 @@ emit() { # libpath includepath-prefix
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" "${nl}" > "${work}/probe.sp"
+emit_header "${SKY130_MODEL_LIB}" "${nl}" > "${work}/probe.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' '.' > "${out}/netlists/probe.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' '.' > "${out}/netlists/probe.sp"
+emit_body | tee -a "${work}/probe.sp" "${out}/netlists/probe.sp" >/dev/null
 
 run_common_ngspice "${work}/probe.sp" "${work}/probe.log"
 run_common_scrub < "${work}/probe.log" > "${out}/logs/probe.log"
