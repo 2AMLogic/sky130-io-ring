@@ -4,7 +4,7 @@
 Names no PDK path, device or corner; callers pass those in. Stdlib only.
 
   simrec.py parse LOG                      -> JSON of RESULT lines and error flags
-  simrec.py write RECORD --meta JSON [--log NAME=PATH]... [--expect NAME=R1,R2,...]...
+  simrec.py write RECORD --meta JSON --log NAME=PATH [--log NAME=PATH]... [--expect NAME=R1,R2,...]...
       --expect requires each named RESULT to contain finite measurements.
       Use --text-field KEY for fields that carry annotations.
 """
@@ -73,7 +73,7 @@ def main(argv=None):
     w = sub.add_parser("write")
     w.add_argument("record")
     w.add_argument("--meta", required=True, help="JSON object merged into the record")
-    w.add_argument("--log", action="append", default=[], metavar="NAME=PATH",
+    w.add_argument("--log", action="append", required=True, metavar="NAME=PATH",
                    help="per-run log to parse; NAME is the run id")
     w.add_argument("--expect", action="append", default=[], metavar="NAME=R1,R2,...",
                    help="RESULT names run NAME must contain, all finite")

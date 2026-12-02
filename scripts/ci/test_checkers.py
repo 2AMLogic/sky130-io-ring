@@ -283,18 +283,72 @@ class EvidenceFormat(unittest.TestCase):
 
 
 class SimrecExpect(unittest.TestCase):
-    def write_record(self, log, *options):
+    def run_write(self, logs, *options):
         script = Path(__file__).resolve().parents[2] / "sim/lib/simrec.py"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "probe.log").write_text(log)
+            log_args = []
+            for name, text in logs.items():
+                filename = f"{name}.log"
+                (root / filename).write_text(text)
+                log_args.extend(["--log", f"{name}={filename}"])
             proc = subprocess.run(
                 [sys.executable, "-I", str(script), "write", "record.json",
-                 "--meta", "{}", "--log", "probe=probe.log", *options],
-                cwd=root, capture_output=True, text=True,
+                 "--meta", "{}", *log_args, *options],
+                cwd=root, capture_output=True, text=True, check=False,
             )
             record = root / "record.json"
             return proc, json.loads(record.read_text()) if record.exists() else None
+
+    def write_record(self, log, *options):
+        return self.run_write({"probe": log}, *options)
+
+    def test_missing_log_is_a_cli_error(self):
+        proc, record = self.run_write({})
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("--log", proc.stderr)
+        self.assertIsNone(record)
+
+    def test_single_and_multiple_logs_produce_records(self):
+        proc, record = self.run_write({"probe": "RESULT level pad_V=2.9\n"})
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(record["all_converged"])
+        self.assertEqual(set(record["runs"]), {"probe"})
+        self.assertTrue(record["runs"]["probe"]["converged"])
+        self.assertEqual(record["runs"]["probe"]["results"], {"level": {"pad_V": 2.9}})
+
+        proc, record = self.run_write({
+            "cards": "RESULT card r_ohm=10.5\n",
+            "probe": "RESULT level pad_V=2.9\n",
+        })
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(record["all_converged"])
+        self.assertEqual(set(record["runs"]), {"cards", "probe"})
+        self.assertTrue(record["runs"]["cards"]["converged"])
+        self.assertTrue(record["runs"]["probe"]["converged"])
+        self.assertEqual(record["runs"]["cards"]["results"], {"card": {"r_ohm": 10.5}})
+        self.assertEqual(record["runs"]["probe"]["results"], {"level": {"pad_V": 2.9}})
+
+    def test_failed_run_records_errors(self):
+        proc, record = self.run_write({
+            "probe": "RESULT level pad_V=2.9\nError: singular matrix detected\n",
+        })
+        self.assertEqual(proc.returncode, 1)
+        self.assertFalse(record["all_converged"])
+        run = record["runs"]["probe"]
+        self.assertFalse(run["converged"])
+        self.assertEqual(run["errors"], ["Error: singular matrix detected"])
+
+        proc, record = self.run_write({
+            "good": "RESULT level pad_V=2.9\n",
+            "bad": "RESULT level pad_V=2.9\ndoAnalyses: timestep too small\n",
+        })
+        self.assertEqual(proc.returncode, 1)
+        self.assertFalse(record["all_converged"])
+        self.assertTrue(record["runs"]["good"]["converged"])
+        self.assertEqual(record["runs"]["good"]["errors"], [])
+        self.assertFalse(record["runs"]["bad"]["converged"])
+        self.assertEqual(record["runs"]["bad"]["errors"], ["doAnalyses: timestep too small"])
 
     def test_finite_measurement_with_text_annotations(self):
         proc, record = self.write_record(
