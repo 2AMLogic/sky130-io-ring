@@ -16,8 +16,15 @@ widths are drawing choices, not current-density or ESD sizing; nothing here is
 ESD-rated or qualified, and metal widths were not checked against a foundry
 electromigration or snapback rule (decision 0004).
 """
+from pathlib import Path
+
+import netlist_read as nr
 import ringgeom as g
 import sky130_devices as dev
+
+NETLIST_DIR = Path(__file__).resolve().parent.parent / "design" / "netlists"
+CLAMP_MODELS = set(dev.MOS_MODELS) | {"sky130_fd_pr__res_xhigh_po_0p69",
+                                      "sky130_fd_pr__cap_mim_m3_1"}
 
 # ------------------------------------------------------------ constants ----
 SDW = 0.34          # source/drain region width between gates (licon + 2 x 0.085)
@@ -188,13 +195,36 @@ def _vss_stack(d, x, y):
 
 
 # ------------------------------------------------------------ the clamp ----
+def clamp_netlist(core):
+    """The parsed `.subckt` of design/netlists/sky130_ioring_clamp_{core,io}.spice."""
+    name = "sky130_ioring_clamp_" + ("core" if core else "io")
+    return nr.parse(NETLIST_DIR / f"{name}.spice", CLAMP_MODELS)[name]
+
+
+def _one(values, what):
+    """The single value in `values`; ValueError naming `what` if its members differ."""
+    if len(values) != 1:
+        raise ValueError(f"clamp netlist: {what} differ: {sorted(values)}")
+    return next(iter(values))
+
+
 def clamp_spec(core):
-    """(label, kind, W, m, s, d, g) per device from the item-1 netlists."""
-    if core:
-        return dict(L=0.15, hv=False, mcl=(5, 800), mn3=(3, 10), mn2=(1, 4),
-                    mn1=(0.65, 1), mp3=(5, 20), mp2=(3, 4), mp1=(1, 1))
-    return dict(L=0.5, hv=True, mcl=(5, 400), mn3=(5, 10), mn2=(2, 4),
-                mn1=(1, 1), mp3=(5, 20), mp2=(5, 4), mp1=(2, 1))
+    """The netlist's clamp devices, keyed by device name in lower case.
+
+    dict(L, hv, mcl, mn3, ..., mp1, res_l, cap) from clamp_netlist(core): L and hv
+    are the gate length and thick-oxide flag every MOS device shares, each MOS
+    entry is that device's (W, m), res_l the bar length R1 and R2 share and cap
+    C1's (W, L, m).
+    """
+    devs = {d.name.lower(): d for d in clamp_netlist(core).devices}
+    mos = {n: d for n, d in devs.items() if d.model in dev.MOS_MODELS}
+    sp = {n: (d.params["W"], int(d.params["m"])) for n, d in mos.items()}
+    sp["L"] = _one({d.params["L"] for d in mos.values()}, "MOS gate lengths L")
+    sp["hv"] = _one({dev.MOS_MODELS[d.model][1] for d in mos.values()}, "MOS oxide flavours")
+    sp["res_l"] = _one({devs[n].params["L"] for n in ("r1", "r2")}, "resistor bar lengths L")
+    cap = devs["c1"]
+    sp["cap"] = (cap.params["W"], cap.params["L"], int(cap.params["m"]))
+    return sp
 
 
 def _split(m, per):
@@ -247,23 +277,28 @@ def build_clamp(d, core, vp_rail, y_start=66.0, y_vss_tie=16.0, mim_y=156.2,
         d("hvi", g.box(ARRAY_X0 - 1.1, well_y0 - 0.2, xmax + 0.8, well_y1 + 0.2))
     # resistor chain VP - R1 - T1 - R2 - T
     ry += 1.5
-    res = resistor_chain(d, ARRAY_X0, ry, 43.0, "VP", "T")
+    res = resistor_chain(d, ARRAY_X0, ry, sp["res_l"], "VP", "T")
     use["VP"].append(res["a"]); use["T"].append(res["b"])
-    # MIM: two 30 x 33 caps, bottom plate T, top plate VSS
+    # MIM: the netlist's two caps in parallel, bottom plate T, top plate VSS
+    cap_w, cap_l, plates = sp["cap"]
+    if plates != 2:
+        raise ValueError(f"clamp netlist C1 m={plates}: the ties place exactly two plates")
     xa1, xa2 = 4.2, 46.0
     for xa in (xa1, xa2):
-        mim_cap(d, xa, mim_y, 30.0, 33.0)
+        mim_cap(d, xa, mim_y, cap_w, cap_l)
     y_bot1 = mim_y + 5.0
     _via2_stack(d, STRAP_X["T"], y_bot1, "met3")
     use["T"].append(y_bot1)
     y_bot2 = mim_y + 1.0
-    d("met2", g.box(STRAP_X["T"] - 0.2, y_bot2 - 0.2, xa2 + 15.3, y_bot2 + 0.2))
-    _via2_stack(d, xa2 + 15.0, y_bot2, "met3")
+    d("met2", g.box(STRAP_X["T"] - 0.2, y_bot2 - 0.2, xa2 + cap_w / 2 + 0.3, y_bot2 + 0.2))
+    _via2_stack(d, xa2 + cap_w / 2, y_bot2, "met3")
     use["T"].append(y_bot2)
-    ytop = mim_y + 33.0 + 1.3
-    d("met4", g.box(STRAP_X["VSS"] - 0.25, ytop - 0.2, xa2 + 30.0 - 0.3, ytop + 0.2))
-    d("met4", g.box(xa1 + 14.8, mim_y + 33.0 - 0.3, xa1 + 15.2, ytop + 0.2))
-    d("met4", g.box(xa2 + 14.8, mim_y + 33.0 - 0.3, xa2 + 15.2, ytop + 0.2))
+    ytop = mim_y + cap_l + 1.3
+    d("met4", g.box(STRAP_X["VSS"] - 0.25, ytop - 0.2, xa2 + cap_w - 0.3, ytop + 0.2))
+    d("met4", g.box(xa1 + cap_w / 2 - 0.2, mim_y + cap_l - 0.3,
+                    xa1 + cap_w / 2 + 0.2, ytop + 0.2))
+    d("met4", g.box(xa2 + cap_w / 2 - 0.2, mim_y + cap_l - 0.3,
+                    xa2 + cap_w / 2 + 0.2, ytop + 0.2))
     _via2_stack(d, STRAP_X["VSS"], ytop, "met4")
     use["VSS"].append(ytop)
     # rail ties
