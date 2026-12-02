@@ -23,12 +23,15 @@ clamp_snapshot "${nl}"
 rises='1u 10u 100u 1m'
 hbm_v=2000; hbm_c=100p; hbm_r=1500
 
-emit() { # libpath includepath-prefix
+emit_header() { # libpath includepath-prefix
   echo "* clamp-probe: G6 single-corner probe, tt, 27 C"
   echo ".lib $1 tt"
   echo ".temp 27"
   echo ".include $2/sky130_ioring_clamp_io.spice"
   echo ".include $2/sky130_ioring_clamp_core.spice"
+}
+
+emit_body() {
   local tag sub vnom nm mult
   while IFS='|' read -r tag sub vnom nm mult; do
     [ -n "${tag}" ] || continue
@@ -82,9 +85,10 @@ emit() { # libpath includepath-prefix
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" "${nl}" > "${work}/probe.sp"
+emit_header "${SKY130_MODEL_LIB}" "${nl}" > "${work}/probe.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' '.' > "${out}/netlists/probe.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' '.' > "${out}/netlists/probe.sp"
+emit_body | tee -a "${work}/probe.sp" "${out}/netlists/probe.sp" >/dev/null
 
 run_common_ngspice "${work}/probe.sp" "${work}/probe.log"
 run_common_scrub < "${work}/probe.log" > "${out}/logs/probe.log"

@@ -21,10 +21,13 @@ run_common_setup "${1:-}"
 source "${repo}/sim/lib/smoke_devices.sh"
 devices="${smoke_devices}"
 
-emit() { # libpath
+emit_header() { # libpath
   echo "* pdk-smoke: DC op + Id-Vgs per device, tt, 27 C"
   echo ".lib $1 tt"
   echo ".temp 27"
+}
+
+emit_body() {
   local name model type vsup w l
   while IFS='|' read -r name model type vsup w l; do
     [ -n "${name}" ] || continue
@@ -68,9 +71,10 @@ emit() { # libpath
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" > "${work}/smoke.sp"
+emit_header "${SKY130_MODEL_LIB}" > "${work}/smoke.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/smoke.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/smoke.sp"
+emit_body | tee -a "${work}/smoke.sp" "${out}/netlists/smoke.sp" >/dev/null
 
 run_common_ngspice "${work}/smoke.sp" "${work}/smoke.log"
 run_common_scrub < "${work}/smoke.log" > "${out}/logs/smoke.log"
