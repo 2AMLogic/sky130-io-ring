@@ -123,10 +123,13 @@ done
 cp "${work}/cards.log" "${out}/logs/cards.log"
 
 # ------------------------------------------- B. one ngspice run, tt / 27 C
-emit() { # libpath
+emit_header() { # libpath
   echo "* corner-skew-probe: G2 measured anchor, DC operating point, tt, 27 C"
   echo ".lib $1 tt"
   echo ".temp 27"
+}
+
+emit_body() {
   local name model type vsup w l
   while IFS='|' read -r name model type vsup w l; do
     [ -n "${name}" ] || continue
@@ -160,9 +163,10 @@ emit() { # libpath
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" > "${work}/probe.sp"
+emit_header "${SKY130_MODEL_LIB}" > "${work}/probe.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/probe.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/probe.sp"
+emit_body | tee -a "${work}/probe.sp" "${out}/netlists/probe.sp" >/dev/null
 
 run_common_ngspice "${work}/probe.sp" "${work}/probe.log"
 run_common_scrub < "${work}/probe.log" > "${out}/logs/probe.log"
