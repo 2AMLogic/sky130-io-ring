@@ -26,7 +26,7 @@
 #                                Version capture never aborts a probe: a
 #                                missing ciel/xschem is a recorded fact, not
 #                                a failure.
-# run_common_record META [--log NAME=PATH]...  write ${out}/record.json.
+# run_common_record META --log NAME=PATH [--log NAME=PATH]...  write ${out}/record.json.
 
 run_common_setup() { # [OUTDIR]; sets repo, out, work
   local here
@@ -86,7 +86,7 @@ run_common_tools_json() { # [TOOL...] (default: ngspice ciel xschem)
   printf '{%s}\n' "${out}"
 }
 
-run_common_record() { # META [--log NAME=PATH]...
+run_common_record() { # META --log NAME=PATH [--log NAME=PATH]...
   local meta="$1"
   shift
   (cd "${out}" && python3 -I "${repo}/sim/lib/simrec.py" write record.json --meta "${meta}" "$@")
