@@ -190,6 +190,7 @@ def self_check(tech, params, layout, cells, top, size, placed):
         bad.append("CELL.7: a non-45/90 degree edge is drawn")
 
     # CELL.2 / CELL.3 / CELL.8 at the cell level
+    gap_only_layers = getattr(tech, "GAP_ONLY_LAYERS", None)
     for k, cell in cells.items():
         bb = cell.bbox()
         if k == "corner":
@@ -207,7 +208,9 @@ def self_check(tech, params, layout, cells, top, size, placed):
             win = db.Region(g.box(-1, b0, w + 1, b1))
             got = reg & win
             want = db.Region(g.box(0, b0, w, b1))
-            if layer in tech.GAP_ONLY_LAYERS:
+            # Older tech modules identify the gap-only mask by name.
+            gap_only = name == "NWELL" if gap_only_layers is None else layer in gap_only_layers
+            if gap_only:
                 if (want - got).count():
                     bad.append(f"CELL.8: {k} {name} strip has a gap")
             elif (got ^ want).count():

@@ -341,7 +341,6 @@ def mask_layers(params):
     """(name, layer-name, band) for every continuous conductor of the ring."""
     rails = [(n, params["rail_layers"][n], RAIL_BANDS[n]) for n in RAIL_BANDS]
     return rails + [("PSTRIP", "li1", PSTRIP), ("NSTRIP", "li1", NSTRIP),
-                    ("PTAP", "tap", PSTRIP), ("NTAP", "tap", NSTRIP),
-                    ("NWELL", "nwell", NWELL)] + [
+                    ("PTAP", "tap", PSTRIP), ("NTAP", "tap", NSTRIP)] + [
         (layer.upper(), layer, band) for layer, band in GUARD_BANDS
         if layer in GAP_ONLY_LAYERS]

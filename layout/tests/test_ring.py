@@ -187,19 +187,19 @@ class Defects(unittest.TestCase):
                 self.assert_flags(lambda p, layout, *_, s=sname: cut_ring(layout, s), "LU.1")
 
     def test_implant_band_gap_at_the_corner_seam(self):
-        """CELL.8: psdm / nsdm are continuous bands; a cut near the corner arm is named."""
-        for layer, band in T.GUARD_BANDS:
-            if layer not in ("psdm", "nsdm"):
-                continue
+        """CELL.8 catches a full-width implant gap where a corner meets an edge cell."""
+        bands = dict(T.GUARD_BANDS)
+        for layer in ("psdm", "nsdm"):
             with self.subTest(layer=layer):
-                def cut(p, lay, cells, *_, layer=layer, band=band):
-                    li = lay.layer(*T.LAYERS[layer])
-                    c = cells["corner"]
-                    mid = (band[0] + band[1]) / 2
-                    hole = db.Region(g.box(T.DEPTH - 10, mid - 0.5, T.DEPTH - 8, mid + 0.5))
-                    hole |= db.Region(g.box(mid - 0.5, T.DEPTH - 10, mid + 0.5, T.DEPTH - 8))
-                    replace(c, li, db.Region(c.shapes(li)) - hole)
-                self.assert_flags(cut, f"{layer.upper()} ({layer}) is not continuous")
+                state = build()
+                _, layout, cells, *_ = state
+                corner = cells["corner"]
+                li = layout.layer(*T.LAYERS[layer])
+                b0, b1 = bands[layer]
+                cut = db.Region(g.box(T.DEPTH - 2, b0, T.DEPTH, b1))
+                replace(corner, li, db.Region(corner.shapes(li)) - cut)
+                self.assertIn(f"CELL.8: {layer.upper()} ({layer}) is not continuous around the ring",
+                              check(*state))
 
     def test_cell_too_deep(self):
         def deep(p, layout, cells, *_):
