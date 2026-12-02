@@ -45,7 +45,7 @@
         "role": "testbench",
         "path": "sim/lib/smoke_devices.sh",
         "passed": true,
-        "content_hash": "sha256:04b1631a2044ecd022bebfcd5313b522aead7e72054defd11079acd424a028ff"
+        "content_hash": "sha256:5682515a07c5cb15be152f4bee1d02d604e916209932a515662cd20258c37f62"
       },
       {
         "check": "present",
@@ -59,7 +59,7 @@
         "role": "testbench",
         "path": "sim/pdk-smoke/run.sh",
         "passed": true,
-        "content_hash": "sha256:385ce53664ade1bb701162961c871a5f3bc1ab577d42326b4396c24931ab783b"
+        "content_hash": "sha256:ba9ff31a5568ef7e8b11537df32f0036a05bef8fabe65ee27317acd0778b65b1"
       },
       {
         "check": "command",
