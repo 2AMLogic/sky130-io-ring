@@ -7,6 +7,10 @@ triage role. Newest first.
 
 ### 2026-12-02
 
+- **PR #247**: test(ci): move ProseCitations cases into prose_citation_cases.py
+- **Issue #245** (closed): Move the prose-citation tests out of the shared checker runner
+- **PR #243**: docs(sim): remove stale layout mismatch claim in diode-unit-probe
+- **Issue #242** (closed): Remove the obsolete layout mismatch claim from the diode-unit probe README
 - **PR #241**: refactor(sim): share the smoke bias-circuit emitter between probes
 - **Issue #239** (closed): Share the smoke-device circuit emitter between pdk-smoke and corner-skew-probe
 - **PR #240**: refactor(sim): copy netlist snapshots with cp instead of a dead sch_path scrub
