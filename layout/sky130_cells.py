@@ -41,6 +41,15 @@ PSTRIP = (12, 18)
 NWELL = (24, 48)
 NSDM = (32, 40)
 NSTRIP = (33, 39)
+GUARD_BANDS = (
+    ("tap", PSTRIP),
+    ("psdm", (PSTRIP[0] - 1, PSTRIP[1] + 1)),
+    ("li1", PSTRIP),
+    ("nwell", NWELL),
+    ("tap", NSTRIP),
+    ("nsdm", NSDM),
+    ("li1", NSTRIP),
+)
 
 PAD_METAL_MARGIN = 3.0      # met5 pad metal beyond the pad opening
 PAD_CENTRE_Y = 147.5        # centre of the bond pad, distance from die edge
@@ -99,13 +108,8 @@ def _edge_common(ctx, cell, w):
         # name every rail band, in every cell: a device body resolves only to a
         # named net, and an unnamed tap conductor leaves bodies "unverified"
         _label(ctx, cell, ctx.rail_layer[net] + ".label", net, w / 2, (b0 + b1) / 2)
-    ctx.add(cell, "tap", g.box(0, PSTRIP[0], w, PSTRIP[1]))
-    ctx.add(cell, "psdm", g.box(0, PSTRIP[0] - 1, w, PSTRIP[1] + 1))
-    ctx.add(cell, "li1", g.box(0, PSTRIP[0], w, PSTRIP[1]))
-    ctx.add(cell, "nwell", g.box(0, NWELL[0], w, NWELL[1]))
-    ctx.add(cell, "tap", g.box(0, NSTRIP[0], w, NSTRIP[1]))
-    ctx.add(cell, "nsdm", g.box(0, NSDM[0], w, NSDM[1]))
-    ctx.add(cell, "li1", g.box(0, NSTRIP[0], w, NSTRIP[1]))
+    for layer, (b0, b1) in GUARD_BANDS:
+        ctx.add(cell, layer, g.box(0, b0, w, b1))
     for y0, y1 in (PSTRIP, NSTRIP):
         for b in g.row(0.5, w - 0.5, (y0 + y1) / 2, 0.17, 1.0):
             ctx.add(cell, "licon1", b)
@@ -250,13 +254,8 @@ def build_corner(ctx, depth):
 
     for net, (b0, b1) in RAIL_BANDS.items():
         band(ctx.rail_layer[net], b0, b1)
-    band("tap", *PSTRIP)
-    band("psdm", PSTRIP[0] - 1, PSTRIP[1] + 1)
-    band("li1", *PSTRIP)
-    band("nwell", *NWELL)
-    band("tap", *NSTRIP)
-    band("nsdm", *NSDM)
-    band("li1", *NSTRIP)
+    for layer, (b0, b1) in GUARD_BANDS:
+        band(layer, b0, b1)
     # contacts along both arms, clear of the mitred corner
     for strip in (PSTRIP, NSTRIP):
         mid = (strip[0] + strip[1]) / 2
