@@ -7,6 +7,10 @@ triage role. Newest first.
 
 ### 2026-12-02
 
+- **PR #251**: fix(sim): require at least one --log in simrec.py write
+- **Issue #230** (closed): Require a simulation log before simrec can report convergence
+- **PR #249**: refactor: remove dead options and duplicate helper from layout generator
+- **Issue #248** (closed): Remove dead build_layout options, unused NAME constant, stale GPIO LVS docstring, and duplicate transform helper in layout/
 - **PR #247**: test(ci): move ProseCitations cases into prose_citation_cases.py
 - **Issue #245** (closed): Move the prose-citation tests out of the shared checker runner
 - **PR #243**: docs(sim): remove stale layout mismatch claim in diode-unit-probe
