@@ -5,6 +5,8 @@ triage role. Newest first.
 
 ### 2026-12-02
 
+- **PR #225**: refactor(layout): share guard bands between edge and corner cells
+- **Issue #224** (closed): Define the guard-strip cross-section once for edge and corner cells
 - **PR #219**: refactor: read sky130 clamp device sizes from the clamp netlists
 - **Issue #218** (closed): Remove hardcoded clamp device table in sky130_clamp.py: read W/L/m from clamp netlists
 
