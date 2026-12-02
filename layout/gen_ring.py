@@ -207,10 +207,11 @@ def self_check(tech, params, layout, cells, top, size, placed):
             win = db.Region(g.box(-1, b0, w + 1, b1))
             got = reg & win
             want = db.Region(g.box(0, b0, w, b1))
-            if (got ^ want).count() and name not in ("NWELL",):
+            if layer in tech.GAP_ONLY_LAYERS:
+                if (want - got).count():
+                    bad.append(f"CELL.8: {k} {name} strip has a gap")
+            elif (got ^ want).count():
                 bad.append(f"CELL.8: {k} {name} does not span the full cell at y {b0}..{b1}")
-            if name == "NWELL" and (want - got).count():
-                bad.append(f"CELL.8: {k} NWELL strip has a gap")
     # LU.1: closed annuli around the pad-connected diffusions
     gp = cells.get("gpio")
     if gp is not None:

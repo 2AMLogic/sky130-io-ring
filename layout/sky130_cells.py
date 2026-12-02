@@ -51,6 +51,10 @@ GUARD_BANDS = (
     ("li1", NSTRIP),
 )
 
+# Guard-band layers that devices also draw on, so a cell's strip region holds
+# device geometry as well. Seam checks flag only a gap in them, never excess.
+GAP_ONLY_LAYERS = ("nwell", "psdm", "nsdm")
+
 PAD_METAL_MARGIN = 3.0      # met5 pad metal beyond the pad opening
 PAD_CENTRE_Y = 147.5        # centre of the bond pad, distance from die edge
 DEPTH = 195.0              # um, die edge to core side (spec CELL.3: <= 200)
@@ -338,4 +342,6 @@ def mask_layers(params):
     rails = [(n, params["rail_layers"][n], RAIL_BANDS[n]) for n in RAIL_BANDS]
     return rails + [("PSTRIP", "li1", PSTRIP), ("NSTRIP", "li1", NSTRIP),
                     ("PTAP", "tap", PSTRIP), ("NTAP", "tap", NSTRIP),
-                    ("NWELL", "nwell", NWELL)]
+                    ("NWELL", "nwell", NWELL)] + [
+        (layer.upper(), layer, band) for layer, band in GUARD_BANDS
+        if layer in GAP_ONLY_LAYERS]
