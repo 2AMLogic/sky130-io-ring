@@ -3,6 +3,11 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 triage role. Newest first.
 
+### 2026-12-02
+
+- **PR #219**: refactor: read sky130 clamp device sizes from the clamp netlists
+- **Issue #218** (closed): Remove hardcoded clamp device table in sky130_clamp.py: read W/L/m from clamp netlists
+
 ### 2026-11-30
 
 - **PR #213**: chore(loom): resync installed Loom to v0.20.59
