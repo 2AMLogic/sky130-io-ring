@@ -20,10 +20,9 @@ deck="${repo}/sim/lib/gpio_measurements.sp"
 vddio_v=3.30 # I/O rail, nominal
 vdd_v=1.80   # core rail, nominal
 
-# The GPIO netlist is included unchanged (its absolute sch_path comment is
-# scrubbed in the snapshot only).
-sed -e "s#/[^ ]*/design/xschem/#\$REPO/design/xschem/#" "${nl}/sky130_ioring_gpio.spice" \
-  > "${out}/netlists/sky130_ioring_gpio.spice"
+# The GPIO netlist is included unchanged; the copy in the snapshot keeps the
+# record self-contained.
+cp "${nl}/sky130_ioring_gpio.spice" "${out}/netlists/"
 
 emit() { # libpath netlist-dir deckpath
   echo "* gpio-probe: single-corner probe, tt, 27 C, nominal rails"
