@@ -7,6 +7,8 @@ triage role. Newest first.
 
 ### 2026-12-02
 
+- **PR #233**: refactor(sim): emit the diode-probe deck body once for both decks
+- **Issue #232** (closed): Generate the diode probe deck body once for simulation and archival
 - **Issue #3** (closed): Track the gap to T1 (klayout-tools design-evidence-tiers.md)
 - **PR #228**: fix(layout): check psdm/nsdm continuity in ring seam checks
 - **Issue #226** (closed): Ring seam continuity check omits both implant bands; the DRC deck's implant enclosure rules are unmodeled
