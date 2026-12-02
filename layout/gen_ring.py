@@ -143,13 +143,10 @@ def place(top, cells, params, depth):
     return size, placed
 
 
-def build_layout(tech, params, kinds=None, with_top=True):
+def build_layout(tech, params):
     layout = db.Layout()
     layout.dbu = g.DBU
-    kinds = kinds or needed_kinds(params)
-    cells = tech.build_cells(layout, params, kinds)
-    if not with_top:
-        return layout, cells, None, None, None
+    cells = tech.build_cells(layout, params, needed_kinds(params))
     top = layout.create_cell(tech.PREFIX + TOP)
     size, placed = place(top, cells, params, params["depth"])
     return layout, cells, top, size, placed
@@ -227,8 +224,6 @@ def self_check(tech, params, layout, cells, top, size, placed):
     if hasattr(tech, "device_checks"):          # drawn devices against the committed netlists
         bad += tech.device_checks(layout, cells, params)
 
-    if top is None:
-        return bad
     # CELL.8 ring level: instances tile with no gap or overlap
     union = db.Region()
     total = 0

@@ -15,8 +15,7 @@ Honest scope of the cells: rails, continuous guard strips and a bond-pad stack
 on every pad cell; in the GPIO, every device of the GPIO netlists at its
 netlist W / L / m, wired, with guard rings round the pad-connected banks (driver, pulls, ESD); in
 vddio / vdd, the supply clamp devices (sky130_clamp.py). Nothing here is
-ESD-rated; DRC and LVS results are in signoff/ (LVS of the GPIO is a mismatch
-on the netlist's diode cards only).
+ESD-rated; DRC and LVS results are in signoff/.
 """
 import functools
 
@@ -27,7 +26,6 @@ import sky130_blocks as sb
 import sky130_clamp as clamp
 from sky130_devices import LAYERS  # noqa: F401  (LAYERS is part of this module's API)
 
-NAME = "sky130"
 PREFIX = "sky130_ioring_"
 
 # Net -> routing layer is read from the spec (CELL.5); only the vertical

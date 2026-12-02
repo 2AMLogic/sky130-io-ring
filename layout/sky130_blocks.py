@@ -368,13 +368,10 @@ def _ring_port(grp, row, shift, xy, ports):
 
 def _draw_group(layout, cell, grp, gx, base_y, flip):
     """Draw a group's units, its well / hvi / guard ring. (gx, base_y) = local origin."""
-    def at(lx, ly):
-        return gx + lx, (base_y - ly) if flip else (base_y + ly)
-
-    for u, ux in grp.placed:
-        ox, oy = at(grp.pad_x + ux, grp.pad_y)
-        u.draw(dev.Pen(layout, cell, ox, oy, flip))
     pen = dev.Pen(layout, cell, gx, base_y, flip)
+    for u, ux in grp.placed:
+        ox, oy = pen.pt(grp.pad_x + ux, grp.pad_y)
+        u.draw(dev.Pen(layout, cell, ox, oy, flip))
     ax0 = min(grp.pad_x + ux + u.active[0] for u, ux in grp.placed)
     ax1 = max(grp.pad_x + ux + u.active[2] for u, ux in grp.placed)
     ay0 = grp.pad_y + min(u.active[1] for u, _ in grp.placed)
