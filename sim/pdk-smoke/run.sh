@@ -15,11 +15,11 @@ set -euo pipefail
 source "$(dirname "$0")/../lib/run_common.sh"
 run_common_setup "${1:-}"
 
-# Shared smoke device table: identical numbers in sim/corner-skew-probe, so
-# the tt currents there are directly comparable with the committed smoke record.
+# Shared smoke device table and bias circuits (sim/lib/smoke_devices.sh):
+# identical to sim/corner-skew-probe, so the tt currents there are directly
+# comparable with the committed smoke record.
 # shellcheck source=../lib/smoke_devices.sh
 source "${repo}/sim/lib/smoke_devices.sh"
-devices="${smoke_devices}"
 
 emit_header() { # libpath
   echo "* pdk-smoke: DC op + Id-Vgs per device, tt, 27 C"
@@ -29,19 +29,7 @@ emit_header() { # libpath
 
 emit_body() {
   local name model type vsup w l
-  while IFS='|' read -r name model type vsup w l; do
-    [ -n "${name}" ] || continue
-    if [ "${type}" = n ]; then
-      echo "Vd_${name} d_${name} 0 ${vsup}"
-      echo "Vg_${name} g_${name} 0 ${vsup}"
-      echo "XM_${name} d_${name} g_${name} 0 0 ${model} w=${w} l=${l}"
-    else # source/bulk on the rail; gate at 0 = full |Vgs|
-      echo "Vs_${name} s_${name} 0 ${vsup}"
-      echo "Vd_${name} d_${name} 0 0"
-      echo "Vg_${name} g_${name} 0 0"
-      echo "XM_${name} d_${name} g_${name} s_${name} s_${name} ${model} w=${w} l=${l}"
-    fi
-  done <<< "${devices}"
+  emit_smoke_circuits
   echo ".control"
   echo "op"
   # operating-point currents, read before dc switches the current plot
@@ -49,7 +37,7 @@ emit_body() {
     [ -n "${name}" ] || continue
     if [ "${type}" = n ]; then echo "let idq = -i(Vd_${name})"; else echo "let idq = i(Vd_${name})"; fi
     echo "echo \"RESULT ${name}_op vsup=${vsup} id_A=\$&idq\""
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
   while IFS='|' read -r name model type vsup w l; do
     [ -n "${name}" ] || continue
     if [ "${type}" = n ]; then
@@ -65,7 +53,7 @@ emit_body() {
     echo "let idmax = maximum(id)"
     echo "let npts = length(id)"
     echo "echo \"RESULT ${name} vsup=${vsup} id_off_A=\$&id0 id_on_A=\$&idmax points=\$&npts\""
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
   echo "quit"
   echo ".endc"
   echo ".end"
