@@ -7,6 +7,12 @@ triage role. Newest first.
 
 ### 2026-12-02
 
+- **PR #241**: refactor(sim): share the smoke bias-circuit emitter between probes
+- **Issue #239** (closed): Share the smoke-device circuit emitter between pdk-smoke and corner-skew-probe
+- **PR #240**: refactor(sim): copy netlist snapshots with cp instead of a dead sch_path scrub
+- **Issue #238** (closed): Remove dead pre-#124 sch_path sed scrub from three sim netlist snapshots
+- **PR #236**: refactor(sim): emit probe deck bodies once in four runners
+- **Issue #234** (closed): Emit the probe deck body once in the four remaining probe runners
 - **PR #233**: refactor(sim): emit the diode-probe deck body once for both decks
 - **Issue #232** (closed): Generate the diode probe deck body once for simulation and archival
 - **Issue #3** (closed): Track the gap to T1 (klayout-tools design-evidence-tiers.md)
