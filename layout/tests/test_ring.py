@@ -186,6 +186,21 @@ class Defects(unittest.TestCase):
             with self.subTest(block=sname):
                 self.assert_flags(lambda p, layout, *_, s=sname: cut_ring(layout, s), "LU.1")
 
+    def test_implant_band_gap_at_the_corner_seam(self):
+        """CELL.8 catches a full-width implant gap where a corner meets an edge cell."""
+        bands = dict(T.GUARD_BANDS)
+        for layer in ("psdm", "nsdm"):
+            with self.subTest(layer=layer):
+                state = build()
+                _, layout, cells, *_ = state
+                corner = cells["corner"]
+                li = layout.layer(*T.LAYERS[layer])
+                b0, b1 = bands[layer]
+                cut = db.Region(g.box(T.DEPTH - 2, b0, T.DEPTH, b1))
+                replace(corner, li, db.Region(corner.shapes(li)) - cut)
+                self.assertIn(f"CELL.8: {layer.upper()} ({layer}) is not continuous around the ring",
+                              check(*state))
+
     def test_cell_too_deep(self):
         def deep(p, layout, cells, *_):
             cells["vss"].shapes(layout.layer(*T.LAYERS["met5"])).insert(g.box(0, 190, 10, 201))
