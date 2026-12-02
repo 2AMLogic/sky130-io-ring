@@ -3,8 +3,13 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 triage role. Newest first.
 
+## Entries
+
 ### 2026-12-02
 
+- **Issue #3** (closed): Track the gap to T1 (klayout-tools design-evidence-tiers.md)
+- **PR #228**: fix(layout): check psdm/nsdm continuity in ring seam checks
+- **Issue #226** (closed): Ring seam continuity check omits both implant bands; the DRC deck's implant enclosure rules are unmodeled
 - **PR #225**: refactor(layout): share guard bands between edge and corner cells
 - **Issue #224** (closed): Define the guard-strip cross-section once for edge and corner cells
 - **PR #219**: refactor: read sky130 clamp device sizes from the clamp netlists
