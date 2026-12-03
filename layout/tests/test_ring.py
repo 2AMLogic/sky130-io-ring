@@ -125,7 +125,7 @@ class Good(unittest.TestCase):
         self.assertLessEqual(got, {tuple(round(v, 3) for v in b) for b in tie["well_requires_boxes"]})
 
     def test_erc_spec_matches_the_generator_record(self):
-        """The spec's VDD-well / GPIO-core boxes are what signoff/gen_erc_spec.py derives now."""
+        """The spec's VDD-well boxes are what signoff/gen_erc_spec.py derives now."""
         import json
         sys.path.insert(0, str(HERE.parents[1] / "signoff"))
         import gen_erc_spec

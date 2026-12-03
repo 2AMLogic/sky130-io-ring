@@ -137,7 +137,7 @@ def _pad(ctx, cell, w):
 
 def _supply_pad(ctx, cell, w, net):
     cx, cy = _pad(ctx, cell, w)
-    b0, b1 = RAIL_BANDS[net]
+    b0, _ = RAIL_BANDS[net]
     rl = ctx.rail_layer[net]
     sx0, sx1 = cx - 5, cx + 5
     if net == "VSS":
@@ -167,8 +167,6 @@ def _core_block(ctx):
     supplies / pad); every other net of one assembly (a top-level pin or an
     internal node) is labelled on its track inside it.
     """
-    if "core" in ctx.__dict__:
-        return ctx.core
     ctx.subckts = sb.load_subckts()
     ctx.blocks = {}
     ctx.block_args = {}
@@ -192,10 +190,9 @@ def _core_block(ctx):
     # nets that only cross between the two assemblies: named on their tracks so the
     # ERC does not read their met3 drops as unlabelled conductor
     crossing = sorted({n for c in asm_calls for n in c.nets if n not in top.pins})
-    ctx.core = sb.build_block(
+    return sb.build_block(
         ctx, core_name, inline=False, assign={"A": ("n", 0), "B": ("p", 0)}, x_left=CORE_X_LEFT,
         spines=SPINES, land=("PAD", PAD_LAND_X), label_nets=crossing)
-    return ctx.core
 
 
 def _gpio_devices(ctx, cell, w):

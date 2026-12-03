@@ -50,7 +50,7 @@ def ring_boxes():
     dbu = layout.dbu
     want = {}
     for name, rows in sky130_blocks.WELLS.items():
-        for body, _, (x0, y0, x1, y1) in rows:
+        for body, (x0, y0, x1, y1) in rows:
             if body == "VDD":
                 want.setdefault(name, set()).add(
                     (round(x0 / dbu), round(y0 / dbu), round(x1 / dbu), round(y1 / dbu)))

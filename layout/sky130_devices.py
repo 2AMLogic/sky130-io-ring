@@ -63,10 +63,10 @@ class Pen:
 
 
 class Unit:
-    def __init__(self, kind, w, h, ports, active, draw, body=None, thick=False, name=""):
+    def __init__(self, kind, w, h, ports, active, draw, body=None, thick=False):
         self.kind, self.w, self.h, self.ports = kind, w, h, ports
         self.active = active          # local (x0, y0, x1, y1) that wells / hvi must cover
-        self.draw, self.body, self.thick, self.name = draw, body, thick, name
+        self.draw, self.body, self.thick = draw, body, thick
 
 
 def contacts(span_lo, span_hi):
@@ -83,7 +83,7 @@ def contacts(span_lo, span_hi):
     return [first + i * LICON_PITCH for i in range(n)]
 
 
-def mos(kind, thick, w, length, m, nets, name=""):
+def mos(kind, thick, w, length, m, nets):
     """m fingers of W=w, L=length sharing source/drain strips. nets = (d, g, s, b).
 
     Even strips are the source, odd strips the drain; one poly bus joins the
@@ -130,7 +130,7 @@ def mos(kind, thick, w, length, m, nets, name=""):
     ports = [(s, x_riser, ypad), (d, drns[0], ypad), (gate, xg, B + w + 0.575)]
     active = (xs[0] - SW / 2, B, xs[-1] + SW / 2, B + w)
     return Unit(kind, width, top + PAD / 2 - 0.15, ports, active, draw,
-                body=b, thick=thick, name=name)
+                body=b, thick=thick)
 
 
 def tap(kind, net, thick=False):
@@ -147,7 +147,7 @@ def tap(kind, net, thick=False):
         p.cbox("li1", 0.55, 1.3, PAD)
 
     return Unit("tap_" + kind, 1.1, 1.45, [(net, 0.55, 1.3)], (0.3, 0.2, 0.8, 1.2), draw,
-                body=net, thick=thick, name="tap")
+                body=net, thick=thick)
 
 
 def _grid(lo, hi, pitch):
@@ -198,10 +198,10 @@ def diode(kind, area, perim, nets, name=""):
         p.cbox("li1", cx, ypad, PAD)
 
     return Unit(kind, dw + 2 * x0, ypad + PAD / 2, [(port_net, cx, ypad)],
-                (x0, y0, x0 + dw, y0 + dh), draw, body=body, name=name)
+                (x0, y0, x0 + dw, y0 + dh), draw, body=body)
 
 
-def res_high_po(length, nets, name=""):
+def res_high_po(length, nets):
     """res_high_po_1p41: 1.41 um wide poly strip of the given length, contacted at both ends.
 
     nets = (a, b, bulk). The 66/13 marker bounds the body (it sets L); rpm is
@@ -225,4 +225,4 @@ def res_high_po(length, nets, name=""):
             p.cbox("li1", x, ypad, PAD)
 
     return Unit("n", 2 * head + length, ypad + PAD / 2, [(nets[0], xa, ypad), (nets[1], xb, ypad)],
-                (0, y0, 2 * head + length, y0 + w), draw, body=nets[2], name=name)
+                (0, y0, 2 * head + length, y0 + w), draw, body=nets[2])

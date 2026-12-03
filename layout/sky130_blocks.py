@@ -47,7 +47,7 @@ RING_W = 0.5
 Built = namedtuple("Built", "cell w h pin_x extra")
 
 # n-wells the generator drew, by body net, from the netlist (not from the drawing):
-# {cell name: [(body net, thick oxide, (x0, y0, x1, y1) um in the cell's frame)]}.
+# {cell name: [(body net, (x0, y0, x1, y1) um in the cell's frame)]}.
 # signoff/gen_erc_spec.py reads it to declare which wells the ERC ties must reach.
 WELLS = {}
 
@@ -71,7 +71,7 @@ class _Group:
         self.row, self.key, self.units, self.ring_net = row, key, units, ring_net
         self.placed = []                      # (unit, local x)
         w = 0.0
-        for i, u in enumerate(units):
+        for u in units:
             self.placed.append((u, w))
             w += u.w + GAP_UNIT
         self.core_w = w - GAP_UNIT
@@ -194,7 +194,8 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
 
     inline: draw the devices of called subcircuits in this cell's own rows (one channel)
       instead of placing a child cell per call.
-    assign: {call name: (row, rank)} puts child cells in the n or p row; default balances widths.
+    assign: {call name: (row, rank)} puts each child cell in the n or p row, left to right in
+      rank order; required for every call when inline is False.
     x_left: x of the first item (room for `spines` / `land`).
     spines: {net: x} met2 stubs running down from the net's track to the cell's bottom edge, at
       x left of every row; their tracks are ordered so no track crosses a spine.
@@ -215,14 +216,14 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
     for d in devices:
         if d.model in dev.MOS_MODELS:
             kind, thick = dev.MOS_MODELS[d.model]
-            u = dev.mos(kind, thick, d.params["W"], d.params["L"], int(d.params["m"]), d.nets, d.name)
+            u = dev.mos(kind, thick, d.params["W"], d.params["L"], int(d.params["m"]), d.nets)
             (n_units if kind == "n" else p_units).append(u)
         elif d.model in dev.DIODE_MODELS:
             kind = dev.DIODE_MODELS[d.model]
             u = dev.diode(kind, d.params["area"], d.params["perim"], d.nets, d.name)
             (n_units if kind == "n" else p_units).append(u)
         elif d.model == dev.RES_MODEL:
-            n_units.append(dev.res_high_po(d.params["L"], d.nets, d.name))
+            n_units.append(dev.res_high_po(d.params["L"], d.nets))
         else:
             raise NotImplementedError(f"{sname}: device {d.name} ({d.model})")
     groups = {"n": _make_groups("n", n_units, guard.get("n")) if n_units else [],
@@ -230,15 +231,9 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
     insts = [_Inst(child_block(ctx, c.subckt), c, ctx.subckts[c.subckt].pins) for c in calls]
 
     rows = {"n": list(groups["n"]), "p": list(groups["p"])}
-    if assign:
+    if insts:
         for inst in sorted(insts, key=lambda i: assign[i.call.name][1]):
             rows[assign[inst.call.name][0]].append(inst)
-    else:
-        width = {r: sum(it.w + GAP_GROUP for it in rows[r]) for r in rows}
-        for inst in sorted(insts, key=lambda i: -i.w):
-            r = "n" if width["n"] <= width["p"] else "p"
-            rows[r].append(inst)
-            width[r] += inst.w + GAP_ITEM
     wn = _layout_row(rows["n"], x_left)
     wp = _layout_row(rows["p"], x_left)
     hn = max([it.h for it in rows["n"]] or [0.0])
@@ -384,7 +379,7 @@ def _draw_group(layout, cell, grp, gx, base_y, flip):
         pen.box("nwell", *wb)
         (x0, y0), (x1, y1) = pen.pt(wb[0], wb[1]), pen.pt(wb[2], wb[3])
         WELLS.setdefault(cell.name, []).append(
-            (grp.key[0], thick, (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))))
+            (grp.key[0], (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))))
         if thick:
             pen.box("hvi", wb[0] - 0.3, wb[1] - 0.3, wb[2] + 0.3, wb[3] + 0.3)
     elif thick:
