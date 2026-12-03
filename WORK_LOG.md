@@ -5,6 +5,11 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-03
+
+- **PR #257**: refactor: remove unreachable sky130 layout and ERC-spec dead code
+- **Issue #256** (closed): Remove unused layout placement, core cache, device names, and ERC well metadata
+
 ### 2026-12-02
 
 - **PR #251**: fix(sim): require at least one --log in simrec.py write
