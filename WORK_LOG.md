@@ -5,6 +5,10 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-04
+
+- **PR #263**: chore(loom): resync installed Loom to v0.20.84
+
 ### 2026-12-03
 
 - **PR #257**: refactor: remove unreachable sky130 layout and ERC-spec dead code
