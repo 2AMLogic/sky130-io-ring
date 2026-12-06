@@ -48,7 +48,9 @@ neighbours'.
   from CELL.5), identical in every cell.
 - Continuous guard strips on every edge cell and around the corners: p+ tap
   strip (VSS) and n-well with n+ tap strip (VDDIO). Pad cells tie them to the
-  rails by via stacks.
+  rails by via stacks. Abut a corner at its 195 um placement edge. On both
+  arms its n-well extends 0.18 um past that edge to enclose the n+ tap
+  (difftap.10). Each extension lies within the next cell's n-well.
 - Bond pad: 55 um opening on `pad`, met5 metal 61 um. 55 um is the provisional
   minimum (CELL.4 is OPEN).
 - Edge-cell ends (`_edge_nwell_caps`): the n-well of the guard strip runs
@@ -127,7 +129,8 @@ current-density, electromigration or snapback check was made.
   `voltage_domain_warnings`), none for latch-up, tap spacing or guard-ring
   construction, and none at the pinned klt for the n-well enclosure of a tap
   (`tap.enclosed.nwell.1` arrives with 2AMLogic/klayout-tools#9037; the
-  edge-cell streams were measured on a later build, `signoff/README.md`).
+  standalone edge-cell and corner streams were measured on later builds,
+  `signoff/README.md`).
   `klt tap-distance` is the check for LU.2, run on
   `sky130_ioring_gpio.gds` (klt 0.8.0, 10 um target, foundry figure 15 um):
 
@@ -160,8 +163,9 @@ current-density, electromigration or snapback check was made.
 
 Spec values (pitch, depth, rail width/layer, fillers, grid, 45-degree edges),
 every edge cell's rails and strips span x = 0..width at the same y-extent,
-nothing else crosses an edge cell's x = 0..width frame but its two Nwell end
-caps (`edge_frame_bbox` measures the frame with just those two allowed),
+nothing else crosses an edge cell's x = 0..width frame or the corner's
+depth x depth frame but their two Nwell end caps (`edge_frame_bbox` and
+`corner_frame_bbox` measure the frame with just those two allowed),
 instances tile the ring with no gap or overlap, each continuous conductor
 covers an independently constructed closed ring, the guard annuli in the
 GPIO (the tech module's count) are closed, and the drawn GPIO devices equal the netlists': each MOS

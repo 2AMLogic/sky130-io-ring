@@ -228,6 +228,19 @@ def _guard_rings():
 GUARD_RINGS = _guard_rings()
 
 
+def _frame_bbox_without_nwell_caps(layout, cell, caps):
+    """Measure a cell's placement frame, excluding only its allowed Nwell end caps."""
+    well = layout.layer(*LAYERS["nwell"])
+    region = db.Region(cell.begin_shapes_rec(well))
+    for cap in caps:
+        region -= db.Region(cap)
+    bounds = region.bbox()
+    for layer in layout.layer_indexes():
+        if layer != well:
+            bounds += cell.bbox(layer)
+    return bounds
+
+
 def _edge_nwell_caps(w):
     """The two Nwell end caps of an edge cell of width `w`, one past each cell edge.
 
@@ -242,15 +255,7 @@ def _edge_nwell_caps(w):
 
 def edge_frame_bbox(layout, cell, w):
     """Measure the placement frame of an edge cell, allowing just its two Nwell end caps."""
-    well = layout.layer(*LAYERS["nwell"])
-    region = db.Region(cell.begin_shapes_rec(well))
-    for cap in _edge_nwell_caps(w):
-        region -= db.Region(cap)
-    bounds = region.bbox()
-    for layer in layout.layer_indexes():
-        if layer != well:
-            bounds += cell.bbox(layer)
-    return bounds
+    return _frame_bbox_without_nwell_caps(layout, cell, _edge_nwell_caps(w))
 
 
 def build_edge(ctx, kind, w):
@@ -273,6 +278,19 @@ def build_edge(ctx, kind, w):
     return cell
 
 
+def _corner_nwell_caps(depth):
+    # difftap.10 needs NWELL_ENDCAP beyond both n+ tap ends. Each cap lands
+    # wholly inside the abutting edge cell's NWELL band.
+    lo, hi = NWELL
+    end = depth + NWELL_ENDCAP
+    return g.box(depth, lo, end, hi), g.box(lo, depth, hi, end)
+
+
+def corner_frame_bbox(layout, cell, depth):
+    """Measure the placement frame of the corner cell, allowing just its two Nwell end caps."""
+    return _frame_bbox_without_nwell_caps(layout, cell, _corner_nwell_caps(depth))
+
+
 def build_corner(ctx, depth):
     cell = ctx.layout.create_cell(PREFIX + "corner")
     c = CHAMFER
@@ -284,6 +302,8 @@ def build_corner(ctx, depth):
         band(ctx.rail_layer[net], b0, b1)
     for layer, (b0, b1) in GUARD_BANDS:
         band(layer, b0, b1)
+    for cap in _corner_nwell_caps(depth):
+        ctx.add(cell, "nwell", cap)
     # contacts along both arms, clear of the mitred corner
     for strip in (PSTRIP, NSTRIP):
         mid = (strip[0] + strip[1]) / 2

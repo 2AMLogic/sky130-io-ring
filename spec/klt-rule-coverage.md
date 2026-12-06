@@ -60,7 +60,7 @@ klt ring-check --help ; klt tap-distance --help; klt erc --help
 | ESD (implant / marker / device rules) | No rule | No rule (no id contains esd) | none | **Not checked.** SIGN.5 reads "not checked" | #3802 |
 | Protection diodes in LVS | (Original survey; superseded, see re-inspection above.) No diode class: classes are nfet, pfet, pnp, two MiM caps and eight resistor kinds | n/a | `klt extract` / `klt lvs` use the curated classes | **Not extracted.** A protection network would be missing from the extracted netlist | [klayout-tools#3803](https://github.com/2AMLogic/klayout-tools/issues/3803) |
 | Ring continuity (rail through every abutment, no floating well) | n/a | n/a | `klt erc` is an antenna / connectivity-ratio check; `klt components` reports connected components but takes no expected nets and returns no pass / fail | **Not checked directly.** SIGN.4's interim method composes `klt components` and `klt tap-distance` | [klayout-tools#3804](https://github.com/2AMLogic/klayout-tools/issues/3804) |
-| N-well enclosure of a tap (difftap.10) | Not in the 0.9.1 deck the committed reports pin; `tap.enclosed.nwell.1` is in later builds (2AMLogic/klayout-tools#9037) | Not inspected | none | **Not checked by the pinned deck.** The edge cells are drawn to pass the later rule and were measured on it once (2026-12-06, below); the committed reports stay silent until the klt pin is bumped | #9037 |
+| N-well enclosure of a tap (difftap.10) | Not in the 0.9.1 deck the committed reports pin; `tap.enclosed.nwell.1` is in later builds (2AMLogic/klayout-tools#9037) | Not inspected | none | **Not checked by the pinned deck.** All nine standalone cells (the eight edge cells and the corner) are drawn to pass the later rule and were measured on it once (2026-12-06, below); the committed reports stay silent until the klt pin is bumped | #9037 |
 
 The same two gaps exist for the `gf180mcu` deck and are already tracked
 upstream (#3792, #3793); the sky130 reports are separate issues because the
@@ -87,7 +87,7 @@ decks and rule ids differ.
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
 0.9.1 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
-`provenance.input.content_hash` is `sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254`,
+`provenance.input.content_hash` is `sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0`,
 the item-2 layout hash). Deck `sky130`,
 `provenance.deck.content_hash` is `sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->
@@ -143,12 +143,16 @@ spec change; the tiled report comes from a klt build on `main` after 0.8.0, see
 `tap.enclosed.nwell.1` (sky130 `difftap.10`: 0.18 µm of n-well around an n+
 tap) is absent from the pinned 0.9.1 deck, so no committed report reads it. On
 a later curated deck that lists it (2AMLogic/klayout-tools#9037), every
-standalone edge stream had two findings, at the exposed ends of its n+ guard
-strip, while the ring, whose strip is a closed annulus, had none. Each edge
-cell now extends its n-well 0.18 µm past both cell edges (`layout/README.md`).
-Measured on klt `0.10.1.dev578+g1b04133c6d22` (deck `released: false`,
-2026-12-06): `klt drc --deck sky130 --rules tap.enclosed.nwell.1` reports zero
-findings on the eight untiled edge streams and on the ring. That is a one-off
-measurement, not committed evidence; the regenerated reports replace it when
-the klt pin is bumped.
+standalone cell stream — the eight edge cells and the corner — had two
+findings, at the exposed abutment ends of its n+ guard strip, while the ring,
+whose strip is a closed annulus, had none. Each edge cell and the corner now
+extend their n-well 0.18 µm past both abutment edges (`layout/README.md`).
+Measured out-of-band on builds that carry #9037 (2026-12-06): klt
+`0.10.1.dev578+g1b04133c6d22` (deck `released: false`) reported zero
+`tap.enclosed.nwell.1` findings on the eight untiled edge streams and on the
+ring, and klayout-tools commit `ae519b7923a1` reported zero findings across
+the full curated sky130 deck (with `tap.enclosed.nwell.1` in
+`coverage.rules_checked`) on the standalone corner and zero findings on the
+ring. Those are one-off measurements outside the committed evidence; the
+regenerated reports replace them when the klt pin is bumped.
 

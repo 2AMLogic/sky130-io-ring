@@ -629,7 +629,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+        "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -638,13 +638,13 @@
             "path": "layout/gds/sky130_ioring_ring.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+          "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
           "input_verified": true,
           "summary": "closed I/O ring stream generated from the proposed spec (status proposed - pending human ratification; reviewed 2026-10-22 (see spec/review-2026-10.md), nothing ratified, spec_version 0.1.0); generator self-checks passed (CELL.2/3/5/7/8/9, LU.1). Not DRC- or LVS-checked.",
           "source": "layout/gen_ring.py",
           "regeneration": {
             "generator": "python3 layout/gen_ring.py --out layout/gds",
-            "regenerated_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+            "regenerated_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
             "executed_by_klt": false
           }
         }
@@ -665,7 +665,7 @@
         "command": null,
         "kind": "drc",
         "check_status": "clean",
-        "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+        "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
         "input_verified": true,
         "exit_status": 0,
         "coverage": {
@@ -759,7 +759,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+        "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
         "input_verified": true,
         "exit_status": 0
       }
@@ -911,7 +911,7 @@
         "command": null,
         "kind": "erc",
         "check_status": "not_checked",
-        "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+        "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
         "input_verified": true,
         "exit_status": 0,
         "parts": [
@@ -920,7 +920,7 @@
             "command": null,
             "kind": "erc",
             "check_status": "not_checked",
-            "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+            "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
             "input_verified": true,
             "exit_status": 0
           },
@@ -929,7 +929,7 @@
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+            "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
             "input_verified": true,
             "exit_status": 0
           }

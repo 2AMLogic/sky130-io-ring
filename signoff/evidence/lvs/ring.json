@@ -190,7 +190,7 @@
     "engine": "klayout",
     "engine_version": "0.30.13",
     "netgen_binary": null,
-    "layout_sha256": "c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+    "layout_sha256": "e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
     "reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
     "extracted_netlist": null
   },
@@ -206,7 +206,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
+      "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
       "role": "layout"
     },
     "klayout_version_mismatch": true
@@ -1278,7 +1278,7 @@
       "pin": true
     },
     {
-      "layout": "\\$111",
+      "layout": "\\$112",
       "reference": "S1_0_GPIO_1_4_N1",
       "pin": false
     },
@@ -1563,7 +1563,7 @@
       "pin": false
     },
     {
-      "layout": "\\$128",
+      "layout": "\\$126",
       "reference": "S1_4_GPIO_5_RXN",
       "pin": false
     },
@@ -1658,7 +1658,7 @@
       "pin": true
     },
     {
-      "layout": "\\$209",
+      "layout": "\\$208",
       "reference": "S2_0_GPIO_1_4_N1",
       "pin": false
     },
@@ -1668,7 +1668,7 @@
       "pin": false
     },
     {
-      "layout": "\\$219",
+      "layout": "\\$220",
       "reference": "S2_0_GPIO_1_6_N1",
       "pin": false
     },
@@ -1693,7 +1693,7 @@
       "pin": false
     },
     {
-      "layout": "\\$208",
+      "layout": "\\$207",
       "reference": "S2_0_GPIO_1_PDB",
       "pin": false
     },
@@ -1703,7 +1703,7 @@
       "pin": false
     },
     {
-      "layout": "\\$203",
+      "layout": "\\$202",
       "reference": "S2_0_GPIO_1_PUB",
       "pin": false
     },
@@ -1718,7 +1718,7 @@
       "pin": false
     },
     {
-      "layout": "\\$218",
+      "layout": "\\$219",
       "reference": "S2_0_GPIO_5_P1",
       "pin": false
     },
@@ -1733,12 +1733,12 @@
       "pin": false
     },
     {
-      "layout": "\\$222",
+      "layout": "\\$216",
       "reference": "S2_0_GPIO_5_SCHN",
       "pin": false
     },
     {
-      "layout": "\\$206",
+      "layout": "\\$212",
       "reference": "S2_0_GPIO_L1_INB",
       "pin": false
     },
@@ -1753,7 +1753,7 @@
       "pin": false
     },
     {
-      "layout": "\\$216",
+      "layout": "\\$217",
       "reference": "S2_0_GPIO_L2_OUTB",
       "pin": false
     },
@@ -1823,7 +1823,7 @@
       "pin": true
     },
     {
-      "layout": "\\$210",
+      "layout": "\\$209",
       "reference": "S2_1_VDDIO_1_G1",
       "pin": false
     },
@@ -1838,7 +1838,7 @@
       "pin": false
     },
     {
-      "layout": "\\$212",
+      "layout": "\\$211",
       "reference": "S2_1_VDDIO_1_T",
       "pin": false
     },

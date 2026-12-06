@@ -191,6 +191,8 @@ def self_check(tech, params, layout, cells, top, size, placed):
     for k, cell in cells.items():
         bb = cell.bbox()
         if k == "corner":
+            if hasattr(tech, "corner_frame_bbox"):
+                bb = tech.corner_frame_bbox(layout, cell, depth)
             if (bb.right, bb.top) != (g.U(depth), g.U(depth)) or bb.left < 0 or bb.bottom < 0:
                 bad.append("CELL.7: corner shapes do not fill a depth x depth square frame")
             continue
