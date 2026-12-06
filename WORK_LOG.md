@@ -5,6 +5,11 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-06
+
+- **PR #275**: fix(layout): enclose the edge-cell guard tap at both abutment edges
+- **Issue #273** (closed): Eight standalone edge-cell streams still fail tap.enclosed.nwell.1 (difftap.10); their committed DRC 'clean' claims go stale on the next klt pin bump
+
 ### 2026-12-05
 
 - **PR #268**: chore(loom): resync installed Loom to v0.20.92
