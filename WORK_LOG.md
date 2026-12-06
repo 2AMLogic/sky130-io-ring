@@ -7,6 +7,7 @@ triage role. Newest first.
 
 ### 2026-12-06
 
+- **PR #272**: fix(layout): enclose the corner tap at both abutment edges
 - **PR #275**: fix(layout): enclose the edge-cell guard tap at both abutment edges
 - **Issue #273** (closed): Eight standalone edge-cell streams still fail tap.enclosed.nwell.1 (difftap.10); their committed DRC 'clean' claims go stale on the next klt pin bump
 
