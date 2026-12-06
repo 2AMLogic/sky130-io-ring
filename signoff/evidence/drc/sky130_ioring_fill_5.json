@@ -71,7 +71,8 @@
     "layers_in_stream_without_rules": [
       "70/5",
       "71/5",
-      "72/5"
+      "72/5",
+      "235/4"
     ],
     "rules_checked": [
       "li1.angle.1",
@@ -820,7 +821,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:d6e7171a8110af33169b5b3018241e568116a0722b098fa63dd9c9855525c1ac",
+      "content_hash": "sha256:741c60f1d43b43bc866356c2de6469cd8ab45dd42e0a580ca778a68c014774ac",
       "role": "layout"
     },
     "klayout_version_mismatch": true

@@ -190,7 +190,7 @@
     "engine": "klayout",
     "engine_version": "0.30.13",
     "netgen_binary": null,
-    "layout_sha256": "618077997cc2a93529c847bc5255291ef5f80d996f34111232f57698288b5704",
+    "layout_sha256": "e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
     "reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
     "extracted_netlist": null
   },
@@ -206,7 +206,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:618077997cc2a93529c847bc5255291ef5f80d996f34111232f57698288b5704",
+      "content_hash": "sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0",
       "role": "layout"
     },
     "klayout_version_mismatch": true
@@ -1308,7 +1308,7 @@
       "pin": false
     },
     {
-      "layout": "\\$100",
+      "layout": "\\$101",
       "reference": "S1_0_GPIO_1_OEB",
       "pin": false
     },
@@ -1363,7 +1363,7 @@
       "pin": false
     },
     {
-      "layout": "\\$102",
+      "layout": "\\$103",
       "reference": "S1_0_GPIO_L1_OUTB",
       "pin": false
     },
@@ -1393,7 +1393,7 @@
       "pin": false
     },
     {
-      "layout": "\\$101",
+      "layout": "\\$102",
       "reference": "S1_0_GPIO_L4_OUTB",
       "pin": false
     },
@@ -1563,7 +1563,7 @@
       "pin": false
     },
     {
-      "layout": "\\$128",
+      "layout": "\\$126",
       "reference": "S1_4_GPIO_5_RXN",
       "pin": false
     },
@@ -1688,7 +1688,7 @@
       "pin": false
     },
     {
-      "layout": "\\$200",
+      "layout": "\\$199",
       "reference": "S2_0_GPIO_1_OEB",
       "pin": false
     },
@@ -1703,7 +1703,7 @@
       "pin": false
     },
     {
-      "layout": "\\$203",
+      "layout": "\\$202",
       "reference": "S2_0_GPIO_1_PUB",
       "pin": false
     },
@@ -1743,7 +1743,7 @@
       "pin": false
     },
     {
-      "layout": "\\$199",
+      "layout": "\\$198",
       "reference": "S2_0_GPIO_L1_OUTB",
       "pin": false
     },
@@ -1773,7 +1773,7 @@
       "pin": false
     },
     {
-      "layout": "\\$197",
+      "layout": "\\$196",
       "reference": "S2_0_GPIO_L4_OUTB",
       "pin": false
     },

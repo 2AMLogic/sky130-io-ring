@@ -37,8 +37,8 @@ class ProseCitations(unittest.TestCase):
     # are spelled out here, never read back from it.
     DECK_HASH = ("029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a"
                  "88194a83532d60bf7c")
-    INPUT_HASH = ("618077997cc2a93529c847bc5255291ef5f80d996f341"
-                  "11232f57698288b5704")
+    INPUT_HASH = ("e694e6e96e8f81e013c34f5008961cac"
+                  "2998ac885713542028c697db3cc420e0")
     DECK_PIN = ("`provenance.deck.content_hash` is `sha256:"
                 + DECK_HASH + "`")
 
@@ -53,8 +53,8 @@ class ProseCitations(unittest.TestCase):
         ("spec/klt-rule-coverage.md",
          "`rules_skipped` (36,", "`rules_skipped` (35,"),
         ("spec/klt-rule-coverage.md",
-         "`layers_in_stream_without_rules` (6)",
-         "`layers_in_stream_without_rules` (5)"),
+         "`layers_in_stream_without_rules` (7)",
+         "`layers_in_stream_without_rules` (6)"),
         ("spec/klt-rule-coverage.md",
          "`deck_scope` (23)", "`deck_scope` (22)"),
         ("spec/klt-rule-coverage.md",

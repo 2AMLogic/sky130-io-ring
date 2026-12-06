@@ -152,6 +152,49 @@ class Good(unittest.TestCase):
             rb, _, _ = G.generate(b, T)
             self.assertEqual(G.sha256_file(ra), G.sha256_file(rb))
 
+    def test_edge_nwell_encloses_guard_tap(self):
+        """difftap.10: every edge cell's n+ guard tap has NWELL_ENDCAP of n-well past both ends."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            if kind == "corner":
+                continue
+            with self.subTest(cell=kind):
+                def region(layer):
+                    return db.Region(cell.begin_shapes_rec(layout.layer(*T.LAYERS[layer])))
+                w = G.kind_width(kind, p)
+                band = db.Region(g.box(-1, T.NSTRIP[0] - 1, w + 1, T.NSTRIP[1] + 1))
+                tap = region("tap") & region("nsdm") & band
+                self.assertEqual(tap.count(), 1)
+                self.assertTrue((tap.sized(g.U(T.NWELL_ENDCAP)) - region("nwell")).is_empty())
+
+    def test_edge_cells_declare_their_placement_frame(self):
+        """Each edge cell draws a prBoundary equal to its nominal frame, so a tiler pitches it
+        at that width and not at the wider bbox the Nwell end caps give it."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            if kind == "corner":
+                continue
+            with self.subTest(cell=kind):
+                frame = db.Region(g.box(0, 0, G.kind_width(kind, p), T.DEPTH))
+                drawn = db.Region(cell.shapes(layout.layer(*T.LAYERS["prBoundary"])))
+                self.assertTrue((drawn ^ frame).is_empty())
+
+    def test_caps_add_nothing_to_the_ring(self):
+        """Each Nwell end cap lies inside its neighbour's band: on every layer the assembled
+        ring is the same layout as one built without the caps."""
+        def flattened(builder):
+            _, layout, _, top, *_ = builder()
+            top.flatten(True)
+            return {(layout.get_info(li).layer, layout.get_info(li).datatype):
+                    db.Region(top.shapes(li)).merged() for li in layout.layer_indexes()}
+        with mock.patch.object(T, "_edge_nwell_caps", lambda w: ()):
+            bare = flattened(build)
+        capped = flattened(build)
+        self.assertEqual(sorted(capped), sorted(bare))
+        for name, region in capped.items():
+            with self.subTest(layer=name):
+                self.assertTrue((region ^ bare[name]).is_empty())
+
 
 class Defects(unittest.TestCase):
     def assert_flags(self, mutate, needle):
@@ -190,6 +233,16 @@ class Defects(unittest.TestCase):
             pts = [db.Point(0, 0), db.Point(g.U(10), 0), db.Point(g.U(10), g.U(3))]
             cells["fill_5"].shapes(layout.layer(*T.LAYERS["met1"])).insert(db.Polygon(pts))
         self.assert_flags(bevel, "45/90")
+
+    def test_edge_frame_rejects_excess_at_the_seam(self):
+        """CELL.2/8: only the two Nwell end caps may cross an edge cell's frame."""
+        for layer, x0, x1, y in (("met4", 80, 80.18, 36), ("met5", -0.18, 0, 15),
+                                 ("nwell", 80.18, 80.36, 24), ("nwell", 80, 80.18, 60)):
+            with self.subTest(layer=layer, box=(x0, y, x1, y + 1)):
+                def spill(p, layout, cells, *_):
+                    shapes = cells["vddio"].shapes(layout.layer(*T.LAYERS[layer]))
+                    shapes.insert(g.box(x0, y, x1, y + 1))
+                self.assert_flags(spill, "CELL.2/8")
 
     def test_open_guard_ring(self):
         """LU.1: a ring cut open in any pad-connected bank, not only the driver, is named."""

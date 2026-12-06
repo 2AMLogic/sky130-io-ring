@@ -87,7 +87,8 @@
       "70/5",
       "71/5",
       "72/5",
-      "81/23"
+      "81/23",
+      "235/4"
     ],
     "rules_checked": [
       "diff.angle.1",
@@ -637,7 +638,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:d628be7e6ea61bb9ba1ab450e481365347011ec45c06dd7ceb0e5185d8966c22",
+      "content_hash": "sha256:36a952b934d163b4e08ed66e2ea88c8c5bca43ffea6beaf006716cfa5b6e3dea",
       "role": "layout"
     },
     "klayout_version_mismatch": true
