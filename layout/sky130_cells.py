@@ -39,6 +39,7 @@ PSTRIP = (12, 18)
 NWELL = (24, 48)
 NSDM = (32, 40)
 NSTRIP = (33, 39)
+NWELL_ENDCAP = 0.18
 GUARD_BANDS = (
     ("tap", PSTRIP),
     ("psdm", (PSTRIP[0] - 1, PSTRIP[1] + 1)),
@@ -104,7 +105,7 @@ def _label(ctx, cell, layer, text, x, y):
 
 
 def _edge_common(ctx, cell, w):
-    """Rails and continuous guard strips spanning the full cell width [0, w]."""
+    """Rails, continuous guard strips and the placement boundary, spanning [0, w]."""
     for net, (b0, b1) in RAIL_BANDS.items():
         ctx.add(cell, ctx.rail_layer[net], g.box(0, b0, w, b1))
         # name every rail band, in every cell: a device body resolves only to a
@@ -112,6 +113,9 @@ def _edge_common(ctx, cell, w):
         _label(ctx, cell, ctx.rail_layer[net] + ".label", net, w / 2, (b0 + b1) / 2)
     for layer, (b0, b1) in GUARD_BANDS:
         ctx.add(cell, layer, g.box(0, b0, w, b1))
+    for cap in _edge_nwell_caps(w):
+        ctx.add(cell, "nwell", cap)
+    ctx.add(cell, "prBoundary", g.box(0, 0, w, DEPTH))
     for y0, y1 in (PSTRIP, NSTRIP):
         for b in g.row(0.5, w - 0.5, (y0 + y1) / 2, 0.17, 1.0):
             ctx.add(cell, "licon1", b)
@@ -222,6 +226,31 @@ def _guard_rings():
 
 
 GUARD_RINGS = _guard_rings()
+
+
+def _edge_nwell_caps(w):
+    """The two Nwell end caps of an edge cell of width `w`, one past each cell edge.
+
+    difftap.10 (klt `tap.enclosed.nwell.1`) needs NWELL_ENDCAP of n-well
+    beyond both ends of the n+ guard tap, which runs the full cell width.
+    Each cap lies wholly inside the abutting cell's NWELL band, so the
+    assembled ring gains nothing.
+    """
+    lo, hi = NWELL
+    return g.box(-NWELL_ENDCAP, lo, 0, hi), g.box(w, lo, w + NWELL_ENDCAP, hi)
+
+
+def edge_frame_bbox(layout, cell, w):
+    """Measure the placement frame of an edge cell, allowing just its two Nwell end caps."""
+    well = layout.layer(*LAYERS["nwell"])
+    region = db.Region(cell.begin_shapes_rec(well))
+    for cap in _edge_nwell_caps(w):
+        region -= db.Region(cap)
+    bounds = region.bbox()
+    for layer in layout.layer_indexes():
+        if layer != well:
+            bounds += cell.bbox(layer)
+    return bounds
 
 
 def build_edge(ctx, kind, w):
