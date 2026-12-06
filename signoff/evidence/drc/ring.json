@@ -89,7 +89,8 @@
       "70/5",
       "71/5",
       "72/5",
-      "81/23"
+      "81/23",
+      "235/4"
     ],
     "rules_checked": [
       "capm.enclosing.via3.1",
@@ -621,7 +622,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:901963ee25a1cab2503033b7cfdd0d970f5c0c47c337a0c45f5d984261908ca6",
+      "content_hash": "sha256:c8c7959a6bd782241908cc7dcce773f06bc3227b2d271aa53feb6e64905df254",
       "role": "layout"
     },
     "klayout_version_mismatch": true

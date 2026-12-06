@@ -195,6 +195,8 @@ def self_check(tech, params, layout, cells, top, size, placed):
                 bad.append("CELL.7: corner shapes do not fill a depth x depth square frame")
             continue
         w = kind_width(k, params)
+        if hasattr(tech, "edge_frame_bbox"):
+            bb = tech.edge_frame_bbox(layout, cell, w)
         if bb.right != g.U(w) or bb.left != 0:
             bad.append(f"CELL.2/8: {k} spans {bb.left}..{bb.right}, expected 0..{g.U(w)} dbu")
         if bb.top > g.U(depth):
