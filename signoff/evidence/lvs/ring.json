@@ -190,7 +190,7 @@
     "engine": "klayout",
     "engine_version": "0.30.13",
     "netgen_binary": null,
-    "layout_sha256": "901963ee25a1cab2503033b7cfdd0d970f5c0c47c337a0c45f5d984261908ca6",
+    "layout_sha256": "618077997cc2a93529c847bc5255291ef5f80d996f34111232f57698288b5704",
     "reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
     "extracted_netlist": null
   },
@@ -206,7 +206,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:901963ee25a1cab2503033b7cfdd0d970f5c0c47c337a0c45f5d984261908ca6",
+      "content_hash": "sha256:618077997cc2a93529c847bc5255291ef5f80d996f34111232f57698288b5704",
       "role": "layout"
     },
     "klayout_version_mismatch": true
@@ -1278,7 +1278,7 @@
       "pin": true
     },
     {
-      "layout": "\\$111",
+      "layout": "\\$112",
       "reference": "S1_0_GPIO_1_4_N1",
       "pin": false
     },
@@ -1308,12 +1308,12 @@
       "pin": false
     },
     {
-      "layout": "\\$101",
+      "layout": "\\$100",
       "reference": "S1_0_GPIO_1_OEB",
       "pin": false
     },
     {
-      "layout": "\\$109",
+      "layout": "\\$110",
       "reference": "S1_0_GPIO_1_PDB",
       "pin": false
     },
@@ -1363,7 +1363,7 @@
       "pin": false
     },
     {
-      "layout": "\\$103",
+      "layout": "\\$102",
       "reference": "S1_0_GPIO_L1_OUTB",
       "pin": false
     },
@@ -1393,7 +1393,7 @@
       "pin": false
     },
     {
-      "layout": "\\$102",
+      "layout": "\\$101",
       "reference": "S1_0_GPIO_L4_OUTB",
       "pin": false
     },

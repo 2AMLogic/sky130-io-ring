@@ -76,6 +76,17 @@ class Good(unittest.TestCase):
     def test_clean_build_has_no_findings(self):
         self.assertEqual(check(*build()), [])
 
+    def test_corner_nwell_encloses_guard_tap(self):
+        _, layout, cells, *_ = build()
+        corner = cells["corner"]
+
+        def region(layer):
+            return db.Region(corner.begin_shapes_rec(layout.layer(*T.LAYERS[layer])))
+
+        ntap = region("tap") & region("nsdm")
+        self.assertEqual(ntap.count(), 1)
+        self.assertTrue((ntap.sized(g.U(0.18)) - region("nwell")).is_empty())
+
     def test_close_first_set_present(self):
         seq = G.side_sequence(build()[0])
         for k in ("gpio", "vddio", "vss"):
@@ -205,6 +216,14 @@ class Defects(unittest.TestCase):
         def deep(p, layout, cells, *_):
             cells["vss"].shapes(layout.layer(*T.LAYERS["met5"])).insert(g.box(0, 190, 10, 201))
         self.assert_flags(deep, "CELL.3")
+
+    def test_corner_frame_rejects_excess_at_the_seam(self):
+        for layer, y in (("met4", 36), ("nwell", 60)):
+            with self.subTest(layer=layer):
+                def spill(p, layout, cells, *_):
+                    cells["corner"].shapes(layout.layer(*T.LAYERS[layer])).insert(
+                        g.box(T.DEPTH, y, T.DEPTH + 0.18, y + 1))
+                self.assert_flags(spill, "CELL.7")
 
 
 def replace(cell, li, region):

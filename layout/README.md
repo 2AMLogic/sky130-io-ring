@@ -48,7 +48,9 @@ neighbours'.
   from CELL.5), identical in every cell.
 - Continuous guard strips on every edge cell and around the corners: p+ tap
   strip (VSS) and n-well with n+ tap strip (VDDIO). Pad cells tie them to the
-  rails by via stacks.
+  rails by via stacks. Abut a corner at its 195 um placement edge. On both
+  arms its n-well extends 0.18 um past that edge to enclose the n+ tap
+  (difftap.10). Each extension lies within the next cell's n-well.
 - Bond pad: 55 um opening on `pad`, met5 metal 61 um. 55 um is the provisional
   minimum (CELL.4 is OPEN).
 

@@ -244,6 +244,27 @@ def build_edge(ctx, kind, w):
     return cell
 
 
+def _corner_nwell_caps(depth):
+    # difftap.10 needs 0.18 um beyond both n+ tap ends. Each cap lands
+    # wholly inside the abutting edge cell's NWELL band.
+    lo, hi = NWELL
+    end = depth + 0.18
+    return g.box(depth, lo, end, hi), g.box(lo, depth, hi, end)
+
+
+def corner_frame_bbox(layout, cell, depth):
+    """Measure the placement frame, allowing just the two Nwell end caps."""
+    well = layout.layer(*LAYERS["nwell"])
+    region = db.Region(cell.begin_shapes_rec(well))
+    for cap in _corner_nwell_caps(depth):
+        region -= db.Region(cap)
+    bounds = region.bbox()
+    for layer in layout.layer_indexes():
+        if layer != well:
+            bounds += cell.bbox(layer)
+    return bounds
+
+
 def build_corner(ctx, depth):
     cell = ctx.layout.create_cell(PREFIX + "corner")
     c = CHAMFER
@@ -255,6 +276,8 @@ def build_corner(ctx, depth):
         band(ctx.rail_layer[net], b0, b1)
     for layer, (b0, b1) in GUARD_BANDS:
         band(layer, b0, b1)
+    for cap in _corner_nwell_caps(depth):
+        ctx.add(cell, "nwell", cap)
     # contacts along both arms, clear of the mitred corner
     for strip in (PSTRIP, NSTRIP):
         mid = (strip[0] + strip[1]) / 2
