@@ -2,31 +2,36 @@
 
 **Status: preparation only. Nothing is ratified by this file, by its author, or
 by the key reviewers.** The operator ratifies (2am#5864, ruling 2026-10-22).
-This file names exactly what a ratification PR would put in front of the
-operator, so the EE-key and market-key reviews have a fixed target. Revised after the
-EE-key request-changes review of head `96026fe`; no row value changed. It changes
-no row value, no `spec/io-ring.json` status and no decision-record Status line.
+This file names what a ratification PR would put in front of the operator, so
+the EE-key and market-key reviews have a fixed target. Per the operator's
+2026-12-06 ruling on #2 (option `b`), ratification is **per decision record, as
+that record's gates close**, not one proposal for all four; #2 stays open as the
+tracker. This file is the inventory and the per-record gate map. Revised after
+the EE-key request-changes review of head `96026fe` and the Judge's review of
+`eaeab4b`. It changes no row value, no `spec/io-ring.json` status and no
+decision-record Status line.
 
 Derived from `spec/io-ring.json` and `spec/review-2026-10.md` as of
 `66c1d8d` (2026-10-24). `python3 -I spec/check_spec.py` passes.
 
 ## Decision records in scope
 
-All four are *Proposed* and stay so until the operator records a ruling.
-Record 0003 governs only PVT.1 to PVT.5, and all five are held out, so no part
-of 0003 can be ratified under this scope: it is listed for completeness and is
-out of scope in effect.
+All four are *Proposed* and stay so until the operator records a ruling. Under
+the 2026-12-06 ruling each record comes back for ratification on its own, once
+the gates that hold its rows close. The in-scope row list below is therefore an
+inventory of rows no gate holds, not a request to ratify them as a batch.
 
-| Record | Rows it governs |
-|---|---|
-| `decisions/0001-draw-vs-adopt.md` | No row range; the record is decided before every other row (cell set and geometry) |
-| `decisions/0002-supplies-and-device-flavors.md` | SUP.1 to SUP.6 |
-| `decisions/0003-pvt-corner-set.md` | PVT.1 to PVT.5 (all held out, see below) |
-| `decisions/0004-esd-network-topology.md` | ESD.1 to ESD.10 |
+| Record | Rows it governs | Gates still holding it (rows) | Next eligible for ratification |
+|---|---|---|---|
+| `decisions/0001-draw-vs-adopt.md` | No row range; decided before every other row (cell set and geometry) | None tied to it by id in the review | Not gated by a row-level gate; the operator decides when |
+| `decisions/0002-supplies-and-device-flavors.md` | SUP.1 to SUP.6 | G3 (SUP.1), G1 (SUP.3); SUP.2 carries a flag, below | When G1 and G3 close, or the operator rules SUP.1 / SUP.3 held out of the record |
+| `decisions/0003-pvt-corner-set.md` | PVT.1 to PVT.5 | G2 is answered (see below); what remains is a reviewer decision, not a gate | When the operator decides the open items under "PVT rows" below |
+| `decisions/0004-esd-network-topology.md` | ESD.1 to ESD.10 | G9 (ESD.2), G1 (ESD.3, ESD.7), G6 (ESD.4, ESD.5) | When G1, G6 and G9 close |
 
-Records 0002, 0003 and 0004 each govern held-out rows, so the
-operator should not read a ratification of the in-scope rows as ratifying the
-whole record.
+Records 0002, 0003 and 0004 each govern held-out rows, so a ratification of
+in-scope rows alone must not be read as ratifying the whole record. The
+open-gate issues split out under the ruling (one per gate) are linked from #2;
+this file does not restate their numbers.
 
 ## Rule used to hold a row out
 
@@ -65,11 +70,36 @@ below is a floor, not a judgement that every other row is settled.
 | LU.2 | G4 | §3 "interim target (10 µm)" vs sourced 15 µm fallback (G4) |
 | LU.3 | G4 | §3 "Interim, unsourced"; row text cites G4 |
 | LU.5 | G9 | §5 G9: latch-up test needs the standard text |
-| PVT.1 | G2 | §3 PVT.1 to PVT.5; 5 V device skew handling not inspected (G2) |
-| PVT.2 | G2 | as PVT.1 |
-| PVT.3 | G2 | as PVT.1 |
-| PVT.4 | G2 | as PVT.1 |
-| PVT.5 | G2 | as PVT.1 |
+| PVT.1 | G2 (answered, see below) | §3 ties PVT.1 to PVT.5 to G2 as a group; G2's question is now answered by `sim/corner-skew-probe` but the rows stay held for the decisions listed under "PVT rows" |
+| PVT.2 | G2 (answered) | as PVT.1 |
+| PVT.3 | G2 (answered) | as PVT.1 |
+| PVT.4 | G2 (answered) | as PVT.1 |
+| PVT.5 | G2 (answered) | as PVT.1 |
+
+### PVT rows: what G2 settled and what remains
+
+G2 asked whether the library applies `ff ss sf fs` skew to the 5 V devices.
+`sim/corner-skew-probe/README.md` (section "G2 finding") answers **yes**: each
+of the four skew corners selects a distinct `*.pm3.spice` card and
+`*.corner.spice` wrapper for both `nfet_g5v0d10v5` and `pfet_g5v0d10v5`. Issue
+#94 (the G2 probe) is closed. The review's discharge condition for G2 ("read
+the corner files and show a single-corner probe") is met, so "5 V device skew
+handling not inspected" is no longer a reason in itself.
+
+The rows stay held, on what the probe's own "What this does not show" leaves
+open:
+
+- **Corner-set selection.** Whether the 75-corner set in PVT.5 is the right set
+  is the review's judgement; the probe does not test it.
+- **No corner-to-corner figure.** Only `tt` / 27 C was simulated, so no
+  current, delay or leakage spread across corners exists. That needs a corner
+  set through `klt sim` after the record is ratified.
+- **Record 0003 as a whole.** Its text still says the 5 V NMOS skew was "not
+  inspected"; amending that sentence to cite the probe is a decision-record
+  change for the operator's ratification PR, not for this file.
+
+The operator may decide to release some PVT rows on that basis; this file does
+not.
 
 Gate G8 (tool coverage of latch-up and ESD rules) holds out no row: it is a
 tool gap, tracked upstream, not a value to ratify. Gate G8 is therefore absent
@@ -95,9 +125,12 @@ ratifying them.
   design target knowingly above the foundry maximum.
 - **GE.1 to GE.4 and GE.6 to GE.9 depend on PVT.** Each states its value at a
   named process corner (for example `ss` / 125 C, `ff` / -40 C), and those
-  corner definitions come from PVT.1 / record 0003, all held out on G2. If `ss`
-  / `ff` do not skew the thick-oxide driver devices, "worst case" changes.
-  Ratifying GE ratifies values at corners that are not themselves ratified.
+  corner definitions come from PVT.1 / record 0003, which is held out (see
+  "PVT rows" above). The G2 probe shows `ss` / `ff` do skew the thick-oxide
+  driver devices, so the premise that "worst case" might not move is gone; what
+  remains is that no corner-to-corner figure exists and the corner set is not
+  ratified. Ratifying GE ratifies values at corners that are not themselves
+  ratified.
 - **LU.4 and SIGN.3 depend on LU.2.** Both take their distance by reference to
   LU.2 ("within LU.2 of a tap"), and LU.2 is held out on G4. Ratifying them
   binds a method, not a distance; read no 10 µm commitment into them.
