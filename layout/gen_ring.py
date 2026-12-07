@@ -143,13 +143,10 @@ def place(top, cells, params, depth):
     return size, placed
 
 
-def build_layout(tech, params, kinds=None, with_top=True):
+def build_layout(tech, params):
     layout = db.Layout()
     layout.dbu = g.DBU
-    kinds = kinds or needed_kinds(params)
-    cells = tech.build_cells(layout, params, kinds)
-    if not with_top:
-        return layout, cells, None, None, None
+    cells = tech.build_cells(layout, params, needed_kinds(params))
     top = layout.create_cell(tech.PREFIX + TOP)
     size, placed = place(top, cells, params, params["depth"])
     return layout, cells, top, size, placed
@@ -190,13 +187,18 @@ def self_check(tech, params, layout, cells, top, size, placed):
         bad.append("CELL.7: a non-45/90 degree edge is drawn")
 
     # CELL.2 / CELL.3 / CELL.8 at the cell level
+    gap_only_layers = getattr(tech, "GAP_ONLY_LAYERS", None)
     for k, cell in cells.items():
         bb = cell.bbox()
         if k == "corner":
+            if hasattr(tech, "corner_frame_bbox"):
+                bb = tech.corner_frame_bbox(layout, cell, depth)
             if (bb.right, bb.top) != (g.U(depth), g.U(depth)) or bb.left < 0 or bb.bottom < 0:
                 bad.append("CELL.7: corner shapes do not fill a depth x depth square frame")
             continue
         w = kind_width(k, params)
+        if hasattr(tech, "edge_frame_bbox"):
+            bb = tech.edge_frame_bbox(layout, cell, w)
         if bb.right != g.U(w) or bb.left != 0:
             bad.append(f"CELL.2/8: {k} spans {bb.left}..{bb.right}, expected 0..{g.U(w)} dbu")
         if bb.top > g.U(depth):
@@ -207,10 +209,13 @@ def self_check(tech, params, layout, cells, top, size, placed):
             win = db.Region(g.box(-1, b0, w + 1, b1))
             got = reg & win
             want = db.Region(g.box(0, b0, w, b1))
-            if (got ^ want).count() and name not in ("NWELL",):
+            # Older tech modules identify the gap-only mask by name.
+            gap_only = name == "NWELL" if gap_only_layers is None else layer in gap_only_layers
+            if gap_only:
+                if (want - got).count():
+                    bad.append(f"CELL.8: {k} {name} strip has a gap")
+            elif (got ^ want).count():
                 bad.append(f"CELL.8: {k} {name} does not span the full cell at y {b0}..{b1}")
-            if name == "NWELL" and (want - got).count():
-                bad.append(f"CELL.8: {k} NWELL strip has a gap")
     # LU.1: closed annuli around the pad-connected diffusions
     gp = cells.get("gpio")
     if gp is not None:
@@ -223,8 +228,6 @@ def self_check(tech, params, layout, cells, top, size, placed):
     if hasattr(tech, "device_checks"):          # drawn devices against the committed netlists
         bad += tech.device_checks(layout, cells, params)
 
-    if top is None:
-        return bad
     # CELL.8 ring level: instances tile with no gap or overlap
     union = db.Region()
     total = 0
@@ -261,10 +264,13 @@ def _opts():
     return o
 
 
-def write_gds(layout, path, top=None):
+def write_gds(layout, path):
+    layout.write(str(path), _opts())
+
+
+def write_cell_gds(layout, cell, path):
     o = _opts()
-    if top is not None:
-        o.select_all_cells()
+    o.select_cell(cell.cell_index())
     layout.write(str(path), o)
 
 
@@ -282,11 +288,8 @@ def generate(out_dir, tech):
         raise SystemExit("layout self-check failed:\n  " + "\n  ".join(bad))
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for k in cells:
-        cl = db.Layout()
-        cl.dbu = g.DBU
-        tech.build_cells(cl, params, [k])
-        write_gds(cl, out / f"{tech.PREFIX}{k}.gds")
+    for k, cell in cells.items():
+        write_cell_gds(layout, cell, out / f"{tech.PREFIX}{k}.gds")
     ring = out / f"{tech.PREFIX}{TOP}.gds"
     write_gds(layout, ring)
     return ring, params, size

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -75,25 +76,27 @@ class Good(unittest.TestCase):
     def test_clean_build_has_no_findings(self):
         self.assertEqual(check(*build()), [])
 
+    def test_corner_nwell_encloses_guard_tap(self):
+        _, layout, cells, *_ = build()
+        corner = cells["corner"]
+
+        def region(layer):
+            return db.Region(corner.begin_shapes_rec(layout.layer(*T.LAYERS[layer])))
+
+        ntap = region("tap") & region("nsdm")
+        self.assertEqual(ntap.count(), 1)
+        self.assertTrue((ntap.sized(g.U(0.18)) - region("nwell")).is_empty())
+
     def test_close_first_set_present(self):
         seq = G.side_sequence(build()[0])
         for k in ("gpio", "vddio", "vss"):
             self.assertIn(k, seq)
 
     def test_clamp_devices_at_netlist_wlm(self):
-        """vddio / vdd draw every clamp device at netlist W / L / m (finger counts)."""
+        """vddio / vdd draw every clamp device at netlist W / L / m (finger for finger)."""
         p, layout, cells, *_ = build()
-        poly, diff = layout.layer(*T.LAYERS["poly"]), layout.layer(*T.LAYERS["diff"])
-        for kind, fingers in (("vddio", 400 + 10 + 4 + 1 + 20 + 4 + 1),
-                              ("vdd", 800 + 10 + 4 + 1 + 20 + 4 + 1)):
-            reg = (db.Region(cells[kind].shapes(poly)).merged()
-                   & db.Region(cells[kind].shapes(diff)).merged())
-            self.assertEqual(reg.count(), fingers, kind)
-        capm = layout.layer(*T.LAYERS["capm"])
-        for kind in ("vddio", "vdd"):
-            plates = list(db.Region(cells[kind].shapes(capm)).merged().each())
-            self.assertEqual([(q.bbox().width(), q.bbox().height()) for q in plates],
-                             [(g.U(30), g.U(33))] * 2, kind)
+        for kind, core in (("vddio", False), ("vdd", True)):
+            self.assertEqual(clamp_drawn(layout, cells[kind]), clamp_expected(core), kind)
 
     def test_every_cell_labels_each_rail_band(self):
         """Every edge cell names each rail band on the rail's label layer.
@@ -133,7 +136,7 @@ class Good(unittest.TestCase):
         self.assertLessEqual(got, {tuple(round(v, 3) for v in b) for b in tie["well_requires_boxes"]})
 
     def test_erc_spec_matches_the_generator_record(self):
-        """The spec's VDD-well / GPIO-core boxes are what signoff/gen_erc_spec.py derives now."""
+        """The spec's VDD-well boxes are what signoff/gen_erc_spec.py derives now."""
         import json
         sys.path.insert(0, str(HERE.parents[1] / "signoff"))
         import gen_erc_spec
@@ -148,6 +151,49 @@ class Good(unittest.TestCase):
             ra, _, _ = G.generate(a, T)
             rb, _, _ = G.generate(b, T)
             self.assertEqual(G.sha256_file(ra), G.sha256_file(rb))
+
+    def test_edge_nwell_encloses_guard_tap(self):
+        """difftap.10: every edge cell's n+ guard tap has NWELL_ENDCAP of n-well past both ends."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            if kind == "corner":
+                continue
+            with self.subTest(cell=kind):
+                def region(layer):
+                    return db.Region(cell.begin_shapes_rec(layout.layer(*T.LAYERS[layer])))
+                w = G.kind_width(kind, p)
+                band = db.Region(g.box(-1, T.NSTRIP[0] - 1, w + 1, T.NSTRIP[1] + 1))
+                tap = region("tap") & region("nsdm") & band
+                self.assertEqual(tap.count(), 1)
+                self.assertTrue((tap.sized(g.U(T.NWELL_ENDCAP)) - region("nwell")).is_empty())
+
+    def test_edge_cells_declare_their_placement_frame(self):
+        """Each edge cell draws a prBoundary equal to its nominal frame, so a tiler pitches it
+        at that width and not at the wider bbox the Nwell end caps give it."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            if kind == "corner":
+                continue
+            with self.subTest(cell=kind):
+                frame = db.Region(g.box(0, 0, G.kind_width(kind, p), T.DEPTH))
+                drawn = db.Region(cell.shapes(layout.layer(*T.LAYERS["prBoundary"])))
+                self.assertTrue((drawn ^ frame).is_empty())
+
+    def test_caps_add_nothing_to_the_ring(self):
+        """Each Nwell end cap lies inside its neighbour's band: on every layer the assembled
+        ring is the same layout as one built without the caps."""
+        def flattened(builder):
+            _, layout, _, top, *_ = builder()
+            top.flatten(True)
+            return {(layout.get_info(li).layer, layout.get_info(li).datatype):
+                    db.Region(top.shapes(li)).merged() for li in layout.layer_indexes()}
+        with mock.patch.object(T, "_edge_nwell_caps", lambda w: ()):
+            bare = flattened(build)
+        capped = flattened(build)
+        self.assertEqual(sorted(capped), sorted(bare))
+        for name, region in capped.items():
+            with self.subTest(layer=name):
+                self.assertTrue((region ^ bare[name]).is_empty())
 
 
 class Defects(unittest.TestCase):
@@ -188,16 +234,49 @@ class Defects(unittest.TestCase):
             cells["fill_5"].shapes(layout.layer(*T.LAYERS["met1"])).insert(db.Polygon(pts))
         self.assert_flags(bevel, "45/90")
 
+    def test_edge_frame_rejects_excess_at_the_seam(self):
+        """CELL.2/8: only the two Nwell end caps may cross an edge cell's frame."""
+        for layer, x0, x1, y in (("met4", 80, 80.18, 36), ("met5", -0.18, 0, 15),
+                                 ("nwell", 80.18, 80.36, 24), ("nwell", 80, 80.18, 60)):
+            with self.subTest(layer=layer, box=(x0, y, x1, y + 1)):
+                def spill(p, layout, cells, *_):
+                    shapes = cells["vddio"].shapes(layout.layer(*T.LAYERS[layer]))
+                    shapes.insert(g.box(x0, y, x1, y + 1))
+                self.assert_flags(spill, "CELL.2/8")
+
     def test_open_guard_ring(self):
         """LU.1: a ring cut open in any pad-connected bank, not only the driver, is named."""
         for sname in sb.GUARDED:
             with self.subTest(block=sname):
                 self.assert_flags(lambda p, layout, *_, s=sname: cut_ring(layout, s), "LU.1")
 
+    def test_implant_band_gap_at_the_corner_seam(self):
+        """CELL.8 catches a full-width implant gap where a corner meets an edge cell."""
+        bands = dict(T.GUARD_BANDS)
+        for layer in ("psdm", "nsdm"):
+            with self.subTest(layer=layer):
+                state = build()
+                _, layout, cells, *_ = state
+                corner = cells["corner"]
+                li = layout.layer(*T.LAYERS[layer])
+                b0, b1 = bands[layer]
+                cut = db.Region(g.box(T.DEPTH - 2, b0, T.DEPTH, b1))
+                replace(corner, li, db.Region(corner.shapes(li)) - cut)
+                self.assertIn(f"CELL.8: {layer.upper()} ({layer}) is not continuous around the ring",
+                              check(*state))
+
     def test_cell_too_deep(self):
         def deep(p, layout, cells, *_):
             cells["vss"].shapes(layout.layer(*T.LAYERS["met5"])).insert(g.box(0, 190, 10, 201))
         self.assert_flags(deep, "CELL.3")
+
+    def test_corner_frame_rejects_excess_at_the_seam(self):
+        for layer, y in (("met4", 36), ("nwell", 60)):
+            with self.subTest(layer=layer):
+                def spill(p, layout, cells, *_):
+                    cells["corner"].shapes(layout.layer(*T.LAYERS[layer])).insert(
+                        g.box(T.DEPTH, y, T.DEPTH + 0.18, y + 1))
+                self.assert_flags(spill, "CELL.7")
 
 
 def replace(cell, li, region):
@@ -295,6 +374,84 @@ class Devices(unittest.TestCase):
         def drop(p, layout, *_):
             return erase(layout, "sky130_ioring_gpio_esd", "res.mark", lambda b: False)
         self.assert_flags(drop)
+
+
+def clamp_drawn(layout, cell):
+    """The clamp devices read back from `cell`'s geometry.
+
+    (MOS fingers, res.mark lengths, MIM plates): a MOS finger is (kind, thick, W, L)
+    in um, a resistor its res.mark width, a plate (W, L).
+    """
+    mos, _, res = T._drawn_devices(layout, cell)
+    capm = layout.layer(*T.LAYERS["capm"])
+    plates = [(round(q.bbox().width() * g.DBU, 3), round(q.bbox().height() * g.DBU, 3))
+              for q in db.Region(cell.begin_shapes_rec(capm)).merged().each()]
+    return mos, res, sorted(plates)
+
+
+def clamp_expected(core):
+    """The same three lists from the clamp netlist (`core` picks core over io)."""
+    mos, res, plates = [], [], []
+    for d in T.clamp.clamp_netlist(core).devices:
+        if d.model in sb.dev.MOS_MODELS:
+            kind, thick = sb.dev.MOS_MODELS[d.model]
+            finger = (kind, thick, round(d.params["W"], 3), round(d.params["L"], 3))
+            mos += [finger] * int(d.params["m"])
+        elif d.name in ("R1", "R2"):
+            res.append(round(d.params["L"], 3))
+        elif d.name == "C1":
+            plates = [(round(d.params["W"], 3), round(d.params["L"], 3))] * int(d.params["m"])
+    return sorted(mos), sorted(res), sorted(plates)
+
+
+class Clamp(unittest.TestCase):
+    """The clamp is drawn from its netlist, never from a table: a resized netlist resizes it."""
+
+    MN1 = "XMN1 G1 T VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1"
+
+    def write_io(self, folder, *edits):
+        """The io clamp netlist with `edits` (old, new, count) applied, written into `folder`."""
+        text = (sb.NETLIST_DIR / "sky130_ioring_clamp_io.spice").read_text()
+        for old, new, n in edits:
+            text = text.replace(old, new, n)
+        Path(folder, "sky130_ioring_clamp_io.spice").write_text(text)
+
+    def draw(self, core=False):
+        """Draw the clamp into a bare cell; returns (layout, cell)."""
+        layout = db.Layout()
+        cell = layout.create_cell("clamp")
+        T.clamp.build_clamp(lambda n, s: cell.shapes(layout.layer(*T.LAYERS[n])).insert(s),
+                            core, ("met3", 56.0))
+        return layout, cell
+
+    def test_resized_netlist_resizes_the_clamp(self):
+        """MCL m, MN1 W, R1 / R2 L and C1 W / L edited in the netlist change the
+        spec and the drawing."""
+        with tempfile.TemporaryDirectory() as d:
+            self.write_io(d, ("mult=400 m=400", "mult=401 m=401", 1),
+                          (self.MN1, self.MN1.replace("W=1", "W=1.5"), 1),
+                          ("L=43 mult=1 m=1", "L=44 mult=1 m=1", 2),
+                          ("W=30 L=33 MF=2 m=2", "W=31 L=34 MF=2 m=2", 1))
+            with mock.patch.object(T.clamp, "NETLIST_DIR", Path(d)):
+                sp = T.clamp.clamp_spec(False)
+                want = clamp_expected(False)
+                layout, cell = self.draw()
+        self.assertEqual((sp["mcl"], sp["mn1"], sp["res_l"], sp["cap"]),
+                         ((5, 401), (1.5, 1), 44.0, (31.0, 34.0, 2)))
+        self.assertEqual(clamp_drawn(layout, cell), want)
+
+    def test_a_netlist_the_drawing_cannot_hold_is_refused(self):
+        """Mixed gate lengths or oxides, R1 != R2 or a plate count other than two stop the build."""
+        cases = {"MN1 gate length": (self.MN1, self.MN1.replace("L=0.5", "L=0.6"), 1),
+                 "MN1 oxide": (self.MN1, self.MN1.replace("g5v0d10v5", "01v8"), 1),
+                 "R1 alone": ("L=43 mult=1 m=1", "L=44 mult=1 m=1", 1),
+                 "C1 plates": ("W=30 L=33 MF=2 m=2", "W=30 L=33 MF=2 m=3", 1)}
+        for what, edits in cases.items():
+            with self.subTest(what=what), tempfile.TemporaryDirectory() as d:
+                self.write_io(d, edits)
+                with mock.patch.object(T.clamp, "NETLIST_DIR", Path(d)), \
+                        self.assertRaises(ValueError):
+                    self.draw()
 
 
 class Router(unittest.TestCase):

@@ -15,30 +15,21 @@ set -euo pipefail
 source "$(dirname "$0")/../lib/run_common.sh"
 run_common_setup "${1:-}"
 
-# Shared smoke device table: identical numbers in sim/corner-skew-probe, so
-# the tt currents there are directly comparable with the committed smoke record.
+# Shared smoke device table and bias circuits (sim/lib/smoke_devices.sh):
+# identical to sim/corner-skew-probe, so the tt currents there are directly
+# comparable with the committed smoke record.
 # shellcheck source=../lib/smoke_devices.sh
 source "${repo}/sim/lib/smoke_devices.sh"
-devices="${smoke_devices}"
 
-emit() { # libpath
+emit_header() { # libpath
   echo "* pdk-smoke: DC op + Id-Vgs per device, tt, 27 C"
   echo ".lib $1 tt"
   echo ".temp 27"
+}
+
+emit_body() {
   local name model type vsup w l
-  while IFS='|' read -r name model type vsup w l; do
-    [ -n "${name}" ] || continue
-    if [ "${type}" = n ]; then
-      echo "Vd_${name} d_${name} 0 ${vsup}"
-      echo "Vg_${name} g_${name} 0 ${vsup}"
-      echo "XM_${name} d_${name} g_${name} 0 0 ${model} w=${w} l=${l}"
-    else # source/bulk on the rail; gate at 0 = full |Vgs|
-      echo "Vs_${name} s_${name} 0 ${vsup}"
-      echo "Vd_${name} d_${name} 0 0"
-      echo "Vg_${name} g_${name} 0 0"
-      echo "XM_${name} d_${name} g_${name} s_${name} s_${name} ${model} w=${w} l=${l}"
-    fi
-  done <<< "${devices}"
+  emit_smoke_circuits
   echo ".control"
   echo "op"
   # operating-point currents, read before dc switches the current plot
@@ -46,7 +37,7 @@ emit() { # libpath
     [ -n "${name}" ] || continue
     if [ "${type}" = n ]; then echo "let idq = -i(Vd_${name})"; else echo "let idq = i(Vd_${name})"; fi
     echo "echo \"RESULT ${name}_op vsup=${vsup} id_A=\$&idq\""
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
   while IFS='|' read -r name model type vsup w l; do
     [ -n "${name}" ] || continue
     if [ "${type}" = n ]; then
@@ -62,15 +53,16 @@ emit() { # libpath
     echo "let idmax = maximum(id)"
     echo "let npts = length(id)"
     echo "echo \"RESULT ${name} vsup=${vsup} id_off_A=\$&id0 id_on_A=\$&idmax points=\$&npts\""
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
   echo "quit"
   echo ".endc"
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" > "${work}/smoke.sp"
+emit_header "${SKY130_MODEL_LIB}" > "${work}/smoke.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/smoke.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/smoke.sp"
+emit_body | tee -a "${work}/smoke.sp" "${out}/netlists/smoke.sp" >/dev/null
 
 run_common_ngspice "${work}/smoke.sp" "${work}/smoke.log"
 run_common_scrub < "${work}/smoke.log" > "${out}/logs/smoke.log"

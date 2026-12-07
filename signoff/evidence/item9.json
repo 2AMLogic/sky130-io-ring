@@ -3,28 +3,35 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 8/8 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 10/10 attestation checks passed (klt signoff --attest)",
   "source": "signoff/attest/item9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 8,
-    "passed_count": 8,
+    "check_count": 10,
+    "passed_count": 10,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/clamp-probe/run.sh",
         "passed": true,
-        "content_hash": "sha256:514c0d443345b588a80fa7ecdf2e611d0bf9e21fdf66bd3d50960034a7eeffa2"
+        "content_hash": "sha256:4f02dea68dba2cfbeff537f00d405f1de5bb9cc52c8350f62097dd3ed71d403e"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/gpio-probe/run.sh",
         "passed": true,
-        "content_hash": "sha256:05bdac6cb893b9ba35d9e15233ad7ccaebd740daa6031c24b5b8b718bb5a0311"
+        "content_hash": "sha256:373c2ad7e796b929770de8e36a306f85b78e0bf6b0d5667ecee45ff2bdde6e7f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/lib/clamp_common.sh",
+        "passed": true,
+        "content_hash": "sha256:10a9326f28ce3b2387fa0083d4895e1cf1dc05ded4f665e191fedd585d970551"
       },
       {
         "check": "present",
@@ -32,6 +39,13 @@
         "path": "sim/lib/gpio_measurements.sp",
         "passed": true,
         "content_hash": "sha256:519113985c6204f079a07b04addbd049a9be5cd37eb391ef81dd12b520dda743"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/lib/smoke_devices.sh",
+        "passed": true,
+        "content_hash": "sha256:5682515a07c5cb15be152f4bee1d02d604e916209932a515662cd20258c37f62"
       },
       {
         "check": "present",
@@ -45,7 +59,7 @@
         "role": "testbench",
         "path": "sim/pdk-smoke/run.sh",
         "passed": true,
-        "content_hash": "sha256:6e2ba5e47fc8a10d93e55493e4bee1c8fc33b66a651ba9f32737ceccab6538d1"
+        "content_hash": "sha256:ba9ff31a5568ef7e8b11537df32f0036a05bef8fabe65ee27317acd0778b65b1"
       },
       {
         "check": "command",
@@ -91,7 +105,7 @@
         "path": "signoff/attest/item9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:9b689d949fe562bde0abdb166af01a37727de433dce5db39626b1b88ced131a2"
+      "content_hash": "sha256:74cbcf55503d4f7534f5848cbad5e04da4942a322780e7a8710eb01f136677dc"
     }
   }
 }

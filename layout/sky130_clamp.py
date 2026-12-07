@@ -16,8 +16,15 @@ widths are drawing choices, not current-density or ESD sizing; nothing here is
 ESD-rated or qualified, and metal widths were not checked against a foundry
 electromigration or snapback rule (decision 0004).
 """
+from pathlib import Path
+
+import netlist_read as nr
 import ringgeom as g
 import sky130_devices as dev
+
+NETLIST_DIR = Path(__file__).resolve().parent.parent / "design" / "netlists"
+CLAMP_MODELS = set(dev.MOS_MODELS) | {"sky130_fd_pr__res_xhigh_po_0p69",
+                                      "sky130_fd_pr__cap_mim_m3_1"}
 
 # ------------------------------------------------------------ constants ----
 SDW = 0.34          # source/drain region width between gates (licon + 2 x 0.085)
@@ -43,16 +50,6 @@ def row_height(W):
     return DIFF_Y0 + W + DBUS_GAP + BUS_H / 2
 
 
-class Draw:
-    """Thin wrapper over the sky130 Ctx: add(layer, shape) into one cell."""
-
-    def __init__(self, ctx, cell):
-        self.ctx, self.cell = ctx, cell
-
-    def __call__(self, layer, shape):
-        self.ctx.add(self.cell, layer, shape)
-
-
 def _via1(d, x, y):
     d("via", g.cbox(x, y, 0.15))
 
@@ -60,8 +57,8 @@ def _via1(d, x, y):
 def mos_row(d, x0, ry, nf, W, L, kind, hv, s_net, d_net, g_net):
     """One finger row at (x0, ry): nf fingers of W x L sharing S/D regions.
 
-    kind 'n' or 'p'. Returns a dict of attachment points: bus y centres, x
-    extents, the gate pad centre and the per-net buses the router must reach.
+    kind 'n' or 'p'. Returns the row's attachment points: the x extent and the
+    source/tap, drain and gate bus y centres.
     """
     pitch = L + SDW
     xend = x0 + nf * pitch + SDW
@@ -126,8 +123,7 @@ def mos_row(d, x0, ry, nf, W, L, kind, hv, s_net, d_net, g_net):
     _via1(d, STRAP_X[s_net], ys)
     _via1(d, STRAP_X[d_net], yd)
     _via1(d, STRAP_X[g_net], gyc)
-    return {"x0": x0, "xend": xend, "y0": ry - 0.5, "y1": yd + BUS_H / 2,
-            "ys": ys, "yd": yd, "yg": gyc, "yd0": yd0, "yd1": yd1}
+    return {"xend": xend, "ys": ys, "yd": yd, "yg": gyc}
 
 
 # ----------------------------------------------------------- resistors ----
@@ -147,14 +143,15 @@ def _head(d, x, y):
 
 def resistor_chain(d, x0, ya, length, a_net, b_net):
     """Two series xhigh poly bars, a_net - R1 - T1 - R2 - b_net, joined at the
-    far end by an unrouted poly head (the T1 node). Returns the top y."""
+    far end by an unrouted poly head (the T1 node). Returns the a and b head
+    y centres."""
     yb = ya + RES_PITCH
     hl = 1.4
     xb0, xb1 = x0 + hl, x0 + hl + length
     for y in (ya, yb):
         yc = y + RES_W / 2
         d("poly", g.box(x0, y, xb1 + hl, y + RES_W))
-        d("polyres", g.box(xb0, y, xb1, y + RES_W))
+        d("res.mark", g.box(xb0, y, xb1, y + RES_W))
         d("urpm", g.box(xb0 - 0.2, yc - 0.7, xb1 + 0.2, yc + 0.7))
         d("psdm", g.box(xb0 - 0.2, yc - 0.7, xb1 + 0.2, yc + 0.7))
     d("poly", g.box(xb1, ya, xb1 + hl, yb + RES_W))      # T1 node, no contact
@@ -165,7 +162,7 @@ def resistor_chain(d, x0, ya, length, a_net, b_net):
     d("met1", g.box(STRAP_X[b_net] - 0.2, cb - BUS_H / 2, x0 + 0.85, cb + BUS_H / 2))
     _via1(d, STRAP_X[a_net], ca)
     _via1(d, STRAP_X[b_net], cb)
-    return {"a": ca, "b": cb, "top": yb + RES_W + 0.7}
+    return {"a": ca, "b": cb}
 
 
 # ------------------------------------------------------------ MIM cap ----
@@ -198,13 +195,36 @@ def _vss_stack(d, x, y):
 
 
 # ------------------------------------------------------------ the clamp ----
+def clamp_netlist(core):
+    """The parsed `.subckt` of design/netlists/sky130_ioring_clamp_{core,io}.spice."""
+    name = "sky130_ioring_clamp_" + ("core" if core else "io")
+    return nr.parse(NETLIST_DIR / f"{name}.spice", CLAMP_MODELS)[name]
+
+
+def _one(values, what):
+    """The single value in `values`; ValueError naming `what` if its members differ."""
+    if len(values) != 1:
+        raise ValueError(f"clamp netlist: {what} differ: {sorted(values)}")
+    return next(iter(values))
+
+
 def clamp_spec(core):
-    """(label, kind, W, m, s, d, g) per device from the item-1 netlists."""
-    if core:
-        return dict(L=0.15, hv=False, mcl=(5, 800), mn3=(3, 10), mn2=(1, 4),
-                    mn1=(0.65, 1), mp3=(5, 20), mp2=(3, 4), mp1=(1, 1))
-    return dict(L=0.5, hv=True, mcl=(5, 400), mn3=(5, 10), mn2=(2, 4),
-                mn1=(1, 1), mp3=(5, 20), mp2=(5, 4), mp1=(2, 1))
+    """The netlist's clamp devices, keyed by device name in lower case.
+
+    dict(L, hv, mcl, mn3, ..., mp1, res_l, cap) from clamp_netlist(core): L and hv
+    are the gate length and thick-oxide flag every MOS device shares, each MOS
+    entry is that device's (W, m), res_l the bar length R1 and R2 share and cap
+    C1's (W, L, m).
+    """
+    devs = {d.name.lower(): d for d in clamp_netlist(core).devices}
+    mos = {n: d for n, d in devs.items() if d.model in dev.MOS_MODELS}
+    sp = {n: (d.params["W"], int(d.params["m"])) for n, d in mos.items()}
+    sp["L"] = _one({d.params["L"] for d in mos.values()}, "MOS gate lengths L")
+    sp["hv"] = _one({dev.MOS_MODELS[d.model][1] for d in mos.values()}, "MOS oxide flavours")
+    sp["res_l"] = _one({devs[n].params["L"] for n in ("r1", "r2")}, "resistor bar lengths L")
+    cap = devs["c1"]
+    sp["cap"] = (cap.params["W"], cap.params["L"], int(cap.params["m"]))
+    return sp
 
 
 def _split(m, per):
@@ -218,19 +238,16 @@ def build_clamp(d, core, vp_rail, y_start=66.0, y_vss_tie=16.0, mim_y=156.2,
     """Draw the full clamp into `d`'s cell.
 
     vp_rail = (layer, y) where the VP strap ties into the cell's own rail band.
-    Returns a dict of what was drawn (rows, device counts) for the self-checks.
     """
     sp = clamp_spec(core)
     L, hv = sp["L"], sp["hv"]
     pitch = L + SDW
     fit = int((width - 3.0 - ARRAY_X0 - SDW) / pitch)       # fingers per row
     use = {n: [] for n in STRAP_X}            # net -> y of every via1 on its strap
-    rows = []
 
     def add_row(kind, W, nf, s, dn, gn, ry):
         r = mos_row(d, ARRAY_X0, ry, nf, W, L, kind, hv, s, dn, gn)
         use[s].append(r["ys"]); use[dn].append(r["yd"]); use[gn].append(r["yg"])
-        rows.append((kind, W, nf))
         return r
 
     ry = y_start
@@ -260,23 +277,28 @@ def build_clamp(d, core, vp_rail, y_start=66.0, y_vss_tie=16.0, mim_y=156.2,
         d("hvi", g.box(ARRAY_X0 - 1.1, well_y0 - 0.2, xmax + 0.8, well_y1 + 0.2))
     # resistor chain VP - R1 - T1 - R2 - T
     ry += 1.5
-    res = resistor_chain(d, ARRAY_X0, ry, 43.0, "VP", "T")
+    res = resistor_chain(d, ARRAY_X0, ry, sp["res_l"], "VP", "T")
     use["VP"].append(res["a"]); use["T"].append(res["b"])
-    # MIM: two 30 x 33 caps, bottom plate T, top plate VSS
+    # MIM: the netlist's two caps in parallel, bottom plate T, top plate VSS
+    cap_w, cap_l, plates = sp["cap"]
+    if plates != 2:
+        raise ValueError(f"clamp netlist C1 m={plates}: the ties place exactly two plates")
     xa1, xa2 = 4.2, 46.0
     for xa in (xa1, xa2):
-        mim_cap(d, xa, mim_y, 30.0, 33.0)
+        mim_cap(d, xa, mim_y, cap_w, cap_l)
     y_bot1 = mim_y + 5.0
     _via2_stack(d, STRAP_X["T"], y_bot1, "met3")
     use["T"].append(y_bot1)
     y_bot2 = mim_y + 1.0
-    d("met2", g.box(STRAP_X["T"] - 0.2, y_bot2 - 0.2, xa2 + 15.3, y_bot2 + 0.2))
-    _via2_stack(d, xa2 + 15.0, y_bot2, "met3")
+    d("met2", g.box(STRAP_X["T"] - 0.2, y_bot2 - 0.2, xa2 + cap_w / 2 + 0.3, y_bot2 + 0.2))
+    _via2_stack(d, xa2 + cap_w / 2, y_bot2, "met3")
     use["T"].append(y_bot2)
-    ytop = mim_y + 33.0 + 1.3
-    d("met4", g.box(STRAP_X["VSS"] - 0.25, ytop - 0.2, xa2 + 30.0 - 0.3, ytop + 0.2))
-    d("met4", g.box(xa1 + 14.8, mim_y + 33.0 - 0.3, xa1 + 15.2, ytop + 0.2))
-    d("met4", g.box(xa2 + 14.8, mim_y + 33.0 - 0.3, xa2 + 15.2, ytop + 0.2))
+    ytop = mim_y + cap_l + 1.3
+    d("met4", g.box(STRAP_X["VSS"] - 0.25, ytop - 0.2, xa2 + cap_w - 0.3, ytop + 0.2))
+    d("met4", g.box(xa1 + cap_w / 2 - 0.2, mim_y + cap_l - 0.3,
+                    xa1 + cap_w / 2 + 0.2, ytop + 0.2))
+    d("met4", g.box(xa2 + cap_w / 2 - 0.2, mim_y + cap_l - 0.3,
+                    xa2 + cap_w / 2 + 0.2, ytop + 0.2))
     _via2_stack(d, STRAP_X["VSS"], ytop, "met4")
     use["VSS"].append(ytop)
     # rail ties
@@ -289,4 +311,3 @@ def build_clamp(d, core, vp_rail, y_start=66.0, y_vss_tie=16.0, mim_y=156.2,
     for net, ys in use.items():
         d("met2", g.box(STRAP_X[net] - STRAP_W / 2, min(ys) - 0.3,
                         STRAP_X[net] + STRAP_W / 2, max(ys) + 0.3))
-    return {"rows": rows, "top": res["top"], "uses": {k: len(v) for k, v in use.items()}}

@@ -3,6 +3,94 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 triage role. Newest first.
 
+## Entries
+
+### 2026-12-06
+
+- **PR #272**: fix(layout): enclose the corner tap at both abutment edges
+- **PR #275**: fix(layout): enclose the edge-cell guard tap at both abutment edges
+
+### 2026-12-05
+
+- **PR #268**: chore(loom): resync installed Loom to v0.20.92
+
+### 2026-12-04
+
+- **PR #266**: chore(loom): resync installed Loom to v0.20.87
+- **PR #263**: chore(loom): resync installed Loom to v0.20.84
+
+### 2026-12-03
+
+- **PR #257**: refactor: remove unreachable sky130 layout and ERC-spec dead code
+- **Issue #256** (closed): Remove unused layout placement, core cache, device names, and ERC well metadata
+
+### 2026-12-02
+
+- **PR #251**: fix(sim): require at least one --log in simrec.py write
+- **Issue #230** (closed): Require a simulation log before simrec can report convergence
+- **PR #249**: refactor: remove dead options and duplicate helper from layout generator
+- **Issue #248** (closed): Remove dead build_layout options, unused NAME constant, stale GPIO LVS docstring, and duplicate transform helper in layout/
+- **PR #247**: test(ci): move ProseCitations cases into prose_citation_cases.py
+- **Issue #245** (closed): Move the prose-citation tests out of the shared checker runner
+- **PR #243**: docs(sim): remove stale layout mismatch claim in diode-unit-probe
+- **Issue #242** (closed): Remove the obsolete layout mismatch claim from the diode-unit probe README
+- **PR #241**: refactor(sim): share the smoke bias-circuit emitter between probes
+- **Issue #239** (closed): Share the smoke-device circuit emitter between pdk-smoke and corner-skew-probe
+- **PR #240**: refactor(sim): copy netlist snapshots with cp instead of a dead sch_path scrub
+- **Issue #238** (closed): Remove dead pre-#124 sch_path sed scrub from three sim netlist snapshots
+- **PR #236**: refactor(sim): emit probe deck bodies once in four runners
+- **Issue #234** (closed): Emit the probe deck body once in the four remaining probe runners
+- **PR #233**: refactor(sim): emit the diode-probe deck body once for both decks
+- **Issue #232** (closed): Generate the diode probe deck body once for simulation and archival
+- **Issue #3** (closed): Track the gap to T1 (klayout-tools design-evidence-tiers.md)
+- **PR #228**: fix(layout): check psdm/nsdm continuity in ring seam checks
+- **Issue #226** (closed): Ring seam continuity check omits both implant bands; the DRC deck's implant enclosure rules are unmodeled
+- **PR #225**: refactor(layout): share guard bands between edge and corner cells
+- **Issue #224** (closed): Define the guard-strip cross-section once for edge and corner cells
+- **PR #219**: refactor: read sky130 clamp device sizes from the clamp netlists
+- **Issue #218** (closed): Remove hardcoded clamp device table in sky130_clamp.py: read W/L/m from clamp netlists
+
+### 2026-11-30
+
+- **PR #213**: chore(loom): resync installed Loom to v0.20.59
+
+### 2026-11-29
+
+- **PR #211**: chore: resync installed Loom surfaces
+
+### 2026-11-26
+
+- **PR #209**: fix: validate simulation JSON in named rerun directories
+- **Issue #208** (closed): Use the same record-directory rule in both simulation evidence checks
+- **PR #207**: docs: link ROADMAP.md from the README repo layout
+- **Issue #92** (closed): Link the roadmap from the README repo layout and refresh item 10
+
+### 2026-11-23
+
+- **Issue #100** (closed): Record the sim evidence policy, clean up clamp-probe node mapping, and re-attest item 9
+- **PR #188**: feat: widen GPIO pull-up PMOS to W=2.5 for proposed GE.10 pull range
+- **Issue #181** (closed): GPIO pull-up resistance is ~98 kohm at tt, outside the proposed GE.10 range
+- **PR #201**: refactor: export standalone cell GDS from the checked ring layout
+- **Issue #200** (closed): Export standalone GDS cells from the checked layout to avoid nine redraws
+- **PR #197**: signoff: pin clamp_common.sh and smoke_devices.sh in the item-9 inventory
+- **Issue #195** (closed): Signoff item-9 attestation does not pin the sim/lib files its testbenches source (ESD.7 limits now unpinned)
+- **PR #194**: refactor(sim): hoist shared clamp scaffolding into sim/lib/clamp_common.sh
+- **Issue #193** (closed): Dedupe clamp-probe and clamp-trigger-probe: ~100 shared lines incl. ESD.7 limits
+- **PR #190**: refactor: remove dead helpers, unused parameters and duplicate layer alias from layout generator
+- **PR #186**: feat(sim): add G6 follow-up clamp-trigger probe (rise-time bracket, settled leakage)
+- **Issue #189** (closed): Remove dead annulus helper, Draw wrapper, unused parameters/returns, and duplicate layer alias from layout generator
+- **Issue #178** (closed): Gate G6 follow-up probe: resolve the clamp false-trigger transition between 1 us and 10 us supply rise, with a settled leakage
+
+### 2026-11-22
+
+- **PR #185**: test: fold ProseCitations seeded setup into check_after_replacement
+- **Issue #179** (closed): Consolidate repeated setup in 40 prose citation tests
+
+### 2026-11-21
+
+- **PR #182**: feat: add single-corner GPIO probe and PDK-independent measurement deck
+- **Issue #177** (closed): Add the first GPIO testbench: a single-corner (tt) probe of the drawn GPIO cell using the GE/GF rows' measurement definitions
+
 ### 2026-11-19
 
 - **PR #174**: test: define deck/input hash fixtures once in ProseCitations

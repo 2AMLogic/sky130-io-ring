@@ -26,12 +26,11 @@ source "$(dirname "$0")/../lib/run_common.sh"
 run_common_setup "${1:-}"
 
 corners='tt ff ss sf fs'
-# Shared smoke device table (sim/lib/smoke_devices.sh): identical numbers to
-# sim/pdk-smoke so the tt currents here are directly comparable with the
-# committed smoke record. Smoke values, not design values.
+# Shared smoke device table and bias circuits (sim/lib/smoke_devices.sh):
+# identical to sim/pdk-smoke so the tt currents here are directly comparable
+# with the committed smoke record. Smoke values, not design values.
 # shellcheck source=../lib/smoke_devices.sh
 source "${repo}/sim/lib/smoke_devices.sh"
-devices="${smoke_devices}"
 
 # ---------------------------------------------------------------- helpers
 libdir="$(cd "$(dirname "${SKY130_MODEL_LIB}")" && pwd)"
@@ -118,29 +117,20 @@ for c in ${corners}; do
          "card=$(pdkrel "${card}") wrapper=${wrapper}" \
          "bins=$5 ref_bin=$1 vth0_ref_V=$2 toxe_ref_m=$3 u0_ref=$4 bin_for_probe_wl=$6" \
          "ajunction_mult=${amult} pjunction_mult=${pmult} diff_lines_vs_tt=${dl}" >> "${work}/cards.log"
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
 done
 cp "${work}/cards.log" "${out}/logs/cards.log"
 
 # ------------------------------------------- B. one ngspice run, tt / 27 C
-emit() { # libpath
+emit_header() { # libpath
   echo "* corner-skew-probe: G2 measured anchor, DC operating point, tt, 27 C"
   echo ".lib $1 tt"
   echo ".temp 27"
+}
+
+emit_body() {
   local name model type vsup w l
-  while IFS='|' read -r name model type vsup w l; do
-    [ -n "${name}" ] || continue
-    if [ "${type}" = n ]; then
-      echo "Vd_${name} d_${name} 0 ${vsup}"
-      echo "Vg_${name} g_${name} 0 ${vsup}"
-      echo "XM_${name} d_${name} g_${name} 0 0 ${model} w=${w} l=${l}"
-    else # source/bulk on the rail; gate at 0 = full |Vgs|
-      echo "Vs_${name} s_${name} 0 ${vsup}"
-      echo "Vd_${name} d_${name} 0 0"
-      echo "Vg_${name} g_${name} 0 0"
-      echo "XM_${name} d_${name} g_${name} s_${name} s_${name} ${model} w=${w} l=${l}"
-    fi
-  done <<< "${devices}"
+  emit_smoke_circuits
   echo ".control"
   echo "op"
   while IFS='|' read -r name model type vsup w l; do
@@ -154,15 +144,16 @@ emit() { # libpath
     echo "let idm = abs(${dev}[id])"
     echo "echo \"RESULT op_${name} corner=tt temp_c=27 vsup=${vsup} w_um=${w} l_um=${l}" \
          "id_A=\$&idq id_model_A=\$&idm vth_op_V=\$&vt vdsat_op_V=\$&vds gm_S=\$&gmq\""
-  done <<< "${devices}"
+  done <<< "${smoke_devices}"
   echo "quit"
   echo ".endc"
   echo ".end"
 }
 
-emit "${SKY130_MODEL_LIB}" > "${work}/probe.sp"
+emit_header "${SKY130_MODEL_LIB}" > "${work}/probe.sp"
 # Snapshot: no absolute paths.
-emit '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/probe.sp"
+emit_header '$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice' > "${out}/netlists/probe.sp"
+emit_body | tee -a "${work}/probe.sp" "${out}/netlists/probe.sp" >/dev/null
 
 run_common_ngspice "${work}/probe.sp" "${work}/probe.log"
 run_common_scrub < "${work}/probe.log" > "${out}/logs/probe.log"

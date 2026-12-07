@@ -22,11 +22,17 @@ diff -r sim/diode-unit-probe/record /tmp/x  # empty unless tool versions differ
 
 **The instance `area` is um^2 and `perim` is um.** With `area=2500 perim=200`
 the device is a plausible pad diode (1.0 pF at the 3.3 V rail, 1.37 V forward
-drop at the ESD.2 peak current). The design netlists' placeholders
-`area=2e14 perim=6e7` therefore instantiate a **2e14 um^2 = 200 m^2** diode,
-and the local pair `area=1e13 perim=1.4e7` a 1e13 um^2 device — the
-placeholders are not merely unsized, they are ~11 to 12 orders of magnitude
-above any plausible pad diode.
+drop at the ESD.2 peak current).
+
+*Historical frame for the large-area examples below:* when this probe ran
+(before PR #123 / #116), the design netlists carried C3-scaled placeholders of
+`area=2e14 perim=6e7` (pad pair) and `area=1e13 perim=1.4e7` (local pair).
+Under the settled um^2 / um unit those pre-PR #123 inputs instantiated a
+**2e14 um^2 = 200 m^2** pad diode and a 1e13 um^2 local diode — ~11 to 12
+orders of magnitude above any plausible pad diode. PR #123 reconciled the
+netlists and layout generator to the settled unit, leaving a **200 um^2** pad
+placeholder (`area=200 perim=60`) while gate G1 sizing remains open; see
+[`design/README.md`](../../design/README.md) for present geometry.
 
 All three candidate conventions are disposed of explicitly:
 
@@ -56,9 +62,8 @@ exactly, and needs no corner-multiplier evaluation:
 Instance matrix: `a=1 p=1`, `a=10 p=1`, `a=1 p=10`, `a=1 pj=1` (the
 `perim=`/`pj=` alias check), and `a=2500 p=200` (realistic scale). Anchors at
 the forced current: `a=2500 p=200`, `a=25000 p=2000` (1x and 10x — the
-linearity-in-area check at high current), and `a=2e14 p=6e7` (what the design
-netlists' placeholder actually means). Both models
-(`pd2nw`, `pw2nd`) get the full set.
+linearity-in-area check at high current), and `a=2e14 p=6e7` (the pre-PR #123
+pad-diode placeholder). Both models (`pd2nw`, `pw2nd`) get the full set.
 
 ## Why the forward point is 0.6 V: the GMIN floor
 
@@ -137,10 +142,11 @@ The forced-current anchors confirm the whole form, at the ESD.2 peak
 `pw2nd` at 30 C: 1.40041 / 1.40039 V (+1.7e-5), 0.85175 / 0.851743 (+7.7e-6),
 0.0415697 / 0.0415697 (-1.8e-7). The 10x-area anchor pair shifts by exactly
 the predicted amount (isat x10 and rs /10), so current **is linear in
-instance area** at high current for both models. At the placeholders'
-`a=2e14`: `isat` = 4.30 mA (`pd2nw`) / **0.550 A** (`pw2nd`) — reproducing
-`sim/diode-probe`'s recorded figures and explaining its "below the turn-on of
-a silicon junction" drops as pure placeholder scaling, under the settled unit.
+instance area** at high current for both models. At the pre-PR #123
+placeholder `a=2e14`: `isat` = 4.30 mA (`pd2nw`) / **0.550 A** (`pw2nd`) —
+reproducing `sim/diode-probe`'s recorded figures and explaining its "below the
+turn-on of a silicon junction" drops as pure placeholder scaling, under the
+settled unit.
 
 ### The `perim=` / `pj=` alias — asserted, not assumed
 
@@ -177,23 +183,23 @@ physically sensible only under C1. (The `res_generic_nd__hv`
 `area='w*l*0.5'` usage that once looked like counter-evidence is a different
 wrapper whose `w`/`l` are themselves in um.)
 
-## Context rows (what the placeholders mean; nothing is resized)
+## Context rows (what the pre-PR #123 placeholders meant; nothing is resized)
 
-| instance (netlist value) | cd at ~0 V | forward drop at 1.33333 A |
+| instance (probe input) | cd at ~0 V | forward drop at 1.33333 A |
 |---|---|---|
 | `pd2nw a=2500 p=200` (plausible scale) | 1.865 pF | 1.374 V (27 C) |
 | `pw2nd a=2500 p=200` | 3.357 pF | 1.403 V (27 C) |
-| `pd2nw a=2e14 p=6e7` (netlist placeholder) | **0.1476 F** | **0.214 V** |
+| `pd2nw a=2e14 p=6e7` (pre-PR #123 placeholder) | **0.1476 F** | **0.214 V** |
 | `pw2nd a=2e14 p=6e7` | **0.268 F** | **0.0492 V** |
 
-The placeholder rows reproduce `sim/diode-probe`'s recorded 0.0793 F
+The pre-PR #123 placeholder rows reproduce `sim/diode-probe`'s recorded 0.0793 F
 (`pd2nw` at the 3.3 V rail, i.e. this 0.1476 F derated) and 0.2679 F
 (`pw2nd`) junction capacitances and the 0.2014 V / 0.0492 V forced-current
 drops: those numbers are the behaviour of a 2e14 um^2 = 200 m^2 device, not
 of anything buildable. At `a=2500 p=200` the same model gives 1.0 pF at the
 3.3 V rail and a normal junction forward drop. **This table records what the
-placeholder means, not a sizing proposal** — sizing is gate G1 / decision
-0004, and every number here is single-corner (`tt`) at that.
+pre-PR #123 placeholder meant, not a sizing proposal** — sizing is gate G1 /
+decision 0004, and every number here is single-corner (`tt`) at that.
 
 ## What this does not show
 
@@ -201,12 +207,9 @@ Not a corner or temperature result: `tt` at 27 C (plus the 30 C
 `tref`-reference deck for the unit question itself). No ESD rating and no
 sizing recommendation — the 2500/200 rows exist to show the unit produces
 physically sensible devices, nothing more. Not an assertion about the
-*drawn* layout: the layout generator currently converts netlist values by
-the refuted C3 factor (`layout/sky130_devices.py` computes `area * 1e-12`),
-so the drawn 200 um2 rectangles and the netlist placeholders disagree by
-1e12 — reconciled as an open item in `layout/README.md` and its own issue,
-not silently here. `sim/diode-probe/` was not touched (the `sim/` tree is
-append-only; this probe is a new directory).
+*drawn* layout — see [`design/README.md`](../../design/README.md) for present
+geometry. `sim/diode-probe/` was not touched (the `sim/` tree is append-only;
+this probe is a new directory).
 
 ## Notes on the record
 

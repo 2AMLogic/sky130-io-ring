@@ -15,9 +15,10 @@ Honest scope of the cells: rails, continuous guard strips and a bond-pad stack
 on every pad cell; in the GPIO, every device of the GPIO netlists at its
 netlist W / L / m, wired, with guard rings round the pad-connected banks (driver, pulls, ESD); in
 vddio / vdd, the supply clamp devices (sky130_clamp.py). Nothing here is
-ESD-rated; DRC and LVS results are in signoff/ (LVS of the GPIO is a mismatch
-on the netlist's diode cards only).
+ESD-rated; DRC and LVS results are in signoff/.
 """
+import functools
+
 import klayout.db as db
 
 import ringgeom as g
@@ -25,7 +26,6 @@ import sky130_blocks as sb
 import sky130_clamp as clamp
 from sky130_devices import LAYERS  # noqa: F401  (LAYERS is part of this module's API)
 
-NAME = "sky130"
 PREFIX = "sky130_ioring_"
 
 # Net -> routing layer is read from the spec (CELL.5); only the vertical
@@ -39,6 +39,20 @@ PSTRIP = (12, 18)
 NWELL = (24, 48)
 NSDM = (32, 40)
 NSTRIP = (33, 39)
+NWELL_ENDCAP = 0.18
+GUARD_BANDS = (
+    ("tap", PSTRIP),
+    ("psdm", (PSTRIP[0] - 1, PSTRIP[1] + 1)),
+    ("li1", PSTRIP),
+    ("nwell", NWELL),
+    ("tap", NSTRIP),
+    ("nsdm", NSDM),
+    ("li1", NSTRIP),
+)
+
+# Guard-band layers that devices also draw on, so a cell's strip region holds
+# device geometry as well. Seam checks flag only a gap in them, never excess.
+GAP_ONLY_LAYERS = ("nwell", "psdm", "nsdm")
 
 PAD_METAL_MARGIN = 3.0      # met5 pad metal beyond the pad opening
 PAD_CENTRE_Y = 147.5        # centre of the bond pad, distance from die edge
@@ -91,19 +105,17 @@ def _label(ctx, cell, layer, text, x, y):
 
 
 def _edge_common(ctx, cell, w):
-    """Rails and continuous guard strips spanning the full cell width [0, w]."""
+    """Rails, continuous guard strips and the placement boundary, spanning [0, w]."""
     for net, (b0, b1) in RAIL_BANDS.items():
         ctx.add(cell, ctx.rail_layer[net], g.box(0, b0, w, b1))
         # name every rail band, in every cell: a device body resolves only to a
         # named net, and an unnamed tap conductor leaves bodies "unverified"
         _label(ctx, cell, ctx.rail_layer[net] + ".label", net, w / 2, (b0 + b1) / 2)
-    ctx.add(cell, "tap", g.box(0, PSTRIP[0], w, PSTRIP[1]))
-    ctx.add(cell, "psdm", g.box(0, PSTRIP[0] - 1, w, PSTRIP[1] + 1))
-    ctx.add(cell, "li1", g.box(0, PSTRIP[0], w, PSTRIP[1]))
-    ctx.add(cell, "nwell", g.box(0, NWELL[0], w, NWELL[1]))
-    ctx.add(cell, "tap", g.box(0, NSTRIP[0], w, NSTRIP[1]))
-    ctx.add(cell, "nsdm", g.box(0, NSDM[0], w, NSDM[1]))
-    ctx.add(cell, "li1", g.box(0, NSTRIP[0], w, NSTRIP[1]))
+    for layer, (b0, b1) in GUARD_BANDS:
+        ctx.add(cell, layer, g.box(0, b0, w, b1))
+    for cap in _edge_nwell_caps(w):
+        ctx.add(cell, "nwell", cap)
+    ctx.add(cell, "prBoundary", g.box(0, 0, w, DEPTH))
     for y0, y1 in (PSTRIP, NSTRIP):
         for b in g.row(0.5, w - 0.5, (y0 + y1) / 2, 0.17, 1.0):
             ctx.add(cell, "licon1", b)
@@ -129,7 +141,7 @@ def _pad(ctx, cell, w):
 
 def _supply_pad(ctx, cell, w, net):
     cx, cy = _pad(ctx, cell, w)
-    b0, b1 = RAIL_BANDS[net]
+    b0, _ = RAIL_BANDS[net]
     rl = ctx.rail_layer[net]
     sx0, sx1 = cx - 5, cx + 5
     if net == "VSS":
@@ -159,8 +171,6 @@ def _core_block(ctx):
     supplies / pad); every other net of one assembly (a top-level pin or an
     internal node) is labelled on its track inside it.
     """
-    if "core" in ctx.__dict__:
-        return ctx.core
     ctx.subckts = sb.load_subckts()
     ctx.blocks = {}
     ctx.block_args = {}
@@ -184,10 +194,9 @@ def _core_block(ctx):
     # nets that only cross between the two assemblies: named on their tracks so the
     # ERC does not read their met3 drops as unlabelled conductor
     crossing = sorted({n for c in asm_calls for n in c.nets if n not in top.pins})
-    ctx.core = sb.build_block(
+    return sb.build_block(
         ctx, core_name, inline=False, assign={"A": ("n", 0), "B": ("p", 0)}, x_left=CORE_X_LEFT,
         spines=SPINES, land=("PAD", PAD_LAND_X), label_nets=crossing)
-    return ctx.core
 
 
 def _gpio_devices(ctx, cell, w):
@@ -219,6 +228,36 @@ def _guard_rings():
 GUARD_RINGS = _guard_rings()
 
 
+def _frame_bbox_without_nwell_caps(layout, cell, caps):
+    """Measure a cell's placement frame, excluding only its allowed Nwell end caps."""
+    well = layout.layer(*LAYERS["nwell"])
+    region = db.Region(cell.begin_shapes_rec(well))
+    for cap in caps:
+        region -= db.Region(cap)
+    bounds = region.bbox()
+    for layer in layout.layer_indexes():
+        if layer != well:
+            bounds += cell.bbox(layer)
+    return bounds
+
+
+def _edge_nwell_caps(w):
+    """The two Nwell end caps of an edge cell of width `w`, one past each cell edge.
+
+    difftap.10 (klt `tap.enclosed.nwell.1`) needs NWELL_ENDCAP of n-well
+    beyond both ends of the n+ guard tap, which runs the full cell width.
+    Each cap lies wholly inside the abutting cell's NWELL band, so the
+    assembled ring gains nothing.
+    """
+    lo, hi = NWELL
+    return g.box(-NWELL_ENDCAP, lo, 0, hi), g.box(w, lo, w + NWELL_ENDCAP, hi)
+
+
+def edge_frame_bbox(layout, cell, w):
+    """Measure the placement frame of an edge cell, allowing just its two Nwell end caps."""
+    return _frame_bbox_without_nwell_caps(layout, cell, _edge_nwell_caps(w))
+
+
 def build_edge(ctx, kind, w):
     cell = ctx.layout.create_cell(PREFIX + kind)
     _edge_common(ctx, cell, w)
@@ -234,9 +273,22 @@ def build_edge(ctx, kind, w):
         if kind in ("vddio", "vdd"):
             net = "VDDIO" if kind == "vddio" else "VDD"
             b0, b1 = RAIL_BANDS[net]
-            clamp.build_clamp(clamp.Draw(ctx, cell), kind == "vdd",
+            clamp.build_clamp(functools.partial(ctx.add, cell), kind == "vdd",
                               (ctx.rail_layer[net], (b0 + b1) / 2), width=w)
     return cell
+
+
+def _corner_nwell_caps(depth):
+    # difftap.10 needs NWELL_ENDCAP beyond both n+ tap ends. Each cap lands
+    # wholly inside the abutting edge cell's NWELL band.
+    lo, hi = NWELL
+    end = depth + NWELL_ENDCAP
+    return g.box(depth, lo, end, hi), g.box(lo, depth, hi, end)
+
+
+def corner_frame_bbox(layout, cell, depth):
+    """Measure the placement frame of the corner cell, allowing just its two Nwell end caps."""
+    return _frame_bbox_without_nwell_caps(layout, cell, _corner_nwell_caps(depth))
 
 
 def build_corner(ctx, depth):
@@ -248,13 +300,10 @@ def build_corner(ctx, depth):
 
     for net, (b0, b1) in RAIL_BANDS.items():
         band(ctx.rail_layer[net], b0, b1)
-    band("tap", *PSTRIP)
-    band("psdm", PSTRIP[0] - 1, PSTRIP[1] + 1)
-    band("li1", *PSTRIP)
-    band("nwell", *NWELL)
-    band("tap", *NSTRIP)
-    band("nsdm", *NSDM)
-    band("li1", *NSTRIP)
+    for layer, (b0, b1) in GUARD_BANDS:
+        band(layer, b0, b1)
+    for cap in _corner_nwell_caps(depth):
+        ctx.add(cell, "nwell", cap)
     # contacts along both arms, clear of the mitred corner
     for strip in (PSTRIP, NSTRIP):
         mid = (strip[0] + strip[1]) / 2
@@ -336,5 +385,6 @@ def mask_layers(params):
     """(name, layer-name, band) for every continuous conductor of the ring."""
     rails = [(n, params["rail_layers"][n], RAIL_BANDS[n]) for n in RAIL_BANDS]
     return rails + [("PSTRIP", "li1", PSTRIP), ("NSTRIP", "li1", NSTRIP),
-                    ("PTAP", "tap", PSTRIP), ("NTAP", "tap", NSTRIP),
-                    ("NWELL", "nwell", NWELL)]
+                    ("PTAP", "tap", PSTRIP), ("NTAP", "tap", NSTRIP)] + [
+        (layer.upper(), layer, band) for layer, band in GUARD_BANDS
+        if layer in GAP_ONLY_LAYERS]

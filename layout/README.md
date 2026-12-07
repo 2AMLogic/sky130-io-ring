@@ -48,9 +48,19 @@ neighbours'.
   from CELL.5), identical in every cell.
 - Continuous guard strips on every edge cell and around the corners: p+ tap
   strip (VSS) and n-well with n+ tap strip (VDDIO). Pad cells tie them to the
-  rails by via stacks.
+  rails by via stacks. Abut a corner at its 195 um placement edge. On both
+  arms its n-well extends 0.18 um past that edge to enclose the n+ tap
+  (difftap.10). Each extension lies within the next cell's n-well.
 - Bond pad: 55 um opening on `pad`, met5 metal 61 um. 55 um is the provisional
   minimum (CELL.4 is OPEN).
+- Edge-cell ends (`_edge_nwell_caps`): the n-well of the guard strip runs
+  0.18 um past each cell edge, so the n+ tap inside it is enclosed at both
+  abutment edges (difftap.10, klt `tap.enclosed.nwell.1`). Each cap lies
+  inside the abutting cell's n-well band, so the assembled ring is the same
+  layout as without the caps. Every edge cell also draws its placement
+  boundary, `prBoundary` (235/4), at x = 0..width: the caps make the
+  bounding box 0.36 um wider than the cell, and `klt drc --tile` pitches a
+  cell at its `prBoundary` when it draws one.
 
 ## GPIO devices
 
@@ -117,7 +127,11 @@ current-density, electromigration or snapback check was made.
 - DRC passes the curated `sky130` deck (`signoff/README.md`); that deck has
   no rule for thick-oxide drawing beyond `nwell.enclosed.hvi.1` (the report's
   `voltage_domain_warnings`), none for latch-up, tap spacing or guard-ring
-  construction. `klt tap-distance` is the check for LU.2, run on
+  construction, and none at the pinned klt for the n-well enclosure of a tap
+  (`tap.enclosed.nwell.1` arrives with 2AMLogic/klayout-tools#9037; the
+  standalone edge-cell and corner streams were measured on later builds,
+  `signoff/README.md`).
+  `klt tap-distance` is the check for LU.2, run on
   `sky130_ioring_gpio.gds` (klt 0.8.0, 10 um target, foundry figure 15 um):
 
   ```sh
@@ -149,6 +163,9 @@ current-density, electromigration or snapback check was made.
 
 Spec values (pitch, depth, rail width/layer, fillers, grid, 45-degree edges),
 every edge cell's rails and strips span x = 0..width at the same y-extent,
+nothing else crosses an edge cell's x = 0..width frame or the corner's
+depth x depth frame but their two Nwell end caps (`edge_frame_bbox` and
+`corner_frame_bbox` measure the frame with just those two allowed),
 instances tile the ring with no gap or overlap, each continuous conductor
 covers an independently constructed closed ring, the guard annuli in the
 GPIO (the tech module's count) are closed, and the drawn GPIO devices equal the netlists': each MOS
