@@ -5,6 +5,18 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-07
+
+- **PR #283**: chore(loom): resync installed Loom to v0.20.108
+- **PR #282**: chore(loom): resync installed Loom to v0.20.103
+- **PR #281**: chore(loom): resync installed Loom to v0.20.101
+- **PR #280**: chore: drop sim/*/corners/ log un-ignore from .gitignore
+- **Issue #279** (closed): Remove the sim/*/corners/ log un-ignore from .gitignore: it advertises an evidence path neither CI gate protects
+- **Issue #273** (closed): Eight standalone edge-cell streams still fail tap.enclosed.nwell.1 (difftap.10); their committed DRC 'clean' claims go stale on the next klt pin bump
+- **Issue #270** (closed): Corner cell tap ring has 0 um Nwell enclosure (sky130 difftap.10)
+- **Issue #199** (closed): Judge docs-only fast path always fails closed: gh 2.102.0 has no 'baseRepository' field on gh pr view
+- **Issue #112** (closed): Nothing gates an LVS body_verification regression: gen_lvs_reports.py keys its exit on status alone and CI never re-runs klt lvs
+
 ### 2026-12-06
 
 - **PR #272**: fix(layout): enclose the corner tap at both abutment edges
