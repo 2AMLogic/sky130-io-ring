@@ -5,6 +5,10 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-08
+
+- **PR #285**: chore(loom): resync installed Loom to v0.20.112
+
 ### 2026-12-07
 
 - **PR #283**: chore(loom): resync installed Loom to v0.20.108
