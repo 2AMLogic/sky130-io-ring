@@ -25,7 +25,7 @@ below show which rows the inventory includes and which it holds out.
 | `decisions/0001-draw-vs-adopt.md` | No row range; decided before every other row (cell set and geometry) | None tied to it by id in the review | Not gated by a row-level gate; the operator decides when |
 | `decisions/0002-supplies-and-device-flavors.md` | SUP.1 to SUP.6 | G3 (SUP.1), G1 (SUP.3); SUP.2 carries a flag, below | When G1 and G3 close, or the operator rules SUP.1 / SUP.3 held out of the record |
 | `decisions/0003-pvt-corner-set.md` | PVT.1 to PVT.5 | G2 is answered (see below); what remains is a reviewer decision, not a gate | When the operator decides the open items under "PVT rows" below |
-| `decisions/0004-esd-network-topology.md` | ESD.1 to ESD.10 | G9 (ESD.2), G1 (ESD.3, ESD.7), G6 (ESD.4, ESD.5) | When G1, G6 and G9 close |
+| `decisions/0004-esd-network-topology.md` | ESD.1 to ESD.10 | G9 (ESD.2), G1 (ESD.3, ESD.7), G6 (ESD.4, ESD.5), G5 (clamp-device choice) | When G1, G5, G6 and G9 close |
 | `decisions/0005-sim-record-integrity.md` | SIGN.6 | The October review assigns no gate to SIGN.6 | The operator decides when to bring the record forward |
 
 Records 0002 and 0004 each govern held-out rows, so ratifying their in-scope
