@@ -3,10 +3,9 @@
 # (T1 item 7 qualification against sim/gpio-probe's A-to-PAD output path, GE.7).
 #
 # Single corner (tt, 27 C, VDDIO 3.30 V, VDD 1.80 V), pinned open_pdks and
-# pinned klayout-tools==0.9.1 / klayout==0.30.13. Exploratory probe, NOT T1
-# item-7 evidence: spec ratification (#2) is open, raw klt extract/pex hits
-# 2AMLogic/klayout-tools#9882 on sky130 junction diodes, and neither ESD
-# qualification nor whole-ring coverage is inferred.
+# pinned klayout-tools==0.9.1 / klayout==0.30.13. Exploratory probe while spec
+# ratification (#2) is pending. The unmodified klt extract --pdk netlist
+# reproduces the sky130 junction diode gap (2AMLogic/klayout-tools#9882).
 #
 #   bash sim/gpio-extract-probe/run.sh [OUTDIR]   # default: sim/gpio-extract-probe/record
 #
@@ -312,7 +311,7 @@ meta = {
     },
     "raw_extract_reproducer": {
         "upstream_issue": "https://github.com/2AMLogic/klayout-tools/issues/9882",
-        "summary": "klt extract --deck sky130 --pdk sky130A (pinned 0.9.1 and host 0.10.3.dev41) writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U), which ngspice rejects before analysis.",
+        "summary": "Pinned klt extract --deck sky130 --pdk sky130A writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U). ngspice rejects the unmodified netlist before analysis.",
         "exit_code": int(raw_rc_s),
         "log": "logs/raw_unmodified_extract.log",
         "netlist": "netlists/raw_unmodified_extract.sp",
@@ -335,11 +334,12 @@ meta = {
     },
     "note": (
         "Exploratory single-cell, single-path (A->PAD, GE.7/GE.3-4), single-corner "
-        "(tt, 27 C, VDDIO 3.30 V, VDD 1.80 V) post-layout comparison. NOT T1 item-7 "
-        "evidence: spec ratification (#2) is pending, raw klt extract/pex fails on "
-        "sky130 junction diodes (2AMLogic/klayout-tools#9882) requiring the audited "
-        "4-diode binding shim recorded in raw_extract_reproducer, and no ESD "
-        "qualification or whole-ring coverage is claimed."
+        "(tt, 27 C, VDDIO 3.30 V, VDD 1.80 V) post-layout comparison while spec "
+        "ratification (#2) is pending. The unmodified klt extract --pdk netlist "
+        "reproduces the sky130 junction diode gap (2AMLogic/klayout-tools#9882). "
+        "The paired comparison uses the audited 4-diode binding shim documented "
+        "in raw_extract_reproducer. T1 item 7 requires a full-corner report "
+        "against the ratified spec."
     ),
 }
 print(json.dumps(meta))

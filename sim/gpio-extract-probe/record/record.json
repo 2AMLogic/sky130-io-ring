@@ -377,7 +377,7 @@
   },
   "corner": "tt",
   "kind": "probe",
-  "note": "Exploratory single-cell, single-path (A->PAD, GE.7/GE.3-4), single-corner (tt, 27 C, VDDIO 3.30 V, VDD 1.80 V) post-layout comparison. NOT T1 item-7 evidence: spec ratification (#2) is pending, raw klt extract/pex fails on sky130 junction diodes (2AMLogic/klayout-tools#9882) requiring the audited 4-diode binding shim recorded in raw_extract_reproducer, and no ESD qualification or whole-ring coverage is claimed.",
+  "note": "Exploratory single-cell, single-path (A->PAD, GE.7/GE.3-4), single-corner (tt, 27 C, VDDIO 3.30 V, VDD 1.80 V) post-layout comparison while spec ratification (#2) is pending. The unmodified klt extract --pdk netlist reproduces the sky130 junction diode gap (2AMLogic/klayout-tools#9882). The paired comparison uses the audited 4-diode binding shim documented in raw_extract_reproducer. T1 item 7 requires a full-corner report against the ratified spec.",
   "parasitics": {
     "c_count": 43,
     "cc_count": 256,
@@ -669,7 +669,7 @@
     "netlist": "netlists/raw_unmodified_extract.sp",
     "raw_netlist": "netlists/gpio_extracted_raw.spice",
     "resistor_model_note": "klt extract --pdk binds the ESD resistor as sky130_fd_pr__res_high_po l=1 w=1.41 (schematic uses sky130_fd_pr__res_high_po_1p41 L=1.0); left unmodified (device-only A-to-PAD delay matches schematic within 0.22%).",
-    "summary": "klt extract --deck sky130 --pdk sky130A (pinned 0.9.1 and host 0.10.3.dev41) writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U), which ngspice rejects before analysis.",
+    "summary": "Pinned klt extract --deck sky130 --pdk sky130A writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U). ngspice rejects the unmodified netlist before analysis.",
     "upstream_issue": "https://github.com/2AMLogic/klayout-tools/issues/9882"
   },
   "runs": {

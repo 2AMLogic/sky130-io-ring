@@ -138,8 +138,15 @@ def verify_parasitics(extract_report, spice_text, required_nets=()):
         raise ValueError(
             f"extracted deck lacks parasitics (r={r_count}, c={c_count}, total_r={total_r}, total_c={total_c})"
         )
-    integrity = para.get("integrity") or {}
-    if integrity.get("nets_with_findings", 0) != 0:
+    integrity = para.get("integrity")
+    nets_with_findings = (
+        integrity.get("nets_with_findings") if isinstance(integrity, dict) else None
+    )
+    if type(nets_with_findings) is not int:
+        raise ValueError(
+            "parasitics integrity must report an integer nets_with_findings"
+        )
+    if nets_with_findings != 0:
         raise ValueError(f"parasitics integrity findings: {integrity}")
     card_counts = _count_parasitic_spice_cards(spice_text)
     if (card_counts["r"], card_counts["c"], card_counts["cc"]) != (
@@ -171,7 +178,7 @@ def verify_parasitics(extract_report, spice_text, required_nets=()):
         "total_capacitance_ff": total_c,
         "total_coupling_capacitance_ff": total_cc,
         "spice_card_counts": card_counts,
-        "integrity_nets_with_findings": integrity.get("nets_with_findings", 0),
+        "integrity_nets_with_findings": nets_with_findings,
         "substrate_dc_tie": para.get("substrate_dc_tie"),
         "required_net_parasitics": net_summary,
     }
@@ -229,7 +236,7 @@ def audit_body_ties(extract_report, allowed_rails=("VSS", "VDD", "VDDIO")):
     return {
         "total_devices": len(devices),
         "checked_body_devices": checked_body,
-        "unbiased_device_count": 0,
+        "unbiased_device_count": len(unbiased),
         "allowed_rails": list(allowed_rails),
         "body_ties_by_block": rows,
         "diodes": sorted(diodes, key=lambda d: d["name"]),

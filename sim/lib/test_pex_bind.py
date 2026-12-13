@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -175,6 +176,24 @@ class ParasiticsAndBodyTieTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             pb.verify_parasitics(SAMPLE_EXTRACT_REPORT, no_cc)
+
+    def test_verify_parasitics_requires_integrity_count(self):
+        report = deepcopy(SAMPLE_EXTRACT_REPORT)
+        parasitics = report["parasitics"]
+        del parasitics["integrity"]
+        with self.assertRaisesRegex(ValueError, "must report an integer"):
+            pb.verify_parasitics(report, SAMPLE_EXTRACTED_SPICE)
+        for integrity in ({}, {"nets_with_findings": False}):
+            with self.subTest(integrity=integrity):
+                parasitics["integrity"] = integrity
+                with self.assertRaisesRegex(ValueError, "must report an integer"):
+                    pb.verify_parasitics(report, SAMPLE_EXTRACTED_SPICE)
+
+    def test_verify_parasitics_rejects_integrity_findings(self):
+        report = deepcopy(SAMPLE_EXTRACT_REPORT)
+        report["parasitics"]["integrity"]["nets_with_findings"] = 1
+        with self.assertRaisesRegex(ValueError, "parasitics integrity findings"):
+            pb.verify_parasitics(report, SAMPLE_EXTRACTED_SPICE)
 
     def test_audit_body_ties_passes_for_named_rails(self):
         audit = pb.audit_body_ties(SAMPLE_EXTRACT_REPORT)

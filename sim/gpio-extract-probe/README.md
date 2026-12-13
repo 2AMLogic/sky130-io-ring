@@ -4,12 +4,12 @@ Exploratory single-cell post-layout extraction qualification for `sky130_ioring_
 
 Operating point: `tt`, `27 °C`, nominal rails (`VDDIO = 3.30 V`, `VDD = 1.80 V`), pinned `sky130A` (`open_pdks` `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`), pinned `klayout-tools==0.9.1` with `klayout==0.30.13`, `ngspice-47`.
 
-This record is `kind: probe` and is **exploratory only — NOT T1 item-7 evidence**: spec ratification (#2) is still open, raw `klt extract --pdk` / `klt pex` currently fails on sky130 junction diodes (filed as [2AMLogic/klayout-tools#9882](https://github.com/2AMLogic/klayout-tools/issues/9882), reproduced in `record/logs/raw_unmodified_extract.log`), and no ESD qualification or whole-ring coverage is inferred.
+This exploratory `kind: probe` record covers one cell, one signal path, and one corner while spec ratification (#2) is pending. The recorded ngspice run on the unmodified `klt extract --pdk` output reproduces the sky130 junction diode binding failure. [2AMLogic/klayout-tools#9882](https://github.com/2AMLogic/klayout-tools/issues/9882)
 
 ## Reproduce
 
 ```sh
-python3 sim/lib/test_pex_bind.py                   # PDK-free binder/audit/mismatch self-test
+python3 -I sim/lib/test_pex_bind.py                # PDK-free binder/audit/mismatch self-test
 bash sim/gpio-extract-probe/run.sh /tmp/x          # ~30 s; default OUTDIR sim/gpio-extract-probe/record
 diff -ru sim/gpio-extract-probe/record /tmp/x      # empty unless tool versions differ
 ```
@@ -18,18 +18,25 @@ diff -ru sim/gpio-extract-probe/record /tmp/x      # empty unless tool versions 
 
 ## Cell selection and provenance
 
-`layout/gen_ring.py` writes `layout/gds/sky130_ioring_gpio.gds` and `layout/gds/sky130_ioring_ring.gds` from the same layout. `run.sh` verifies cell identity before extracting:
+`layout/gen_ring.py` writes `layout/gds/sky130_ioring_gpio.gds` and `layout/gds/sky130_ioring_ring.gds` from the same layout. `run.sh` verifies cell identity before extraction and records these results.
 
-| Artifact | SHA-256 | Check |
+<!-- cite:begin source=sim/gpio-extract-probe/record/record.json -->
+
+| Artifact | SHA-256 in `record.json` | Check |
 |---|---|---|
-| `layout/gds/sky130_ioring_gpio.gds` | `36a952b934d163b4e08ed66e2ea88c8c5bca43ffea6beaf006716cfa5b6e3dea` | Matches `signoff/evidence/lvs/sky130_ioring_gpio.json` (`status: match`, `body_verification: verified`) |
-| `layout/gds/sky130_ioring_ring.gds` | `e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0` | Instantiates `sky130_ioring_gpio` 8 times; 0 diffs across all 25 geometry layers, 19 text labels, bbox `(-180,0;80180,195000)` dbu, and 10-cell subcell tree |
-| `design/netlists/sky130_ioring_gpio.spice` | `93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac` | Matches LVS `reference_sha256` |
-| Extracted deck (`klt extract --top sky130_ioring_gpio`) | `42dc2757a392fd90aa0e05e2b24a4d6c1f66cb3d7d74d7d57cfcfd762cfcc756` | Byte-identical whether extracted from standalone `sky130_ioring_gpio.gds` or `sky130_ioring_ring.gds` (`netlist_normalized_sha256`: `0301e428d6969afcd7dcdcdb03361d87f0d09b4a2640aa4adb167b967ad6df15`) |
+| `layout/gds/sky130_ioring_gpio.gds` | `provenance.standalone_gds_sha256` is `sha256:36a952b934d163b4e08ed66e2ea88c8c5bca43ffea6beaf006716cfa5b6e3dea` | Matches `signoff/evidence/lvs/sky130_ioring_gpio.json` (`status: match`, `body_verification: verified`) |
+| `layout/gds/sky130_ioring_ring.gds` | `provenance.ring_gds_sha256` is `sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0` | Matches the standalone cell geometry and text |
+| `design/netlists/sky130_ioring_gpio.spice` | `provenance.schematic_source_sha256` is `sha256:93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac` | Matches LVS `reference_sha256` |
+| Extracted netlist | `provenance.extracted_netlist_sha256` is `sha256:42dc2757a392fd90aa0e05e2b24a4d6c1f66cb3d7d74d7d57cfcfd762cfcc756` | Byte-identical from the standalone and ring GDS streams |
+| Normalized extracted netlist | `provenance.extracted_netlist_normalized_sha256` is `sha256:0301e428d6969afcd7dcdcdb03361d87f0d09b4a2640aa4adb167b967ad6df15` | Matches across both GDS streams |
+
+The ring instantiates `sky130_ioring_gpio` eight times (`cell_identity.ring_instance_count` is 8). The cell comparison found zero geometry or text differences (`cell_identity.geometry_and_text_diffs` is 0) across `cell_identity.geometry_layers_compared` (25), `cell_identity.text_labels_compared` (19), and `cell_identity.subcell_count` (10), with bounding box `(-180,0;80180,195000)` dbu.
+
+<!-- cite:end -->
 
 ## Pin mapping and rejected mismatch
 
-`klt extract --pins A,OE,IE,PU,PD,Y,PAD,VDDIO,VDD,VSS` promotes the 10 declared pins and keeps the 9 internal labelled nets (`NG`, `NG_C`, `PDP`, `PD_C`, `PG`, `PG_C`, `PUN`, `PUN_C`, `RXG`) internal. It emits `.SUBCKT sky130_ioring_gpio` in alphabetical pin order, which differs from the schematic in 9 of 10 positions:
+`klt extract --pins A,OE,IE,PU,PD,Y,PAD,VDDIO,VDD,VSS` promotes the 10 declared pins and keeps the 9 internal labelled nets (`NG`, `NG_C`, `PDP`, `PD_C`, `PG`, `PG_C`, `PUN`, `PUN_C`, `RXG`) internal. It emits `.SUBCKT sky130_ioring_gpio` in alphabetical pin order. The table gives each pin's position in both headers.
 
 | `gpio_dut` pin | Schematic index | Extracted index | Layout label layer | Label owner cell | Label (x, y) um | Role in A-to-PAD path |
 |---|---|---|---|---|---|---|
@@ -52,7 +59,11 @@ pex_bind: pin-map mismatch rejected before simulation: pin[1]: header declares '
 
 ## Device-body ties and parasitic substrate node (`vsubs`)
 
-All 111 extracted devices (106 MOSFETs, 1 `res_high_po`, 4 ESD diodes) were audited programmatically against the source netlist (`unbiased_device_count = 0`; `klt pex --extract-only` concurs with `body_bias.status = "biased"`):
+<!-- cite:begin source=sim/gpio-extract-probe/record/record.json -->
+
+The audit accounted for all extracted devices (`body_ties.total_devices` is 111). It checked the body or well ties on 106 MOSFETs and one `res_high_po` (`body_ties.checked_body_devices` is 107). The audit requires every checked tie to reach an allowed rail, so `body_ties.unbiased_device_count` is 0 on a successful run. The audit lists the ESD diodes separately in `body_ties.diodes` (4).
+
+<!-- cite:end -->
 
 - **A-to-PAD output path (`sky130_ioring_gpio_logic`, `sky130_ioring_gpio_ls` × 2, `sky130_ioring_gpio_drv`)**:
   - `sky130_ioring_gpio_logic`: 14 thin-oxide NMOS (`L=0.15 um`) -> `VSS`; 14 thin-oxide PMOS (`L=0.15 um`) -> `VDD`.
@@ -63,9 +74,19 @@ All 111 extracted devices (106 MOSFETs, 1 `res_high_po`, 4 ESD diodes) were audi
 
 ## Parasitics verification
 
-`klt extract --parasitics` reports (and `pex_bind.py audit` verifies against the emitted SPICE cards):
+`pex_bind.py audit` checks the `klt extract --parasitics` counts against the emitted SPICE cards.
 
-- **Counts**: `435` parasitic resistors, `43` ground capacitors, `256` vertical-overlap coupling capacitors (`integrity.nets_with_findings = 0`).
+<!-- cite:begin source=sim/gpio-extract-probe/record/record.json -->
+
+| Quantity | Recorded count |
+|---|---|
+| Parasitic resistors | `parasitics.r_count` is 435 |
+| Ground capacitors | `parasitics.c_count` is 43 |
+| Vertical-overlap coupling capacitors | `parasitics.cc_count` is 256 |
+| Nets with integrity findings | `parasitics.integrity_nets_with_findings` is 0 |
+
+<!-- cite:end -->
+
 - **Totals**: `107,769.35 ohm` summed net star resistance, `713.507 fF` ground capacitance, `12.636 fF` coupling capacitance.
 - **A-to-PAD path nets**: `A` (1408.2 ohm / 7.55 fF), `OE` (1406.5 ohm / 7.18 fF), `PG_C` (1921.6 ohm / 10.34 fF), `NG_C` (1948.9 ohm / 12.16 fF), `PG` (7522.1 ohm / 22.91 fF), `NG` (4191.6 ohm / 18.75 fF), `PAD` (8028.7 ohm / 92.56 fF), `VDD` (8018.7 ohm / 77.27 fF), `VDDIO` (14707.3 ohm / 119.95 fF), `VSS` (21170.1 ohm / 151.79 fF).
 
@@ -81,7 +102,7 @@ Error on line 341 or its substitute:
 could not find a valid modelname
 ```
 
-Root cause (reproduced on pinned `klayout-tools==0.9.1` and host `0.10.3.dev41+g66af5b831e53`; filed generically as [2AMLogic/klayout-tools#9882](https://github.com/2AMLogic/klayout-tools/issues/9882)): `klt extract --deck sky130 --pdk sky130A` binds MOSFETs and `res_high_po` to PDK subcircuits in um units, but leaves the 4 sky130 junction diodes as bare `D` cards with unqualified model names (`diode_pw2nd_05v5` / `diode_pd2nw_05v5`) and SI `A=...P P=...U` parameters instead of `sky130_fd_pr__diode_*` in um^2 / um (`sim/diode-unit-probe`). This also blocks `klt pex` on this cell (`ngspice_fatal`).
+With pinned `klayout-tools==0.9.1`, `klt extract --deck sky130 --pdk sky130A` binds the MOSFETs and `res_high_po` to PDK subcircuits in um units. It emits the four sky130 junction diodes as bare `D` cards with unqualified model names (`diode_pw2nd_05v5` / `diode_pd2nw_05v5`) and SI `A=...P P=...U` parameters. The `sky130_fd_pr__diode_*` subcircuits take area and perimeter in um^2 and um, as measured in [diode-unit-probe](../diode-unit-probe/README.md).
 
 To complete the exploratory paired simulation without altering any tool pin, `run.sh` applies `pex_bind.py bind-diodes`, which cross-checks each of the 4 diode cards against `extract.json` (`area_um2`, `perimeter_um`, class) and rewrites only those 4 lines to `X$... sky130_fd_pr__diode_{pw2nd,pd2nw}_05v5 area=... perim=...` (`record/netlists/gpio_extracted_bound.spice`). The extracted ESD resistor (`X$111 ... sky130_fd_pr__res_high_po l=1 w=1.41`, vs schematic `sky130_fd_pr__res_high_po_1p41 L=1.0`) is left unmodified.
 
@@ -105,6 +126,6 @@ Observations (no pass/fail verdicts):
 
 ## What this probe does not show
 
-- **Not T1 item-7 evidence**: T1 item 7 requires a `klt pex` JSON report over the full corner matrix against a ratified spec (#2); it cannot be earned while #2 is open or while raw `klt pex` is blocked by `2AMLogic/klayout-tools#9882`.
+- **T1 item 7** requires a `klt pex` JSON report over the full corner matrix against a ratified spec (#2). This record is exploratory.
 - **Single cell, single path, single corner**: covers only `sky130_ioring_gpio` on `A -> PAD` at `tt / 27 °C` nominal rails — no `ss`/`ff`/`sf`/`fs` corners, no temperature or supply sweep, no receiver/pull/leakage/hysteresis paths, no Monte Carlo.
 - **No ESD qualification and no whole-ring coverage**: ESD diodes are passive reverse-biased junctions here (no stress applied, not ESD-rated), and ring-level rail IR/parasitics across abutting cells are not extracted or simulated.
