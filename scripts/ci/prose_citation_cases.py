@@ -15,13 +15,16 @@ import check_prose_citations as pc
 
 
 class ProseCitations(unittest.TestCase):
-    # The two marked regions and the evidence they cite, copied from the real
-    # tree into a temp root so each defect is seeded, never hand-committed.
+    # Marked documents and their evidence, copied into a temp root so each
+    # test can seed a defect in isolation.
     REPO = Path(__file__).resolve().parents[2]
+    GPIO_README = "sim/gpio-extract-probe/README.md"
     FILES = (
         "signoff/README.md",
         "spec/klt-rule-coverage.md",
         "signoff/evidence/drc/ring.json",
+        GPIO_README,
+        "sim/gpio-extract-probe/record/record.json",
     )
     BEGIN = ("<!-- cite:begin source=signoff/evidence/drc/ring.json "
              "requires=rules_skipped,deck_scope -->")
@@ -61,6 +64,8 @@ class ProseCitations(unittest.TestCase):
          "`unmodeled_rules` (54)", "`unmodeled_rules` (53)"),
         ("spec/klt-rule-coverage.md",
          "`voltage_domain_warnings` (1)", "`voltage_domain_warnings` (0)"),
+        (GPIO_README,
+         "`parasitics.r_count` is 435", "`parasitics.r_count` is 436"),
     )
 
     def tree(self):
@@ -122,6 +127,15 @@ class ProseCitations(unittest.TestCase):
             "sha256:" + self.INPUT_HASH, bogus)
         self.assertTrue(any("does not match any hash" in e for e in errors),
                         errors)
+
+    def test_probe_hash_present_at_wrong_path_rejected(self):
+        gpio_hash = ("36a952b934d163b4e08ed66e2ea88c8c5b"
+                     "ca43ffea6beaf006716cfa5b6e3dea")
+        errors = self.check_after_replacement(
+            self.GPIO_README,
+            "sha256:" + gpio_hash, "sha256:" + self.INPUT_HASH)
+        self.assertTrue(any("provenance.standalone_gds_sha256" in e
+                            and "is cited as" in e for e in errors), errors)
 
     def test_escape_on_current_hash_rejected(self):
         # AC5: a blanket suppression is itself a CI error — escaping a line

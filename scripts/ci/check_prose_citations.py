@@ -16,8 +16,9 @@ region the checker extracts and asserts — it never regenerates narrative:
     (sha256:ba0f9788...942e6), or Unicode head-only (ba0f9788…) — must match
     a hash present anywhere in the named source;
   - every count written as `field` is N or `field` (N[,)] must equal the
-    source's value (len() for lists, the scalar for ints; an optional
-    `coverage.` prefix on the field name is stripped);
+    source's value (len() for lists, the scalar for ints). Unqualified
+    names refer to `coverage`; dotted paths can cite other sections such
+    as `parasitics.r_count` in a simulation record;
   - a hash pinned to its role, written `dotted.path` is `sha256:...`, must
     equal the value at that JSON path in the source. A bare token only
     asserts set-membership anywhere in the source, so a current hash quoted
@@ -176,7 +177,7 @@ def collect_hashes(node, out):
             collect_hashes(v, out)
 
 
-def load_source(root, source):
+def load_source(root, source, *, require_coverage=False):
     """Return (hashes, coverage, data) or a list of error strings."""
     path = root / source
     if not path.is_file():
@@ -190,7 +191,7 @@ def load_source(root, source):
     hashes = set()
     collect_hashes(data, hashes)
     cov = data.get("coverage")
-    if not isinstance(cov, dict):
+    if not isinstance(cov, dict) and (require_coverage or "coverage" in data):
         return [f"cite:begin source={source}: no coverage object"]
     return hashes, cov, data
 
@@ -229,19 +230,18 @@ def hash_matches(m, hashes):
     return any(h.startswith(head) for h in hashes)
 
 
-def count_name(field):
-    return (field.split("coverage.", 1)[1]
-            if field.startswith("coverage.") else field)
-
-
 def assert_count(region, where, field, cited, errors):
-    source, cov = region["source"], region["cov"]
-    name = count_name(field)
-    if name not in cov:
+    source = region["source"]
+    path = field if "." in field else f"coverage.{field}"
+    if path.startswith("coverage."):
+        cov = region["cov"] or {}
+        v = cov.get(path.removeprefix("coverage."), MISSING)
+    else:
+        v = resolve_path(region["data"], path)
+    if v is MISSING:
         errors.append(f"{where}: `{field}` names a field absent from "
-                      f"{source} coverage")
+                      f"{source} at `{path}`")
         return
-    v = cov[name]
     if isinstance(v, list):
         expected = len(v)
     elif isinstance(v, int) and not isinstance(v, bool):
@@ -251,7 +251,8 @@ def assert_count(region, where, field, cited, errors):
         return
     if cited != expected:
         errors.append(f"{where}: `{field}` is cited as {cited} but {source} "
-                      f"coverage.{name} is {expected}")
+                      f"{path} is {expected}")
+    region["asserted"].add(path)
 
 
 MISSING = object()
@@ -385,7 +386,7 @@ def check_requires(region, where, errors):
         if name not in region["cov"]:
             errors.append(f"{where}: requires= names `{name}`, absent from "
                           f"{region['source']} coverage")
-        elif name not in region["asserted"]:
+        elif f"coverage.{name}" not in region["asserted"]:
             errors.append(f"{where}: region opened at line {region['line']} "
                           f"(source={region['source']}) requires a count "
                           f"citation for `{name}` but asserts none")
@@ -408,10 +409,8 @@ def check_line(region, where, line, errors):
         assert_path_hash(region, where, m.group(1), m.group(2), errors)
     check_near_miss_pin(region, where, line, pinned, errors)
     for m in COUNT_IS.finditer(line):
-        region["asserted"].add(count_name(m.group(1)))
         assert_count(region, where, m.group(1), int(m.group(2)), errors)
     for m in COUNT_PAREN.finditer(line):
-        region["asserted"].add(count_name(m.group(1)))
         assert_count(region, where, m.group(1), int(m.group(2)), errors)
 
 
@@ -449,7 +448,9 @@ def check_file(root, rel, text, errors):
                               f"{region['line']})")
                 continue
             source = attrs["source"]
-            loaded = load_source(root, source)
+            loaded = load_source(
+                root, source, require_coverage=bool(attrs["requires"])
+            )
             region = {"source": source, "line": n, "hashes": None,
                       "cov": None, "data": None,
                       "requires": attrs["requires"], "asserted": set()}

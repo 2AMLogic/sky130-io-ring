@@ -1,0 +1,19 @@
+
+Note: No compatibility mode selected!
+
+warning, can't find model 'diode_pw2nd_05v5' from line
+    d$107 vss__t45 rxg__t1 diode_pw2nd_05v5 a=10p p=14u
+warning, can't find model 'diode_pw2nd_05v5' from line
+    d$108 vss__t46 pad__t2 diode_pw2nd_05v5 a=200p p=60u
+warning, can't find model 'diode_pd2nw_05v5' from line
+    d$109 pad__t4 vddio__t11 diode_pd2nw_05v5 a=200p p=60u
+warning, can't find model 'diode_pd2nw_05v5' from line
+    d$110 rxg__t3 vddio__t12 diode_pd2nw_05v5 a=10p p=14u
+
+Circuit: * gpio-extract-probe (raw_unmodified_extract): tt, 27 c, nominal rails
+
+Error on line 341 or its substitute:
+  d.xo.xd.x1.d$107 xo.xd.x1.vss__t45 xo.xd.x1.rxg__t1 diode_pw2nd_05v5 a=10p p=14u
+could not find a valid modelname
+    Simulation interrupted due to error!
+
