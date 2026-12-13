@@ -5,6 +5,11 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-13
+
+- **PR #289**: feat: add single-cell GPIO post-layout extraction probe and binder
+- **Issue #288** (closed): T1 item 7 — qualify a single GPIO extraction against the existing probe
+
 ### 2026-12-08
 
 - **PR #285**: chore(loom): resync installed Loom to v0.20.112
