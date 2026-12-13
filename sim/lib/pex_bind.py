@@ -184,34 +184,68 @@ def verify_parasitics(extract_report, spice_text, required_nets=()):
     }
 
 
-def audit_body_ties(extract_report, allowed_rails=("VSS", "VDD", "VDDIO")):
+def _is_body_class(cls):
+    return cls in ("nfet", "pfet") or cls.startswith("res")
+
+
+def _check_expected_ties(observed, expected):
+    """observed: {(leaf, class, l_um, body): count}; expected: list of rules.
+
+    Each rule is {"cell": leaf cell, "class": ..., "l_um": ..., "ties": {rail: count}}.
+    Counts are summed over every instance path ending at that leaf cell. The
+    comparison is exact in both directions, so a wrong rail, a missing device
+    and an unexpected device each fail.
+    """
+    want = {}
+    for rule in expected:
+        for rail, cnt in rule["ties"].items():
+            key = (rule["cell"], rule["class"], rule.get("l_um"), rail)
+            want[key] = want.get(key, 0) + int(cnt)
+    problems = []
+    for key in sorted(set(want) | set(observed), key=str):
+        if want.get(key, 0) != observed.get(key, 0):
+            leaf, cls, l_um, rail = key
+            problems.append(
+                f"{leaf} {cls} l={l_um} body={rail}: "
+                f"expected {want.get(key, 0)}, found {observed.get(key, 0)}"
+            )
+    if problems:
+        raise ValueError(
+            "body-tie mismatch against expected map: " + "; ".join(problems)
+        )
+
+
+def audit_body_ties(
+    extract_report, allowed_rails=("VSS", "VDD", "VDDIO"), expected_ties=None
+):
     allowed = set(allowed_rails)
     devices = extract_report.get("devices", [])
     by_block = Counter()
+    by_leaf = Counter()
     diodes = []
     checked_body = 0
     unbiased = []
+    missing = []
     for dev in devices:
         cls = dev["class"]
         nets = dev["nets"]
         params = dev.get("params", {})
-        block = "/".join(p["cell"] for p in dev.get("instance_path", []))
-        if "b" in nets and "g" in nets:
-            body = nets["b"]
+        path = [p["cell"] for p in dev.get("instance_path", [])]
+        block = "/".join(path)
+        leaf = path[-1] if path else ""
+        if _is_body_class(cls):
+            term = "w" if cls.startswith("res") else "b"
+            if term not in nets:
+                missing.append({"name": dev["name"], "class": cls, "terminal": term})
+                continue
+            body = nets[term]
             checked_body += 1
             if body not in allowed:
                 unbiased.append(
                     {"name": dev["name"], "class": cls, "body": body, "block": block}
                 )
             by_block[(block, cls, params.get("l_um"), body)] += 1
-        elif "w" in nets:
-            body = nets["w"]
-            checked_body += 1
-            if body not in allowed:
-                unbiased.append(
-                    {"name": dev["name"], "class": cls, "body": body, "block": block}
-                )
-            by_block[(block, cls, params.get("l_um"), body)] += 1
+            by_leaf[(leaf, cls, params.get("l_um"), body)] += 1
         elif "a" in nets and "c" in nets:
             diodes.append(
                 {
@@ -224,8 +258,12 @@ def audit_body_ties(extract_report, allowed_rails=("VSS", "VDD", "VDDIO")):
                     "block": block,
                 }
             )
+    if missing:
+        raise ValueError(f"body-bearing devices without a body terminal: {missing}")
     if unbiased:
         raise ValueError(f"unbiased or non-rail device bodies detected: {unbiased}")
+    if expected_ties is not None:
+        _check_expected_ties(by_leaf, expected_ties)
     rows = [
         {"block": b, "class": c, "l_um": l_um, "body_net": body, "count": cnt}
         for (b, c, l_um, body), cnt in sorted(
@@ -536,6 +574,9 @@ def main(argv=None):
     p_audit.add_argument("--spice", required=True)
     p_audit.add_argument("--required-nets", default="")
     p_audit.add_argument("--allowed-rails", default="VSS,VDD,VDDIO")
+    p_audit.add_argument(
+        "--expected-ties", help="JSON list of per-cell expected body-tie rules"
+    )
 
     p_diode = sub.add_parser("bind-diodes")
     p_diode.add_argument("--spice", required=True)
@@ -600,7 +641,15 @@ def main(argv=None):
             rails = [r.strip() for r in args.allowed_rails.split(",") if r.strip()]
             out = {
                 "parasitics": verify_parasitics(rep, sp, required_nets=req),
-                "body_ties": audit_body_ties(rep, allowed_rails=rails),
+                "body_ties": audit_body_ties(
+                    rep,
+                    allowed_rails=rails,
+                    expected_ties=(
+                        json.loads(Path(args.expected_ties).read_text())
+                        if args.expected_ties
+                        else None
+                    ),
+                ),
             }
             print(json.dumps(out, indent=2, sort_keys=True))
             return 0

@@ -213,6 +213,53 @@ class ParasiticsAndBodyTieTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pb.audit_body_ties(bad2)
 
+    EXPECTED_TIES = (
+        {"cell": "blk_logic", "class": "nfet", "l_um": 0.15, "ties": {"VSS": 1}},
+        {"cell": "blk_drv", "class": "pfet", "l_um": 0.5, "ties": {"VDDIO": 1}},
+    )
+
+    def test_audit_body_ties_expected_map_accepts_match(self):
+        audit = pb.audit_body_ties(
+            SAMPLE_EXTRACT_REPORT, expected_ties=self.EXPECTED_TIES
+        )
+        self.assertEqual(audit["checked_body_devices"], 2)
+
+    def test_audit_body_ties_expected_map_rejects_wrong_rail(self):
+        for idx, wrong in ((0, "VDDIO"), (1, "VSS")):
+            bad = deepcopy(SAMPLE_EXTRACT_REPORT)
+            bad["devices"][idx]["nets"]["b"] = wrong
+            with self.assertRaisesRegex(ValueError, "body-tie mismatch"):
+                pb.audit_body_ties(bad, expected_ties=self.EXPECTED_TIES)
+
+    def test_audit_body_ties_expected_map_rejects_unexpected_device(self):
+        bad = deepcopy(SAMPLE_EXTRACT_REPORT)
+        bad["devices"].append(deepcopy(bad["devices"][0]))
+        with self.assertRaisesRegex(ValueError, "body-tie mismatch"):
+            pb.audit_body_ties(bad, expected_ties=self.EXPECTED_TIES)
+
+    def test_audit_body_ties_rejects_missing_body_terminal(self):
+        for idx in (0, 1):
+            bad = deepcopy(SAMPLE_EXTRACT_REPORT)
+            del bad["devices"][idx]["nets"]["b"]
+            with self.assertRaisesRegex(ValueError, "without a body terminal"):
+                pb.audit_body_ties(bad)
+            with self.assertRaisesRegex(ValueError, "without a body terminal"):
+                pb.audit_body_ties(bad, expected_ties=self.EXPECTED_TIES)
+
+    def test_audit_body_ties_rejects_resistor_missing_well(self):
+        bad = deepcopy(SAMPLE_EXTRACT_REPORT)
+        bad["devices"].append(
+            {
+                "name": "$111",
+                "class": "res_high_po",
+                "nets": {"1": "PAD", "2": "RXG"},
+                "params": {"l_um": 1.0},
+                "instance_path": [{"cell": "blk_esd", "array_index": None}],
+            }
+        )
+        with self.assertRaisesRegex(ValueError, "without a body terminal"):
+            pb.audit_body_ties(bad)
+
 
 class DiodeBindAndDeckSliceTests(unittest.TestCase):
     def test_bind_diode_cards_rewrites_and_verifies_geometry(self):

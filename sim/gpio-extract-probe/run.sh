@@ -16,6 +16,7 @@ source "$(dirname "$0")/../lib/run_common.sh"
 run_common_setup "${1:-}"
 export OMP_NUM_THREADS=2
 
+here_dir="$(cd "$(dirname "$0")" && pwd)"
 command -v uvx >/dev/null || { echo "run.sh: uvx not on PATH" >&2; exit 1; }
 
 klt_version="0.9.1"
@@ -77,7 +78,8 @@ python3 -I "${pex_bind}" audit \
   --report "${work}/extract.json" \
   --spice "${work}/gpio_extracted_raw.spice" \
   --required-nets "${path_nets}" \
-  --allowed-rails "VSS,VDD,VDDIO" > "${work}/audit.json"
+  --allowed-rails "VSS,VDD,VDDIO" \
+  --expected-ties "${here_dir}/expected_body_ties.json" > "${work}/audit.json"
 
 python3 -I "${pex_bind}" bind \
   --spice "${gpio_sch}" \
@@ -100,8 +102,15 @@ python3 -I "${pex_bind}" bind \
   >"${work}/neg_pinmap.out" 2>"${work}/neg_pinmap.err"
 neg_rc=$?
 set -e
-if [ "${neg_rc}" -eq 0 ]; then
-  echo "run.sh: negative control FAILED — swapped OE/IE binding was not rejected" >&2
+# The control counts only if the binder rejected this exact OE/IE swap: exit 2
+# plus its pin-map diagnostic naming both swapped pins. An unrelated failure
+# (argparse, a crash) must not be credited as the rejection.
+if [ "${neg_rc}" -ne 2 ] \
+  || ! grep -qF "pin-map mismatch rejected before simulation" "${work}/neg_pinmap.err" \
+  || ! grep -qF "header declares 'IE' (expected 'IE'), adapter binds 'OE'" "${work}/neg_pinmap.err" \
+  || ! grep -qF "header declares 'OE' (expected 'OE'), adapter binds 'IE'" "${work}/neg_pinmap.err"; then
+  echo "run.sh: negative control FAILED — swapped OE/IE binding was not rejected for the expected reason (rc=${neg_rc})" >&2
+  cat "${work}/neg_pinmap.err" >&2
   exit 1
 fi
 
@@ -169,9 +178,17 @@ if [ "${raw_rc}" -eq 0 ]; then
   echo "run.sh: raw_unmodified_extract unexpectedly exited 0; update tool-gap handling" >&2
   exit 1
 fi
+# The tool gap counts only if ngspice failed on the unbound extracted diode
+# models, not on a missing deck or any other error.
+for needle in "can't find model 'diode_pw2nd_05v5'" "can't find model 'diode_pd2nw_05v5'" "could not find a valid modelname"; do
+  grep -qiF "${needle}" "${out}/logs/raw_unmodified_extract.log" || {
+    echo "run.sh: raw_unmodified_extract failed (rc=${raw_rc}) without the expected diagnostic: ${needle}" >&2
+    exit 1
+  }
+done
 
 for leg in schematic extracted extracted_vsubs_shunt extracted_device_only; do
-  run_common_ngspice "${work}/${leg}.sp" "${work}/${leg}.log" "${leg}"
+  run_common_ngspice_strict "${work}/${leg}.sp" "${work}/${leg}.log" "${leg}"
   run_common_scrub < "${work}/${leg}.log" > "${out}/logs/${leg}.log"
 done
 

@@ -1,0 +1,123 @@
+[
+ {
+  "cell": "sky130_ioring_gpio_logic",
+  "class": "nfet",
+  "l_um": 0.15,
+  "ties": {
+   "VSS": 14
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_logic",
+  "class": "pfet",
+  "l_um": 0.15,
+  "ties": {
+   "VDD": 14
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_ls",
+  "class": "nfet",
+  "l_um": 0.15,
+  "ties": {
+   "VSS": 4
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_ls",
+  "class": "nfet",
+  "l_um": 0.5,
+  "ties": {
+   "VSS": 16
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_ls",
+  "class": "pfet",
+  "l_um": 0.15,
+  "ties": {
+   "VDD": 4
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_ls",
+  "class": "pfet",
+  "l_um": 0.5,
+  "ties": {
+   "VDDIO": 8
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_pulls",
+  "class": "nfet",
+  "l_um": 4.0,
+  "ties": {
+   "VSS": 1
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_pulls",
+  "class": "pfet",
+  "l_um": 4.0,
+  "ties": {
+   "VDDIO": 1
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_drv",
+  "class": "nfet",
+  "l_um": 0.5,
+  "ties": {
+   "VSS": 10
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_drv",
+  "class": "pfet",
+  "l_um": 0.5,
+  "ties": {
+   "VDDIO": 20
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_esd",
+  "class": "res_high_po",
+  "l_um": 1.0,
+  "ties": {
+   "VSS": 1
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_rcv",
+  "class": "nfet",
+  "l_um": 0.15,
+  "ties": {
+   "VSS": 3
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_rcv",
+  "class": "nfet",
+  "l_um": 0.5,
+  "ties": {
+   "VSS": 4
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_rcv",
+  "class": "pfet",
+  "l_um": 0.15,
+  "ties": {
+   "VDD": 3
+  }
+ },
+ {
+  "cell": "sky130_ioring_gpio_rcv",
+  "class": "pfet",
+  "l_um": 0.5,
+  "ties": {
+   "VDD": 1,
+   "VDDIO": 3
+  }
+ }
+]
