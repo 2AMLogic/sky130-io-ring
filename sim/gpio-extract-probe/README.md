@@ -65,7 +65,9 @@ The audit accounted for all extracted devices (`body_ties.total_devices` is 111)
 
 <!-- cite:end -->
 
-`run.sh` also passes [`expected_body_ties.json`](expected_body_ties.json) to the audit. It lists, per leaf cell, device class and gate length, how many bodies must tie to each rail (including the receiver PMOS split between `VDD` and `VDDIO`). The audit fails on a wrong rail, a missing or extra device, or a MOSFET or `res_*` device with no body (`b`) or well (`w`) terminal. The counts are per leaf cell, so a swap between two devices of one class, length and cell is not caught. The negative controls count only for their specific diagnostics (the OE/IE pin-map rejection, and the unresolved diode models in the raw ngspice log). A non-zero ngspice exit on a measured leg fails the probe and keeps the scrubbed log in `logs/`.
+`run.sh` reads the expected rail counts for each leaf cell, device class and gate length from [`expected_body_ties.json`](expected_body_ties.json). For the receiver PMOS devices with `L=0.5 µm`, the audit also checks width. The 1 µm-wide level-down device (XMP4) must tie to `VDD`. The Schmitt devices must tie to `VDDIO` (XMP1 and XMP2 at 2 µm, XMP3 at 0.5 µm). The audit fails on a wrong rail, a missing or extra device, or a MOSFET or `res_*` device with no body (`b`) or well (`w`) terminal.
+
+The negative controls count only for their specific diagnostics (the OE/IE pin-map rejection, and the unresolved diode models in the raw ngspice log). A non-zero ngspice exit on a measured leg fails the probe and keeps the scrubbed log in `logs/`.
 
 - **A-to-PAD output path (`sky130_ioring_gpio_logic`, `sky130_ioring_gpio_ls` × 2, `sky130_ioring_gpio_drv`)**:
   - `sky130_ioring_gpio_logic`: 14 thin-oxide NMOS (`L=0.15 um`) -> `VSS`; 14 thin-oxide PMOS (`L=0.15 um`) -> `VDD`.

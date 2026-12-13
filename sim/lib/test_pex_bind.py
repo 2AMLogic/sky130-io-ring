@@ -231,6 +231,39 @@ class ParasiticsAndBodyTieTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "body-tie mismatch"):
                 pb.audit_body_ties(bad, expected_ties=self.EXPECTED_TIES)
 
+    def test_receiver_pmos_well_swap_preserves_counts_but_fails_audit(self):
+        cell = "sky130_ioring_gpio_rcv"
+        rules_path = HERE.parent / "gpio-extract-probe" / "expected_body_ties.json"
+        rules = [
+            rule
+            for rule in json.loads(rules_path.read_text())
+            if (rule["cell"], rule["class"], rule["l_um"]) == (cell, "pfet", 0.5)
+        ]
+        devices = [
+            {
+                "name": name,
+                "class": "pfet",
+                "instance_path": [{"cell": cell}],
+                "params": {"l_um": 0.5, "w_um": width},
+                "nets": {"b": body},
+            }
+            for name, width, body in (
+                ("XMP1", 2.0, "VDDIO"),
+                ("XMP2", 2.0, "VDDIO"),
+                ("XMP3", 0.5, "VDDIO"),
+                ("XMP4", 1.0, "VDD"),
+            )
+        ]
+        report = {"devices": devices}
+        pb.audit_body_ties(report, expected_ties=rules)
+        for i, schmitt in enumerate(devices[:3]):
+            with self.subTest(schmitt=schmitt["name"]):
+                swapped = deepcopy(report)
+                swapped["devices"][i]["nets"]["b"] = "VDD"
+                swapped["devices"][3]["nets"]["b"] = "VDDIO"
+                with self.assertRaisesRegex(ValueError, "body-tie mismatch"):
+                    pb.audit_body_ties(swapped, expected_ties=rules)
+
     def test_audit_body_ties_expected_map_rejects_unexpected_device(self):
         bad = deepcopy(SAMPLE_EXTRACT_REPORT)
         bad["devices"].append(deepcopy(bad["devices"][0]))

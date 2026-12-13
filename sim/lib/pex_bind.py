@@ -188,26 +188,32 @@ def _is_body_class(cls):
     return cls in ("nfet", "pfet") or cls.startswith("res")
 
 
-def _check_expected_ties(observed, expected):
-    """observed: {(leaf, class, l_um, body): count}; expected: list of rules.
+def _check_expected_ties(counts_by_width, expected):
+    """Compare rail counts per (leaf cell, class, length) across instance paths.
 
-    Each rule is {"cell": leaf cell, "class": ..., "l_um": ..., "ties": {rail: count}}.
-    Counts are summed over every instance path ending at that leaf cell. The
-    comparison is exact in both directions, so a wrong rail, a missing device
-    and an unexpected device each fail.
+    A group with width-specific rules must match every listed width and rail.
+    Other groups pool all widths.
     """
-    want = {}
+    want = Counter()
+    width_groups = set()
     for rule in expected:
+        group = (rule["cell"], rule["class"], rule.get("l_um"))
+        width = rule.get("w_um")
+        if width is not None:
+            width_groups.add(group)
         for rail, cnt in rule["ties"].items():
-            key = (rule["cell"], rule["class"], rule.get("l_um"), rail)
-            want[key] = want.get(key, 0) + int(cnt)
+            want[group, width, rail] += int(cnt)
+    observed = Counter()
+    for (group, width, rail), count in counts_by_width.items():
+        observed[group, width if group in width_groups else None, rail] += count
     problems = []
     for key in sorted(set(want) | set(observed), key=str):
-        if want.get(key, 0) != observed.get(key, 0):
-            leaf, cls, l_um, rail = key
+        if want[key] != observed[key]:
+            (leaf, cls, l_um), width, rail = key
+            width_detail = f" w={width}" if width is not None else ""
             problems.append(
-                f"{leaf} {cls} l={l_um} body={rail}: "
-                f"expected {want.get(key, 0)}, found {observed.get(key, 0)}"
+                f"{leaf} {cls} l={l_um}{width_detail} body={rail}: "
+                f"expected {want[key]}, found {observed[key]}"
             )
     if problems:
         raise ValueError(
@@ -245,7 +251,8 @@ def audit_body_ties(
                     {"name": dev["name"], "class": cls, "body": body, "block": block}
                 )
             by_block[(block, cls, params.get("l_um"), body)] += 1
-            by_leaf[(leaf, cls, params.get("l_um"), body)] += 1
+            group = (leaf, cls, params.get("l_um"))
+            by_leaf[group, params.get("w_um"), body] += 1
         elif "a" in nets and "c" in nets:
             diodes.append(
                 {
