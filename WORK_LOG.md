@@ -5,8 +5,22 @@ triage role. Newest first.
 
 ## Entries
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-17
+
+- **PR #293**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #292**: chore(loom): resync installed Loom to v0.20.144
+- **PR #291**: chore(loom): resync installed Loom to v0.20.136
+
 ### 2026-12-13
 
+- **PR #287**: chore(loom): resync installed Loom to v0.20.125
 - **PR #289**: feat: add single-cell GPIO post-layout extraction probe and binder
 - **Issue #288** (closed): T1 item 7 — qualify a single GPIO extraction against the existing probe
 
@@ -282,12 +296,3 @@ triage role. Newest first.
 
 - **PR #12**: build: wire check:ci to the PDK-free checks
 - **Issue #10** (closed): Wire package.json check:ci stubs to the existing PDK-free checks
-
-### 2026-10-17
-
-- **PR #9**: ci: add signoff manifest, committed record and PDK-free evidence checks
-- **PR #8**: feat(sim): pin sky130 PDK, add revision-refusing resolver and smoke record
-- **PR #6**: docs(spec): propose I/O ring spec, decision records and klt rule coverage
-- **PR #1**: chore(loom): Install Loom 0.19.1180
-- **Issue #5** (closed): T1 item 10: add a block manifest, a committed signoff record and a PDK-free CI that keeps evidence formats valid
-- **Issue #4** (closed): T1 item 9: pin sky130 (open_pdks f6eeac7 via ciel), split the harness for the port, and commit a smoke simulation
