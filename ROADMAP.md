@@ -44,8 +44,15 @@ cover is stated in [`signoff/README.md`](signoff/README.md). In short:
   KLayout deck, which was read but never run here
   ([`spec/klt-rule-coverage.md`](spec/klt-rule-coverage.md)).
 - LVS is a flat comparison. The GPIO resistor's geometry is not compared and
-  its `R` is a placeholder, and the all-thick-oxide `vddio` clamp gets no body
-  check in this flow (an empty inspection, klayout-tools#5749).
+  its `R` is a placeholder. With klt 0.9.1 the `vddio` body check reads
+  `verified` even though it inspected no thick-oxide MOS bodies. The fix for
+  klayout-tools#5749 checks flavoured MOS classes and reports an empty
+  inspection as `unchecked`.
+  [klayout-tools PR #5979](https://github.com/2AMLogic/klayout-tools/pull/5979)
+- Report regeneration already pins KLayout to 0.30.13 alongside klt 0.9.1.
+  The upstream engine mismatch warning now prints the command to pin the
+  engine (klayout-tools#5601). [Local regeneration commands](signoff/README.md) ·
+  [klayout-tools PR #6109](https://github.com/2AMLogic/klayout-tools/pull/6109)
 - The spec ([`spec/io-ring.md`](spec/io-ring.md), 59 rows, five decision
   records in [`spec/decisions/`](spec/decisions/)) is **proposed, not
   ratified**. Nine gates G1 to G9 remain the list of record in
@@ -65,8 +72,10 @@ Landed since the last pin, all as probes or fixes, none moving the count:
   proposed 20 to 60 kohm of GE.10, at one corner.
 - **Single-cell post-layout extraction** (#288, `sim/gpio-extract-probe/`):
   the binder, pin-map rejection and body-tie audit in `sim/lib/pex_bind.py`.
-  It is not item-7 evidence, and it reproduces a tool gap in the raw extract's
-  diode cards (klayout-tools#9882).
+  The probe recorded unbound diode cards in the raw klt 0.9.1 extract and used
+  the local binder for simulation. It does not supply item-7 evidence. Upstream
+  fixed diode binding (klayout-tools#9882) on December 13.
+  [klayout-tools PR #9885](https://github.com/2AMLogic/klayout-tools/pull/9885)
 - **Tap n-well enclosure** at the abutment edges of the corner and edge cells
   (#270, #273), a rule the pinned deck does not carry.
 - **Decision record 0005**, simulation-record integrity (operator ruling
@@ -78,11 +87,17 @@ Landed since the last pin, all as probes or fixes, none moving the count:
 The tracker has no dispatchable issue today; everything open waits on one of
 the two steps below.
 
-1. **Get both key reviews onto the ratification-scope PR.** PR #27
-   (`spec/ratification-scope.md`: 41 rows in scope, 18 held out by gate, all
-   five records mapped) has its document findings resolved at head `b092246`,
-   but the EE-key and market-key reviews on file cover an older head, so both
-   read missing. It is held on `loom:operator` for the independent,
+1. **Get both key reviews onto the ratification-scope PR.** PR #27 maps all
+   five records, with 41 rows in scope and 18 held out. Those 18 include
+   PVT.1 to PVT.5. The probe answered G2 by showing that the skew corners
+   select distinct models for the 5 V devices. The operator still needs to
+   decide whether to adopt the proposed 75-corner set
+   and update [record 0003](spec/decisions/0003-pvt-corner-set.md) with the
+   probe finding at ratification. [PVT row disposition on PR #27](https://github.com/2AMLogic/sky130-io-ring/blob/b092246d58a50a8a4584499320fa57331b653a30/spec/ratification-scope.md#L81-L103)
+
+   PR #27's document findings are resolved at head `b092246`, but the EE-key
+   and market-key reviews on file cover an older head, so both read missing.
+   It is held on `loom:operator` for the independent,
    non-author reviews to be arranged. Issue #24. A new push to that branch
    moves the head and the reviews read missing again, which is why #191 is
    parked behind it.
@@ -90,7 +105,8 @@ the two steps below.
    (2026-12-06) to split G1 to G9 into one `loom:triage` issue per gate, linked
    from #2, with #2 kept as the ratification tracker. None is filed yet. Done
    when each gate in review section 5 has an issue naming its closing
-   evidence.
+   evidence. For G2, cite the [completed skew probe](sim/corner-skew-probe/README.md)
+   from issue #94.
 
 ## Next
 
@@ -139,8 +155,6 @@ the two steps below.
   selected. The drawn 55 um opening is provisional.
 - **G8, latch-up and ESD rule coverage upstream**: klayout-tools #3802, #3803
   and #3804 are closed by narrower changes (review section 6).
-- **Tool gaps filed upstream**: klayout-tools#9882 (extracted diode cards),
-  #5749 (thick-oxide body check), #5601 (engine pin).
 
 ## Not planned
 
