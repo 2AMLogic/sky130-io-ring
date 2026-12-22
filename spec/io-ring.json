@@ -449,7 +449,7 @@
    "target": "RC-triggered large thick-oxide NMOS clamp, trigger time constant about 1 µs",
    "fallback": "Grounded-gate NMOS clamp",
    "stretch": "—",
-   "rationale": "The RC clamp turns on in simulation. A grounded-gate clamp relies on snapback, which the models do not represent, so it is fallback and gets less pre-silicon evidence. The ~1 us time constant is an unjustified starting value: the foundry HV clamp documents a 2 us time constant (comparison only). The constant must be justified in simulation against power-up-ramp false triggering and the ESD.2 pulse duration (gate G6); no HBM waveform timing was read from a standard in this review. Clamp device choice (standard nfet_g5v0d10v5, valid to L>=0.5 um in bins, vs esd_nfet_g5v0d10v5, a fixed-geometry model, L 0.55 um) is open.",
+   "rationale": "The RC clamp turns on in simulation. A grounded-gate clamp relies on snapback, which the models do not represent, so it is fallback and gets less pre-silicon evidence. The ~1 us time constant is an unjustified starting value: the foundry HV clamp documents a 2 us time constant (comparison only). The constant must be justified in simulation against power-up-ramp false triggering and the ESD.2 pulse duration (gate G6); no HBM waveform timing was read from a standard in this review. Clamp device choice (standard nfet_g5v0d10v5, binned from L = 0.5 um, vs esd_nfet_g5v0d10v5, a fixed-geometry model of 11 W-L bins, W 5.4 to 51 um, at L = 0.55, 0.60 and 1.00 um) is open.",
    "pdk_independent": false,
    "statistical": false
   },
@@ -479,10 +479,10 @@
    "id": "ESD.7",
    "group": "ESD",
    "parameter": "Stress limit during the HBM pulse",
-   "target": "During every simulated ESD.2 pulse, no device terminal pair exceeds the PDK model validity range for that device: nfet_g5v0d10v5 VDS <= 11.0 V and VGS <= 5.5 V, pfet_g5v0d10v5 mirrored, esd_nfet_g5v0d10v5 VGS <= 5.0 V, junction diodes |V| <= 5.0 V in reverse. Beyond that range a result is reported 'outside model validity', never as a pass.",
+   "target": "During every simulated ESD.2 pulse, no device terminal pair exceeds the PDK model validity range for that device: nfet_g5v0d10v5 VDS <= 11.0 V and VGS <= 5.5 V, pfet_g5v0d10v5 mirrored, esd_nfet_g5v0d10v5 VDS <= 11.0 V and VGS <= 5.0 V, junction diodes |V| <= 5.0 V in reverse. Beyond that range a result is reported 'outside model validity', never as a pass.",
    "fallback": "—",
    "stretch": "—",
-   "rationale": "OPEN, partly answered. The PDK documents model validity ranges (sources in review-2026-10.md), not absolute-maximum or oxide-breakdown ratings; no source read states a gate-oxide stress limit or an HBM failure current. The earlier '80% of breakdown' target is withdrawn because no breakdown figure for the 5 V gate oxide was found. Model-parameter breakdown values (bv 11.7 V, ibv 1.06 mA in the diode models) are fit parameters, not ratings. The missing oxide/junction stress limits remain gate G1 and must not be filled with an invented number.",
+   "rationale": "OPEN, partly answered. The PDK documents model validity ranges (confirmed against the page itself 2026-12-22; sources in decision 0004 and review-2026-10.md), not absolute-maximum ratings: no read source states an absolute maximum or an HBM failure current. The published High Voltage Methodology page states points of failure, not operating voltages, for HV devices: 7.3 V (NMOS) and 8.1 V (PMOS) across the gate oxide and 11.0 V on the source/drain-to-substrate junction, each at 25 C. That page names no model, and whether its figures bound this simulation is the operator's decision (gate G1, open). The earlier '80% of breakdown' target stays withdrawn: the published figure is a point of failure for HV devices, not a breakdown rating for these models. Model-parameter breakdown values (bv 11.7 V, ibv 1.06 mA in the diode models) are fit parameters, not ratings. Failure current and the diode current validity range are unknown and must not be filled with an invented number.",
    "pdk_independent": true,
    "statistical": false
   },
