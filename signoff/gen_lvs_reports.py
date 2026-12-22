@@ -7,7 +7,7 @@ root (so recorded paths are repo-relative) and writes one report per stream
 under the output directory. The ring report is written as ring.json; the others
 as <cell>.json.
 
-    python3 signoff/gen_lvs_reports.py --klt "uvx --from klayout-tools==0.9.1 klt"
+For the pinned command, see "Regenerate the LVS reports (item 4)" in signoff/README.md.
 
 Exit 0 only if every report was written, every status is `match` and every
 `body_verification.status` is `verified`. A `mismatch` report is still written
