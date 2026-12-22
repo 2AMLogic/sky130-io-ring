@@ -9,6 +9,10 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-21
+
+- **PR #295**: docs: refresh the roadmap to 2026-12-21
+
 ### 2026-12-17
 
 - **PR #293**: Bump Repo Skills 0.26.1 -> 0.29.20
@@ -283,16 +287,3 @@ triage role. Newest first.
 
 - **PR #18**: ci: run spec/check_spec.py and PDK resolver self-test as gates
 - **Issue #17** (closed): Wire spec/check_spec.py into CI: documented gate is never run
-
-### 2026-10-22
-
-- **PR #20**: docs(spec): evidence review of proposed I/O-ring spec; fix ESD paths, limits, latch-up sourcing
-
-### 2026-10-21
-
-- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #12**: build: wire check:ci to the PDK-free checks
-- **Issue #10** (closed): Wire package.json check:ci stubs to the existing PDK-free checks
