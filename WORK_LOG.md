@@ -9,6 +9,10 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-22
+
+- **PR #306**: docs: record gate G1 device limit evidence in decision 0004
+
 ### 2026-12-21
 
 - **PR #295**: docs: refresh the roadmap to 2026-12-21
