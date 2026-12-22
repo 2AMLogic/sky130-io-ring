@@ -53,7 +53,7 @@ cover is stated in [`signoff/README.md`](signoff/README.md). In short:
   The upstream engine mismatch warning now prints the command to pin the
   engine (klayout-tools#5601). [Local regeneration commands](signoff/README.md) ·
   [klayout-tools PR #6109](https://github.com/2AMLogic/klayout-tools/pull/6109)
-- The spec ([`spec/io-ring.md`](spec/io-ring.md), 59 rows, five decision
+- The spec ([`spec/io-ring.md`](spec/io-ring.md), 58 rows, five decision
   records in [`spec/decisions/`](spec/decisions/)) is **proposed, not
   ratified**. Nine gates G1 to G9 remain the list of record in
   [`spec/review-2026-10.md`](spec/review-2026-10.md) section 5.
