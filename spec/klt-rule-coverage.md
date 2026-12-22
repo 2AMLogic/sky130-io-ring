@@ -96,6 +96,263 @@ decks and rule ids differ.
   above's input), but every run here used the curated deck; the native
   engine's rules were never executed.
 
+## Cross-check against Magic and the PDK runset (2026-12-22)
+
+Issue #308. Magic's `drc(full)` reports 14 error kinds on the committed ring
+that the pinned klt deck does not. Each is classified below as a **deck
+coverage gap** (a rule the foundry has and the deck lacks or mis-thresholds),
+a **Magic read artifact** (part of a message comes from how Magic derives
+types, not from geometry a foundry rule forbids), a **geometry violation** the
+committed reports do not show, or **unresolved**. No message is only a read
+artifact; where one applies it is named inside the disposition. Every run was read-only and one-off;
+none of the outputs is committed evidence, and the committed reports above are
+unchanged. Tools: Magic 8.3 revision 683 ("Using technology sky130A, version
+1.0.588-52-gf6eeac7"), open_pdks `f6eeac7d`, the PDK's own KLayout runset
+`libs.tech/klayout/drc/sky130A_mr.drc` (release `2024.2.11_01.09`) under
+KLayout 0.30.12 with `feol`, `beol` and `offgrid` on, the signoff pin
+`klt 0.9.1` (`uvx --with klayout==0.30.13 --from klayout-tools==0.9.1 klt`,
+deck `sha256:029ef177…`, 153 rules, 54 NOT ENFORCED) and klt
+`0.10.11.dev199+g72e40ba8e020` (348 NOT ENFORCED) for current upstream.
+
+### Inputs
+
+| Item | Value |
+|---|---|
+| Stream | `layout/gds/sky130_ioring_ring.gds`, SHA-256 `e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0`, the committed report's `provenance.input.content_hash` |
+| Sequence | the PDK's `libs.tech/magic/run_standard_drc.py <path>.gds` with `PDK_ROOT` at open_pdks `f6eeac7d` and `PDK=sky130A`: the installed `sky130A.magicrc`, `drc euclidean on`, `drc style drc(full)`, `gds flatten true`, `gds read`, `load sky130_ioring_ring`, `select top cell`, `expand`, `drc catchup`, `drc listall why` |
+| Result | 14 messages, 7371 rectangles, 9 s wall; the same messages and counts as the baseline table in #308, and byte-identical across two runs on this host |
+
+The counts are rectangles per message, not violations: Magic splits one error
+region into tiles. They are not a count per placed instance either. This
+hierarchical listing has no rectangle inside two of the eight GPIO instances
+or one of the four `vddio` cells, and only part of three more instances,
+though each repeats the same cell. With the top cell flattened first
+(`flatten`, `load`, `drc check`, `drc catchup`) the same 14 messages give
+13 000 rectangles and all 16 GPIO and clamp-cell instances report (1304–1736
+per GPIO, 91–109 per clamp cell). Per-site figures below name the listing they
+come from. After `snap internal` the `%d` in a message prints the rule
+distance in internal units of 5 nm, so `< 16` is 0.080 µm and `< 1` is
+Magic's 1-unit exact-coincidence companion of a cross-plane
+`touching_illegal` rule (`drcMaskSpacing` in `drc/DRCtech.c`), not a spacing.
+
+### Classification
+
+"Deck" is the pinned `klt 0.9.1` curated deck; "runset" is `sky130A_mr.drc`.
+All the deck rules named were in the committed report's `rules_checked` and
+clean.
+
+| Magic message (rects) | Magic rule in `sky130A.tech` | Pinned deck | Runset | Disposition |
+|---|---|---|---|---|
+| `li.5`, LI over diffusion contact (4038) | `surround ndc/li,… *li,rli,coreli 80 directional` | `li1.enclosing.licon1.1`: `li1.drawing` 67/20 over `licon1.drawing` 66/44, plain `enclosing` **0.0** — the zero floor, not the 0.08 one-of-two-adjacent-sides rule; not in NOT ENFORCED | `li.5` present | **Violation + gap.** 1536 licons on `diff`, all in GPIO instances |
+| `met1.5`, met1 over mcon (2494) | `surround mcon/m1 *met1 60 directional` | `met1.enclosing.mcon.1`: `met1.drawing` 68/20 over `mcon.drawing` 67/44, 0.03 (`m1.4`); `m1.5` in NOT ENFORCED | `m1.5` present | **Violation + gap** (disclosed) |
+| `licon.7`, N-tap (72) and P-tap (211) | `surround nsc/a *nsd,… 120 directional`, `surround psc/a *psd,… 120 directional` | `tap.enclosing.licon.1`: `tap.drawing` 65/44 over `licon1.drawing` 66/44, **0.0**; not in NOT ENFORCED | absent | **Violation + gap.** 92 tap licons in the clamp cells |
+| `x.2` on diff and tap (68) | `angles allactive 90` | `tap.angle.1`, `diff.angle.1`: a minimum interior-corner-angle bound (`with_angle(0, limit)`), `angle_limit_deg` **45**, provenance `x.2c` — the UHVI-only exception applied everywhere, marker-blind | `x.2` selects polygon corners below 90° outside `areaid_en & uhvi` | **Violation on tap + two gaps.** 16 45° tap edges, the corner chamfers; `diff` has none. The 45° limit misses acute corners of at least 45°. The 45° and 90° corner tests both return zero on this tap geometry |
+| `x.2` on local interconnect (52) | `angles *locali,rli 90` | `li1.angle.1`: the same corner-angle bound, 45°, provenance `x.3a` | `x.3a` selects polygon corners below 45° | **Unresolved; primitive gap regardless.** The same 16 chamfer edges occur on li1. Published text and Magic require axis-aligned edges on periphery li1, while the runset cites the 45° rule `x.3a`. Under either reading the deck's corner test does not inspect edge orientation |
+| `nwell.8`, HV to LV (85) | `cifspacing mvnwell lvnwell 2000 touching_illegal`; `mvnwell` = every n-well holding MV diffusion (`bloat-all alldiffmv nwell`, then `grow-min 840`, `bridge 700 600`), `lvnwell` = nwell − `mvnwell`; on this GPIO these equal nwell ∩ hvi and nwell − hvi; net-blind | `nwell.space.1` 1.27 (`nwell.2a`), `nwell.enclosed.hvi.1` (`nwell.9`); no `hvnwell.8`; not in NOT ENFORCED | absent | **Violation + gap**, plus a Magic read artifact on one same-net pair |
+| `nwell.8`, HV to HV (18) | `cifspacing mvnwell mvnwell 2000 touching_ok` | as above | absent | **Violation** (a VDD well under the receiver's `hvi` box, 1.9 µm from a VDDIO well); Magic's label follows the diffusion it types under `hvi`, not the net |
+| `capm.8 - via2.4`, `< 20` (78) and `< 1` (56) | `spacing via2 *mimcap 100 touching_illegal`; `mimcap` = met3 ∩ capm 89/44, `mimcc` = via3 ∩ capm grown 0.06 | `capm.width.1`, `capm.space.1`, `met3.enclosing.capm.1`, `capm.enclosing.via3.1`, `capm.separation.via3.1` (0.14); no `capm.8`; not in NOT ENFORCED | absent | **Unresolved, gap regardless.** 16 via2s under the MiM top plates; published value N/A |
+| `licon.1b + 2 * li.5` (56), `licon.1c` (40), `rpm.7 + rpm.3` (101), `poly.9` (2) | `width xpc/li 350`, `area xpc/li`, `spacing xhrpoly,uhrpoly,xpc *poly,allfets,mrp1,rmp 400`, `… allfets 480`; `xpc` = (rpm 86/20 ∪ urpm 79/20) ∩ poly − polyres 66/13, grown 0.08; the body types `uhrpoly` / `xhrpoly` also require npc 95/20 and are not produced on this stream | `rpm.width.1`, `urpm.width.1` (1.27) and their ongrid / angle rules; no rule reads 66/13 (it is in `layers_in_stream_without_rules`); none of the five rule ids; not in NOT ENFORCED | absent | **Violation + gap, two sites.** The clamp's `res_xhigh_po_0p69` bars and the GPIO's `res_high_po_1p41` both end in generic heads on a marked stub. Magic recognises neither body, so the messages are terminal rules and its body rules did not run |
+
+At klt 0.10.11 every rule id in the "not in NOT ENFORCED" cells is listed
+as NOT ENFORCED (`li.5`, `licon.7`, `licon.1b/c`, `licon.1c`, `poly.9`,
+`rpm.3`, `rpm.7`, `capm.8`, `hvnwell.8`): the gaps are now disclosed
+upstream, none is enforced. Neither angle gap is something the NOT ENFORCED
+list can express: the 45° diff / tap limit, or a corner test standing in for
+an edge-orientation rule.
+
+### Evidence
+
+**Two-adjacent-edges enclosures (`li.5`, `met1.5`, `licon.7`).** The rule is
+the same in all three: the host must extend the cut by the threshold on at
+least one of two adjacent sides at every corner. Reproduced in KLayout with the
+runset's own formulation (`host.enclosing(cut, thr, projection).second_edges`,
+corner `width` of 1 dbu, `cut.interacting`) and again by measuring each
+flagged cut's enclosure directly. Magic's `li.5` diffusion-contact message
+includes tap contacts. Of the 100 788 licons it covers (86 140 on `diff` and
+14 648 on `tap`), 1536 fail, all on `diff` in GPIO instances. For `met1.5`,
+1056 of 6876 mcons fail, all in GPIO. For `licon.7`, 92 of the 14 648 tap
+licons fail, in `vdd` (48) and `vddio` (44). In `layout/sky130_devices.py`,
+0.20 µm li1 stripes (`LI_W`) over 0.17 µm licons give 0.015 µm of side enclosure, and
+`contacts()` leaves 0.06 µm at each contact-column end, so the licons at the
+column ends have 0.015 µm and 0.06 µm at a corner (704 + 704 of the 1536; the
+other 128 have 0.015 µm on both axes); the 0.26 µm met1 strips give 0.045 µm
+over an mcon on both axes; the 0.34 µm tap strips give 0.085 µm over a licon
+on the sides and 0.115 µm at the strip end. Representative: licon at (604.315,
+684.955)–(604.485, 685.125) under a 0.200 µm li1 stripe; mcon at (587.065,
+654.715)–(587.235, 654.885) under a 0.26 µm met1 strip with 0.045 µm below
+it; tap licon at (736.595, 442.115)–(736.765, 442.285) with 0.085 µm of tap
+each side. The runset agrees on its two rules: on the same stream it reports
+`li.5` 150 and `m1.5` 384 items and nothing else. `licon.7` rests on the
+published rule text ("Enclosure of licon by one of two adjacent edges of
+isolated tap, 0.120 µm") and Magic; the runset has no rule for it.
+
+**Angles (`x.2`).** The stream has 16 45° edges, 5.657 µm long (4 µm legs),
+on `tap` 65/44 and the same 16 on `li` 67/20, at the four corners of
+`sky130_ioring_corner` — the chamfered guard-ring corners, two per corner —
+and none on `diff`. The published rule permits n × 90° on tap except inside
+`areaid.en` (81/57) and on periphery li1, and 45° on diff and tap only inside
+UHVI (`x.2c`); the stream has neither marker. Magic's `angles` rule checks
+each edge's orientation. The runset's `X.with_angle(0..90)` selects polygon
+corners with interior angles below 90°. In KLayout 0.30.12 it selects the
+two 45° corners of a 45-45-90 triangle, zero on an octagon with 135°
+corners, and zero on a square rotated 45° (90° corners). A 45° chamfer
+meets an axis-aligned edge at 135°. The ring has 16 diagonal tap edges and
+zero tap corners in the runset's range. The pinned deck uses the same
+primitive: `_run_angle_check` in klt 0.9.1 is
+`region.merged().with_angle(0, angle_limit_deg)`, which its own docstring
+calls "a minimum-angle bound, not an off-axis-edge detector". Run on the
+committed `tap` region (KLayout 0.30.13) with only `angle_limit_deg` changed,
+it returns 0 at 45° and 0 at 90°; a 45-45-90 control triangle returns 0 and 2.
+`li1`, with its 16 diagonal edges, gives 0 at both limits as well. On a square
+with one 45° chamfer, the same check returns 0 at 45° and 90°. Raising the
+limit to 136° flags all five corners, including the two at 135°. It also flags
+all four corners of an axis-aligned square. A corner-angle threshold alone
+cannot distinguish edge orientation.
+
+CELL.7 requires 45° chamfers on the rails that CELL.5 assigns to met3, met4
+and met5. For the guard rings, CELL.7 requires continuity.
+`build_corner` in `layout/sky130_cells.py` applies the same 4 µm chamfer to
+both sets of bands in separate loops. On a scratch copy, squaring only the
+guard bands kept both guard rings continuous on tap and li1. The symmetric
+difference on each metal rail was 0 µm². Magic's two `x.2` listings fell
+from 68 rectangles on diff/tap and 52 on li1 to zero each. The diagonal tap
+edges on the committed ring violate the published `x.2` rule and can be
+corrected within CELL.7. The li1 rule remains unresolved.
+
+**`nwell.8` (`hvnwell.8`).** The published rule is 2.0 µm between an HV
+n-well and any n-well **on a different net**; Magic checks spacing
+geometrically, net-blind, between two derived layers. `mvnwell` is every
+n-well that holds MV diffusion, taken whole (`bloat-all alldiffmv nwell`), then
+`grow-min 840` and `bridge 700 600`; `lvnwell` is `nwell` minus that
+(`sky130A.tech` 1670–1675, 1694–1695). Diffusion and tap are MV where they
+lie under `hvi` (75/20), so the marker acts through them, not on the well. The
+pairs below were measured on a GDS-side reconstruction, nwell ∩ hvi against
+nwell − hvi. That is not Magic's definition, but it coincides with it on this
+GPIO: Magic's own two layers, exported with `cif ostyle drc` and `cif paint`,
+are 8 polygons each (628.805 µm² and 2777.041 µm²) and differ from the
+reconstruction by 0 µm² in both cases. The two would part where an `hvi` box
+cuts through a well or covers a well with no diffusion under it. In each GPIO
+instance, six pairs under 2.0 µm cross from one layer to the other. The
+generator's `WELLS` registry identifies four at
+1.9 µm (three level shifters and one receiver pair) and one at 1.6 µm
+(logic to pull) as VDD (1.8 V) to VDDIO (5 V), all violations. The sixth,
+at 1.3 µm, is between the ESD and driver wells. Both are on VDDIO, so the published rule
+allows that spacing. Magic classifies the ESD well as LV because no diffusion
+in it lies under `hvi`. A separate latch-up rule, `hvnwell.11`, calls for that
+marker on an HV net and was outside the checks run here.
+The seventh pair is within `mvnwell`. The receiver's `hvi` covers a VDD
+well 1.9 µm from a VDDIO well. Magic labels this pair "HV to HV", and the
+different nets make it a violation. Controlled copy: with
+`hvi` deleted from a scratch copy both `nwell.8` messages go to 0 (85 → 0,
+18 → 0) and every other message is unchanged.
+
+**`capm.8`.** The clamp's `mim_cap` draws a met3 bottom plate 0.2 µm larger
+than the `capm` plate and lands it with `_via2_stack`; one via2 per plate (16
+in the ring) therefore sits under the plate. No via2 is within 0.1 µm of a
+plate edge. Controlled copies: deleting those 16 via2s takes both messages to
+0 (`< 1` 56 → 0, `< 20` 78 → 0) with every other message unchanged; deleting
+the via3s under the plates (480 shapes in each clamp cell) takes `< 20` from
+78 to 60 and leaves `< 1`, so 18 of the `< 20` tiles are via2 against
+Magic's `mimcc`. The published
+rule reads "Min space, no overlap, between via and capm" with value N/A, and
+the runset has no `capm.8`, so whether a via2 under the plate is a foundry
+violation is unresolved; the deck gap does not depend on it.
+
+**Precision-resistor rules.** Two sites draw a marked poly resistor, and both
+belong to the layout finding. The clamp has two `res_xhigh_po_0p69` bars per
+cell (`resistor_chain` in `layout/sky130_clamp.py`, marker `urpm` 79/20). The
+GPIO has its series resistor XRS, `res_high_po_1p41` (`res_high_po` in
+`layout/sky130_devices.py`, marker `rpm` 86/20;
+`design/netlists/sky130_ioring_gpio_esd.spice` line 7). Both draw `polyres`
+66/13 over the body with the marker and `psdm` around it, and put `npc` 95/20
+only on generic heads: 0.17 µm licons on poly that runs out of the marker, and
+no licon on the marked poly.
+
+Magic imports no resistor body at either site, because its body types require
+`npc`: `uhrpoly` is urpm ∩ polyres ∩ poly ∩ npc, less rpm and `xpolyterm`;
+`xhrpoly` swaps the two markers and adds psdm (`sky130A.tech` 3116–3131). On
+the ring, urpm ∩ polyres ∩ poly is 16 regions of 0.69 × 43.0 µm (474.72 µm²) and
+rpm ∩ polyres ∩ poly is 8 regions of 1.0 × 1.41 µm (11.28 µm²); `npc` covers
+0 µm² of either. After the documented import, the `sky130_ioring_vdd`,
+`sky130_ioring_vddio` and `sky130_ioring_gpio_esd` cells saved with
+`writeall force` hold `xpolycontact` and neither `xpolyres` (the saved name of
+`uhrpoly`) nor `ppolyres` (`xhrpoly`), and no poly-plane type covers a body. What Magic does import is
+`xpc`: the marked poly outside `polyres`, grown 0.08 µm toward the body
+(`xpolyterm`, lines 3074–3081). Those stubs are 0.28 × 0.69 µm at each clamp
+bar end, with a 0.20 × 0.355 µm limb where the T1 strap leaves the marker, and
+0.38 × 1.41 µm at each end of the GPIO resistor.
+
+All four messages are rules on `xpc`. `licon.1b` is `width xpc 350`: the clamp
+stubs are 0.28 and 0.20 µm wide, and the GPIO's 0.38 µm passes. `licon.1c` is
+an `xpc` area under 0.7 µm² (2.0 × 0.35 µm): the stubs are at most 0.26 µm² at
+the clamps and 0.54 µm² at the GPIO, so both sites fail. `rpm.7 + rpm.3` and
+`poly.9` are `xpc` to ordinary poly at 0.4 and 0.48 µm, `touching_illegal`:
+every stub abuts poly outside the marker, a head or the T1 strap.
+`rpm.7 + rpm.3` appears at both sites and `poly.9` at the clamps only. The published values are `licon.1b`
+0.19 µm licon width, `licon.1c` 2.0 µm licon length, `rpm.3` 0.2 µm
+enclosure, `rpm.7` 0.2 µm to poly and `poly.9` 0.48 µm. The messages therefore
+report a terminal construction: a marked stub too small for the precision
+contact, with poly crossing the marker edge. They do not come from a resistor
+Magic recognised. The netlist models name the intended devices; they do not
+show that this import recognises a body.
+
+Sites. Run alone, `sky130_ioring_gpio.gds` gives 8 `rpm.7 + rpm.3` and 2
+`licon.1c` rectangles, the latter at (65.650, 121.280)–(66.030, 122.690) and
+(66.870, 121.280)–(67.250, 122.690) µm. In the hierarchical ring listing, 28
+of the 101 and 8 of the 40 lie in GPIO instances, in four of the eight;
+flattened, 56 of 170 and 16 of 64, in all eight. `licon.1b` and `poly.9` are
+in the clamp cells only, in both listings.
+
+Controlled copies. Deleting `rpm` removes exactly the GPIO share (`licon.1c`
+40 → 32, `rpm.7 + rpm.3` 101 → 73, every other message unchanged). Deleting
+`urpm` takes `licon.1b` 56 → 0, `licon.1c` 40 → 12, `poly.9` 2 → 0 and
+`rpm.7 + rpm.3` 101 → 42; what remains is all in GPIO instances, and that
+listing covers more of them, so its other counts rise too. Deleting `polyres`
+takes `licon.1c` 40 → 0 and `licon.1b` 56 → 24. Adding `npc` over the marked
+poly of each resistor, grown 0.1 µm, makes Magic paint `xpolyres` in both
+clamp cells and `ppolyres` in the GPIO's ESD cell, and three further messages
+appear: `rpm.1`, `licon.1c + li.5` (contact extension) and `rpm.3 + rpm.7`
+(unrelated poly). The 14 messages therefore understate what Magic checks on a
+recognised resistor, and a layout fix has to be re-run with both bodies
+recognised. Unresolved: whether a foundry rule requires `npc` over the body.
+Magic's tech file requires it on input and writes it on output (line 1139);
+the runset's `prec_resistor` (line 748) does not use it; the published text
+was not read here.
+
+### What this means for SIGN.1
+
+- The committed `status: clean` stands against the 117 rules the pinned deck
+  checks, and SIGN.1's "not checked" list grows by the classes above: contact
+  enclosure on two adjacent edges (`li.5`, `licon.7`, `m1.5`), the 90°
+  edge-orientation rule on diff and tap (the deck tests corner angles only,
+  and at the 45° limit), `hvnwell.8`, `capm.8`, and the precision-resistor
+  construction rules.
+- Confirmed geometry violations are filed together as #311 with the
+  locations above; `capm.8` and the li1 corners are recorded there as
+  unresolved, not as violations. #311 names only the clamp bars for the
+  precision-resistor finding; the GPIO's `res_high_po_1p41` is the second
+  site, filed as #316, so a clamp-only fix does not close the finding. None
+  of them is a latch-up rule (#299, #303) and none changes the committed
+  evidence.
+- The deck side is 2AMLogic/klayout-tools#10366: the two-adjacent-edges rules
+  (the `enclosing_adjacent` primitive from klayout-tools#3316 covers
+  `via.5a` / `m2.5` / `via2.5` / `via3.5` but not these three) and the
+  marker-blind 45° threshold on `diff.angle.1` / `tap.angle.1`. The
+  disclosed-but-unenforced rules (disclosure: klayout-tools#10032, #5233,
+  #5242) were split out upstream as klayout-tools#10367. Edge-orientation
+  checking was ruled out of #10366's scope and is filed as
+  klayout-tools#10389.
+- For `x.2`, zero findings establish only that the ring has no polygon corner
+  under the limit. That holds for both engines: `--engine klayout` runs the
+  runset's `with_angle`, and the pinned curated deck runs the same corner test
+  as `tap.angle.1` / `diff.angle.1`. The curated deck has two gaps here. Its
+  marker-blind 45° limit can miss acute corners of 45° or more outside UHVI.
+  Raising that limit to 90° still gives zero findings on tap. Magic detects
+  the 16 diagonal edges by checking their directions.
+- The native engine was run here for the first time, which answers "Not
+  checked in this survey" for one stream only: the runset's own result on the
+  ring is `li.5` 150 and `m1.5` 384 items, nothing else.
+
 ## Reconciliation with the committed DRC report (regenerated 2026-11-14)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
