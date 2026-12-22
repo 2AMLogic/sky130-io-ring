@@ -2,6 +2,18 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-22
+
+- **PR #20**: docs(spec): evidence review of proposed I/O-ring spec; fix ESD paths, limits, latch-up sourcing
+
+### 2026-10-21
+
+- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
+
+### 2026-10-20
+
+- **PR #12**: build: wire check:ci to the PDK-free checks
+- **Issue #10** (closed): Wire package.json check:ci stubs to the existing PDK-free checks
 ### 2026-10-17
 
 - **PR #9**: ci: add signoff manifest, committed record and PDK-free evidence checks

@@ -73,7 +73,7 @@ decks and rule ids differ.
 - Latch-up distance and guard-ring closure are checked outside the decks by
   `klt tap-distance` and `klt ring-check` (SIGN.3, "Latch-up verification
   method" below). LU.2 carries the foundry 6 µm for the un-waived pad-ring
-  region (2026-12-22, `review-2026-10.md` section 9); the committed ring
+  region (2026-12-22, `review-2026-10.md` section 10); the committed ring
   meets 10 µm, not 6 µm. The interim LU.3 row is deleted.
 - Corner names: `klt pdk corners --pdk sky130A` shows `tt ff ss sf fs` present,
   with `ff ss sf fs` marked "complete: no" (MOS-only skew); see decision 0003.
@@ -166,7 +166,7 @@ The proposed SIGN.3 procedure. Measured with klt `0.9.1` (the signoff pin, run
 as `uvx --from klayout-tools==0.9.1 klt`), klayout `0.30.13` for the scratch
 copies and Magic 8.3 revision 683. Every run was read-only and one-off; none
 of the outputs is committed evidence. The sources behind the 6 µm limit are in
-`review-2026-10.md` section 9.
+`review-2026-10.md` section 10.
 
 ### Layers
 
@@ -289,7 +289,7 @@ and GPIO it reports no `LU.*` finding, and on a scratch GPIO with its core
 p+ taps removed it reports 87 `LU.2` findings, so the check is live. It is a
 cross-check only: it enforces 15 µm, not 6 µm, and on the ring it also
 reports 14 error kinds that the pinned klt deck does not (a SIGN.1
-question, `review-2026-10.md` section 9.5).
+question, `review-2026-10.md` section 10.5).
 
 ### Measurements on the committed streams (2026-12-22)
 

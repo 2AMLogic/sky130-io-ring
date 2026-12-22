@@ -75,7 +75,7 @@
    "target": "sky130_fd_pr 5 V gate-oxide devices (nfet_g5v0d10v5 / pfet_g5v0d10v5) operated at <= 3.63 V",
    "fallback": "—",
    "stretch": "Same flavor; input stage reworked for 5.5 V pad swing",
-   "rationale": "Thick-oxide devices are the point of this block (CLAUDE.md). The PDK documents model validity for nfet_g5v0d10v5 as VDS 0 to 11.0 V, VGS 0 to 5.5 V, VBS 0 to -5.5 V (pfet mirrored); 3.63 V VDDIO is inside it with margin. Model validity is not an absolute-maximum rating: the PDK publishes no absolute maxima (gate G1).",
+   "rationale": "Thick-oxide devices are the point of this block (CLAUDE.md). The PDK documents model validity for nfet_g5v0d10v5 as VDS 0 to 11.0 V, VGS 0 to 5.5 V, VBS 0 to -5.5 V (pfet mirrored); 3.63 V VDDIO is inside it with margin. Absolute-maximum ratings are unknown from the sources reviewed for gate G1.",
    "pdk_independent": false,
    "statistical": false
   },
@@ -449,7 +449,7 @@
    "target": "RC-triggered large thick-oxide NMOS clamp, trigger time constant about 1 µs",
    "fallback": "Grounded-gate NMOS clamp",
    "stretch": "—",
-   "rationale": "The RC clamp turns on in simulation. A grounded-gate clamp relies on snapback, which the models do not represent, so it is fallback and gets less pre-silicon evidence. The ~1 us time constant is an unjustified starting value: the foundry HV clamp documents a 2 us time constant (comparison only). The constant must be justified in simulation against power-up-ramp false triggering and the ESD.2 pulse duration (gate G6); no HBM waveform timing was read from a standard in this review. Clamp device choice (standard nfet_g5v0d10v5, valid to L>=0.5 um in bins, vs esd_nfet_g5v0d10v5, a fixed-geometry model, L 0.55 um) is open.",
+   "rationale": "The RC clamp turns on in simulation. A grounded-gate clamp relies on snapback, which the models do not represent, so it is fallback and gets less pre-silicon evidence. The ~1 us time constant is an unjustified starting value: the foundry HV clamp documents a 2 us time constant (comparison only). The constant must be justified in simulation against power-up-ramp false triggering and the ESD.2 pulse duration (gate G6); no HBM waveform timing was read from a standard in this review. Clamp device choice (standard nfet_g5v0d10v5, binned from L = 0.5 um, vs esd_nfet_g5v0d10v5, a fixed-geometry model of 11 W-L bins, W 5.4 to 51 um, at L = 0.55, 0.60 and 1.00 um) is open.",
    "pdk_independent": false,
    "statistical": false
   },
@@ -479,10 +479,10 @@
    "id": "ESD.7",
    "group": "ESD",
    "parameter": "Stress limit during the HBM pulse",
-   "target": "During every simulated ESD.2 pulse, no device terminal pair exceeds the PDK model validity range for that device: nfet_g5v0d10v5 VDS <= 11.0 V and VGS <= 5.5 V, pfet_g5v0d10v5 mirrored, esd_nfet_g5v0d10v5 VGS <= 5.0 V, junction diodes |V| <= 5.0 V in reverse. Beyond that range a result is reported 'outside model validity', never as a pass.",
+   "target": "Throughout every simulated ESD.2 pulse, each device must stay within its PDK model voltage ranges. For each standard or ESD 5 V MOS, check signed VDS, VGS and VBS against both endpoints of each interval for that model in the [validity table in decision 0004](decisions/0004-esd-network-topology.md#validity-ranges-confirmed-against-the-page). For each junction diode require |V_d0 - V_d1| <= 5.0 V in either polarity. Any excursion fails ESD.7 and is reported as 'outside model validity'.",
    "fallback": "—",
    "stretch": "—",
-   "rationale": "OPEN, partly answered. The PDK documents model validity ranges (sources in review-2026-10.md), not absolute-maximum or oxide-breakdown ratings; no source read states a gate-oxide stress limit or an HBM failure current. The earlier '80% of breakdown' target is withdrawn because no breakdown figure for the 5 V gate oxide was found. Model-parameter breakdown values (bv 11.7 V, ibv 1.06 mA in the diode models) are fit parameters, not ratings. The missing oxide/junction stress limits remain gate G1 and must not be filled with an invented number.",
+   "rationale": "OPEN, partly answered. The PDK documents model validity ranges (confirmed against the page itself 2026-12-22; sources in decision 0004 and review-2026-10.md), not absolute-maximum ratings: no read source states an absolute maximum or an HBM failure current. The published High Voltage Methodology page states points of failure, not operating voltages, for HV devices: 7.3 V (NMOS) and 8.1 V (PMOS) across the gate oxide and 11.0 V on the source/drain-to-substrate junction, each at 25 C. That page names no model, and whether its figures bound this simulation is the operator's decision (gate G1, open). The earlier '80% of breakdown' target stays withdrawn: the published figure is a point of failure for HV devices, not a breakdown rating for these models. The diode models use bv and ibv to fit reverse breakdown. The fitted bv is 11.7 V for diode_pw2nd_05v5 and 12.69 V for diode_pd2nw_05v5 (L1 in decision 0004). Failure current and the diode current validity range are unknown and must not be filled with an invented number.",
    "pdk_independent": true,
    "statistical": false
   },
@@ -526,7 +526,7 @@
    "target": "Closed p+ tap ring tied to VSS around every NMOS driver / clamp, closed n+ tap ring tied to VDDIO around every PMOS driver; each ring a single closed annulus",
    "fallback": "Ring around the NMOS devices only",
    "stretch": "Second (double) ring around output drivers",
-   "rationale": "Project design choice, not a transcribed SkyWater rule: SkyWater's published latch-up rule classes describe ESD devices as sitting 'within a double tap guardrings' but publish no construction rule (ring width, contact pitch, clearance to the guarded device). Continuity is checkable (klt ring-check, SIGN.3); construction is checked by no deck (klt-rule-coverage.md). Whether the stretch value's double ring is required for ESD devices is a DRM question (review-2026-10.md, section 9).",
+   "rationale": "Project design choice, not a transcribed SkyWater rule: SkyWater's published latch-up rule classes describe ESD devices as sitting 'within a double tap guardrings' but publish no construction rule (ring width, contact pitch, clearance to the guarded device). Continuity is checkable (klt ring-check, SIGN.3); construction is checked by no deck (klt-rule-coverage.md). Whether the stretch value's double ring is required for ESD devices is a DRM question (review-2026-10.md, section 10).",
    "pdk_independent": true,
    "statistical": false
   },
@@ -537,7 +537,7 @@
    "target": "Every point of non-tap diffusion within 6 µm (Euclidean) of a qualifying tap in the same well region (substrate, each n-well, p-well inside a deep n-well); a qualifying tap is contacted tap diffusion wired to its well or substrate net. 6 µm is the SkyWater tap-to-diffusion limit wherever the areaid.low waiver (81/14) is absent, which is the whole I/O ring. No internal margin is added.",
    "fallback": "None. 15 µm is the relaxed limit: it is what the installed Magic tech file checks, and it holds only under areaid.low, which SkyWater restricts to low-risk interior regions and this block does not draw. The earlier 10 µm target and 15 µm fallback are withdrawn.",
    "stretch": "An internal margin below 6 µm, sized once the DRM text confirms the 6 µm metric",
-   "rationale": "Sources: SkyWater's published layer table (docs/rules/layers/table-c4b-layer-description.csv, areaid.ld 81:14) names a '6um tap to diff rule' that areaid.low switches off. The installed Magic tech file (open_pdks f6eeac7d) checks LU.2 / LU.2.1 / LU.3 at 15.0 µm from a tap's li contact, confines the reach to the well region, requires taps to be contacted (licon.16), and generates LOWTAPDENSITY (81/14) over the chip interior only ('200um for pads + 50um for required high tap density in critical area'), so the pad ring stays un-waived. The foundry's own gpiov2 measures 5.9 µm (review-2026-10.md, section 9). The DRM text is not public, so the 6 µm figure and its metric are provisional until a person reads it. The foundry rule ids LU.2 / LU.3 collide with this spec's row ids; they are different things. No klt deck checks it; SIGN.3 gives the procedure.",
+   "rationale": "Sources: SkyWater's published layer table (docs/rules/layers/table-c4b-layer-description.csv, areaid.ld 81:14) names a '6um tap to diff rule' that areaid.low switches off. The installed Magic tech file (open_pdks f6eeac7d) checks LU.2 / LU.2.1 / LU.3 at 15.0 µm from a tap's li contact, confines the reach to the well region, requires taps to be contacted (licon.16), and generates LOWTAPDENSITY (81/14) over the chip interior only ('200um for pads + 50um for required high tap density in critical area'), so the pad ring stays un-waived. The foundry's own gpiov2 measures 5.9 µm (review-2026-10.md, section 10). The DRM text is not public, so the 6 µm figure and its metric are provisional until a person reads it. The foundry rule ids LU.2 / LU.3 collide with this spec's row ids; they are different things. No klt deck checks it; SIGN.3 gives the procedure.",
    "pdk_independent": false,
    "statistical": false
   },
@@ -548,7 +548,7 @@
    "target": "Every n+ diffusion connected to a pad lies inside a p-type guard ring tied to VSS and within LU.2 of a tap; pad-connected diffusion, its wells and its metal carry the SkyWater latch-up DRC identifiers areaid.sf (81:6), areaid.sl (81:7) and areaid.sr (81:8)",
    "fallback": "—",
    "stretch": "—",
-   "rationale": "Pad diffusion is the injection source for an overshoot or undershoot event. The guard ring is a project design choice; the identifiers are SkyWater's: its layer table tells the designer to mark srcdrn diffusions and taps connected to a signal pad (areaid.sf), wells tied to a signal pad (areaid.sl) and nodes metallically connected to a signal pad (areaid.sr) for the latch-up DRC, and the areaid.low waiver must stay more than 50 µm from them. The committed streams draw none of the three (review-2026-10.md, section 9).",
+   "rationale": "Pad diffusion is the injection source for an overshoot or undershoot event. The guard ring is a project design choice; the identifiers are SkyWater's: its layer table tells the designer to mark srcdrn diffusions and taps connected to a signal pad (areaid.sf), wells tied to a signal pad (areaid.sl) and nodes metallically connected to a signal pad (areaid.sr) for the latch-up DRC, and the areaid.low waiver must stay more than 50 µm from them. The committed streams draw none of the three (review-2026-10.md, section 10).",
    "pdk_independent": true,
    "statistical": false
   },
