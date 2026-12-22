@@ -11,6 +11,22 @@ triage role. Newest first.
 
 ### 2026-12-22
 
+- **PR #325**: docs: quantify clamp trigger node settling against the rail
+- **PR #323**: docs(sim): fix clamp-trigger-probe 5 us bound and 7.75 us GATE cell
+- **PR #314**: docs: record gate G2 skew evidence and the PVT set adoption
+- **PR #321**: docs(sim): correct two clamp-trigger-probe README statements
+- **PR #318**: docs: propose G6 clamp trigger envelope and compare the clamps
+- **PR #312**: docs: classify the Magic drc(full) errors the pinned klt deck misses
+- **PR #317**: chore(loom): resync installed Loom to v0.20.165
+- **PR #315**: docs(spec): record the G8 tool-coverage disposition and tracker
+- **PR #310**: chore(loom): resync installed Loom to v0.20.164
+- **PR #307**: docs(spec): adopt foundry 6 µm tap limit and record the G4 method
+- **Issue #324** (closed): clamp-trigger-probe README: the G2 rail claim and the "seven digits" claim go beyond the log
+- **Issue #322** (closed): Correct the clamp-trigger probe’s 5 µs settling bound and 7.75 µs I/O table entry
+- **Issue #297** (closed): G2: Record 5 V skew-corner evidence and decide the PVT set
+- **Issue #320** (closed): clamp-trigger-probe README: two statements disagree with its own log
+- **Issue #308** (closed): SIGN.1: classify the 14 Magic drc(full) error kinds the pinned klt deck does not report
+- **Issue #303** (closed): G8: Resolve the latch-up and ESD tool-coverage disposition
 - **PR #306**: docs: record gate G1 device limit evidence in decision 0004
 
 ### 2026-12-21
