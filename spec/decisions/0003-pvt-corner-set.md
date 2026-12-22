@@ -86,6 +86,69 @@ corners, with the fallbacks and stretch cases that PVT.1 to PVT.5 carry.
   item 3), and the first milestone is still one GPIO cell, one supply pair and
   one corner.
 
+## EE-key review findings, 2026-12-22
+
+The EE-key review of this record at `2a30dc4` (PR #314) requested changes on
+two points. Both are answered here as limits on what a result from the set may
+claim. Neither changes a row value, a corner name or the Decision above. The
+operator's adoption on #297 came before the review and considered neither
+point, so these limits are a proposal for the key reviewers and the operator,
+not part of what was adopted.
+
+### Core VDD high point against the 1.8 V model range (PVT.4, PVT.5)
+
+The published device pages state where the 1.8 V SPICE models are valid:
+`nfet_01v8` at VDS 0 to 1.95 V, VGS 0 to 1.95 V, VBS +0.3 to -1.95 V, and
+`pfet_01v8` at VDS 0 to -1.95 V, VGS 0 to -1.95 V, VBS -0.1 to +1.95 V
+(google/skywater-pdk `7198cf6`,
+`docs/rules/device-details/nfet_01v8/index.rst` and
+`pfet_01v8/index.rst`, read directly 2026-12-22). These are fitted-model
+validity ranges, not ratings. PVT.4's high point is 1.98 V, 30 mV outside
+them. A 1.8 V device with its gate or drain at the rail sees |VGS| or
+|VDS| = 1.98 V at every corner whose supply code sets core VDD high. Those
+are the supply codes `hh` and `lh`: 5 process x 3 temperature x 2 codes,
+**30 of the 75 corners**.
+
+- **The 30 corners are extrapolation corners for the 1.8 V devices.** They
+  stay in the set at 1.98 V and keep their names. A result at one of them,
+  from a circuit that contains a 1.8 V device, is recorded with that label.
+- **No model-backed pass from them.** A labelled result supports no pass
+  claim. The exception is a record whose own operating-point or transient
+  data shows every terminal bias of every 1.8 V device inside the ranges
+  above for the states exercised. No such record exists.
+- **What stays model-backed.** The 45 corners with supply code `nn`, `ll` or
+  `hl` (core VDD 1.80 V or 1.62 V).
+- **The cost.** Under this limit the set has no model-backed point above
+  1.80 V core VDD, and `lh` is one of the two level-shifter stress codes. An
+  in-range high point (1.95 V or below) would restore one. That changes
+  PVT.4's values and the set adopted on #297, so this record does not make
+  it: it is the operator's choice at ratification.
+
+SUP.2 (record 0002) carries the same 1.98 V figure and is outside this
+record's scope.
+
+### Passive skew (PVT.1)
+
+All five process sections take the typical resistor and capacitor includes
+("Gate G2 evidence"), and the RC-skew library sections are stretch in PVT.1.
+
+- **The base matrix holds at typical R and C only.** A result from the 75
+  corners says nothing about passive spread. No claim across resistor or
+  capacitor tolerance is made from it.
+- **Where it matters.** The ESD.4 and ESD.5 trigger time constant is a
+  product R x C, and the ESD.3 series resistor is a passive. A base-matrix
+  result for these is a typical-RC result and is recorded as one.
+- **What a spread claim needs.** The same result at the RC-skew library
+  sections (`ll hh hl lh`, or the combined `<mos>_<rc>` forms), run through
+  `klt sim` on the batch fleet. Until that run exists the claim is not made.
+  PVT.1 is unchanged: those sections stay stretch.
+- **Sibling difference, not reconciled.** gf180-io-ring's DR-0002 (at
+  `0a91bf8`) adds resistor, diode and capacitor skews "for results that
+  depend on those devices". This record limits the conclusion instead of
+  requiring the corners. Requiring them for passive-dependent results would
+  match the sibling. It changes PVT.1 and the adopted set, so it is also
+  left to the operator.
+
 ## PDK-independent part
 
 Naming scheme and the supply-code convention; the 5 x 3 x 5 structure.
