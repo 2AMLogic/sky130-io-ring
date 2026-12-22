@@ -73,7 +73,7 @@ and chooses no limit: that choice is the operator's ("Decision needed").
 | W3 | SkyWater PDK docs, periphery rules: <https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html> | Directly, 2026-12-22 | Under `(hv.-.-)`: "High voltage rule apply for an operating voltage range of 5.5 - 12V; Nodes switching between 0 to 5.5V do not need to follow these rules". Row (x.5), "Electrical DR cover layout guidelines for electromigration", is flagged NC | A voltage or current limit |
 | W7 | SkyWater PDK docs, criteria and assumptions: <https://skywater-pdk.readthedocs.io/en/main/rules/assumptions.html> | Directly, 2026-12-22 | Table 3e (Latch-up/ESD criteria) and table 8 (Criteria for High Voltage FET): spacings, widths, and an HV MOSFET channel length of 0.5 µm | A voltage or current |
 | W2 | `sky130_fd_io` user guide: <https://skywater-pdk.readthedocs.io/en/main/contents/libraries/sky130_fd_io/docs/user_guide.html> | Directly, 2026-12-22, for the two lines cited | VDDIO operating range 1.71 to 5.5 V; "The HV and LV RC ESD clamps are robust up to 3.3KV HBM" | A device rating. The HBM sentence is the foundry's claim about its own cells |
-| W8 | Search index of the published docs (`searchindex.js`, 839 pages) | Whole index, 2026-12-22 | Where a word occurs: "degradation" on W5 only; "breakdown" on W1 and W5 only | The words "absolute", "rating", "lifetime", "TDDB", "snapback", "avalanche" and "CDM", which occur nowhere in the index |
+| W8 | [Search index of the published docs](https://skywater-pdk.readthedocs.io/en/main/searchindex.js) (839 pages) | Whole index, 2026-12-22 | "Degradation" occurs on W5 only. "Breakdown" has three entries across two sources (W1's device-details page, its separately indexed `diodes/diodes-table0`, and W5) | The words "absolute", "rating", "lifetime", "TDDB", "snapback", "avalanche" and "CDM", which occur nowhere in the index |
 | R1 | google/skywater-pdk `main` (last push 2026-12-01) and its `sky130_fd_pr` and `sky130_fd_io` library repositories | File trees, 2026-12-22 | Where the documentation source lives | A PDF, a reliability manual or electrical design rules. The README refers requests beyond the standard node to SkyWater |
 | I1 | Known issues: <https://skywater-pdk.readthedocs.io/en/main/known_issues.html> | Directly, 2026-12-22 | That Calibre decks for "latchup and soft design rules" and other files are available from SkyWater "directly under NDA" | Their content |
 | L1 | Installed model files, `libs.ref/sky130_fd_pr/spice/` (open_pdks `f6eeac7d`), and the whole installed `sky130A` tree | Directly, 2026-12-22 | Geometry bins only (`lmin`, `lmax`, `wmin`, `wmax`). No model file contains the word "valid", and a search of the tree's text files found no voltage range, absolute maximum or rating statement | Voltage validity. In `sky130_fd_pr__nfet_g5v0d10v5__tt.pm3.spice`, the BSIM4 "Stress Parameters" block fits layout-dependent effects (`saref`, `sbref`, `wlod`, `kvth0`, `ku0`). It gives no overstress limit. Diode `bv` and `ibv` are fit parameters |
@@ -179,14 +179,16 @@ operator on #296 on 2026-12-22 with these options:
    compare gate-oxide, source/drain-to-substrate and gate-to-junction
    voltages against the W5 figures at 25 C. This option depends on the
    operator accepting the reading above for the 5 V family.
-3. **Wait for a foundry reliability document.** ESD.3, ESD.7 and SUP.3 stay
-   held out of ratification and G3 (#298) keeps waiting. Nothing read says a
-   reliability document will be published, and I1 shows the foundry keeps some
-   material under NDA.
+3. **Wait for a foundry reliability document.** G1 stays open, G3 (#298)
+   stays blocked, and ESD.3, ESD.7 and SUP.3 stay held out of ratification.
+   Nothing read says a reliability document will be published, and I1 shows
+   the foundry keeps some material under NDA.
 
-When the operator decides, record the choice here and in section 5 of
-`review-2026-10.md`, with a link to where it was made. Until then every row
-that cites G1 stays held out of ratification.
+Record the operator's choice here and in [review §5](../review-2026-10.md#5-gates-that-remain-and-the-evidence-that-closes-each).
+Link to the reply on #296 even if the operator chooses to wait. Close G1 only
+when both records cite applicable foundry documentation that establishes the
+simulation limit or link to the operator's explicit adoption of a limit
+(option 1 or 2).
 
 ## PDK-independent part
 
