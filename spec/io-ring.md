@@ -248,11 +248,15 @@ see [`klt-rule-coverage.md`](klt-rule-coverage.md). Three tool gaps were filed
 at `2AMLogic/klayout-tools`: #3802, #3803, #3804. All three are now closed
 (PRs #3848, #3863, #3846): marker-layer rules are disclosed as unmodeled,
 junction diodes extract, and a rail-continuity recipe exists. Latch-up and ESD
-rules are still not checked by any klt deck. Outside the decks, SIGN.3 uses
-`klt tap-distance` to screen distances to drawn taps and `klt ring-check` to
-check tap-ring closure. The contact and intended rail of each tap used in
-the distance measurement remain unchecked. Magic supplies a separate 15 µm
-cross-check.
+rules are still not checked by any klt deck; that remaining gap is tracked as
+[klayout-tools #10385](https://github.com/2AMLogic/klayout-tools/issues/10385)
+(filed 2026-12-22 after a duplicate check, with #3802 kept closed as disclosure
+only), so SIGN.1 and SIGN.5 keep reading those classes "not checked"
+([`review-2026-10.md`](review-2026-10.md), section 11). Outside the decks,
+SIGN.3 uses `klt tap-distance` to screen distances to drawn taps and
+`klt ring-check` to check tap-ring closure. The contact and intended rail of
+each tap used in the distance measurement remain unchecked. Magic supplies a
+separate 15 µm cross-check.
 
 **Can ngspice with the PDK's models represent clamp behaviour well enough to
 size the ESD network?** Partly. Turn-on and forward-conduction paths, yes;
