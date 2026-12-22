@@ -187,17 +187,22 @@ question (gate G5), not decided here.
 <!-- rows:begin LU -->
 | id | parameter | target | fallback | stretch | rationale | pdk_independent |
 |---|---|---|---|---|---|---|
-| LU.1 | Guard rings, drivers | Closed p+ tap ring tied to VSS around every NMOS driver / clamp, closed n+ tap ring tied to VDDIO around every PMOS driver; each ring a single closed annulus | Ring around the NMOS devices only | Second (double) ring around output drivers | Guard rings are the main latch-up control at an I/O. The closed-annulus check exists in klt (ring-check). | yes |
-| LU.2 | Tap distance, I/O region | Every diffusion within 10 µm (Euclidean) of a qualifying tap, per well island | 15 µm: the SkyWater rule transcribed in the installed Magic tech file (N-diff to P-tap LU.2, N-diff to P-tap in deep nwell LU.2.1, P-diff to N-tap LU.3); 6 µm applies where the top-level latch-up marker is absent | — | Sourced: the installed PDK's Magic tech file (libs.tech/magic/sky130A.tech) checks 15 µm tap-to-diffusion for LU.2 / LU.2.1 / LU.3 and states 6 µm otherwise; the BAG3 tech_params file carries the same figures (3000 and 1200 grid units x 0.005 µm = 15 and 6 µm). The 10 µm target is an INTERIM internal margin below the foundry 15 µm, not a foundry value. Note the foundry rule ids LU.2 / LU.3 collide with this spec's row ids; they are different things. No klt deck checks it (klt-rule-coverage.md). | no |
-| LU.3 | I/O-to-core well spacing | I/O driver wells at least 20 µm from core wells, with the VSS guard ring between | 10 µm | — | INTERIM internal value with NO source: no foundry I/O-to-core well spacing rule was found in the PDK, the Magic tech file or the SkyWater documents read. Retained only as a layout-planning margin; it is not a rule and cannot be checked by any deck (gate G4). Replace with a sourced figure or delete before ratification. | no |
-| LU.4 | Pad-connected diffusion | Every n+ diffusion connected to a pad lies inside a p-type guard ring tied to VSS and within LU.2 of a tap | — | — | Pad diffusion is the injection source for an overshoot or undershoot event. | yes |
+| LU.1 | Guard rings, drivers | Closed p+ tap ring tied to VSS around every NMOS driver / clamp, closed n+ tap ring tied to VDDIO around every PMOS driver; each ring a single closed annulus | Ring around the NMOS devices only | Second (double) ring around output drivers | Project design choice, not a transcribed SkyWater rule: SkyWater's published latch-up rule classes describe ESD devices as sitting 'within a double tap guardrings' but publish no construction rule (ring width, contact pitch, clearance to the guarded device). Continuity is checkable (klt ring-check, SIGN.3); construction is checked by no deck (klt-rule-coverage.md). Whether the stretch value's double ring is required for ESD devices is a DRM question (review-2026-10.md, section 9). | yes |
+| LU.2 | Tap distance, I/O region | Every point of non-tap diffusion within 6 µm (Euclidean) of a qualifying tap in the same well region (substrate, each n-well, p-well inside a deep n-well); a qualifying tap is contacted tap diffusion wired to its well or substrate net. 6 µm is the SkyWater tap-to-diffusion limit wherever the areaid.low waiver (81/14) is absent, which is the whole I/O ring. No internal margin is added. | None. 15 µm is the relaxed limit: it is what the installed Magic tech file checks, and it holds only under areaid.low, which SkyWater restricts to low-risk interior regions and this block does not draw. The earlier 10 µm target and 15 µm fallback are withdrawn. | An internal margin below 6 µm, sized once the DRM text confirms the 6 µm metric | Sources: SkyWater's published layer table (docs/rules/layers/table-c4b-layer-description.csv, areaid.ld 81:14) names a '6um tap to diff rule' that areaid.low switches off. The installed Magic tech file (open_pdks f6eeac7d) checks LU.2 / LU.2.1 / LU.3 at 15.0 µm from a tap's li contact, confines the reach to the well region, requires taps to be contacted (licon.16), and generates LOWTAPDENSITY (81/14) over the chip interior only ('200um for pads + 50um for required high tap density in critical area'), so the pad ring stays un-waived. The foundry's own gpiov2 measures 5.9 µm (review-2026-10.md, section 9). The DRM text is not public, so the 6 µm figure and its metric are provisional until a person reads it. The foundry rule ids LU.2 / LU.3 collide with this spec's row ids; they are different things. No klt deck checks it; SIGN.3 gives the procedure. | no |
+| LU.4 | Pad-connected diffusion | Every n+ diffusion connected to a pad lies inside a p-type guard ring tied to VSS and within LU.2 of a tap; pad-connected diffusion, its wells and its metal carry the SkyWater latch-up DRC identifiers areaid.sf (81:6), areaid.sl (81:7) and areaid.sr (81:8) | — | — | Pad diffusion is the injection source for an overshoot or undershoot event. The guard ring is a project design choice; the identifiers are SkyWater's: its layer table tells the designer to mark srcdrn diffusions and taps connected to a signal pad (areaid.sf), wells tied to a signal pad (areaid.sl) and nodes metallically connected to a signal pad (areaid.sr) for the latch-up DRC, and the areaid.low waiver must stay more than 50 µm from them. The committed streams draw none of the three (review-2026-10.md, section 9). | yes |
 | LU.5 | Latch-up test | JESD78 class I, +/-100 mA on each I/O at 25 C; a silicon test | — | Class II (125 C) | Design target. Not simulated and not verifiable pre-silicon. | yes |
 <!-- rows:end LU -->
 
-LU.2's fallback (15 µm) is the SkyWater tap-distance rule as transcribed in the
-installed Magic tech file; LU.2's 10 µm target and LU.3's 20 µm are interim
-internal margins (LU.3 has no source at all). klt's sky130 deck has no latch-up
-distance rule (see `klt-rule-coverage.md`).
+LU.2's 6 µm is the SkyWater tap-to-diffusion limit for the un-waived pad-ring
+region. The 15 µm that the installed Magic tech file checks is the relaxed
+limit: it holds only under the `areaid.low` waiver (81/14), which SkyWater
+restricts to low-risk interior regions and this block does not draw. On
+2026-12-22 the earlier 10 µm target, the 15 µm fallback and the unsourced
+I/O-to-core row LU.3 were withdrawn, and the pad-connected identifiers were
+added to LU.4 ([`review-2026-10.md`](review-2026-10.md), section 9). The DRM
+text has not been read by a person yet, so 6 µm stays provisional. klt's
+sky130 deck has no latch-up distance rule; SIGN.3's `klt tap-distance` and
+`klt ring-check` procedure is in [`klt-rule-coverage.md`](klt-rule-coverage.md).
 
 ## 7. PVT corners
 
@@ -228,7 +233,7 @@ The full list of 75 is in `io-ring.json` under `corners`. Example:
 |---|---|---|---|---|---|---|
 | SIGN.1 | DRC | Zero violations from the pinned sky130 deck (klt drc). Rule classes the deck does not check are reported 'not checked', never 'clean'. | Same | Foundry I/O rules added once klt covers them | Clean means clean against what the deck checks. See klt-rule-coverage.md. | yes |
 | SIGN.2 | LVS | Zero mismatches (klt extract + klt lvs) against the schematic netlist for every device klt can extract. Devices outside the deck's classes (protection diodes) are listed as 'not extracted'. | Same | — | Updated 2026-10-22: the current klt sky130 extraction deck recognises eight junction-diode classes (diode_pw2nd_05v5/_lvt/_nvt/_11v0, diode_pd2nw_05v5/_lvt/_hvt/_11v0), closing the earlier gap. Whether the drawn protection diodes extract and match must still be shown on a drawn layout; ESD-flagged devices (areaid.ed) are excluded from diode recognition by design. | yes |
-| SIGN.3 | Latch-up / guard ring | klt ring-check passes on each guard ring (single closed annulus); klt tap-distance passes at LU.2 per well island | Ring check only | — | The tap-distance command exists; the foundry latch-up distance is not in the deck, so the value is LU.2. | yes |
+| SIGN.3 | Latch-up / guard ring | klt tap-distance passes at LU.2 for N-diffusion to p+ taps and P-diffusion to n+ taps per n-well, counting only taps wired to VSS / VDDIO; klt ring-check passes on each guard ring on a layer that ring holds exclusively, and a cut copy of each ring is reported broken | Ring check only | — | Procedure and measurements: klt-rule-coverage.md, latch-up verification method. No klt deck carries a latch-up rule; tap-distance takes the limit from the caller. The shared tap layer (65/44) cannot isolate the n+ ring: with that ring cut it still reads continuous, so each ring is checked on its implant band and each check is proved by a negative control. Magic drc(full) is the 15 µm cross-check only; it cannot check 6 µm. | yes |
 | SIGN.4 | Ring ERC | Each rail net is one connected component through every cell abutment; every well has at least one tie; no floating well | Rail continuity only | — | Updated 2026-10-22: klt documents a rail-continuity and well-tie recipe with the existing klt erc nets/ties spec (cut rail, shorted rails and missing tie are distinct findings). Not yet exercised on a drawn ring; it cannot see everything (see klayout-tools docs/cli/erc.md blind spots). | yes |
 | SIGN.5 | ESD rule check | Foundry ESD layout rules checked by a named procedure | Documented manual review | — | The sky130 deck carries no ESD rules; until klt does, this row reads 'not checked'. | yes |
 | SIGN.6 | Evidence record | Every signoff result records the PDK build, the klt version and the deck content hash; results are append-only | — | — | So a result can be reproduced against the same deck. | yes |
@@ -241,7 +246,10 @@ see [`klt-rule-coverage.md`](klt-rule-coverage.md). Three tool gaps were filed
 at `2AMLogic/klayout-tools`: #3802, #3803, #3804. All three are now closed
 (PRs #3848, #3863, #3846): marker-layer rules are disclosed as unmodeled,
 junction diodes extract, and a rail-continuity recipe exists. Latch-up and ESD
-rules are still not checked by any klt deck.
+rules are still not checked by any klt deck. Latch-up distance and guard-ring
+continuity are checked outside the decks instead, by `klt tap-distance` and
+`klt ring-check` (SIGN.3); the Magic tech file's 15 µm rules are a cross-check
+only.
 
 **Can ngspice with the PDK's models represent clamp behaviour well enough to
 size the ESD network?** Partly. Turn-on and forward-conduction paths, yes;
