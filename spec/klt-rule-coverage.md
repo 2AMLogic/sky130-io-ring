@@ -39,6 +39,17 @@ deck hash `sha256:ba0f97887e3d231aec8b54f1f52f2941ded0228f0234b6759712bcaca0e942
   That is a checker klt does not run; `klt tap-distance` can enforce 15 µm only if
   the caller supplies the figure (see `review-2026-10.md`, gate G4).
 
+## G8 disposition (2026-12-22)
+
+Checked again before filing, at klayout-tools `8e72719`: the deck still
+carries no latch-up, guard-ring or ESD rule, and no open upstream issue covered
+those rules. The remaining gap is tracked in
+[klayout-tools #10385](https://github.com/2AMLogic/klayout-tools/issues/10385);
+#3802 stays closed as delivered disclosure (PR #3848). Nothing in the classes
+below changes: they still read "not checked" (SIGN.1, SIGN.5). The record,
+with the check and the decision's provenance, is in `review-2026-10.md`,
+section 11.
+
 ## How the numbers were obtained
 
 ```
@@ -55,9 +66,9 @@ klt ring-check --help ; klt tap-distance --help; klt erc --help
 | Class | Curated deck (`--engine curated`) | Native deck (`--engine klayout`) | Other klt command | Verdict | Upstream |
 |---|---|---|---|---|---|
 | Thick-oxide / high-voltage layers (hvi, hvntm, vhvi, uhvi) | Only `nwell.enclosed.hvi.1` (the HV n-well must sit inside the hvi marker); `hvi`, `hvntm`, `vhvi`, `uhvi` and `pad` carry only grid and angle rules | `hvi.1`, `hvi.2a`, `hvntm.1`, `hvntm.2`, `hvtp.*`, `hvtr.*`, `dnwell.1`, `dnwell.2`, `nwell.9`, `pad.2` | none | **Partly checked.** Width / spacing of the thick-oxide marker layers only via the native engine, which needs a standalone `klayout` binary | [klayout-tools#3802](https://github.com/2AMLogic/klayout-tools/issues/3802) |
-| Latch-up distance (tap spacing) | No rule | No rule | `klt tap-distance` screens the distance to drawn taps of the required polarity in each well region | The ring fails the proposed 6 µm geometric screen. Qualification of each tap by contact and intended rail is unchecked. Magic supplies a separate 15 µm cross-check. See “Latch-up verification method”. | #3802 |
-| Guard ring | No rule | No rule | `klt ring-check` tests for a closed annulus on the intersection of tap and implant for each polarity | Tap-only cuts on scratch copies verify the closure check. Ring construction and contact-to-rail connectivity need separate checks. | #3802 |
-| ESD (implant / marker / device rules) | No rule | No rule (no id contains esd) | none | **Not checked.** SIGN.5 reads "not checked" | #3802 |
+| Latch-up distance (tap spacing) | No rule | No rule | `klt tap-distance` screens the distance to drawn taps of the required polarity in each well region | The ring fails the proposed 6 µm geometric screen. Qualification of each tap by contact and intended rail is unchecked. Magic supplies a separate 15 µm cross-check. See “Latch-up verification method”. | #3802 (closed as disclosure); #10385 |
+| Guard ring | No rule | No rule | `klt ring-check` tests for a closed annulus on the intersection of tap and implant for each polarity | Tap-only cuts on scratch copies verify the closure check. Ring construction and contact-to-rail connectivity need separate checks. | #3802 (closed as disclosure); #10385 |
+| ESD (implant / marker / device rules) | No rule | No rule | none | **Not checked.** Both decks omit the published `hvntm.7` enclosure check (review section 11.4). SIGN.5 reads "not checked". | #3802 (closed as disclosure); #10385 |
 | Protection diodes in LVS | (Original survey; superseded, see re-inspection above.) No diode class: classes are nfet, pfet, pnp, two MiM caps and eight resistor kinds | n/a | `klt extract` / `klt lvs` use the curated classes | **Not extracted.** A protection network would be missing from the extracted netlist | [klayout-tools#3803](https://github.com/2AMLogic/klayout-tools/issues/3803) |
 | Ring continuity (rail through every abutment, no floating well) | n/a | n/a | `klt erc` is an antenna / connectivity-ratio check; `klt components` reports connected components but takes no expected nets and returns no pass / fail | **Not checked directly.** SIGN.4's interim method composes `klt components` and `klt tap-distance` | [klayout-tools#3804](https://github.com/2AMLogic/klayout-tools/issues/3804) |
 | N-well enclosure of a tap (difftap.10) | Not in the 0.9.1 deck the committed reports pin; `tap.enclosed.nwell.1` is in later builds (2AMLogic/klayout-tools#9037) | Not inspected | none | **Not checked by the pinned deck.** All nine standalone cells (the eight edge cells and the corner) are drawn to pass the later rule and were measured on it once (2026-12-06, below); the committed reports stay silent until the klt pin is bumped | #9037 |
