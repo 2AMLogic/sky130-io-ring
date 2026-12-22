@@ -53,7 +53,7 @@ cover is stated in [`signoff/README.md`](signoff/README.md). In short:
   The upstream engine mismatch warning now prints the command to pin the
   engine (klayout-tools#5601). [Local regeneration commands](signoff/README.md) ·
   [klayout-tools PR #6109](https://github.com/2AMLogic/klayout-tools/pull/6109)
-- The spec ([`spec/io-ring.md`](spec/io-ring.md), 59 rows, five decision
+- The spec ([`spec/io-ring.md`](spec/io-ring.md), 58 rows, five decision
   records in [`spec/decisions/`](spec/decisions/)) is **proposed, not
   ratified**. Nine gates G1 to G9 remain the list of record in
   [`spec/review-2026-10.md`](spec/review-2026-10.md) section 5.
@@ -153,8 +153,12 @@ the two steps below.
   deletion; JS-001 and JESD78 text).
 - **G7, bond-pad opening and pitch**: needs a shuttle's pad rule; none is
   selected. The drawn 55 um opening is provisional.
-- **G8, latch-up and ESD rule coverage upstream**: klayout-tools #3802, #3803
-  and #3804 are closed by narrower changes (review section 6).
+- **G8, latch-up and ESD rule coverage upstream**: the disposition is recorded
+  (review section 11). klayout-tools #3802, #3803 and #3804 are closed by
+  narrower changes; the remaining checker gap is tracked at
+  [klayout-tools #10385](https://github.com/2AMLogic/klayout-tools/issues/10385),
+  and SIGN.1 and SIGN.5 keep reading those classes "not checked" until a klt
+  deck changes.
 
 ## Not planned
 
@@ -168,15 +172,12 @@ the two steps below.
 
 ## Open direction questions
 
-1. G8: should klayout-tools #3802 be reopened, or a fresh tool-gap report
-   filed, for the latch-up and ESD layout rules no klt sky130 deck checks?
-   Review section 6 leaves this to the operator.
-2. G1: is model validity accepted as the only simulation limit for the 5 V
+1. G1: is model validity accepted as the only simulation limit for the 5 V
    devices and diodes, or does that wait for a foundry reliability document?
-3. G7: which shuttle's pad rule fixes the bond-pad opening and pitch? None is
+2. G7: which shuttle's pad rule fixes the bond-pad opening and pitch? None is
    selected, and CELL.2 and CELL.4 are held out until one is.
-4. G6: what supply rise time must the ring tolerate, and is a clamp held on
+3. G6: what supply rise time must the ring tolerate, and is a clamp held on
    after the pulse acceptable? The follow-up probe measured the transition and
    deliberately proposes no requirement.
-5. While ratification waits on the key reviews, is there agent work beyond
+4. While ratification waits on the key reviews, is there agent work beyond
    filing the nine gate issues that may start, or does the tracker stay empty?
