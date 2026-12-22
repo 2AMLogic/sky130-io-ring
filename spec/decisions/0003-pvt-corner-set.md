@@ -25,6 +25,9 @@ sections are stretch (PVT.1).
 
 ## Consequences
 
+PVT.3 targets a 3.30 V I/O rail (±10%). The +125 °C endpoint in PVT.2
+is a characterization target until pad results support operation there.
+
 Recorded analog results name a corner from this set. Multi-corner runs go
 through `klt sim` and the batch fleet, never hand-run grids.
 
@@ -103,26 +106,36 @@ The published device pages state where the 1.8 V SPICE models are valid:
 (google/skywater-pdk `7198cf6`,
 `docs/rules/device-details/nfet_01v8/index.rst` and
 `pfet_01v8/index.rst`, read directly 2026-12-22). These are fitted-model
-validity ranges, not ratings. PVT.4's high point is 1.98 V, 30 mV outside
-them. A 1.8 V device with its gate or drain at the rail sees |VGS| or
-|VDS| = 1.98 V at every corner whose supply code sets core VDD high. Those
-are the supply codes `hh` and `lh`: 5 process x 3 temperature x 2 codes,
-**30 of the 75 corners**.
+validity ranges, not ratings. With core VDD at 1.98 V, a 1.8 V device
+biased across the full rail can exceed the 1.95 V limit by 30 mV.
 
-- **The 30 corners are extrapolation corners for the 1.8 V devices.** They
-  stay in the set at 1.98 V and keep their names. A result at one of them,
-  from a circuit that contains a 1.8 V device, is recorded with that label.
-- **No model-backed pass from them.** A labelled result supports no pass
-  claim. The exception is a record whose own operating-point or transient
-  data shows every terminal bias of every 1.8 V device inside the ranges
-  above for the states exercised. No such record exists.
-- **What stays model-backed.** The 45 corners with supply code `nn`, `ll` or
-  `hl` (core VDD 1.80 V or 1.62 V).
-- **The cost.** Under this limit the set has no model-backed point above
-  1.80 V core VDD, and `lh` is one of the two level-shifter stress codes. An
-  in-range high point (1.95 V or below) would restore one. That changes
-  PVT.4's values and the set adopted on #297, so this record does not make
-  it: it is the operator's choice at ratification.
+- **High core supply.** The 30 `hh` and `lh` corners (five processes × three
+  temperatures × two supply codes) are extrapolation corners for the 1.8 V
+  devices. Label results from circuits containing those devices accordingly.
+  A pass claim at 1.98 V requires a passing result and bias evidence for
+  every 1.8 V device in that circuit, as well as the other devices on which
+  the claim depends. No such record exists.
+- **Nominal or low core supply.** The 45 `nn`, `ll` and `hl` corners have an
+  in-range core rail of 1.80 V or 1.62 V. Device biases still depend on the
+  circuit and its state.
+- **Bias evidence at any corner.** For a model-backed pass, the result's
+  operating-point or transient data must show that each device the claim
+  depends on stays within its own published model limits in every state
+  and transition used for the claim. For MOS devices, compare signed VGS,
+  VDS and VBS with the ranges for that device.
+
+A receiver claim includes XMP4. At nominal supplies with the pad low, XMP1
+and XMP2 pull SCHN toward VDDIO. XMP4 has its gate at SCHN and source at
+VDD, so its expected VGS approaches 3.30 − 1.80 = +1.50 V. The published
+`pfet_g5v0d10v5` VGS range is −5.5 to 0 V. This estimate from the netlist
+identifies a bias the receiver record must check.
+[Receiver netlist](../../design/netlists/sky130_ioring_gpio_rcv.spice) ·
+[SkyWater PMOS model limits](https://github.com/google/skywater-pdk/blob/7198cf6/docs/rules/device-details/pfet_g5v0d10v5/index.rst#L10-L14)
+
+The high-core limit also applies to the crossed level-shifter case `lh`.
+Lowering the high rail to 1.95 V or below would address the core supply
+limit alone. Changing PVT.4 and the adopted set is the operator's choice
+at ratification.
 
 SUP.2 (record 0002) carries the same 1.98 V figure and is outside this
 record's scope.
