@@ -135,7 +135,7 @@ clean.
 | `li.5`, LI over diffusion contact (4038) | `surround ndc/li,… *li,rli,coreli 80 directional` | `li1.enclosing.licon1.1`: `li1.drawing` 67/20 over `licon1.drawing` 66/44, plain `enclosing` **0.0** — the zero floor, not the 0.08 one-of-two-adjacent-sides rule; not in NOT ENFORCED | `li.5` present | **Violation + gap.** 1536 licons on `diff`, all in GPIO instances |
 | `met1.5`, met1 over mcon (2494) | `surround mcon/m1 *met1 60 directional` | `met1.enclosing.mcon.1`: `met1.drawing` 68/20 over `mcon.drawing` 67/44, 0.03 (`m1.4`); `m1.5` in NOT ENFORCED | `m1.5` present | **Violation + gap** (disclosed) |
 | `licon.7`, N-tap (72) and P-tap (211) | `surround nsc/a *nsd,… 120 directional`, `surround psc/a *psd,… 120 directional` | `tap.enclosing.licon.1`: `tap.drawing` 65/44 over `licon1.drawing` 66/44, **0.0**; not in NOT ENFORCED | absent | **Violation + gap.** 92 tap licons in the clamp cells |
-| `x.2` on diff and tap (68) | `angles allactive 90` | `tap.angle.1`, `diff.angle.1`: a minimum interior-corner-angle bound (`with_angle(0, limit)`), `angle_limit_deg` **45**, provenance `x.2c` — the UHVI-only exception applied everywhere, marker-blind | `x.2` selects polygon corners below 90° outside `areaid_en & uhvi` | **Violation on tap + two gaps.** 16 45° tap edges, the corner chamfers; `diff` has none. The 45° limit can miss acute corners of 45° or more; the corner test passes a chamfer edge at any limit, 90° included |
+| `x.2` on diff and tap (68) | `angles allactive 90` | `tap.angle.1`, `diff.angle.1`: a minimum interior-corner-angle bound (`with_angle(0, limit)`), `angle_limit_deg` **45**, provenance `x.2c` — the UHVI-only exception applied everywhere, marker-blind | `x.2` selects polygon corners below 90° outside `areaid_en & uhvi` | **Violation on tap + two gaps.** 16 45° tap edges, the corner chamfers; `diff` has none. The 45° limit misses acute corners of at least 45°. The 45° and 90° corner tests both return zero on this tap geometry |
 | `x.2` on local interconnect (52) | `angles *locali,rli 90` | `li1.angle.1`: the same corner-angle bound, 45°, provenance `x.3a` | `x.3a` selects polygon corners below 45° | **Unresolved; primitive gap regardless.** The same 16 chamfer edges occur on li1. Published text and Magic require axis-aligned edges on periphery li1, while the runset cites the 45° rule `x.3a`. Under either reading the deck's corner test does not inspect edge orientation |
 | `nwell.8`, HV to LV (85) | `cifspacing mvnwell lvnwell 2000 touching_illegal`; `mvnwell` = every n-well holding MV diffusion (`bloat-all alldiffmv nwell`, then `grow-min 840`, `bridge 700 600`), `lvnwell` = nwell − `mvnwell`; on this GPIO these equal nwell ∩ hvi and nwell − hvi; net-blind | `nwell.space.1` 1.27 (`nwell.2a`), `nwell.enclosed.hvi.1` (`nwell.9`); no `hvnwell.8`; not in NOT ENFORCED | absent | **Violation + gap**, plus a Magic read artifact on one same-net pair |
 | `nwell.8`, HV to HV (18) | `cifspacing mvnwell mvnwell 2000 touching_ok` | as above | absent | **Violation** (a VDD well under the receiver's `hvi` box, 1.9 µm from a VDDIO well); Magic's label follows the diffusion it types under `hvi`, not the net |
@@ -192,16 +192,21 @@ primitive: `_run_angle_check` in klt 0.9.1 is
 calls "a minimum-angle bound, not an off-axis-edge detector". Run on the
 committed `tap` region (KLayout 0.30.13) with only `angle_limit_deg` changed,
 it returns 0 at 45° and 0 at 90°; a 45-45-90 control triangle returns 0 and 2.
-`li1`, with its 16 diagonal edges, gives 0 at both limits as well. The deck
-therefore has two separate gaps on `x.2`, and the clean result is not produced
-by the 45° limit. First, `tap.angle.1` and `diff.angle.1` carry the `x.2c`
-limit everywhere, which can miss acute corners of 45° or more. Second, a
-corner limit of any value passes these chamfers, because their corners are
-135°; detecting them takes an edge-orientation check. CELL.7 mandates the
-chamfer and cites "the 45-degree angle rule in the deck", which is the 45°
-limit on that corner test. The tap corners are a foundry `x.2` violation by
-the published text and by Magic, with a spec decision behind the fix; the li1
-corners are unresolved between two foundry sources.
+`li1`, with its 16 diagonal edges, gives 0 at both limits as well. On a square
+with one 45° chamfer, the same check returns 0 at 45° and 90°. Raising the
+limit to 136° flags all five corners, including the two at 135°. It also flags
+all four corners of an axis-aligned square. A corner-angle threshold alone
+cannot distinguish edge orientation.
+
+CELL.7 requires 45° chamfers on the rails that CELL.5 assigns to met3, met4
+and met5. For the guard rings, CELL.7 requires continuity.
+`build_corner` in `layout/sky130_cells.py` applies the same 4 µm chamfer to
+both sets of bands in separate loops. On a scratch copy, squaring only the
+guard bands kept both guard rings continuous on tap and li1. The symmetric
+difference on each metal rail was 0 µm². Magic's two `x.2` listings fell
+from 68 rectangles on diff/tap and 52 on li1 to zero each. The diagonal tap
+edges on the committed ring violate the published `x.2` rule and can be
+corrected within CELL.7. The li1 rule remains unresolved.
 
 **`nwell.8` (`hvnwell.8`).** The published rule is 2.0 µm between an HV
 n-well and any n-well **on a different net**; Magic checks spacing
@@ -331,10 +336,8 @@ was not read here.
   runset's `with_angle`, and the pinned curated deck runs the same corner test
   as `tap.angle.1` / `diff.angle.1`. The curated deck has two gaps here. Its
   marker-blind 45° limit can miss acute corners of 45° or more outside UHVI.
-  Separately, no corner limit detects a chamfer edge, so restoring the 90°
-  limit would still pass these 16 tap edges. Verifying the 90°
-  edge-orientation rule on tap requires inspecting edge directions, as Magic
-  does.
+  Raising that limit to 90° still gives zero findings on tap. Magic detects
+  the 16 diagonal edges by checking their directions.
 - The native engine was run here for the first time, which answers "Not
   checked in this survey" for one stream only: the runset's own result on the
   ring is `li.5` 150 and `m1.5` 384 items, nothing else.
