@@ -8,6 +8,7 @@ import copy
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,10 @@ import check_append_only as ao
 import check_evidence_format as ef
 import check_lvs_reports as lr
 from prose_citation_cases import ProseCitations
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "sim/lib"))
+
+import simrec as sr
 
 GOOD = {
     "kind": "pdk-smoke",
@@ -402,6 +407,83 @@ class SimrecExpect(unittest.TestCase):
         proc, record = self.write_record("RESULT level bias_source=current_source\n")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(record["all_converged"])
+
+
+class DiodeUnitProbeCards(unittest.TestCase):
+    """The card fields sim/diode-unit-probe/run.sh emits must satisfy R1 and R2.
+
+    Its committed record is grandfathered; a fresh one from the same runner is
+    not, so the emitter's RESULT line goes through the real parser and the real
+    checker under a path no grandfather covers. PDK-free: the runner's function
+    definitions run against fake model cards; its preamble (PDK, ngspice) is
+    never executed.
+    """
+
+    RUN_SH = Path(__file__).resolve().parents[2] / "sim/diode-unit-probe/run.sh"
+    FRESH = "sim/diode-unit-probe/record-fresh/record.json"
+    # model, stem, cj and cjsw as the card writes them, and the same two
+    # figures pre-scaled (F/um^2, F/um).
+    MODELS = (
+        ("pd2nw", "sky130_fd_pr__diode_pd2nw_05v5", "0.00074079", "9.88e-011",
+         7.4079e-16, 9.88e-17),
+        ("pw2nd", "sky130_fd_pr__diode_pw2nd_05v5", "0.0013459", "3.6001e-011",
+         1.3459e-15, 3.6001e-17),
+    )
+    # The pd2nw card's other parameters, standing in for both models.
+    REST = ("+ js = 2.1483e-017\n+ jsw = 8.04e-016\n+ n = 1.3632\n+ rs = 600\n"
+            "+ ik = '4.76e-008/1e-12'\n+ pb = 0.6587\n+ mj = 0.34629\n"
+            "+ php = 0.7418\n+ mjsw = 0.29781\n+ tref = 30\n+ area = 1.0e+12\n")
+
+    @classmethod
+    def runner_functions(cls):
+        """Every top-level function definition of run.sh, and nothing else."""
+        defs, inside = [], False
+        for line in cls.RUN_SH.read_text().splitlines(keepends=True):
+            if re.match(r"^[a-z_]+\(\) \{", line):
+                inside = True
+            if inside:
+                defs.append(line)
+            if inside and line == "}\n":
+                inside = False
+        return "".join(defs)
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as t:
+            mdir = Path(t)
+            for _, stem, cj, cjsw, _, _ in cls.MODELS:
+                (mdir / f"{stem}.model.spice").write_text(
+                    f".model {stem} d\n"
+                    f"+ cj = '{cj}*1e-12*sky130_fd_pr__pfet_01v8__ajunction_mult'\n"
+                    f"+ cjsw = '{cjsw}*1e-6*sky130_fd_pr__pfet_01v8__pjunction_mult'\n"
+                    + cls.REST)
+            deck = subprocess.run(
+                ["bash", "-c", cls.runner_functions() + '\nmdir="$1"; emit 27\n',
+                 "bash", str(mdir)],
+                capture_output=True, text=True, check=True).stdout
+        lines = [ln[len('echo "'):-1] for ln in deck.splitlines()
+                 if ln.startswith('echo "RESULT cards_')]
+        cls.results, _ = sr.parse_log("\n".join(lines))
+        assert len(cls.results) == len(cls.MODELS), deck
+
+    def test_card_fields_pass_the_evidence_check_ungrandfathered(self):
+        rec = copy.deepcopy(GOOD)
+        rec["runs"] = {"m": {"results": self.results}}
+        self.assertEqual(ef.check_record(json.dumps(rec), self.FRESH), [])
+
+    def test_one_card_figure_per_capacitance_parameter_named_for_its_domain(self):
+        for m, _, _, _, cj, cjsw in self.MODELS:
+            card = self.results[f"cards_{m}"]
+            self.assertEqual(sorted(k for k in card if k.startswith("cj")),
+                             ["cj_prescaled_F_per_um2", "cjsw_prescaled_F_per_um"], m)
+            self.assertEqual(card["cj_prescaled_F_per_um2"], cj, m)
+            self.assertEqual(card["cjsw_prescaled_F_per_um"], cjsw, m)
+
+    def test_units_comment_names_pre_conversion_source_units(self):
+        for m, card in self.results.items():
+            units = card["units_comment"]
+            self.assertTrue(units.startswith("pre-conversion_source_units_"),
+                            f"{m}: {units}")
 
 
 class AppendOnly(unittest.TestCase):
