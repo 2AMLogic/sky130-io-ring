@@ -49,8 +49,8 @@ emit_body() {
   done <<< "${clamps}"
   echo ".control"
   echo "set noaskquit"
-  # ESD.7: label for one device pair; nfet/pfet_g5v0d10v5 VDS <= 11.0 V, VGS <= 5.5 V.
-  # Printed as label=<token>; the core family has no limit on record.
+  # Model-range label per device, printed as validity=<token>: the limits of both
+  # clamps and what the comparison leaves out are at emit_validity (lib/clamp_common.sh).
   local sv="save all"
   while IFS='|' read -r tag sub vnom nm mult; do
     [ -n "${tag}" ] || continue
@@ -93,6 +93,6 @@ emit_body | tee -a "${work}/probe.sp" "${out}/netlists/probe.sp" >/dev/null
 run_common_ngspice "${work}/probe.sp" "${work}/probe.log"
 run_common_scrub < "${work}/probe.log" > "${out}/logs/probe.log"
 
-meta="$(printf '{"kind":"probe","probe":"G6 single-corner RC clamp trigger probe (ESD.4, ESD.5)","pdk_revision":"%s","pdk_variant":"%s","corner":"tt","temp_c":27,"tools":%s,"note":"Single-corner G6 probe, not item-5 evidence; says nothing about ESD rating. No validity range on record for the thin-oxide family."}' \
+meta="$(printf '{"kind":"probe","probe":"G6 single-corner RC clamp trigger probe (ESD.4, ESD.5)","pdk_revision":"%s","pdk_variant":"%s","corner":"tt","temp_c":27,"tools":%s,"note":"Single-corner G6 probe, not item-5 evidence; says nothing about ESD rating. Core clamp: peak VDS and VGS magnitudes are compared with the 1.95 V nfet_01v8/pfet_01v8 model range (spec/decisions/0003-pvt-corner-set.md); signs and VBS are not checked, so a within label there is not an ESD.7 pass."}' \
   "${PDK_REVISION}" "${PDK}" "$(run_common_tools_json ngspice ciel xschem)")"
 run_common_record "${meta}" --log "probe=logs/probe.log"
