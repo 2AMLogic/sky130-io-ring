@@ -33,7 +33,7 @@ split and node voltage at the ESD.2 pulse can be simulated; failure current,
 HBM/CDM pass level and latch-up immunity cannot. No cell is described as
 ESD-rated; the 2 kV figure is a design target.
 
-## Open item
+## ESD.7 stress limit
 
 ESD.7 needed a breakdown figure for each connected device. The 2026-10-22 review
 found the PDK publishes **model validity ranges, not breakdown ratings**:
@@ -44,9 +44,13 @@ mirrored; `esd_nfet_g5v0d10v5` VDS 0 to 11.0 V, VGS 0 to 5.0 V; junction diodes
 Those ranges were confirmed against the page itself on 2026-12-22; the table
 under "Gate G1 evidence" adds the two the review had not quoted. ESD.7 uses
 the ranges as the pass condition and reports anything beyond them as "outside
-model validity". The published High Voltage Methodology page states points of
-failure for HV devices (same section). No absolute maximum and no failure
-current was found. They stay open (gate G1) and are not invented.
+model validity". On 2026-12-22 the operator adopted them as the only limit on
+a simulated ESD result for the 5 V devices and the junction diodes
+([ruling on #296](https://github.com/2AMLogic/sky130-io-ring/issues/296#issuecomment-7983351401);
+"Adopted limit" in the same section). The published High Voltage Methodology
+page states points of failure for HV devices (same section); they are not a
+limit here. No absolute maximum and no failure current was found. Both stay
+unknown and are not invented.
 
 ## Review addendum, 2026-10-22
 
@@ -61,8 +65,8 @@ which are the least-covered part of the models. Status: still proposed.
 
 Question: what bounds a simulated ESD result for the 5 V devices and the
 junction diodes? This section records what the public SkyWater documentation
-and the installed PDK state, per device and per quantity. It closes no gate
-and chooses no limit: that choice is the operator's ("Decision needed").
+and the installed PDK state, per device and per quantity, and the limit the
+operator adopted on that evidence ("Adopted limit", at the end).
 
 ### Sources
 
@@ -163,32 +167,37 @@ to these models or to the ESD NMOS layout.
   lie outside that interval. Diode failure current remains unknown, as do the
   current and area ranges over which the model fits.
 
-### Decision needed
+### Adopted limit, 2026-12-22
 
-G1 stays open. The unknown quantities are listed above and none is invented.
-Whether simulation is bounded by model validity alone, or also by the W5
-figures, or waits for a foundry reliability document is the operator's
-decision (ROADMAP.md, "Open direction questions", item 2). It was put to the
-operator on #296 on 2026-12-22 with these options:
+**The ranges in "Validity ranges, confirmed against the page" are the only
+limit on a simulated ESD result for the 5 V devices and the junction diodes.**
+On #296 the operator chose option `accept-model-ranges`: "Bound the 5 V device
+and diode ESD simulation by the model's own validity ranges"
+([ruling](https://github.com/2AMLogic/sky130-io-ring/issues/296#issuecomment-7983351401),
+attended `/fleet:decide` round `20261222-r47`, `r47-n04`). That is the explicit
+adoption gate G1 asked for, and it closes the gate. The ESD.7 target already
+applies these ranges and does not change.
 
-1. **Accept model validity as the only simulation limit.** ESD.7 checks
-   the W1 voltage intervals. A pass can still exceed a W5 figure for the
-   drain-to-substrate or gate-to-drain voltage, as above. Failure currents
-   and the diode current and area validity ranges remain unknown.
-2. **Also report the W5 figures as a second limit.** In addition to W1,
-   compare gate-oxide, source/drain-to-substrate and gate-to-junction
-   voltages against the W5 figures at 25 C. This option depends on the
-   operator accepting the reading above for the 5 V family.
-3. **Wait for a foundry reliability document.** G1 stays open, G3 (#298)
-   stays blocked, and ESD.3, ESD.7 and SUP.3 stay held out of ratification.
-   Nothing read says a reliability document will be published, and I1 shows
-   the foundry keeps some material under NDA.
+What the ruling does not do:
 
-Record the operator's choice here and in [review §5](../review-2026-10.md#5-gates-that-remain-and-the-evidence-that-closes-each).
-Link to the reply on #296 even if the operator chooses to wait. Close G1 only
-when both records cite applicable foundry documentation that establishes the
-simulation limit or link to the operator's explicit adoption of a limit
-(option 1 or 2).
+- **It fills no gap.** Absolute maxima, failure currents, and the diode current
+  and area validity ranges stay unknown from the sources reviewed.
+- **It does not clear the W5 figures.** A result that passes ESD.7 can still
+  exceed a published point of failure for the drain-to-substrate or
+  gate-to-drain voltage, as above. Those figures stay on record as evidence,
+  not as a limit.
+- **It does not cover the 1.8 V thin-oxide devices.** Item 9 of the gate G6
+  "Evidence gaps and model limits" stays open.
+- **It ratifies nothing.** This record and its rows stay proposed.
+
+Options put to the operator and not chosen:
+
+- *Also report the W5 figures as a second limit*, comparing gate-oxide,
+  source/drain-to-substrate and gate-to-junction voltages with them at 25 C.
+  It depended on accepting the reading above for the 5 V family.
+- *Wait for a foundry reliability document.* G1 would have stayed open and G3
+  (#298) blocked. Nothing read says such a document will be published, and I1
+  shows the foundry keeps some material under NDA.
 
 ## Gate G6 evidence and proposal, 2026-12-22
 
@@ -405,10 +414,12 @@ do not establish the trigger's pulse behaviour within model validity.
 7. The pulse window is 10 µs and the io GATE was 0.51 V at 9.9 µs. Blocks
    the io recovery time. Closing evidence: the same deck with a 100 µs or
    1 ms window.
-8. Three io trigger-chain devices leave model validity in the pulse. Blocks
-   the io trigger's pulse behaviour under ESD.7, including the state from
-   which it recovers. Closing evidence: gate G5 (#300) sizing or the gate G1
-   limit decision, not another G6 probe.
+8. Three io trigger-chain devices leave model validity in the pulse: their
+   recorded VGS magnitudes (8.6, 6.9 and 6.8 V) are above the 5.5 V range.
+   Blocks the io trigger's pulse behaviour under ESD.7, including the state
+   from which it recovers. The gate G1 ruling does not clear them, because
+   the limit it adopted is that range. Closing evidence: gate G5 (#300)
+   sizing, not another G6 probe.
 9. No validity range is on record for the thin-oxide family. Blocks any
    ESD.7 judgement of the core clamp's pulse behaviour. Closing evidence: a
    device-details read for the 1.8 V family, which the October review did not
