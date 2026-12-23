@@ -186,8 +186,10 @@ What the ruling does not do:
   exceed a published point of failure for the drain-to-substrate or
   gate-to-drain voltage, as above. Those figures stay on record as evidence,
   not as a limit.
-- **It does not cover the 1.8 V thin-oxide devices.** Item 9 of the gate G6
-  "Evidence gaps and model limits" stays open.
+- **It does not cover the 1.8 V thin-oxide devices.** The operator adopted no
+  limit for them. Decision 0003 records their published model ranges, and
+  item 9 of the gate G6 "Evidence gaps and model limits" compares the core
+  clamp with those ranges.
 - **It ratifies nothing.** This record and its rows stay proposed.
 
 Options put to the operator and not chosen:
@@ -218,10 +220,19 @@ requirement for either rail until the operator reviews it on #301.
 | `sim/clamp-probe/` (#72) | tt, 27 C, ideal source, `kind: probe` | Ramps of 1, 10, 100 and 1000 µs to 5.0 V (io) and 1.8 V (core): both clamps fully on at 1 µs (1.25 A, 2.11 A), off at 10 µs. HBM pulse (2 kV, 100 pF, 1.5 kΩ) into an unpowered rail, 10 µs window: both clamps conduct it (1.31 A, 1.35 A); GATE above 0.5 V for longer than the window (io, 0.51 V at 9.9 µs) and for 1.4 µs (core) | Where between 1 and 10 µs the trigger stops; any recovery time for the io clamp; anything with the supply on |
 | `sim/clamp-trigger-probe/` (#178) | Same | The false trigger is off above **(7.25, 7.5] µs** of rise for the io clamp and **(5.75, 6] µs** for the core clamp (peak GATE below 0.5 V and 1.0 V, peak clamp current below 1 mA: round probe values). Settled leakage io +6.49 nA, core +14.9 nA. After a 1 µs ramp with the rail then held at nominal, the supply current is within 1 µA of its DC value between 1 and 4 µs after the ramp end. The first probe's negative post-ramp current was a timestep artifact | Any ramp at a SUP.1 voltage (2.97 to 3.63 V) or a SUP.2 limit (1.62, 1.98 V); the pulse |
 
-Every io transistor stays within 11.0 V / 5.5 V in every ramp case; the
-core-clamp voltages are recorded unjudged (no validity range on record for
-the thin-oxide family). In the pulse `XMP1`, `XMN2` and `XMP3` of the io
-trigger chain are outside model validity (VGS 8.6, 6.9 and 6.8 V).
+Every io transistor stays within 11.0 V / 5.5 V in every ramp case. In the
+pulse `XMP1`, `XMN2` and `XMP3` of the io trigger chain are outside model
+validity (VGS 8.6, 6.9 and 6.8 V).
+
+Both logs label the core-clamp voltages `no_validity_range_on_record`, which
+was the case when the probes ran. The ranges are now in
+[decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5):
+VDS and VGS up to 1.95 V in magnitude for `nfet_01v8` and `pfet_01v8`, the
+only two transistor types in the core clamp. In the ramps the core peaks are
+at most 1.81 V. The logs hold magnitudes without signs, so that shows peaks
+below 1.95 V and not an ESD.7 pass. In the pulse all seven core-clamp
+transistors are outside model validity (item 9 of "Evidence gaps and model
+limits").
 
 **The drawn constant.** Both clamps draw the same trigger network: two
 `res_xhigh_po_0p69` at L = 43 µm in series (about 125 kΩ each, the follow-up
@@ -332,7 +343,7 @@ can speak to, and it is a simulation check that no pin could measure.
 | VDDIO | R2-P | none | | **Not established**: no pulse into a powered rail is on record, so neither the conduction precondition nor the recovery is shown |
 | Core VDD | R2-P | none | | **Not established**: same |
 | VDDIO | R2-U | first probe, pulse | GATE above 0.5 V for the whole 10 µs window; 0.51 V at 9.9 µs | **Not established**: the record ends at the observation time with GATE 10 mV above the limit; the trigger chain is outside model validity in the pulse |
-| Core VDD | R2-U | first probe, pulse | GATE above 0.5 V for 1.4 µs; precondition met (1.35 A) | **Pass** at the recorded point: 7 times inside the limit (tt, 27 C; no validity range on record for its devices) |
+| Core VDD | R2-U | first probe, pulse | GATE above 0.5 V for 1.4 µs; precondition met (1.35 A) | **Not established**: the reading is 7 times inside the limit (tt, 27 C), but all seven clamp transistors are outside model validity in the pulse (item 9) |
 
 Where the recorded transitions lie. The figures are for linear ramps to
 5.0 V (io) and 1.8 V (core) at tt, 27 C, read with the probe's three
@@ -359,9 +370,11 @@ unpowered pulse in the first record (1.31 A and 1.35 A of a 1.33 A peak;
 peak rail voltage 8.59 V and 4.78 V). That says nothing about a powered
 rail, which needs its own run. For the io clamp the clamp NMOS itself stays
 within 11.0 V / 5.5 V but its trigger chain does not, so by ESD.7 the
-trigger's pulse behaviour is outside model validity; for the core clamp no
-range is on record. The records show the unpowered clamps conducting. They
-do not establish the trigger's pulse behaviour within model validity.
+trigger's pulse behaviour is outside model validity. For the core clamp all
+seven transistors are outside it, the clamp NMOS included (item 9), so its
+1.35 A and 1.4 µs readings are too. The records show the unpowered clamps
+conducting in simulation. They do not establish the pulse behaviour of the
+io trigger or of the core clamp within model validity.
 
 ### What the 5.0 V ramps establish for VDDIO
 
@@ -420,10 +433,17 @@ do not establish the trigger's pulse behaviour within model validity.
    from which it recovers. The gate G1 ruling does not clear them, because
    the limit it adopted is that range. Closing evidence: gate G5 (#300)
    sizing, not another G6 probe.
-9. No validity range is on record for the thin-oxide family. Blocks any
-   ESD.7 judgement of the core clamp's pulse behaviour. Closing evidence: a
-   device-details read for the 1.8 V family, which the October review did not
-   make.
+9. All seven core-clamp transistors leave model validity in the pulse.
+   [Decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5)
+   records the published ranges for `nfet_01v8` and `pfet_01v8`: VDS and VGS
+   up to 1.95 V in magnitude. The first probe's log has these peaks above
+   it: VGS on `XMP1` (4.78 V) and `XMN3` (3.16 V); VDS on `XMN1` (3.66 V),
+   `XMP2` (3.30 V) and the clamp NMOS `XMCL` (4.78 V); and VDS and VGS on
+   `XMN2` (3.16 and 3.66 V) and `XMP3` (3.69 and 3.30 V). The log holds
+   unsigned peaks, which is enough here: a magnitude above 1.95 V is outside
+   the range with either sign. Blocks the core clamp's pulse behaviour under
+   ESD.7, its unpowered recovery (R2-U) included. Closing evidence: gate G5
+   (#300) sizing, as in item 8.
 10. Only the drawn constant was simulated. Blocks any conclusion about
     another value, the foundry's 2 µs included; the "1 µs against 2 µs" part
     of gate G6 stays unanswered. Closing evidence: a probe of a netlist with
