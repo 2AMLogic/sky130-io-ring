@@ -437,7 +437,7 @@
    "parameter": "GPIO pad protection",
    "target": "Primary: diode from pad to VDDIO and diode from VSS to pad. Secondary: series resistor into the driver / receiver plus a local clamp at the receiver gate. Supply clamp (ESD.4) closes the loop: pad-positive stress to VSS runs pad, VDDIO diode, VDDIO rail, VDDIO-VSS clamp, VSS (no pad-to-VSS clamp device).",
    "fallback": "Diode pair + supply clamp, no secondary stage",
-   "stretch": "—",
+   "stretch": "For a separate input / open-drain pad that accepts 5.5 V (SUP.1 stretch): four P+/n-well diodes in series from pad to VDDIO, and an NMOS drain junction from VSS to pad in place of the diode; no PMOS on the pad; the receiver gate sits behind an NMOS gated by VDDIO. Unsized, and no ESD path simulated (decision 0002, 'Gate G3')",
    "rationale": "Diode paths are forward conduction, the regime the PDK models cover best, but the diode models are stated valid only for |V| 0 to 5.0 V and carry no current validity range (review-2026-10.md G1). The foundry GPIO documents rail-based ESD with a ~150 ohm series resistor at the core access (comparison only). The series resistance and the local clamp are unsized; see decision 0004.",
    "pdk_independent": false,
    "statistical": false
