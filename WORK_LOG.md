@@ -11,6 +11,14 @@ triage role. Newest first.
 
 ### 2026-12-23
 
+- **PR #338**: fix(sim): name diode-unit-probe card fields for the per-um domain
+- **PR #337**: docs(spec): propose keeping the drawn GPIO receiver as it is
+- **PR #333**: docs(spec): propose an NMOS-only pad for the 5.5 V stretch
+- **PR #334**: fix(sim): compare core-clamp peaks with the 1.95 V model range
+- **Issue #336** (closed): Drop the duplicate card fields from sim/diode-unit-probe/run.sh: any new record it writes fails the evidence-format check
+- **Issue #335** (closed): Four receiver devices of the drawn GPIO leave their adopted signed ranges at a normal 3.3 V pad
+- **Issue #298** (closed): G3: Resolve the 5.5 V pad-tolerance stretch target
+- **Issue #331** (closed): Core-clamp ESD.7 probes still print no_validity_range_on_record; decision 0003 records the 1.95 V range
 - **PR #330**: docs: record the core clamp as outside model validity in the pulse
 - **PR #328**: docs(spec): record model validity as the adopted G1 stress limit
 - **Issue #329** (closed): Decision 0004 item 9 says no thin-oxide validity range is on record; decision 0003 records one
