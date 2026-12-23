@@ -136,7 +136,8 @@ the two steps below.
   bump regenerates the record in the same PR.
 - **Clamp trigger constant and sizing** (G5, G6): 1 us against the foundry
   clamp's documented 2 us, now with measured transition brackets.
-- **5.5 V pad tolerance** (SUP.1 stretch, G3). Question first: G1.
+- **5.5 V pad tolerance** (SUP.1 stretch, G3, #298). Question first: which
+  input topology keeps every device within the limits recorded for G1 (#296)?
 - **Thick-oxide marker rules** (`hvi.*`, `hvntm.*`): checkable only through
   `klt drc --engine klayout`. Question first: is a run on the ring
   reproducible in CI?
@@ -148,9 +149,9 @@ the two steps below.
 - **#2, spec ratification**: an operator step after the key reviews. Every
   unmet T1 item waits on it.
 - **PR #27 / #24**: the two independent key reviews of the current head.
-- **G1, G4, G9**: need foundry or standards documents read by a person (5 V
-  device stress limits; the latch-up section, and a source for LU.3 or its
-  deletion; JS-001 and JESD78 text).
+- **G4, G9**: need foundry or standards documents read by a person (the
+  latch-up section, and a source for LU.3 or its deletion; JS-001 and JESD78
+  text).
 - **G7, bond-pad opening and pitch**: needs a shuttle's pad rule; none is
   selected. The drawn 55 um opening is provisional.
 - **G8, latch-up and ESD rule coverage upstream**: the disposition is recorded
@@ -172,12 +173,10 @@ the two steps below.
 
 ## Open direction questions
 
-1. G1: is model validity accepted as the only simulation limit for the 5 V
-   devices and diodes, or does that wait for a foundry reliability document?
-2. G7: which shuttle's pad rule fixes the bond-pad opening and pitch? None is
+1. G7: which shuttle's pad rule fixes the bond-pad opening and pitch? None is
    selected, and CELL.2 and CELL.4 are held out until one is.
-3. G6: what supply rise time must the ring tolerate, and is a clamp held on
+2. G6: what supply rise time must the ring tolerate, and is a clamp held on
    after the pulse acceptable? The follow-up probe measured the transition and
    deliberately proposes no requirement.
-4. While ratification waits on the key reviews, is there agent work beyond
+3. While ratification waits on the key reviews, is there agent work beyond
    filing the nine gate issues that may start, or does the tracker stay empty?
