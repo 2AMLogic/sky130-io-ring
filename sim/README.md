@@ -58,6 +58,7 @@ none is item-5 evidence.
 | `gpio-probe` | GF / GE | first GPIO bench: function, VOH / VOL, edge rate, delays, input thresholds and hysteresis, leakage and pull resistance of the drawn GPIO at `tt`, 27 C, nominal rails (no corner; not item-5 evidence) |
 | `gpio-extract-probe` | GE.7 / GE.3–GE.4 (exploratory) | single-cell post-layout extraction qualification of `sky130_ioring_gpio` paired against `gpio-probe`'s A-to-PAD output path (`delay_output_path_10pF`, `edge_rate_10pF`) at `tt`, 27 C, nominal rails; checks cell identity vs ring, pin-map mismatch rejection, parasitics, body ties, `vsubs` treatment, and reproduces the raw `klt extract --pdk` sky130 diode gap (`2AMLogic/klayout-tools#9882`) |
 | `pad-tolerance-probe` | G3 | which 5 V MOS and diodes of the drawn GPIO, and of one candidate pad that exists only in the probe, leave the G1 model ranges as PAD is swept 0 to 5.5 V at VDDIO 3.3 V? DC only |
+| `receiver-offstate-probe` | — | does the foundry `schmittbuf_1` bias its devices past the signed VGS ranges as the drawn receiver does, and is the drawn `XMP3` offset solver residue? DC only |
 | `diode-probe` | G1 / ESD.3 | what do the GPIO pad diodes do at the ESD.2 current? (diode areas are unsized placeholders) |
 | `diode-unit-probe` | G1 | what unit is the diode instance `area` / `perim` parameter in? measured at 27 C and 30 C |
 

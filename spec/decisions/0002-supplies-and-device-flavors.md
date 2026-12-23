@@ -20,9 +20,13 @@
 ## Review addendum, 2026-10-22
 
 The PDK states model validity for the 5 V family as VDS 0 to 11.0 V and VGS 0 to
-5.5 V (NMOS), mirrored for the PMOS. 3.63 V VDDIO is inside it. These are model
-ranges, not absolute maxima. The foundry `gpiov2` is not over-voltage tolerant
-(Table 101), which confirms the stretch placement. Status: still proposed.
+5.5 V (NMOS), mirrored for the PMOS. 3.63 V VDDIO is inside it in magnitude.
+The ranges are signed, and some off devices of the drawn receiver sit past the
+zero end: see the proposed disposition under
+[Already outside at a normal pad](#already-outside-at-a-normal-pad). These are
+model ranges, not absolute maxima. The foundry `gpiov2` is not over-voltage
+tolerant (Table 101), which confirms the stretch placement. Status: still
+proposed.
 
 ## Gate G3: the 5.5 V pad stretch, 2026-12-23
 
@@ -57,8 +61,10 @@ range.
 Swapping source and drain does not clear the two pad PMOS: their well would
 then sit 2.2 V below the source.
 
-**Already outside at a normal pad.** These come from the Schmitt receiver
-(GF.7) and the VDDIO to VDD step, not from the stretch:
+### Already outside at a normal pad
+
+These come from the Schmitt receiver (GF.7) and the VDDIO to VDD step, not from
+the stretch:
 
 | Device | Worst value for PAD 0 to 3.3 V | Range |
 |---|---|---|
@@ -68,6 +74,60 @@ then sit 2.2 V below the source.
 | `XMP3` | VGS +53 µV, only while PAD falls | 0 to -5.5 V |
 
 All four are gate voltages past the zero end, on devices that are off.
+
+**Proposed disposition (2026-12-23): keep the drawn receiver.** No schematic,
+layout or spec value changes. The cause of each excursion, in
+[`sky130_ioring_gpio_rcv.spice`](../../design/netlists/sky130_ioring_gpio_rcv.spice):
+
+| Device | Cause |
+|---|---|
+| `XMN1` | Schmitt stage. With the pad low, the feedback device `XMN3` holds the source of `XMN1` near 2.59 V while its gate is at 0 V |
+| `XMP2` | Schmitt stage, the PMOS mirror. With the pad high, `XMP3` holds the source of `XMP2` near 0.92 V while its gate is at 3.3 V |
+| `XMP4` | Not the Schmitt stage: the 5 V PMOS of the level-down inverter. Source on VDD, gate at VDDIO while the pad is low, so VGS = 3.3 - 1.8 = +1.5 V |
+| `XMP3` | Solver residue, not a circuit property. While PAD falls, node `SCHN` solves 54 µV above VDDIO, the highest potential in the circuit. At `reltol` 1e-5 instead of the default 1e-3 the offset is gone ([probe](../../sim/receiver-offstate-probe/README.md)). The same offset is also a VDS excursion of `XMP2` on that sweep |
+
+Why keep it:
+
+- **The size is bounded.** With both supplies on and PAD between 0 V and VDDIO,
+  every receiver node lies between VSS and VDDIO at DC. So \|VGS\| cannot exceed
+  VDDIO, at most 3.63 V, against a range of 5.5 V. Only the sign is outside. The
+  bound says nothing about edges or a pad below VSS.
+- **The foundry ships the same structures with the same 5 V devices**, in
+  `sky130_fd_sc_hvl`:
+
+  | Foundry cell and device | Matches | VGS in the foundry cell | Drawn GPIO |
+  |---|---|---|---|
+  | `schmittbuf_1`, `X1` | `XMN1` | -2.595 V | -2.591 V |
+  | `schmittbuf_1`, `X0` | `XMP2` | +2.389 V | +2.381 V |
+  | `lsbufhv2lv_simple_1`, `MMIP1` | `XMP4` | +1.5 V | +1.5 V |
+
+  The two Schmitt figures are simulated
+  ([probe](../../sim/receiver-offstate-probe/README.md), `tt`, 27 C, 3.3 V). The
+  foundry cell also has a resistor in series with each feedback device. The
+  level-shifter figure is not simulated. It follows from the library's CDL
+  netlist: the source of `MMIP1` is on `LVPWR` (1.8 V) and its gate is the
+  input, which swings to 3.3 V. The library also ships timing files at these
+  supplies: `sky130_fd_sc_hvl__tt_025C_3v30.lib` for `schmittbuf_1` and
+  `sky130_fd_sc_hvl__tt_025C_3v30_lv1v80.lib` for `lsbufhv2lv_simple_1` (both
+  `tt`, 25 C). That shows the foundry offers this use. It is not a stress rating.
+- **A redraw is more than a new Schmitt stage.** `XMP4` clears in the topology B
+  candidate below only because its level-down stage was replaced too (`XMN5`,
+  `XMN6`, `XMP5`, `XMP6`). A redraw means a new schematic and layout, then DRC,
+  LVS and extraction again. The candidate also read 200 mV of hysteresis,
+  exactly the GF.7 minimum, where the drawn cell read 500 mV. Return to it if a
+  key reviewer rejects this disposition.
+
+**What this does not establish.** `XMN1`, `XMP2` and `XMP4` are still outside
+model validity. The models are not stated valid for their off-state current, and
+nothing here is a lifetime or reliability claim. The verdicts of
+`pad-tolerance-probe` stay `outside_model_validity` as recorded, `XMP3`
+included.
+
+**G1 and ESD.7 are unchanged.** The operator's ruling adopts the ranges for
+simulated ESD results. This record reuses them for a DC condition, so keeping
+the receiver is not an exemption from the ruling. An excursion in an ESD
+simulation, on these devices or any other, is still reported as outside model
+validity.
 
 ### Topologies compared
 
