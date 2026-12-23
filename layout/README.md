@@ -100,6 +100,10 @@ Each sub-block is its own cell (`gpio_logic`, `gpio_ls`, `gpio_drv`,
   Rails and pad are named by labels (`VSS`, `VDDIO`, `VDD`, `PAD`), the six
   signal pins and the eight internal signal nets (`PG`, `NG`, `PUN`, `PDP` and their `_C` sources)
   by labels on their tracks.
+- Contact enclosures on two adjacent sides (`li.5`, `m1.5`): the li1 over a
+  source/drain column runs 0.08 um past its end licons (`LI_ENC`), the
+  diode's li1 plate 0.08 um past its outer licons, and every met1 drop is
+  0.29 um wide over its mcon and ends 0.145 um past it, 0.06 um on each side.
 - Bank widths and strap widths are layout choices, not sized for ESD current.
 
 ## Supply clamp (`sky130_clamp.py`, in `vddio` and `vdd`)
@@ -113,7 +117,10 @@ head) and the 2 x (30 x 33 um) MIM capacitor as two `capm` plates. Poly, hvi
 met2 straps at the left of the cell carry `VSS`, `VDDIO`/`VDD`, the three gate
 nets and the RC node, and tie into the cell's own rail band. The MIM sits over
 the devices (met3/met4) and clear of the pad stub. `klt extract` finds 444
-(`vddio`) / 844 (`vdd`) devices.
+(`vddio`) / 844 (`vdd`) devices. The li1 over a source/drain column ends
+0.08 um past its end licons (`li.5`), and the tap-strip licons sit at least
+0.12 um inside the strip ends (`licon.7`); the strip is 0.34 um tall, 0.085 um
+at a licon's sides.
 
 Finger pitch, bus widths and strap widths are drawing choices; no
 current-density, electromigration or snapback check was made.
@@ -130,7 +137,10 @@ current-density, electromigration or snapback check was made.
   construction, and none at the pinned klt for the n-well enclosure of a tap
   (`tap.enclosed.nwell.1` arrives with 2AMLogic/klayout-tools#9037; the
   standalone edge-cell and corner streams were measured on later builds,
-  `signoff/README.md`).
+  `signoff/README.md`), and none for a contact's enclosure by its host on
+  two adjacent sides (`li.5`, `m1.5`, `licon.7`; `spec/klt-rule-coverage.md`).
+  The generator checks those three itself on every build; Magic and the PDK
+  runset were run once on the fixed streams, and that record is there too.
   `klt tap-distance` is the check for LU.2, run on
   `sky130_ioring_gpio.gds` (klt 0.8.0, 10 um target, foundry figure 15 um):
 
@@ -170,4 +180,6 @@ instances tile the ring with no gap or overlap, each continuous conductor
 covers an independently constructed closed ring, the guard annuli in the
 GPIO (the tech module's count) are closed, and the drawn GPIO devices equal the netlists': each MOS
 finger's kind, oxide, W and L, each diode's kind and area, and the resistor's
-L, read back from the geometry and compared with `design/netlists/`.
+L, read back from the geometry and compared with `design/netlists/`; and
+every licon and mcon has its host's enclosure on one of two adjacent sides
+(`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule.

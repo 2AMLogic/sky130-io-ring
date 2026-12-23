@@ -40,6 +40,11 @@ LI_W = 0.2        # li1 stripe over a contact column
 PAD = 0.3         # li1 port pad
 B = 0.77          # source bar bottom to diff bottom
 SDM_EXT = 0.125   # implant beyond diff / tap
+# Host past a cut on one of two adjacent sides, at every corner of the cut:
+# rules the pinned klt deck does not check as such (spec/klt-rule-coverage.md)
+LI_ENC = 0.08     # li1 over a licon (li.5)
+M1_ENC = 0.06     # met1 over an mcon (m1.5)
+TAP_ENC = 0.12    # tap over a licon (licon.7)
 
 
 class Pen:
@@ -70,11 +75,12 @@ class Unit:
 
 
 def contacts(span_lo, span_hi):
-    """Centres of a licon column that fits [span_lo, span_hi] with 0.06 end enclosure.
+    """Centres of a licon column inside [span_lo, span_hi], its end licons 0.06 inside the span.
 
     The single contact-column rule for both device drawers: sky130_clamp.mos_row
     calls it as `contacts(0.0, W)` for its source/drain columns, so a correction
-    to the enclosure or the pitch lands in one place.
+    to the end margin or the pitch lands in one place. The li1 over the column
+    is each drawer's: it ends at LI_ENC past the end licons, not at the span.
     """
     room = span_hi - span_lo
     n = max(1, int((room - LICON - 0.12) / LICON_PITCH) + 1)
@@ -97,7 +103,7 @@ def mos(kind, thick, w, length, m, nets):
     width = xg + 0.4
     top = B + w + 1.3
     cons = contacts(B, B + w)
-    ytop_con, ybot_con = cons[-1] + LICON / 2 + 0.06, cons[0] - LICON / 2 - 0.06
+    ytop_con, ybot_con = cons[-1] + LICON / 2 + LI_ENC, cons[0] - LICON / 2 - LI_ENC
     x_riser = xs[0] - 0.75
     ypad = B + w + 1.15
     sdm = "nsdm" if kind == "n" else "psdm"
@@ -180,6 +186,7 @@ def diode(kind, area, perim, nets, name=""):
     dw, dh = round(half / 2 + r, 3), round(half / 2 - r, 3)
     x0, y0 = 0.6, 0.5
     xs, ys = _grid(x0, x0 + dw, 0.68), _grid(y0, y0 + dh, 0.68)
+    over = LICON / 2 + LI_ENC
     cx = x0 + dw / 2
     ypad = y0 + dh + 0.6
     dop = "psdm" if kind == "p" else "nsdm"
@@ -193,7 +200,7 @@ def diode(kind, area, perim, nets, name=""):
         for x in xs:
             for y in ys:
                 p.cbox("licon1", x, y, LICON)
-        p.box("li1", xs[0] - LI_W / 2, ys[0] - LI_W / 2, xs[-1] + LI_W / 2, ys[-1] + LI_W / 2)
+        p.box("li1", xs[0] - over, ys[0] - over, xs[-1] + over, ys[-1] + over)
         p.box("li1", cx - LI_W / 2, ys[-1], cx + LI_W / 2, ypad)
         p.cbox("li1", cx, ypad, PAD)
 

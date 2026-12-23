@@ -227,6 +227,8 @@ def self_check(tech, params, layout, cells, top, size, placed):
 
     if hasattr(tech, "device_checks"):          # drawn devices against the committed netlists
         bad += tech.device_checks(layout, cells, params)
+    if hasattr(tech, "enclosure_checks"):       # contact enclosures on two adjacent sides
+        bad += tech.enclosure_checks(layout, cells, params)
 
     # CELL.8 ring level: instances tile with no gap or overlap
     union = db.Region()

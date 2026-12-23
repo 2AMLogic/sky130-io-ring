@@ -140,7 +140,7 @@
     "engine": "klayout",
     "engine_version": "0.30.13",
     "netgen_binary": null,
-    "layout_sha256": "36a952b934d163b4e08ed66e2ea88c8c5bca43ffea6beaf006716cfa5b6e3dea",
+    "layout_sha256": "6c9dd2d5e43304c017f1866bea2f14e4d8430b20bd433fb97b57df50b8b97771",
     "reference_sha256": "93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac",
     "extracted_netlist": null
   },
@@ -156,7 +156,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:36a952b934d163b4e08ed66e2ea88c8c5bca43ffea6beaf006716cfa5b6e3dea",
+      "content_hash": "sha256:6c9dd2d5e43304c017f1866bea2f14e4d8430b20bd433fb97b57df50b8b97771",
       "role": "layout"
     },
     "klayout_version_mismatch": true
@@ -338,32 +338,32 @@
       "pin": true
     },
     {
-      "layout": "\\$26",
+      "layout": "\\$25",
       "reference": "L1_INB",
       "pin": false
     },
     {
-      "layout": "\\$25",
+      "layout": "\\$28",
       "reference": "L1_OUTB",
       "pin": false
     },
     {
-      "layout": "\\$28",
+      "layout": "\\$26",
       "reference": "L2_INB",
       "pin": false
     },
     {
-      "layout": "\\$27",
+      "layout": "\\$29",
       "reference": "L2_OUTB",
       "pin": false
     },
     {
-      "layout": "\\$30",
+      "layout": "\\$27",
       "reference": "L3_INB",
       "pin": false
     },
     {
-      "layout": "\\$29",
+      "layout": "\\$30",
       "reference": "L3_OUTB",
       "pin": false
     },

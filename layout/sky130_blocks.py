@@ -37,6 +37,7 @@ TRACK_PITCH = 0.5
 TRACK_PITCH_M3 = 0.7        # met3 drops need 0.3 um between their ends
 SEP_LI = 0.6                # met1 drops: minimum column separation of distinct nets
 SEP_M3 = 0.85               # met3 drops / exports
+DROP_W = dev.LICON + 2 * dev.M1_ENC   # met1 drop: its mcon enclosed on every side (m1.5)
 GAP_UNIT = 0.6              # between units of one group
 GAP_GROUP = 2.5             # between groups (n-well spacing 1.27 + well margins)
 GAP_ITEM = 1.1             # child cells: their wells sit 0.1 inside the cell edge (n-well spacing 1.27)
@@ -140,7 +141,7 @@ class _Emit:
     def drop(self, p, y):
         lo, hi = sorted((p.y, y))
         if p.kind == "li":
-            self.pen.box("met1", p.x - 0.13, lo - 0.13, p.x + 0.13, hi + 0.17)
+            self.pen.box("met1", p.x - DROP_W / 2, lo - DROP_W / 2, p.x + DROP_W / 2, hi + 0.17)
             self.pen.cbox("mcon", p.x, p.y, 0.17)
         elif p.kind == "m3":
             self.pen.box("met3", p.x - 0.2, lo - 0.2, p.x + 0.2, hi + 0.2)
@@ -276,7 +277,7 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
     fixed = {(a, b): TRACK_PITCH for a, b in zip(chain, chain[1:])}
     if land:
         fixed.update({(n, land[0]): TRACK_PITCH for n in nets if n != land[0]})
-    sep = {"li": (SEP_LI, TRACK_PITCH, (0.26, 0.45)), "m3": (SEP_M3, TRACK_PITCH_M3, (0.4, 0.7))}
+    sep = {"li": (SEP_LI, TRACK_PITCH, (DROP_W, 0.45)), "m3": (SEP_M3, TRACK_PITCH_M3, (0.4, 0.7))}
     dx = 0.0
     while True:
         got = collect(dx, 0.0)
