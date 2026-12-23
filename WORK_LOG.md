@@ -9,8 +9,17 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-23
+
+- **PR #330**: docs: record the core clamp as outside model validity in the pulse
+- **PR #328**: docs(spec): record model validity as the adopted G1 stress limit
+- **Issue #329** (closed): Decision 0004 item 9 says no thin-oxide validity range is on record; decision 0003 records one
+- **Issue #296** (closed): G1: Establish 5 V device and diode simulation limits
+
 ### 2026-12-22
 
+- **PR #327**: docs: point signoff generators to the pinned regeneration commands
+- **Issue #319** (closed): Drop the stale regeneration command from the three signoff generator docstrings (it omits the KLayout engine pin)
 - **PR #325**: docs: quantify clamp trigger node settling against the rail
 - **PR #323**: docs(sim): fix clamp-trigger-probe 5 us bound and 7.75 us GATE cell
 - **PR #314**: docs: record gate G2 skew evidence and the PVT set adoption
@@ -303,7 +312,3 @@ triage role. Newest first.
 - **PR #25**: docs: install ee-key and market-key reviewer trees; route spec review before ratification
 - **Issue #23** (closed): Install the EE-key and market-key ratification reviewer trees (2am#5346 stage 2)
 
-### 2026-10-23
-
-- **PR #18**: ci: run spec/check_spec.py and PDK resolver self-test as gates
-- **Issue #17** (closed): Wire spec/check_spec.py into CI: documented gate is never run
