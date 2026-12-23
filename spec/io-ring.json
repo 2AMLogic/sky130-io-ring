@@ -75,7 +75,7 @@
    "target": "sky130_fd_pr 5 V gate-oxide devices (nfet_g5v0d10v5 / pfet_g5v0d10v5) operated at <= 3.63 V",
    "fallback": "—",
    "stretch": "Same flavor; input stage reworked for 5.5 V pad swing",
-   "rationale": "Thick-oxide devices are the point of this block (CLAUDE.md). The PDK documents model validity for nfet_g5v0d10v5 as VDS 0 to 11.0 V, VGS 0 to 5.5 V, VBS 0 to -5.5 V (pfet mirrored); 3.63 V VDDIO is inside it with margin. Absolute-maximum ratings are unknown from the sources reviewed for gate G1.",
+   "rationale": "Thick-oxide devices are the point of this block (CLAUDE.md). The PDK documents model validity for nfet_g5v0d10v5 as VDS 0 to 11.0 V, VGS 0 to 5.5 V, VBS 0 to -5.5 V (pfet mirrored); 3.63 V VDDIO is inside it with margin in magnitude. The ranges are signed: decision 0002, 'Already outside at a normal pad', records the off devices of the drawn receiver that sit past the zero end, and proposes keeping it. Absolute-maximum ratings are unknown from the sources reviewed for gate G1.",
    "pdk_independent": false,
    "statistical": false
   },

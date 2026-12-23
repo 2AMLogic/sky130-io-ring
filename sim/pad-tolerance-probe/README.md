@@ -58,6 +58,12 @@ shows is 1.3 nV. The 1.8 V devices and the series resistor are not judged.
 
 The per-device figures for the drawn cell are in decision 0002.
 
+The drawn cell also leaves the signed ranges at a normal pad (`XMP2`, `XMN1`,
+`XMP4`, `XMP3`). Decision 0002 proposes keeping the receiver and gives the
+reasons:
+[Already outside at a normal pad](../../spec/decisions/0002-supplies-and-device-flavors.md#already-outside-at-a-normal-pad).
+The record and its verdicts are unchanged.
+
 The smallest margins of the candidate at PAD = 5.5 V:
 
 | Item | Value | Limit | Margin |
