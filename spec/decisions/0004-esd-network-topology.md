@@ -248,7 +248,7 @@ included (W2), has been simulated.
 | A3 Current | The source limits the current into the rail to 100 mA during power-up, by current limit or soft-start (assumption, no source) | same |
 | A4 Load | The rail's power-up load is capacitance; the ring's static load is leakage (assumption, no source: the core is empty and the trigger networks draw no DC current) | same |
 | Expected ramp | A current-limited source charging A2 at A3 gives a slope of at most I/C = 100 mA / 1 µF = 0.1 V/µs: 3.63 V in at least 36.3 µs. A2 and A3 set no upper bound on the duration | The same 0.1 V/µs: 1.98 V in at least 19.8 µs |
-| Stretch | The SUP.1 stretch (a pad at 5.5 V with VDDIO at 3.3 V) keeps the rail at 3.3 V; it is a receiver question (gate G3) and is not addressed here | none |
+| Stretch | The SUP.1 stretch (a pad at 5.5 V with VDDIO at 3.3 V) keeps the rail at 3.3 V; it is a pad topology question ([decision 0002](0002-supplies-and-device-flavors.md), "Gate G3") and is not addressed here | none |
 
 #### R1: fastest supported supply rise
 

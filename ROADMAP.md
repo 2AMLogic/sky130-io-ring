@@ -136,8 +136,12 @@ the two steps below.
   bump regenerates the record in the same PR.
 - **Clamp trigger constant and sizing** (G5, G6): 1 us against the foundry
   clamp's documented 2 us, now with measured transition brackets.
-- **5.5 V pad tolerance** (SUP.1 stretch, G3, #298). Question first: which
-  input topology keeps every device within the limits recorded for G1 (#296)?
+- **5.5 V pad tolerance** (SUP.1 stretch, G3, #298). A topology is proposed in
+  [decision 0002](spec/decisions/0002-supplies-and-device-flavors.md): a separate
+  input / open-drain pad that stays within the G1 model ranges at one DC corner
+  ([probe](sim/pad-tolerance-probe/README.md)). It cannot drive high, and the
+  drawn GPIO stays outside those ranges at 5.5 V. Next is ESD sizing (G5, #300):
+  its diode string adds three diode drops to the pad-to-VSS path.
 - **Thick-oxide marker rules** (`hvi.*`, `hvntm.*`): checkable only through
   `klt drc --engine klayout`. Question first: is a run on the ring
   reproducible in CI?
