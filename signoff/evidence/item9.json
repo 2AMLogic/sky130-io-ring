@@ -17,7 +17,7 @@
         "role": "testbench",
         "path": "sim/clamp-probe/run.sh",
         "passed": true,
-        "content_hash": "sha256:4f02dea68dba2cfbeff537f00d405f1de5bb9cc52c8350f62097dd3ed71d403e"
+        "content_hash": "sha256:37ef63911e1f1ccfea0f9df37097754fabb9a32c4462068e25ffc3b0ca21e383"
       },
       {
         "check": "present",
@@ -31,7 +31,7 @@
         "role": "testbench",
         "path": "sim/lib/clamp_common.sh",
         "passed": true,
-        "content_hash": "sha256:10a9326f28ce3b2387fa0083d4895e1cf1dc05ded4f665e191fedd585d970551"
+        "content_hash": "sha256:50848ebab2142276c5e22119baa4cfb6ae08c58873a49fcec823d8955a708809"
       },
       {
         "check": "present",
