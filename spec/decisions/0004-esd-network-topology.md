@@ -374,7 +374,7 @@ record at seven voltages, tt, 27 C. The 0.25 µs step puts the last on and
 first off rows 0.25 µs apart at every voltage. The off slopes are 3.3 times
 (io) and 1.5 times (core) the envelope slope at every recorded voltage. At
 the limit slope the clamp currents are 72 to 75 nA (io) and 164 to 165 nA
-(core), three decades under the 1 mA threshold, so the pass at the limit
+(core), about four decades under the 1 mA threshold, so the pass at the limit
 points does not rest on the bracket's resolution.
 
 The ratios depend on the 0.5 V GATE threshold, a round probe value. With the
