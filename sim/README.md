@@ -19,7 +19,7 @@ revision (for example a stale `~/.volare`) is refused, never used silently.
 | `pdk-smoke/run.sh` (driver skeleton) | mixed | the netlist emitters and model names are sky130; the preamble and record plumbing are shared (`lib/run_common.sh`) |
 | `lib/pdk_env.sh` | sky130 | resolver: pin check, model-library path, corner file layout |
 | `lib/smoke_devices.sh` | sky130 | the four-device smoke table and the bias-circuit emitter (`emit_smoke_circuits`) shared by `pdk-smoke` and `corner-skew-probe`, so the tt currents stay comparable |
-| `lib/clamp_common.sh` | sky130 | the clamp tables (subckt/model names), netlist snapshot copy, ramp-step and ESD.7 validity emitters shared by `clamp-probe` and `clamp-trigger-probe`, so the ESD.7 limits live in one place |
+| `lib/clamp_common.sh` | sky130 | the clamp tables (subckt/model names), netlist snapshot copy, the ramp emitters (both clamps at 5.0 / 1.8 V, or one clamp at one final voltage) and the ESD.7 validity emitter, shared by `clamp-probe`, `clamp-trigger-probe` and the four G6 closing probes, so the ESD.7 limits live in one place |
 | `lib/test_pdk_env.sh` | sky130 | self-test of the resolver's refusal |
 | `pdk.json` | sky130 | the pin and tool versions |
 
@@ -54,6 +54,10 @@ none is item-5 evidence.
 | `pdk-smoke` | — | the PDK smoke test, not a design probe (`kind: pdk-smoke`, no `README.md`) — documented under [Smoke record](#smoke-record-pdk-smokerecord) below; do the pinned models load and converge? DC op + Id-Vgs of the 1.8 V core and 5 V thick-oxide families |
 | `clamp-probe` | G6 | do the RC supply clamps turn on? `clamp_io` (ESD.4, 5 V) and `clamp_core` (ESD.5, 1.8 V), power-up ramps + HBM pulses |
 | `clamp-trigger-probe` | G6 | where between 1 us and 10 us of supply rise does the false trigger stop (rise-time sweep with 0.25 us refinement), and what was the first probe's negative post-ramp supply current (settling runs at default and tightened solver tolerances)? |
+| `clamp-io-sup-ramp-probe` | G6 | does the io clamp meet the adopted rise limit (decision 0004, R1: 0.2 V/µs) across SUP.1? Rise-time sweep at 2.97, 3.30 and 3.63 V, including the limit point of each voltage
+| `clamp-core-sup-ramp-probe` | G6 | the same for the core clamp across SUP.2: rise-time sweep at 1.62, 1.80 and 1.98 V, with the model range of the 1.8 V devices read at each
+| `clamp-powered-pulse-probe` | G6 | what does the HBM pulse do to a rail that is powered at nominal through the adopted series resistance (decision 0004, R2-P)? Source current 10 µs after the clamp's peak current, default and tightened tolerances
+| `clamp-pulse-window-probe` | G6 | when does the io clamp's GATE fall below 0.5 V after the unpowered HBM pulse (decision 0004, R2-U)? The first probe's deck with 10 µs, 100 µs and 1 ms windows
 | `corner-skew-probe` | G2 | does the sky130 skew set (`ff ss sf fs`) move the 5 V thick-oxide devices, or only the 1.8 V core? |
 | `gpio-probe` | GF / GE | first GPIO bench: function, VOH / VOL, edge rate, delays, input thresholds and hysteresis, leakage and pull resistance of the drawn GPIO at `tt`, 27 C, nominal rails (no corner; not item-5 evidence) |
 | `gpio-extract-probe` | GE.7 / GE.3–GE.4 (exploratory) | single-cell post-layout extraction qualification of `sky130_ioring_gpio` paired against `gpio-probe`'s A-to-PAD output path (`delay_output_path_10pF`, `edge_rate_10pF`) at `tt`, 27 C, nominal rails; checks cell identity vs ring, pin-map mismatch rejection, parasitics, body ties, `vsubs` treatment, and reproduces the raw `klt extract --pdk` sky130 diode gap (`2AMLogic/klayout-tools#9882`) |

@@ -203,15 +203,20 @@ Options put to the operator and not chosen:
 
 ## Gate G6 evidence and proposal, 2026-12-22
 
-**Status: Proposed.** Question: what supply rise time must each rail tolerate
+**Status: the envelope is adopted as a provisional requirement for the
+demonstration ring, the four closing probes are on record and graded, and
+gate G6 stays open.** Question: what supply rise time must each rail tolerate
 without false-triggering its clamp, and what must the clamp do after the
-ESD.2 pulse? The operator ruled on #301 on 2026-12-22 (option b: a provisional
-envelope for the demonstration ring,
-<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-7942939586>).
-This section proposes one from stated demo supply assumptions, compares the
-drawn clamps with it, and lists what the records leave unresolved. It closes
-no gate and changes no netlist, trigger constant or row. Nothing here is a
-requirement for either rail until the operator reviews it on #301.
+ESD.2 pulse? The operator first authorized a provisional envelope (#301,
+2026-12-22, option b,
+<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-7942939586>);
+PR #318 proposed it. The operator then adopted it as proposed and asked for
+four closing probes (#301, 2026-12-23, round `20261223-r49`, question
+`r49-q57`, option a,
+<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>).
+This section states the envelope as adopted, grades the drawn clamps against
+it with the two earlier records and the four closing records, and lists what
+still holds the gate open. It changes no netlist, trigger constant or row.
 
 ### What is on record
 
@@ -219,6 +224,10 @@ requirement for either rail until the operator reviews it on #301.
 |---|---|---|---|
 | `sim/clamp-probe/` (#72) | tt, 27 C, ideal source, `kind: probe` | Ramps of 1, 10, 100 and 1000 µs to 5.0 V (io) and 1.8 V (core): both clamps fully on at 1 µs (1.25 A, 2.11 A), off at 10 µs. HBM pulse (2 kV, 100 pF, 1.5 kΩ) into an unpowered rail, 10 µs window: both clamps conduct it (1.31 A, 1.35 A); GATE above 0.5 V for longer than the window (io, 0.51 V at 9.9 µs) and for 1.4 µs (core) | Where between 1 and 10 µs the trigger stops; any recovery time for the io clamp; anything with the supply on |
 | `sim/clamp-trigger-probe/` (#178) | Same | The false trigger is off above **(7.25, 7.5] µs** of rise for the io clamp and **(5.75, 6] µs** for the core clamp (peak GATE below 0.5 V and 1.0 V, peak clamp current below 1 mA: round probe values). Settled leakage io +6.49 nA, core +14.9 nA. After a 1 µs ramp with the rail then held at nominal, the supply current is within 1 µA of its DC value between 1 and 4 µs after the ramp end. The first probe's negative post-ramp current was a timestep artifact | Any ramp at a SUP.1 voltage (2.97 to 3.63 V) or a SUP.2 limit (1.62, 1.98 V); the pulse |
+| `sim/clamp-io-sup-ramp-probe/` (closing) | Same | Rise-time sweeps to 2.97, 3.30 and 3.63 V (38 rise times each, to 50 µs): the false trigger is off at 4.5, 5.0 and 5.5 µs, each 0.660 V/µs, and on at 4.25, 4.75 and 5.25 µs (0.699, 0.695, 0.691 V/µs). Off at the limit slope (14.85, 16.5 and 18.15 µs) and at every longer rise. Every io transistor within 11.0 V / 5.5 V | The pulse; a rail above 3.63 V |
+| `sim/clamp-core-sup-ramp-probe/` (closing) | Same | Sweeps to 1.62, 1.80 and 1.98 V: off at 5.5, 6.0 and 6.5 µs (0.295, 0.300, 0.305 V/µs), on at 5.25, 5.75 and 6.25 µs (0.309, 0.313, 0.317 V/µs). Off at the limit slope (8.1, 9 and 9.9 µs) and at every longer rise. At 1.62 and 1.80 V every transistor within 1.95 V; at 1.98 V every row above it | The pulse; a model-backed result at 1.98 V |
+| `sim/clamp-powered-pulse-probe/` (closing) | Same, pulse into a rail at nominal behind 33 Ω (io) or 18 Ω (core), default and tightened tolerances | Both clamps conduct the pulse (1.25 to 1.29 A of a 1.333 A peak). Source current 10 µs after the clamp's peak: +76 nA and −0.5 nA from its pre-pulse value (io), +299 nA and −0.4 nA (core), against the 1 µA limit. The io rail peaks at 9.84 V, the core rail at 6.66 V | A pulse within model validity: five io trigger devices and all seven core transistors leave their ranges |
+| `sim/clamp-pulse-window-probe/` (closing) | Same, the first probe's deck with 10 µs (0.2 ns step), 100 µs (2 ns) and 1 ms (20 ns) windows | The 10 µs run reproduces the first probe's rows. Core: GATE above 0.5 V for 1.397 to 1.406 µs in all four runs, below 0.5 V from then to 1 ms. io: above 0.5 V for more than 9.9 µs at 0.2 ns, 3.14 µs at 2 ns, 4.09 µs at 2 ns with tightened tolerances, 0.93 µs at 20 ns, where the pulse peak is not resolved | A converged io recovery time |
 
 Every io transistor stays within 11.0 V / 5.5 V in every ramp case. In the
 pulse `XMP1`, `XMN2` and `XMP3` of the io trigger chain are outside model
@@ -247,7 +256,10 @@ The RC networks being identical, the two brackets differ through the
 inverter chains and device families. No other constant, the foundry's 2 µs
 included (W2), has been simulated.
 
-### Provisional envelope (proposed)
+### Provisional envelope (adopted 2026-12-23)
+
+Adopted as proposed, with nothing changed, by the operator ruling on #301 of
+2026-12-23 (option a). The demo supply assumptions A1 to A4 stay unsourced.
 
 #### Demo supply assumptions
 
@@ -263,7 +275,7 @@ included (W2), has been simulated.
 
 #### R1: fastest supported supply rise
 
-Proposed, per rail: the ring powers up with no clamp conduction when the
+Adopted, per rail: the ring powers up with no clamp conduction when the
 rail rises linearly from 0 to its final voltage, anywhere in the rail's
 SUP.1 or SUP.2 range, with a slope of **0.2 V/µs or less**, measured at the
 ring's supply pads. The slope is the controlling limit. The rise times
@@ -288,9 +300,10 @@ than the limit and outside the envelope: 18.00 µs to 3.63 V is 0.2017 V/µs.
    as a round slope below the slopes at which both clamps are recorded off
    (0.667 V/µs at 5.0 V, 0.300 V/µs at 1.8 V). A2 and A3 bound the ramp from
    one side only, at least 36.3 µs and 19.8 µs, so they give no range within
-   which the envelope must lie. The operator may set another slope; the
-   comparison gives the recorded slopes on either side of each clamp's
-   transition, at the recorded voltage.
+   which the envelope must lie. The operator adopted 0.2 V/µs on 2026-12-23
+   (option a) over the 0.1 V/µs of A2 and A3 (option b). The comparison
+   gives the recorded slopes on either side of each clamp's transition, at
+   every recorded voltage.
 
 #### R2: post-pulse recovery
 
@@ -336,68 +349,79 @@ can speak to, and it is a simulation check that no pin could measure.
 
 | Rail | Requirement | Record used | Recorded | Verdict |
 |---|---|---|---|---|
-| VDDIO | R1 at 5.0 V | follow-up probe, ramps | off at 7.5 µs (0.667 V/µs) and at every longer recorded rise time; on at 7.25 µs (0.690 V/µs) | **Pass** at the recorded point: the off slope is 3.3 times the envelope slope, at 5.0 V, a voltage SUP.1 does not give the rail (tt, 27 C) |
-| VDDIO | R1 at 3.3 V ±10 % | none | | **Not established**: no ramp at a SUP.1 voltage |
-| Core VDD | R1 at 1.8 V | follow-up probe, ramps | off at 6 µs (0.300 V/µs) and at every longer recorded rise time; on at 5.75 µs (0.313 V/µs) | **Pass** at the recorded point, the SUP.2 nominal: the off slope is 1.5 times the envelope slope (tt, 27 C) |
-| Core VDD | R1 at 1.62 and 1.98 V | none | | **Not established** |
-| VDDIO | R2-P | none | | **Not established**: no pulse into a powered rail is on record, so neither the conduction precondition nor the recovery is shown |
-| Core VDD | R2-P | none | | **Not established**: same |
-| VDDIO | R2-U | first probe, pulse | GATE above 0.5 V for the whole 10 µs window; 0.51 V at 9.9 µs | **Not established**: the record ends at the observation time with GATE 10 mV above the limit; the trigger chain is outside model validity in the pulse |
-| Core VDD | R2-U | first probe, pulse | GATE above 0.5 V for 1.4 µs; precondition met (1.35 A) | **Not established**: the reading is 7 times inside the limit (tt, 27 C), but all seven clamp transistors are outside model validity in the pulse (item 9) |
+| VDDIO | R1 at 5.0 V | follow-up probe, ramps | off at 7.5 µs (0.667 V/µs) and at every longer recorded rise time; on at 7.25 µs (0.690 V/µs) | **Pass** at the recorded point: 3.3 times the envelope slope, at 5.0 V, a voltage SUP.1 does not give the rail (tt, 27 C) |
+| VDDIO | R1 at 3.3 V ±10 % | io supply ramp probe | off at 0.660 V/µs at 2.97, 3.30 and 3.63 V; off at the limit slope, 0.200 V/µs (14.85, 16.5 and 18.15 µs), and at every longer rise to 50 µs, with peak GATE 0.252, 0.252 and 0.251 V and peak clamp current 74.7, 74.4 and 72.5 nA there. Every io transistor within 11.0 V / 5.5 V | **Pass** across SUP.1 (tt, 27 C) |
+| Core VDD | R1 at 1.8 V | follow-up probe and core supply ramp probe, ramps | off at 6 µs (0.300 V/µs) and at every longer recorded rise time; on at 5.75 µs (0.313 V/µs) | **Pass** at the SUP.2 nominal: the off slope is 1.5 times the envelope slope (tt, 27 C) |
+| Core VDD | R1 at 1.62 and 1.98 V | core supply ramp probe | off at 0.295 and 0.305 V/µs; off at the limit slope (8.1 and 9.9 µs) and at every longer rise to 50 µs, with peak GATE 0.203 V and peak clamp current 164 and 165 nA there. At 1.62 V every transistor within 1.95 V; at 1.98 V every transistor row above it | **Pass** at 1.62 V. **Not established** at 1.98 V: the reading is within the limit, but the rail is 30 mV above the 1.95 V model range, and [decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5) requires bias evidence for every 1.8 V device before a pass at 1.98 V (tt, 27 C) |
+| VDDIO | R2-P | powered pulse probe | precondition met: 1.262 A, 94.7 % of the 1.333 A pulse peak. Source current 10 µs after the peak, less its pre-pulse value: +76.1 nA (default tolerances) and −0.54 nA (tightened); GATE below 1 µV and the rail at 3.3 V then | **Not established**: the reading is within ±1 µA, so in simulation the clamp releases, but five trigger-chain devices leave the 5.5 V range in the pulse (item 8), so the state it recovers from is not within model validity (tt, 27 C) |
+| Core VDD | R2-P | powered pulse probe | precondition met: 1.25 to 1.29 A, 94 to 97 % of the peak. Change in source current 10 µs after the peak: +299 nA (default) and −0.39 nA (tightened); GATE below 3 µV and the rail at 1.8 V then | **Not established**: the reading is within ±1 µA, but all seven clamp transistors leave the 1.95 V range in the pulse (item 9) (tt, 27 C) |
+| VDDIO | R2-U | first probe, pulse; pulse window probe | GATE above 0.5 V for more than 9.9 µs at the first probe's 0.2 ns step; 3.14 µs at 2 ns; 4.09 µs at 2 ns with tightened tolerances; 0.93 µs at 20 ns, a step that does not resolve the pulse peak | **Not established**: the reading moves by more than a factor of three with the solver's step and tolerances, so there is no value to score (item 16). If the 0.2 ns reading were right it would exceed the 10 µs limit. The trigger chain is also outside model validity in the pulse (item 8) |
+| Core VDD | R2-U | first probe, pulse; pulse window probe | GATE above 0.5 V for 1.398 to 1.406 µs in four runs that differ in window, step and tolerances, and below 0.5 V from then to 1 ms; precondition met (1.34 to 1.35 A) | **Not established**: the reading is 7.1 times inside the limit and the same in every run (tt, 27 C), but all seven clamp transistors are outside model validity in the pulse (item 9) |
 
-Where the recorded transitions lie. The figures are for linear ramps to
-5.0 V (io) and 1.8 V (core) at tt, 27 C, read with the probe's three
-thresholds. The io clamp is on at 7.25 µs (0.690 V/µs) and off at 7.5 µs
-(0.667 V/µs). The core clamp is on at 5.75 µs (0.313 V/µs) and off at 6 µs
-(0.300 V/µs). The 0.25 µs step does not resolve between the two points of
-each pair. The off slopes are 3.3 times (io) and 1.5 times (core) the
-proposed 0.2 V/µs. Those ratios hold at 5.0 V and 1.8 V only. They are not
-margins at 2.97 to 3.63 V or at 1.62 and 1.98 V, where the table reads "not
-established", and the records do not give the slope or rise time at which a
-ramp to another final voltage would conduct. No failing envelope and no
-change of trigger constant is derived from them.
+Three comparisons pass and a fourth passes at one of its two voltages; none
+fails. Four comparisons are not established, and so is the fourth at 1.98 V.
+Of those, four are blocked by model validity in the pulse (items 8 and 9) or
+at the 1.98 V rail (decision 0003), which no probe of the drawn clamps lifts,
+and one by the solver (item 16).
 
-The ratios also depend on the 0.5 V GATE threshold, a round probe value.
-With the other two limits unchanged, the same log read at 0.4 V gives a
-first passing io ramp of 8.0 µs in place of 7.5 µs, two refinement steps
-(peak GATE 0.450, 0.427 and 0.392 V at 7.5, 7.75 and 8 µs), and a first
-passing core ramp of 6.25 µs in place of 6 µs, one step (0.432 and
-0.358 V). Those are 0.625 V/µs and 0.288 V/µs, 3.1 and 1.4 times the
-proposed slope. No other threshold is evaluated here.
+Where the recorded transitions lie. The io clamp is on at 0.699, 0.695, 0.691
+and 0.690 V/µs and off at 0.660, 0.660, 0.660 and 0.667 V/µs at 2.97, 3.30,
+3.63 and 5.0 V. The core clamp is on at 0.309, 0.313 and 0.317 V/µs and off
+at 0.295, 0.300 and 0.305 V/µs at 1.62, 1.80 and 1.98 V. The brackets are
+brackets in slope: the trigger responds to how fast the rail rises and only
+weakly to where it stops, which is what reason 1 of R1 expected and is now a
+record at seven voltages, tt, 27 C. The 0.25 µs step puts the last on and
+first off rows 0.25 µs apart at every voltage. The off slopes are 3.3 times
+(io) and 1.5 times (core) the envelope slope at every recorded voltage. At
+the limit slope the clamp currents are 72 to 75 nA (io) and 164 to 165 nA
+(core), three decades under the 1 mA threshold, so the pass at the limit
+points does not rest on the bracket's resolution.
 
-The conduction precondition is met for R2-U only. Both clamps conduct the
-unpowered pulse in the first record (1.31 A and 1.35 A of a 1.33 A peak;
-peak rail voltage 8.59 V and 4.78 V). That says nothing about a powered
-rail, which needs its own run. For the io clamp the clamp NMOS itself stays
-within 11.0 V / 5.5 V but its trigger chain does not, so by ESD.7 the
-trigger's pulse behaviour is outside model validity. For the core clamp all
-seven transistors are outside it, the clamp NMOS included (item 9), so its
-1.35 A and 1.4 µs readings are too. The records show the unpowered clamps
-conducting in simulation. They do not establish the pulse behaviour of the
-io trigger or of the core clamp within model validity.
+The ratios depend on the 0.5 V GATE threshold, a round probe value. With the
+other two limits unchanged, the follow-up probe's 5.0 V log read at 0.4 V
+gives a first passing io ramp of 8.0 µs in place of 7.5 µs and a first
+passing core ramp of 6.25 µs in place of 6 µs, 0.625 and 0.288 V/µs. The
+supply ramp probes were not re-read at another threshold; at their limit
+points GATE peaks at 0.203 to 0.252 V, 0.15 V or more below either value.
 
-### What the 5.0 V ramps establish for VDDIO
+The conduction precondition is met in every pulse record: both clamps
+conduct the unpowered pulse (1.31 and 1.35 A of a 1.33 A peak, first probe;
+the same in the pulse window and source-check runs) and the powered pulse
+(1.25 to 1.29 A of 1.333 A). In the powered pulse the source through R_S
+takes 0.198 A (io) and 0.270 A (core) at the clamp's peak and the rail peaks
+at 9.84 V and 6.66 V, above the 8.59 V and 4.78 V of the unpowered pulse. For
+the io clamp the clamp NMOS itself stays within 11.0 V / 5.5 V in every pulse
+record, but its trigger chain does not: three devices in the unpowered pulse,
+five in the powered one. For the core clamp all seven transistors are outside
+1.95 V in every pulse record, the clamp NMOS included (item 9). The records
+show the clamps conducting the pulse and releasing in simulation. They do not
+establish the pulse behaviour of the io trigger or of the core clamp within
+model validity.
 
-- **Establish:** the io clamp's bracket when its own rail ramps to 5.0 V.
-  That is an operating point the clamp's devices allow (foundry VDDIO range
-  1.71 to 5.5 V, W2; every ramp case within 11.0 V / 5.5 V) but not a voltage
-  SUP.1 gives the rail.
-- **Do not establish:** the bracket at 2.97, 3.30 or 3.63 V; anything about
-  the stretch, which keeps the rail at 3.3 V; anything at a 5.5 V rail, which
-  no row proposes.
-- **Expectation, not a record:** if the false trigger is set by the slope
-  (reason 1 of R1, itself an expectation), the 5.0 V result would carry to
-  the SUP.1 rail. The records cannot confirm it. The inverter trip points
-  and the output stage's drive current depend on the rail voltage, and no
-  ramp to another final voltage is on record. A rise-time sweep at 3.63 V
-  and 2.97 V would settle it.
+### What the ramps establish for VDDIO
+
+- **Establish:** the io clamp's bracket at 2.97, 3.30, 3.63 and 5.0 V, all
+  within the foundry VDDIO range of 1.71 to 5.5 V (W2), every ramp case
+  within 11.0 V / 5.5 V. The bracket is the same in slope at the four
+  voltages, and the clamp is off at the adopted limit slope across SUP.1.
+- **Do not establish:** anything at a 5.5 V rail, which no row proposes;
+  anything about the stretch, which keeps the rail at 3.3 V; any rise shape
+  other than a linear rise from 0.
+- **What was an expectation is now a record:** that the 5.0 V result carries
+  to the SUP.1 rail because the false trigger is set by the slope (reason 1
+  of R1). The supply ramp probe shows it at the three SUP.1 voltages, tt,
+  27 C.
 
 ### Evidence gaps and model limits
 
-1. The VDDIO ramps used 5.0 V only. Blocks R1 for the SUP.1 rail. Closing
-   evidence: the follow-up probe's sweep at 3.63 V and 2.97 V.
-2. The core ramps used 1.8 V only. Blocks R1 across SUP.2. Closing
-   evidence: the sweep at 1.98 V and 1.62 V.
+1. Closed 2026-12-24. The VDDIO ramps used 5.0 V only; the io supply ramp
+   probe sweeps 2.97, 3.30 and 3.63 V and passes R1 at each.
+2. Closed at 1.62 V, 2026-12-24; open at 1.98 V. The core supply ramp probe
+   passes R1 at 1.62 V and reads the same at 1.98 V, where the rail is above
+   the 1.95 V model range of every transistor in the clamp. Closing evidence
+   at 1.98 V: bias evidence for every 1.8 V device ([decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5)),
+   which a rail at 1.98 V cannot give, or a lower SUP.2 upper limit at
+   ratification.
 3. One corner and temperature (tt, 27 C). Blocks every verdict over the PVT
    set. Decision 0003 holds RC at typical, so even a corner set would leave
    the trigger resistor and capacitor at their nominal values. Closing
@@ -415,18 +439,19 @@ io trigger or of the core clamp within model validity.
    figures that a current-limited source would not deliver. Blocks any
    statement about what a real board produces at the pads, and about the
    consequence of an out-of-envelope ramp on it.
-6. The pulse records are unpowered. Blocks R2-P for both rails. Closing
-   evidence: the pulse deck with the rail at nominal behind the R2-P series
-   resistance, at the tightened tolerances (item 13). It reports the
-   clamp's peak current, the peak rail voltage, the peak current in R_S and
-   the ESD.7 comparison of every device, and it is scored only if the
-   conduction precondition is met in the same run. A deck with an ideal
-   source directly across the stressed rail does not close it: the source
-   holds the rail and takes the pulse, so the reading passes with the clamp
-   off.
-7. The pulse window is 10 µs and the io GATE was 0.51 V at 9.9 µs. Blocks
-   the io recovery time. Closing evidence: the same deck with a 100 µs or
-   1 ms window.
+6. Closed for the reading, 2026-12-24. The powered pulse probe puts the
+   pulse into each rail at nominal behind the R2-P series resistance, reports
+   the clamp's peak current, the peak rail voltage, the peak current in R_S
+   and the ESD.7 comparison of every device, and meets the conduction
+   precondition in the same run: the change in source current 10 µs after
+   the peak is within ±1 µA at both tolerance settings. What it leaves open
+   is item 8 and item 9: the pulse it recovers from is outside model
+   validity.
+7. Closed as to the window, 2026-12-24. The pulse window probe runs the
+   same deck for 10 µs, 100 µs and 1 ms. At the first probe's step GATE is
+   still above 0.5 V at the end of the 10 µs window (0.514 V); at 2 ns it
+   falls below at 3.1 to 4.1 µs. The io recovery time stays open for the
+   reason in item 16.
 8. Three io trigger-chain devices leave model validity in the pulse: their
    recorded VGS magnitudes (8.6, 6.9 and 6.8 V) are above the 5.5 V range.
    Blocks the io trigger's pulse behaviour under ESD.7, including the state
@@ -460,8 +485,13 @@ io trigger or of the core clamp within model validity.
     end of a 1 µs ramp (follow-up probe log, tightened-tolerance settling
     rows). The follow-up probe's README attributes that decay to the output
     inverter's subthreshold leakage. Its own rows show the driven pull-down,
-    and the attribution is not carried here. The 1.4 µs figure is a 27 C
-    one.
+    and the attribution is not carried here. The pulse window probe samples
+    the io clamp's nodes after the unpowered pulse: in its 10 µs run T falls
+    from 0.850 V at 1 µs to 0.4 mV at 9.9 µs while GATE falls from 0.835 V to
+    0.514 V and G2 from 0.511 V to 0.172 V, and in its other runs the same
+    nodes end elsewhere (item 16). Which path sets the tail is still not on
+    record. The 1.4 µs figure is a 27 C one, and it is the same at every
+    window, step and tolerance the probe ran.
 13. Default-tolerance transients carry µA-level timestep artifacts
     (follow-up probe, finding 2). An R2-P reading must be taken at the
     tightened tolerances or against a DC operating point.
@@ -471,35 +501,54 @@ io trigger or of the core clamp within model validity.
     Blocks R1 for any other shape. Closing evidence: a probe with that
     waveform, if the operator requires one.
 15. The demo board, source and shuttle are not chosen (gate G7). A1 to A4
-    have no source, and the envelope is provisional until the operator adopts
-    them.
+    have no source. The operator adopted the envelope that rests on them on
+    2026-12-23 as a provisional requirement for the demonstration ring; a
+    board with less decoupling or more inrush current than A2 and A3 is
+    outside it.
+16. The io clamp's unpowered recovery does not converge with the solver's
+    settings. The pulse window probe reads the time GATE spends above 0.5 V
+    as more than 9.9 µs at a 0.2 ns maximum step, 3.14 µs at 2 ns, 4.09 µs at
+    2 ns with tightened tolerances, and 0.93 µs at 20 ns, where the pulse peak
+    itself is not resolved (peak rail 6.755 V against 8.593 V). The nodes
+    after the pulse differ with the setting: at 9.9 µs T reads 0.4 mV,
+    0.270 V and 0.008 V in the first three runs. Blocks R2-U for VDDIO. No
+    setting on record is shown to be right. Closing evidence: one
+    single-corner record of the same deck at finer steps with tightened
+    tolerances together, showing where the reading stops moving, or an
+    operator statement of the settings at which R2-U is read.
 
-### Decision needed
+### Operator ruling, 2026-12-23, and what holds G6 open
 
-On #301:
+On #301 the operator ruled (round `20261223-r49`, question `r49-q57`, option
+a, <https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>):
+adopt the envelope as proposed, 0.2 V/µs with the R2-P and R2-U criteria, and
+run the four closing probes; G6 stays open until they are graded. They are
+graded above. The envelope stands as adopted: a slope limit of 0.2 V/µs
+(18.15 µs to 3.63 V, 9.90 µs to 1.98 V), twice the 0.1 V/µs bound of A2 and
+A3, an allowance chosen with the recorded brackets known; R2-P with the
+series resistance, the omitted decoupling and the conduction precondition;
+R2-U with the 0.5 V limit. No limit, threshold or trigger constant was
+changed to make a row pass.
 
-1. Adopt, tighten or loosen the envelope. The proposal is a slope limit of
-   0.2 V/µs (18.15 µs to 3.63 V, 9.90 µs to 1.98 V), twice the 0.1 V/µs
-   bound of A2 and A3. An envelope at that bound (0.1 V/µs; 36.3 µs and
-   19.8 µs) would put the recorded off slopes at 6.7 times (io, at 5.0 V)
-   and 3.0 times (core, at 1.8 V) the envelope, in place of 3.3 and 1.5.
-   Both pairs are ratios at the recorded voltages, tt, 27 C, and not margins
-   at the SUP.1 or SUP.2 voltages. The records do not say what a board
-   outside A1 to A3 would need: no ramp at another voltage and no other
-   trigger constant has been simulated (items 1, 2 and 10).
-2. Adopt or replace the recovery criteria. For R2-P: the series resistance,
-   the omission of A2's decoupling and the conduction precondition, none of
-   which a run has exercised. For R2-U: the 0.5 V limit, which is loose for
-   the core clamp.
-3. Say which of the closing evidences are run before gate G6 closes. The
-   SUP.1 and SUP.2 voltage sweeps (items 1 and 2), the powered pulse (item 6)
-   and the longer window (item 7) are single-corner probes.
-
-Record the operator's review here and in
+The review is linked here and in
 [review section 5](../review-2026-10.md#5-gates-that-remain-and-the-evidence-that-closes-each).
-Close G6 when that review is linked in both places and the comparison has no
-"not established" in the rows the operator requires, or when the operator
-accepts those gaps in writing.
+The closing condition was that the comparison has no "not established" in the
+rows the operator requires, or that the operator accepts those gaps in
+writing. Five rows carry "not established", one of them a pass as well, and
+none fails:
+
+- **Core VDD, R1 at 1.98 V.** The SUP.2 upper limit is above the 1.8 V model
+  range (decision 0003). This is a property of the supply row, not of the
+  clamp.
+- **Core VDD, R2-P and R2-U, and VDDIO, R2-P and R2-U.** The readings are
+  within the limits, except VDDIO R2-U which has no reading. The pulse is
+  outside model validity (items 8 and 9), and for VDDIO R2-U the reading
+  does not converge (item 16).
+
+G6 stays open until the operator accepts these gaps in writing or they
+close: the model-validity rows through gate G5 (#300) sizing, the 1.98 V row
+at ratification of PVT.4 or SUP.2, and the VDDIO R2-U row through the
+convergence study item 16 names.
 
 ## PDK-independent part
 

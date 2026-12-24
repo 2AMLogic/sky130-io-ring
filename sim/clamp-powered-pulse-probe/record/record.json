@@ -1,0 +1,264 @@
+{
+  "all_converged": true,
+  "corner": "tt",
+  "kind": "probe",
+  "note": "Single-corner G6 closing probe required by the operator ruling on 2AMLogic/sky130-io-ring#301 (2026-12-23), not item-5 evidence; says nothing about ESD rating. The criterion read is R2-P of spec/decisions/0004-esd-network-topology.md: the current the source delivers through R_S (33 ohm io, 18 ohm core), less its pre-pulse value, within 1 us, 10 us after the clamp NMOS peak drain current, scored only if that peak is at least half the pulse peak. The pulse source is the Thevenin form of the first probe charged capacitor (a 0 to 2 kV step over 1 ps at 1 us, 1.5 kohm, an uncharged 100 pF), so the powered transients start from the settled operating point; the srcchk run puts the same source into an open rail, started with uic in its own 1.5 us transient at the first probe 0.2 ns step, for comparison with sim/clamp-probe. The source current is read as the current of the ideal source behind R_S, which is the current through R_S. t_pk_s is the first upward crossing of 0.999 times the peak clamp current, which precedes the peak by a few ns at most. The tight run uses reltol=1e-6, abstol=1e-15, vntol=1e-9. Core clamp: peak VDS and VGS magnitudes are compared with the 1.95 V nfet_01v8/pfet_01v8 model range (spec/decisions/0003-pvt-corner-set.md); signs and VBS are not checked, so a within label there is not an ESD.7 pass.",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "pdk_variant": "sky130A",
+  "probe": "G6 closing probe: HBM pulse into each rail powered at nominal through the R2-P series resistance (ESD.4, ESD.5)",
+  "runs": {
+    "probe": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/probe.log",
+      "results": {
+        "dcop_core": {
+          "i_rs_dc_A": 1.48803e-08,
+          "rs_ohm": 18.0,
+          "vp_dc_V": 1.8,
+          "vp_nom_V": 1.8
+        },
+        "dcop_io": {
+          "i_rs_dc_A": 3.88515e-09,
+          "rs_ohm": 33.0,
+          "vp_dc_V": 3.3,
+          "vp_nom_V": 3.3
+        },
+        "esd7_pulse_core_default_mcl": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.66477,
+          "vgs_pk_V": 1.29897
+        },
+        "esd7_pulse_core_default_mn1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.83785,
+          "vgs_pk_V": 2.9268
+        },
+        "esd7_pulse_core_default_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.36023,
+          "vgs_pk_V": 3.83785
+        },
+        "esd7_pulse_core_default_mn3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 1.29897,
+          "vgs_pk_V": 5.36023
+        },
+        "esd7_pulse_core_default_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 4.67185,
+          "vgs_pk_V": 4.85413
+        },
+        "esd7_pulse_core_default_mp2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 2.73964,
+          "vgs_pk_V": 4.67185
+        },
+        "esd7_pulse_core_default_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.82813,
+          "vgs_pk_V": 2.73964
+        },
+        "esd7_pulse_core_tight_mcl": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.63604,
+          "vgs_pk_V": 1.33777
+        },
+        "esd7_pulse_core_tight_mn1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.77755,
+          "vgs_pk_V": 2.92708
+        },
+        "esd7_pulse_core_tight_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.36081,
+          "vgs_pk_V": 3.77755
+        },
+        "esd7_pulse_core_tight_mn3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 1.33777,
+          "vgs_pk_V": 5.36081
+        },
+        "esd7_pulse_core_tight_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 4.67227,
+          "vgs_pk_V": 4.82739
+        },
+        "esd7_pulse_core_tight_mp2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 2.7446,
+          "vgs_pk_V": 4.67227
+        },
+        "esd7_pulse_core_tight_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.82849,
+          "vgs_pk_V": 2.7446
+        },
+        "esd7_pulse_io_default_mcl": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 9.8375,
+          "vgs_pk_V": 5.03915
+        },
+        "esd7_pulse_io_default_mn1": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 6.42708,
+          "vgs_pk_V": 4.75891
+        },
+        "esd7_pulse_io_default_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 7.49997,
+          "vgs_pk_V": 6.42708
+        },
+        "esd7_pulse_io_default_mn3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.03915,
+          "vgs_pk_V": 7.49997
+        },
+        "esd7_pulse_io_default_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.18361,
+          "vgs_pk_V": 6.50547
+        },
+        "esd7_pulse_io_default_mp2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.48016,
+          "vgs_pk_V": 6.18361
+        },
+        "esd7_pulse_io_default_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 8.93298,
+          "vgs_pk_V": 6.48016
+        },
+        "esd7_pulse_io_tight_mcl": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 9.82203,
+          "vgs_pk_V": 5.03976
+        },
+        "esd7_pulse_io_tight_mn1": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 6.48039,
+          "vgs_pk_V": 4.75323
+        },
+        "esd7_pulse_io_tight_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 7.55505,
+          "vgs_pk_V": 6.48039
+        },
+        "esd7_pulse_io_tight_mn3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 5.03976,
+          "vgs_pk_V": 7.55505
+        },
+        "esd7_pulse_io_tight_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.17935,
+          "vgs_pk_V": 6.51733
+        },
+        "esd7_pulse_io_tight_mp2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.49795,
+          "vgs_pk_V": 6.17935
+        },
+        "esd7_pulse_io_tight_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 8.87119,
+          "vgs_pk_V": 6.49795
+        },
+        "pulse_core_default": {
+          "c_F": "100p",
+          "gate_10us_V": -2.12305e-06,
+          "gate_pk_V": 1.29897,
+          "i_rs_0p9us_A": 1.48863e-08,
+          "i_rs_10us_A": 3.13722e-07,
+          "i_rs_delta_10us_A": 2.98842e-07,
+          "i_rs_pk_A": 0.270265,
+          "i_rs_t0_A": 1.48803e-08,
+          "id_xmcl_pk_A": 1.24828,
+          "ipulse_pk_A": 1.33311,
+          "r_ohm": 1500.0,
+          "rs_ohm": 18.0,
+          "t_pk_s": 1.00035e-06,
+          "tmax_s": "0.5n",
+          "tol": "default",
+          "vhbm_V": 2000.0,
+          "vp_10us_V": 1.79999,
+          "vp_nom_V": 1.8,
+          "vp_pk_V": 6.66477,
+          "window_s": "13u"
+        },
+        "pulse_core_tight": {
+          "c_F": "100p",
+          "gate_10us_V": 1.8015e-07,
+          "gate_pk_V": 1.33777,
+          "i_rs_0p9us_A": 1.48863e-08,
+          "i_rs_10us_A": 1.44893e-08,
+          "i_rs_delta_10us_A": -3.9106e-10,
+          "i_rs_pk_A": 0.268669,
+          "i_rs_t0_A": 1.48804e-08,
+          "id_xmcl_pk_A": 1.28668,
+          "ipulse_pk_A": 1.33311,
+          "r_ohm": 1500.0,
+          "rs_ohm": 18.0,
+          "t_pk_s": 1.0003e-06,
+          "tmax_s": "0.5n",
+          "tol": "tight",
+          "vhbm_V": 2000.0,
+          "vp_10us_V": 1.8,
+          "vp_nom_V": 1.8,
+          "vp_pk_V": 6.63604,
+          "window_s": "13u"
+        },
+        "pulse_io_default": {
+          "c_F": "100p",
+          "gate_10us_V": -5.06409e-07,
+          "gate_pk_V": 5.03915,
+          "i_rs_0p9us_A": 3.88427e-09,
+          "i_rs_10us_A": 8.00224e-08,
+          "i_rs_delta_10us_A": 7.61373e-08,
+          "i_rs_pk_A": 0.198106,
+          "i_rs_t0_A": 3.88515e-09,
+          "id_xmcl_pk_A": 1.26189,
+          "ipulse_pk_A": 1.33283,
+          "r_ohm": 1500.0,
+          "rs_ohm": 33.0,
+          "t_pk_s": 1.00077e-06,
+          "tmax_s": "0.5n",
+          "tol": "default",
+          "vhbm_V": 2000.0,
+          "vp_10us_V": 3.3,
+          "vp_nom_V": 3.3,
+          "vp_pk_V": 9.8375,
+          "window_s": "13u"
+        },
+        "pulse_io_tight": {
+          "c_F": "100p",
+          "gate_10us_V": 2.63922e-09,
+          "gate_pk_V": 5.03976,
+          "i_rs_0p9us_A": 3.88427e-09,
+          "i_rs_10us_A": 3.34671e-09,
+          "i_rs_delta_10us_A": -5.38362e-10,
+          "i_rs_pk_A": 0.197637,
+          "i_rs_t0_A": 3.88507e-09,
+          "id_xmcl_pk_A": 1.26185,
+          "ipulse_pk_A": 1.33283,
+          "r_ohm": 1500.0,
+          "rs_ohm": 33.0,
+          "t_pk_s": 1.00078e-06,
+          "tmax_s": "0.5n",
+          "tol": "tight",
+          "vhbm_V": 2000.0,
+          "vp_10us_V": 3.3,
+          "vp_nom_V": 3.3,
+          "vp_pk_V": 9.82203,
+          "window_s": "13u"
+        }
+      }
+    }
+  },
+  "temp_c": 27,
+  "tools": {
+    "ciel": "absent",
+    "ngspice": "47",
+    "xschem": "3.4.7"
+  }
+}
