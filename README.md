@@ -81,11 +81,8 @@ silicon. **Current position: spec proposed, awaiting EE-key and market-key revie
 Every result in this repo is a command. From the repo root:
 
 ```sh
-# The four CI checkers, the PDK resolver self-test (no PDK needed)
-python3 scripts/ci/test_checkers.py
-python3 -I scripts/ci/check_evidence_format.py .
-python3 -I spec/check_spec.py
-bash sim/lib/test_pdk_env.sh
+# The PDK-free CI gates, the same list CI runs (no PDK needed; also: pnpm check:ci)
+bash scripts/ci/pdk_free_gates.sh
 
 # Layout generator and stream reproducibility (needs: pip install "klayout==0.30.10")
 python3 layout/tests/test_ring.py

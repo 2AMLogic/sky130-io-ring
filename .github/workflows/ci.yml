@@ -23,29 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
 
-      - name: Checker self-tests (each must reject its seeded defects)
-        run: python3 scripts/ci/test_checkers.py
+      - name: PDK-free gates (the one list in scripts/ci/pdk_free_gates.sh; also pnpm check:ci)
+        run: bash scripts/ci/pdk_free_gates.sh
 
       - name: Layout generator tests and stream reproducibility (klayout module, no PDK)
         run: |
           python3 -m pip install "klayout==0.30.10"
           python3 layout/tests/test_ring.py
           python3 scripts/ci/check_layout_reproducible.py .
-
-      - name: Evidence directories and sim record format
-        run: python3 -I scripts/ci/check_evidence_format.py .
-
-      - name: Ratified spec, md and json must agree
-        run: python3 -I spec/check_spec.py
-
-      - name: Prose citations must agree with the evidence they cite
-        run: python3 -I scripts/ci/check_prose_citations.py .
-
-      - name: PDK resolver self-test (fake trees, no PDK needed)
-        run: bash sim/lib/test_pdk_env.sh
-
-      - name: Extraction binder self-test (PDK-free)
-        run: python3 -I sim/lib/test_pex_bind.py
 
       - name: Design-sources attestation still reproduces (item 1, no xschem)
         run: |
@@ -93,9 +78,6 @@ jobs:
           for r in signoff/evidence/lvs/*.json; do
             klt lvs --check "$r"
           done
-
-      - name: LVS report contents must equal the pinned per-stream expectations
-        run: python3 -I scripts/ci/check_lvs_reports.py .
 
       - name: Re-derive every committed LVS report from its stream (--rerun; engine pinned to the one the reports used)
         run: |
