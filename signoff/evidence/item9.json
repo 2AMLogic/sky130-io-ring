@@ -31,7 +31,7 @@
         "role": "testbench",
         "path": "sim/lib/clamp_common.sh",
         "passed": true,
-        "content_hash": "sha256:50848ebab2142276c5e22119baa4cfb6ae08c58873a49fcec823d8955a708809"
+        "content_hash": "sha256:4b3a002b8e188ce9b19907a9752c9b25cdd0aacfe14da8149568829d3966d57d"
       },
       {
         "check": "present",

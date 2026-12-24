@@ -1,0 +1,3448 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * clamp-core-sup-ramp-probe: g6 closing probe, core clamp rise-time sweep at the sup.2 voltages, tt, 27 c
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t1u vp_V=1.62 tr_s=1u id_xmcl_pk_A=1.71548 gate_pk_V=1.62041 isup_pk_A=1.71554 ileak_end_A=-2.25406E-05 state=on
+RESULT esd7_ramp_core_v1p62_t1u_mp1 vds_pk_V=1.62024 vgs_pk_V=1.02537 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mn1 vds_pk_V=1.61436 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mp2 vds_pk_V=1.62 vgs_pk_V=1.62024 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mn2 vds_pk_V=1.62383 vgs_pk_V=1.61436 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mp3 vds_pk_V=1.62712 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mn3 vds_pk_V=1.62041 vgs_pk_V=1.62383 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t1u_mcl vds_pk_V=1.62 vgs_pk_V=1.62041 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t2u vp_V=1.62 tr_s=2u id_xmcl_pk_A=0.940581 gate_pk_V=1.27529 isup_pk_A=0.940591 ileak_end_A=1.31488E-08 state=on
+RESULT esd7_ramp_core_v1p62_t2u_mp1 vds_pk_V=1.62 vgs_pk_V=0.701809 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mn1 vds_pk_V=1.11228 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mp2 vds_pk_V=1.2433 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mn2 vds_pk_V=1.62002 vgs_pk_V=1.11228 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mp3 vds_pk_V=1.62008 vgs_pk_V=1.2433 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mn3 vds_pk_V=1.27529 vgs_pk_V=1.62002 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t2u_mcl vds_pk_V=1.62 vgs_pk_V=1.27529 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t3u vp_V=1.62 tr_s=3u id_xmcl_pk_A=0.383262 gate_pk_V=1.00982 isup_pk_A=0.383266 ileak_end_A=9.52261E-09 state=on
+RESULT esd7_ramp_core_v1p62_t3u_mp1 vds_pk_V=1.62 vgs_pk_V=0.514367 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mn1 vds_pk_V=0.81784 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mp2 vds_pk_V=0.980774 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.81784 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mp3 vds_pk_V=1.62005 vgs_pk_V=0.980774 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mn3 vds_pk_V=1.00982 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3u_mcl vds_pk_V=1.62 vgs_pk_V=1.00982 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t3p25u vp_V=1.62 tr_s=3.25u id_xmcl_pk_A=0.347822 gate_pk_V=0.991192 isup_pk_A=0.347824 ileak_end_A=9.44627E-09 state=on
+RESULT esd7_ramp_core_v1p62_t3p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.480337 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mn1 vds_pk_V=0.74446 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mp2 vds_pk_V=0.951176 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.74446 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mp3 vds_pk_V=1.62004 vgs_pk_V=0.951176 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mn3 vds_pk_V=0.991192 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.991192 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t3p5u vp_V=1.62 tr_s=3.5u id_xmcl_pk_A=0.265615 gate_pk_V=0.945347 isup_pk_A=0.265621 ileak_end_A=9.99027E-09 state=on
+RESULT esd7_ramp_core_v1p62_t3p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.450035 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mn1 vds_pk_V=0.683893 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mp2 vds_pk_V=0.90732 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mn2 vds_pk_V=1.62 vgs_pk_V=0.683893 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mp3 vds_pk_V=1.62003 vgs_pk_V=0.90732 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mn3 vds_pk_V=0.945347 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.945347 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t3p75u vp_V=1.62 tr_s=3.75u id_xmcl_pk_A=0.218472 gate_pk_V=0.916269 isup_pk_A=0.218464 ileak_end_A=9.43354E-09 state=on
+RESULT esd7_ramp_core_v1p62_t3p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.422948 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mn1 vds_pk_V=0.63564 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mp2 vds_pk_V=0.877506 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mn2 vds_pk_V=1.62029 vgs_pk_V=0.63564 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mp3 vds_pk_V=1.62244 vgs_pk_V=0.877506 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mn3 vds_pk_V=0.916269 vgs_pk_V=1.62029 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t3p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.916269 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t4u vp_V=1.62 tr_s=4u id_xmcl_pk_A=0.194294 gate_pk_V=0.901949 isup_pk_A=0.194282 ileak_end_A=1.11852E-08 state=on
+RESULT esd7_ramp_core_v1p62_t4u_mp1 vds_pk_V=1.62 vgs_pk_V=0.398644 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mn1 vds_pk_V=0.596138 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mp2 vds_pk_V=0.841128 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mn2 vds_pk_V=1.62 vgs_pk_V=0.596138 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mp3 vds_pk_V=1.62001 vgs_pk_V=0.841128 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mn3 vds_pk_V=0.901949 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4u_mcl vds_pk_V=1.62 vgs_pk_V=0.901949 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t4p25u vp_V=1.62 tr_s=4.25u id_xmcl_pk_A=0.154398 gate_pk_V=0.874848 isup_pk_A=0.154352 ileak_end_A=9.63204E-09 state=on
+RESULT esd7_ramp_core_v1p62_t4p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.376757 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mn1 vds_pk_V=0.568471 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mp2 vds_pk_V=0.808662 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mn2 vds_pk_V=1.62012 vgs_pk_V=0.568471 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mp3 vds_pk_V=1.622 vgs_pk_V=0.808662 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mn3 vds_pk_V=0.874848 vgs_pk_V=1.62012 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.874848 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t4p5u vp_V=1.62 tr_s=4.5u id_xmcl_pk_A=0.136535 gate_pk_V=0.861215 isup_pk_A=0.136379 ileak_end_A=9.78474E-09 state=on
+RESULT esd7_ramp_core_v1p62_t4p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.356977 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mn1 vds_pk_V=0.549142 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mp2 vds_pk_V=0.751837 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mn2 vds_pk_V=1.62 vgs_pk_V=0.549142 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mp3 vds_pk_V=1.62003 vgs_pk_V=0.751837 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mn3 vds_pk_V=0.861215 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.861215 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t4p75u vp_V=1.62 tr_s=4.75u id_xmcl_pk_A=0.102076 gate_pk_V=0.832633 isup_pk_A=0.102078 ileak_end_A=1.08953E-08 state=on
+RESULT esd7_ramp_core_v1p62_t4p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.339039 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mn1 vds_pk_V=0.533928 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mp2 vds_pk_V=0.665633 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mn2 vds_pk_V=1.62 vgs_pk_V=0.533928 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mp3 vds_pk_V=1.62005 vgs_pk_V=0.665633 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mn3 vds_pk_V=0.832633 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t4p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.832633 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t5u vp_V=1.62 tr_s=5u id_xmcl_pk_A=0.012895 gate_pk_V=0.686818 isup_pk_A=0.0128878 ileak_end_A=1.14569E-08 state=on
+RESULT esd7_ramp_core_v1p62_t5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.322717 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mn1 vds_pk_V=0.521274 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mp2 vds_pk_V=0.603191 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mn2 vds_pk_V=1.62006 vgs_pk_V=0.521274 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mp3 vds_pk_V=1.62099 vgs_pk_V=0.603191 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mn3 vds_pk_V=0.686818 vgs_pk_V=1.62006 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5u_mcl vds_pk_V=1.62 vgs_pk_V=0.686818 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t5p25u vp_V=1.62 tr_s=5.25u id_xmcl_pk_A=0.000285704 gate_pk_V=0.505572 isup_pk_A=0.00028825 ileak_end_A=1.03215E-08 state=on
+RESULT esd7_ramp_core_v1p62_t5p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.307817 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mn1 vds_pk_V=0.510309 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mp2 vds_pk_V=0.548654 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mn2 vds_pk_V=1.62 vgs_pk_V=0.510309 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mp3 vds_pk_V=1.62001 vgs_pk_V=0.548654 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mn3 vds_pk_V=0.505572 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.505572 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t5p5u vp_V=1.62 tr_s=5.5u id_xmcl_pk_A=2.21229E-05 gate_pk_V=0.397781 isup_pk_A=2.44491E-05 ileak_end_A=1.11887E-08 state=off
+RESULT esd7_ramp_core_v1p62_t5p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.294174 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mn1 vds_pk_V=0.500429 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mp2 vds_pk_V=0.501325 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mn2 vds_pk_V=1.62004 vgs_pk_V=0.500429 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mp3 vds_pk_V=1.62054 vgs_pk_V=0.501325 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mn3 vds_pk_V=0.397781 vgs_pk_V=1.62004 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.397781 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t5p75u vp_V=1.62 tr_s=5.75u id_xmcl_pk_A=4.28016E-06 gate_pk_V=0.330772 isup_pk_A=1.11165E-05 ileak_end_A=1.06978E-08 state=off
+RESULT esd7_ramp_core_v1p62_t5p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.281644 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mn1 vds_pk_V=0.491308 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mp2 vds_pk_V=0.458894 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.491308 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mp3 vds_pk_V=1.62 vgs_pk_V=0.458894 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mn3 vds_pk_V=0.330772 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t5p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.330772 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t6u vp_V=1.62 tr_s=6u id_xmcl_pk_A=1.55782E-06 gate_pk_V=0.290046 isup_pk_A=6.17991E-06 ileak_end_A=1.07033E-08 state=off
+RESULT esd7_ramp_core_v1p62_t6u_mp1 vds_pk_V=1.62 vgs_pk_V=0.270103 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mn1 vds_pk_V=0.482787 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mp2 vds_pk_V=0.42173 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mn2 vds_pk_V=1.62 vgs_pk_V=0.482787 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mp3 vds_pk_V=1.62 vgs_pk_V=0.42173 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mn3 vds_pk_V=0.290046 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6u_mcl vds_pk_V=1.62 vgs_pk_V=0.290046 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t6p25u vp_V=1.62 tr_s=6.25u id_xmcl_pk_A=8.20354E-07 gate_pk_V=0.264495 isup_pk_A=8.22102E-06 ileak_end_A=1.09779E-08 state=off
+RESULT esd7_ramp_core_v1p62_t6p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.259444 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mn1 vds_pk_V=0.474779 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mp2 vds_pk_V=0.389779 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mn2 vds_pk_V=1.62004 vgs_pk_V=0.474779 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mp3 vds_pk_V=1.6202 vgs_pk_V=0.389779 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mn3 vds_pk_V=0.264495 vgs_pk_V=1.62004 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.264495 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t6p5u vp_V=1.62 tr_s=6.5u id_xmcl_pk_A=5.32251E-07 gate_pk_V=0.247466 isup_pk_A=8.99466E-06 ileak_end_A=1.06361E-08 state=off
+RESULT esd7_ramp_core_v1p62_t6p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.249575 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mn1 vds_pk_V=0.467231 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mp2 vds_pk_V=0.362681 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mn2 vds_pk_V=1.62 vgs_pk_V=0.467231 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mp3 vds_pk_V=1.62 vgs_pk_V=0.362681 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mn3 vds_pk_V=0.247466 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.247466 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t6p75u vp_V=1.62 tr_s=6.75u id_xmcl_pk_A=3.90721E-07 gate_pk_V=0.235451 isup_pk_A=8.89815E-06 ileak_end_A=1.09529E-08 state=off
+RESULT esd7_ramp_core_v1p62_t6p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.240414 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mn1 vds_pk_V=0.460104 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mp2 vds_pk_V=0.339784 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.460104 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mp3 vds_pk_V=1.62017 vgs_pk_V=0.339784 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mn3 vds_pk_V=0.235451 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t6p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.235451 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t7u vp_V=1.62 tr_s=7u id_xmcl_pk_A=3.08943E-07 gate_pk_V=0.226436 isup_pk_A=8.28315E-06 ileak_end_A=1.06935E-08 state=off
+RESULT esd7_ramp_core_v1p62_t7u_mp1 vds_pk_V=1.62 vgs_pk_V=0.231889 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mn1 vds_pk_V=0.453365 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mp2 vds_pk_V=0.320686 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mn2 vds_pk_V=1.62 vgs_pk_V=0.453365 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mp3 vds_pk_V=1.62 vgs_pk_V=0.320686 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mn3 vds_pk_V=0.226436 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7u_mcl vds_pk_V=1.62 vgs_pk_V=0.226436 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t7p25u vp_V=1.62 tr_s=7.25u id_xmcl_pk_A=2.56356E-07 gate_pk_V=0.219355 isup_pk_A=7.17697E-06 ileak_end_A=1.08523E-08 state=off
+RESULT esd7_ramp_core_v1p62_t7p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.22394 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mn1 vds_pk_V=0.446979 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mp2 vds_pk_V=0.304349 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mn2 vds_pk_V=1.62 vgs_pk_V=0.446979 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mp3 vds_pk_V=1.62007 vgs_pk_V=0.304349 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mn3 vds_pk_V=0.219355 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.219355 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t7p5u vp_V=1.62 tr_s=7.5u id_xmcl_pk_A=2.19961E-07 gate_pk_V=0.213607 isup_pk_A=5.90881E-06 ileak_end_A=1.08308E-08 state=off
+RESULT esd7_ramp_core_v1p62_t7p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.216511 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mn1 vds_pk_V=0.440915 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mp2 vds_pk_V=0.290284 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.440915 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mp3 vds_pk_V=1.62 vgs_pk_V=0.290284 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mn3 vds_pk_V=0.213607 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.213607 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t7p75u vp_V=1.62 tr_s=7.75u id_xmcl_pk_A=1.93402E-07 gate_pk_V=0.208822 isup_pk_A=4.91933E-06 ileak_end_A=1.07965E-08 state=off
+RESULT esd7_ramp_core_v1p62_t7p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.209553 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mn1 vds_pk_V=0.435139 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mp2 vds_pk_V=0.278109 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mn2 vds_pk_V=1.62001 vgs_pk_V=0.435139 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mp3 vds_pk_V=1.62001 vgs_pk_V=0.278109 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mn3 vds_pk_V=0.208822 vgs_pk_V=1.62001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.208822 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t7p85u vp_V=1.62 tr_s=7.85u id_xmcl_pk_A=1.81429E-07 gate_pk_V=0.206676 isup_pk_A=6.29908E-06 ileak_end_A=1.0727E-08 state=off
+RESULT esd7_ramp_core_v1p62_t7p85u_mp1 vds_pk_V=1.62 vgs_pk_V=0.206893 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mn1 vds_pk_V=0.433113 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mp2 vds_pk_V=0.274219 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mn2 vds_pk_V=1.62 vgs_pk_V=0.433113 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mp3 vds_pk_V=1.62007 vgs_pk_V=0.274219 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mn3 vds_pk_V=0.206676 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t7p85u_mcl vds_pk_V=1.62 vgs_pk_V=0.206676 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t8u vp_V=1.62 tr_s=8u id_xmcl_pk_A=1.73222E-07 gate_pk_V=0.204763 isup_pk_A=4.21716E-06 ileak_end_A=1.08477E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8u_mp1 vds_pk_V=1.62 vgs_pk_V=0.203025 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mn1 vds_pk_V=0.429622 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mp2 vds_pk_V=0.267507 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mn2 vds_pk_V=1.62 vgs_pk_V=0.429622 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mp3 vds_pk_V=1.62 vgs_pk_V=0.267507 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mn3 vds_pk_V=0.204763 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8u_mcl vds_pk_V=1.62 vgs_pk_V=0.204763 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t8p1u vp_V=1.62 tr_s=8.1u id_xmcl_pk_A=1.64087E-07 gate_pk_V=0.202996 isup_pk_A=6.24433E-06 ileak_end_A=1.07319E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8p1u_mp1 vds_pk_V=1.62 vgs_pk_V=0.200525 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mn1 vds_pk_V=0.427816 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mp2 vds_pk_V=0.264199 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mn2 vds_pk_V=1.62 vgs_pk_V=0.427816 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mp3 vds_pk_V=1.62 vgs_pk_V=0.264199 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mn3 vds_pk_V=0.202996 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p1u_mcl vds_pk_V=1.62 vgs_pk_V=0.202996 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t8p25u vp_V=1.62 tr_s=8.25u id_xmcl_pk_A=1.57406E-07 gate_pk_V=0.201264 isup_pk_A=3.78835E-06 ileak_end_A=1.07676E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.196888 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mn1 vds_pk_V=0.424616 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mp2 vds_pk_V=0.258288 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mn2 vds_pk_V=1.62 vgs_pk_V=0.424616 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mp3 vds_pk_V=1.62003 vgs_pk_V=0.258288 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mn3 vds_pk_V=0.201264 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.201264 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p62_t8p5u vp_V=1.62 tr_s=8.5u id_xmcl_pk_A=1.44691E-07 gate_pk_V=0.198209 isup_pk_A=4.13079E-06 ileak_end_A=1.07568E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.191109 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mn1 vds_pk_V=0.419882 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mp2 vds_pk_V=0.250323 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mn2 vds_pk_V=1.62 vgs_pk_V=0.419882 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mp3 vds_pk_V=1.62 vgs_pk_V=0.250323 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mn3 vds_pk_V=0.198209 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.198209 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t8p6u vp_V=1.62 tr_s=8.6u id_xmcl_pk_A=1.39194E-07 gate_pk_V=0.197041 isup_pk_A=5.81781E-06 ileak_end_A=1.08367E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8p6u_mp1 vds_pk_V=1.62 vgs_pk_V=0.188891 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mn1 vds_pk_V=0.417871 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mp2 vds_pk_V=0.247655 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mn2 vds_pk_V=1.62 vgs_pk_V=0.417871 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mp3 vds_pk_V=1.62004 vgs_pk_V=0.247655 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mn3 vds_pk_V=0.197041 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p6u_mcl vds_pk_V=1.62 vgs_pk_V=0.197041 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t8p75u vp_V=1.62 tr_s=8.75u id_xmcl_pk_A=1.34245E-07 gate_pk_V=0.195509 isup_pk_A=4.29826E-06 ileak_end_A=1.07518E-08 state=off
+RESULT esd7_ramp_core_v1p62_t8p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.185658 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mn1 vds_pk_V=0.415335 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mp2 vds_pk_V=0.243282 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mn2 vds_pk_V=1.62 vgs_pk_V=0.415335 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mp3 vds_pk_V=1.62 vgs_pk_V=0.243282 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mn3 vds_pk_V=0.195509 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t8p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.195509 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t9u vp_V=1.62 tr_s=9u id_xmcl_pk_A=1.25501E-07 gate_pk_V=0.193095 isup_pk_A=4.34064E-06 ileak_end_A=1.08236E-08 state=off
+RESULT esd7_ramp_core_v1p62_t9u_mp1 vds_pk_V=1.62 vgs_pk_V=0.180508 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mn1 vds_pk_V=0.410951 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mp2 vds_pk_V=0.23701 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mn2 vds_pk_V=1.62 vgs_pk_V=0.410951 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mp3 vds_pk_V=1.62002 vgs_pk_V=0.23701 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mn3 vds_pk_V=0.193095 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9u_mcl vds_pk_V=1.62 vgs_pk_V=0.193095 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t9p25u vp_V=1.62 tr_s=9.25u id_xmcl_pk_A=1.18057E-07 gate_pk_V=0.190913 isup_pk_A=4.29672E-06 ileak_end_A=1.07833E-08 state=off
+RESULT esd7_ramp_core_v1p62_t9p25u_mp1 vds_pk_V=1.62 vgs_pk_V=0.175635 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mn1 vds_pk_V=0.406705 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mp2 vds_pk_V=0.231379 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mn2 vds_pk_V=1.62 vgs_pk_V=0.406705 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mp3 vds_pk_V=1.62002 vgs_pk_V=0.231379 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mn3 vds_pk_V=0.190913 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p25u_mcl vds_pk_V=1.62 vgs_pk_V=0.190913 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t9p5u vp_V=1.62 tr_s=9.5u id_xmcl_pk_A=1.1162E-07 gate_pk_V=0.188917 isup_pk_A=4.1864E-06 ileak_end_A=1.0844E-08 state=off
+RESULT esd7_ramp_core_v1p62_t9p5u_mp1 vds_pk_V=1.62 vgs_pk_V=0.171017 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mn1 vds_pk_V=0.402575 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mp2 vds_pk_V=0.226282 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mn2 vds_pk_V=1.62 vgs_pk_V=0.402575 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mp3 vds_pk_V=1.62 vgs_pk_V=0.226282 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mn3 vds_pk_V=0.188917 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p5u_mcl vds_pk_V=1.62 vgs_pk_V=0.188917 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t9p75u vp_V=1.62 tr_s=9.75u id_xmcl_pk_A=1.05973E-07 gate_pk_V=0.18724 isup_pk_A=4.03359E-06 ileak_end_A=1.07744E-08 state=off
+RESULT esd7_ramp_core_v1p62_t9p75u_mp1 vds_pk_V=1.62 vgs_pk_V=0.166635 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mn1 vds_pk_V=0.398949 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mp2 vds_pk_V=0.221631 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mn2 vds_pk_V=1.62 vgs_pk_V=0.398949 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mp3 vds_pk_V=1.62 vgs_pk_V=0.221631 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mn3 vds_pk_V=0.18724 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t9p75u_mcl vds_pk_V=1.62 vgs_pk_V=0.18724 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t10u vp_V=1.62 tr_s=10u id_xmcl_pk_A=1.00947E-07 gate_pk_V=0.185755 isup_pk_A=3.84127E-06 ileak_end_A=1.08049E-08 state=off
+RESULT esd7_ramp_core_v1p62_t10u_mp1 vds_pk_V=1.62 vgs_pk_V=0.162472 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mn1 vds_pk_V=0.395404 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mp2 vds_pk_V=0.217351 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mn2 vds_pk_V=1.62 vgs_pk_V=0.395404 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mp3 vds_pk_V=1.62001 vgs_pk_V=0.217351 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mn3 vds_pk_V=0.185755 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t10u_mcl vds_pk_V=1.62 vgs_pk_V=0.185755 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t12u vp_V=1.62 tr_s=12u id_xmcl_pk_A=7.68948E-08 gate_pk_V=0.176537 isup_pk_A=3.27958E-06 ileak_end_A=1.08176E-08 state=off
+RESULT esd7_ramp_core_v1p62_t12u_mp1 vds_pk_V=1.62 vgs_pk_V=0.1354 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mn1 vds_pk_V=0.371384 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mp2 vds_pk_V=0.19358 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mn2 vds_pk_V=1.62 vgs_pk_V=0.371384 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mp3 vds_pk_V=1.62 vgs_pk_V=0.19358 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mn3 vds_pk_V=0.176537 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t12u_mcl vds_pk_V=1.62 vgs_pk_V=0.176537 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t15u vp_V=1.62 tr_s=15u id_xmcl_pk_A=5.91717E-08 gate_pk_V=0.168098 isup_pk_A=2.20756E-06 ileak_end_A=1.07895E-08 state=off
+RESULT esd7_ramp_core_v1p62_t15u_mp1 vds_pk_V=1.62 vgs_pk_V=0.108323 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mn1 vds_pk_V=0.346274 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mp2 vds_pk_V=0.174294 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mn2 vds_pk_V=1.62 vgs_pk_V=0.346274 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mp3 vds_pk_V=1.62 vgs_pk_V=0.174294 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mn3 vds_pk_V=0.168098 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t15u_mcl vds_pk_V=1.62 vgs_pk_V=0.168098 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t20u vp_V=1.62 tr_s=20u id_xmcl_pk_A=4.47959E-08 gate_pk_V=0.159048 isup_pk_A=1.43054E-06 ileak_end_A=1.08207E-08 state=off
+RESULT esd7_ramp_core_v1p62_t20u_mp1 vds_pk_V=1.62 vgs_pk_V=0.0812431 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mn1 vds_pk_V=0.319659 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mp2 vds_pk_V=0.157054 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mn2 vds_pk_V=1.62 vgs_pk_V=0.319659 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mp3 vds_pk_V=1.62 vgs_pk_V=0.157054 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mn3 vds_pk_V=0.159048 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t20u_mcl vds_pk_V=1.62 vgs_pk_V=0.159048 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p62_t50u vp_V=1.62 tr_s=50u id_xmcl_pk_A=2.26485E-08 gate_pk_V=0.137275 isup_pk_A=3.78853E-07 ileak_end_A=1.08194E-08 state=off
+RESULT esd7_ramp_core_v1p62_t50u_mp1 vds_pk_V=1.62 vgs_pk_V=0.0325014 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mn1 vds_pk_V=0.262773 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mp2 vds_pk_V=0.123275 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mn2 vds_pk_V=1.62 vgs_pk_V=0.262773 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mp3 vds_pk_V=1.62 vgs_pk_V=0.123275 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mn3 vds_pk_V=0.137275 vgs_pk_V=1.62 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p62_t50u_mcl vds_pk_V=1.62 vgs_pk_V=0.137275 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t1u vp_V=1.8 tr_s=1u id_xmcl_pk_A=2.1148 gate_pk_V=1.80005 isup_pk_A=2.1152 ileak_end_A=-2.6023E-05 state=on
+RESULT esd7_ramp_core_v1p8_t1u_mp1 vds_pk_V=1.80017 vgs_pk_V=1.13929 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mn1 vds_pk_V=1.78373 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mp2 vds_pk_V=1.80001 vgs_pk_V=1.80017 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mn2 vds_pk_V=1.80215 vgs_pk_V=1.78373 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mp3 vds_pk_V=1.80706 vgs_pk_V=1.80001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mn3 vds_pk_V=1.80005 vgs_pk_V=1.80215 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t1u_mcl vds_pk_V=1.8 vgs_pk_V=1.80005 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t2u vp_V=1.8 tr_s=2u id_xmcl_pk_A=1.15235 gate_pk_V=1.37028 isup_pk_A=1.15237 ileak_end_A=1.12518E-08 state=on
+RESULT esd7_ramp_core_v1p8_t2u_mp1 vds_pk_V=1.8 vgs_pk_V=0.779772 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mn1 vds_pk_V=1.1979 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mp2 vds_pk_V=1.36449 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mn2 vds_pk_V=1.80087 vgs_pk_V=1.1979 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mp3 vds_pk_V=1.80467 vgs_pk_V=1.36449 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mn3 vds_pk_V=1.37028 vgs_pk_V=1.80087 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t2u_mcl vds_pk_V=1.8 vgs_pk_V=1.37028 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t3u vp_V=1.8 tr_s=3u id_xmcl_pk_A=0.539554 gate_pk_V=1.08823 isup_pk_A=0.539554 ileak_end_A=1.22927E-08 state=on
+RESULT esd7_ramp_core_v1p8_t3u_mp1 vds_pk_V=1.8 vgs_pk_V=0.571509 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mn1 vds_pk_V=0.908829 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mp2 vds_pk_V=1.05351 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mn2 vds_pk_V=1.8 vgs_pk_V=0.908829 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mp3 vds_pk_V=1.80004 vgs_pk_V=1.05351 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mn3 vds_pk_V=1.08823 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3u_mcl vds_pk_V=1.8 vgs_pk_V=1.08823 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t3p25u vp_V=1.8 tr_s=3.25u id_xmcl_pk_A=0.435407 gate_pk_V=1.03637 isup_pk_A=0.435412 ileak_end_A=1.21179E-08 state=on
+RESULT esd7_ramp_core_v1p8_t3p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.533698 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mn1 vds_pk_V=0.843336 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mp2 vds_pk_V=1.0038 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mn2 vds_pk_V=1.80001 vgs_pk_V=0.843336 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mp3 vds_pk_V=1.80004 vgs_pk_V=1.0038 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mn3 vds_pk_V=1.03637 vgs_pk_V=1.80001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p25u_mcl vds_pk_V=1.8 vgs_pk_V=1.03637 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t3p5u vp_V=1.8 tr_s=3.5u id_xmcl_pk_A=0.362416 gate_pk_V=0.998895 isup_pk_A=0.362419 ileak_end_A=1.7355E-08 state=on
+RESULT esd7_ramp_core_v1p8_t3p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.50003 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mn1 vds_pk_V=0.771645 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mp2 vds_pk_V=0.967706 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mn2 vds_pk_V=1.8003 vgs_pk_V=0.771645 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mp3 vds_pk_V=1.80242 vgs_pk_V=0.967706 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mn3 vds_pk_V=0.998895 vgs_pk_V=1.8003 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.998895 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t3p75u vp_V=1.8 tr_s=3.75u id_xmcl_pk_A=0.291898 gate_pk_V=0.960388 isup_pk_A=0.291904 ileak_end_A=1.30647E-08 state=on
+RESULT esd7_ramp_core_v1p8_t3p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.469934 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mn1 vds_pk_V=0.71142 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mp2 vds_pk_V=0.927977 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mn2 vds_pk_V=1.8 vgs_pk_V=0.71142 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mp3 vds_pk_V=1.80188 vgs_pk_V=0.927977 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mn3 vds_pk_V=0.960388 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t3p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.960388 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t4u vp_V=1.8 tr_s=4u id_xmcl_pk_A=0.256996 gate_pk_V=0.939632 isup_pk_A=0.256997 ileak_end_A=1.25169E-08 state=on
+RESULT esd7_ramp_core_v1p8_t4u_mp1 vds_pk_V=1.8 vgs_pk_V=0.44293 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mn1 vds_pk_V=0.662546 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mp2 vds_pk_V=0.896554 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mn2 vds_pk_V=1.80019 vgs_pk_V=0.662546 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mp3 vds_pk_V=1.80215 vgs_pk_V=0.896554 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mn3 vds_pk_V=0.939632 vgs_pk_V=1.80019 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4u_mcl vds_pk_V=1.8 vgs_pk_V=0.939632 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t4p25u vp_V=1.8 tr_s=4.25u id_xmcl_pk_A=0.228443 gate_pk_V=0.923326 isup_pk_A=0.22844 ileak_end_A=1.70569E-08 state=on
+RESULT esd7_ramp_core_v1p8_t4p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.418613 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mn1 vds_pk_V=0.622599 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mp2 vds_pk_V=0.864737 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mn2 vds_pk_V=1.8 vgs_pk_V=0.622599 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mp3 vds_pk_V=1.80003 vgs_pk_V=0.864737 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mn3 vds_pk_V=0.923326 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.923326 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t4p5u vp_V=1.8 tr_s=4.5u id_xmcl_pk_A=0.18299 gate_pk_V=0.894264 isup_pk_A=0.182993 ileak_end_A=1.64801E-08 state=on
+RESULT esd7_ramp_core_v1p8_t4p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.396635 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mn1 vds_pk_V=0.589188 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mp2 vds_pk_V=0.835597 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mn2 vds_pk_V=1.80006 vgs_pk_V=0.589188 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mp3 vds_pk_V=1.80132 vgs_pk_V=0.835597 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mn3 vds_pk_V=0.894264 vgs_pk_V=1.80006 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.894264 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t4p75u vp_V=1.8 tr_s=4.75u id_xmcl_pk_A=0.15657 gate_pk_V=0.87633 isup_pk_A=0.156534 ileak_end_A=1.59196E-08 state=on
+RESULT esd7_ramp_core_v1p8_t4p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.376705 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mn1 vds_pk_V=0.56656 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mp2 vds_pk_V=0.805314 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mn2 vds_pk_V=1.80001 vgs_pk_V=0.56656 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mp3 vds_pk_V=1.8009 vgs_pk_V=0.805314 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mn3 vds_pk_V=0.87633 vgs_pk_V=1.80001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t4p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.87633 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t5u vp_V=1.8 tr_s=5u id_xmcl_pk_A=0.120584 gate_pk_V=0.848616 isup_pk_A=0.120587 ileak_end_A=1.318E-08 state=on
+RESULT esd7_ramp_core_v1p8_t5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.358569 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mn1 vds_pk_V=0.549128 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mp2 vds_pk_V=0.753242 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mn2 vds_pk_V=1.8 vgs_pk_V=0.549128 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mp3 vds_pk_V=1.80002 vgs_pk_V=0.753242 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mn3 vds_pk_V=0.848616 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5u_mcl vds_pk_V=1.8 vgs_pk_V=0.848616 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t5p25u vp_V=1.8 tr_s=5.25u id_xmcl_pk_A=0.0992485 gate_pk_V=0.830302 isup_pk_A=0.0992172 ileak_end_A=1.31745E-08 state=on
+RESULT esd7_ramp_core_v1p8_t5p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.342015 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mn1 vds_pk_V=0.534971 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mp2 vds_pk_V=0.66913 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mn2 vds_pk_V=1.8 vgs_pk_V=0.534971 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mp3 vds_pk_V=1.80002 vgs_pk_V=0.66913 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mn3 vds_pk_V=0.830302 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.830302 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t5p5u vp_V=1.8 tr_s=5.5u id_xmcl_pk_A=0.0267207 gate_pk_V=0.729788 isup_pk_A=0.0267237 ileak_end_A=1.64289E-08 state=on
+RESULT esd7_ramp_core_v1p8_t5p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.326856 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mn1 vds_pk_V=0.523329 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mp2 vds_pk_V=0.615661 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mn2 vds_pk_V=1.80007 vgs_pk_V=0.523329 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mp3 vds_pk_V=1.80111 vgs_pk_V=0.615661 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mn3 vds_pk_V=0.729788 vgs_pk_V=1.80007 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.729788 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t5p75u vp_V=1.8 tr_s=5.75u id_xmcl_pk_A=0.000926686 gate_pk_V=0.556481 isup_pk_A=0.000928331 ileak_end_A=1.59789E-08 state=on
+RESULT esd7_ramp_core_v1p8_t5p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.312933 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mn1 vds_pk_V=0.513361 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mp2 vds_pk_V=0.565124 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mn2 vds_pk_V=1.80007 vgs_pk_V=0.513361 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mp3 vds_pk_V=1.80077 vgs_pk_V=0.565124 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mn3 vds_pk_V=0.556481 vgs_pk_V=1.80007 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t5p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.556481 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t6u vp_V=1.8 tr_s=6u id_xmcl_pk_A=5.65857E-05 gate_pk_V=0.43665 isup_pk_A=5.89436E-05 ileak_end_A=1.41478E-08 state=off
+RESULT esd7_ramp_core_v1p8_t6u_mp1 vds_pk_V=1.8 vgs_pk_V=0.30011 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mn1 vds_pk_V=0.504257 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mp2 vds_pk_V=0.519931 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mn2 vds_pk_V=1.8 vgs_pk_V=0.504257 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mp3 vds_pk_V=1.80001 vgs_pk_V=0.519931 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mn3 vds_pk_V=0.43665 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6u_mcl vds_pk_V=1.8 vgs_pk_V=0.43665 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t6p25u vp_V=1.8 tr_s=6.25u id_xmcl_pk_A=8.65469E-06 gate_pk_V=0.359327 isup_pk_A=1.51757E-05 ileak_end_A=1.54367E-08 state=off
+RESULT esd7_ramp_core_v1p8_t6p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.288268 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mn1 vds_pk_V=0.495783 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mp2 vds_pk_V=0.479363 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mn2 vds_pk_V=1.80002 vgs_pk_V=0.495783 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mp3 vds_pk_V=1.80037 vgs_pk_V=0.479363 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mn3 vds_pk_V=0.359327 vgs_pk_V=1.80002 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.359327 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t6p5u vp_V=1.8 tr_s=6.5u id_xmcl_pk_A=2.62615E-06 gate_pk_V=0.310868 isup_pk_A=1.25424E-05 ileak_end_A=1.44951E-08 state=off
+RESULT esd7_ramp_core_v1p8_t6p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.277302 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mn1 vds_pk_V=0.487806 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mp2 vds_pk_V=0.443473 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mn2 vds_pk_V=1.8 vgs_pk_V=0.487806 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mp3 vds_pk_V=1.8 vgs_pk_V=0.443473 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mn3 vds_pk_V=0.310868 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.310868 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t6p75u vp_V=1.8 tr_s=6.75u id_xmcl_pk_A=1.20906E-06 gate_pk_V=0.279629 isup_pk_A=1.0724E-05 ileak_end_A=1.51574E-08 state=off
+RESULT esd7_ramp_core_v1p8_t6p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.267123 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mn1 vds_pk_V=0.480234 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mp2 vds_pk_V=0.411964 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mn2 vds_pk_V=1.8 vgs_pk_V=0.480234 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mp3 vds_pk_V=1.80018 vgs_pk_V=0.411964 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mn3 vds_pk_V=0.279629 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t6p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.279629 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t7u vp_V=1.8 tr_s=7u id_xmcl_pk_A=7.11331E-07 gate_pk_V=0.258446 isup_pk_A=9.45921E-06 ileak_end_A=1.46664E-08 state=off
+RESULT esd7_ramp_core_v1p8_t7u_mp1 vds_pk_V=1.8 vgs_pk_V=0.257652 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mn1 vds_pk_V=0.473003 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mp2 vds_pk_V=0.384594 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mn2 vds_pk_V=1.8 vgs_pk_V=0.473003 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mp3 vds_pk_V=1.8 vgs_pk_V=0.384594 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mn3 vds_pk_V=0.258446 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7u_mcl vds_pk_V=1.8 vgs_pk_V=0.258446 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t7p25u vp_V=1.8 tr_s=7.25u id_xmcl_pk_A=4.8846E-07 gate_pk_V=0.244355 isup_pk_A=8.60495E-06 ileak_end_A=1.50385E-08 state=off
+RESULT esd7_ramp_core_v1p8_t7p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.24882 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mn1 vds_pk_V=0.466088 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mp2 vds_pk_V=0.361009 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mn2 vds_pk_V=1.8 vgs_pk_V=0.466088 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mp3 vds_pk_V=1.8001 vgs_pk_V=0.361009 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mn3 vds_pk_V=0.244355 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.244355 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t7p5u vp_V=1.8 tr_s=7.5u id_xmcl_pk_A=3.79953E-07 gate_pk_V=0.234537 isup_pk_A=8.03989E-06 ileak_end_A=1.50423E-08 state=off
+RESULT esd7_ramp_core_v1p8_t7p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.240565 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mn1 vds_pk_V=0.459913 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mp2 vds_pk_V=0.340637 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mn2 vds_pk_V=1.80001 vgs_pk_V=0.459913 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mp3 vds_pk_V=1.8 vgs_pk_V=0.340637 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mn3 vds_pk_V=0.234537 vgs_pk_V=1.80001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.234537 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t7p75u vp_V=1.8 tr_s=7.75u id_xmcl_pk_A=3.11773E-07 gate_pk_V=0.226874 isup_pk_A=7.67432E-06 ileak_end_A=1.50341E-08 state=off
+RESULT esd7_ramp_core_v1p8_t7p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.232835 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mn1 vds_pk_V=0.453982 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mp2 vds_pk_V=0.322957 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mn2 vds_pk_V=1.80001 vgs_pk_V=0.453982 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mp3 vds_pk_V=1.8 vgs_pk_V=0.322957 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mn3 vds_pk_V=0.226874 vgs_pk_V=1.80001 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t7p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.226874 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t8u vp_V=1.8 tr_s=8u id_xmcl_pk_A=2.64776E-07 gate_pk_V=0.22059 isup_pk_A=7.41223E-06 ileak_end_A=1.47659E-08 state=off
+RESULT esd7_ramp_core_v1p8_t8u_mp1 vds_pk_V=1.8 vgs_pk_V=0.225581 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mn1 vds_pk_V=0.448253 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mp2 vds_pk_V=0.307538 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mn2 vds_pk_V=1.8 vgs_pk_V=0.448253 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mp3 vds_pk_V=1.80007 vgs_pk_V=0.307538 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mn3 vds_pk_V=0.22059 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8u_mcl vds_pk_V=1.8 vgs_pk_V=0.22059 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t8p25u vp_V=1.8 tr_s=8.25u id_xmcl_pk_A=2.30203E-07 gate_pk_V=0.215238 isup_pk_A=7.19627E-06 ileak_end_A=1.50157E-08 state=off
+RESULT esd7_ramp_core_v1p8_t8p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.218763 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mn1 vds_pk_V=0.442692 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mp2 vds_pk_V=0.294024 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mn2 vds_pk_V=1.8 vgs_pk_V=0.442692 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mp3 vds_pk_V=1.8 vgs_pk_V=0.294024 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mn3 vds_pk_V=0.215238 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.215238 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p8_t8p5u vp_V=1.8 tr_s=8.5u id_xmcl_pk_A=2.03445E-07 gate_pk_V=0.210531 isup_pk_A=6.97287E-06 ileak_end_A=1.49935E-08 state=off
+RESULT esd7_ramp_core_v1p8_t8p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.212342 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mn1 vds_pk_V=0.43726 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mp2 vds_pk_V=0.282875 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mn2 vds_pk_V=1.8 vgs_pk_V=0.43726 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mp3 vds_pk_V=1.80006 vgs_pk_V=0.282875 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mn3 vds_pk_V=0.210531 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.210531 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t8p75u vp_V=1.8 tr_s=8.75u id_xmcl_pk_A=1.8186E-07 gate_pk_V=0.206268 isup_pk_A=6.69518E-06 ileak_end_A=1.49889E-08 state=off
+RESULT esd7_ramp_core_v1p8_t8p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.206285 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mn1 vds_pk_V=0.432427 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mp2 vds_pk_V=0.272999 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mn2 vds_pk_V=1.8 vgs_pk_V=0.432427 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mp3 vds_pk_V=1.80006 vgs_pk_V=0.272999 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mn3 vds_pk_V=0.206268 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t8p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.206268 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t9u vp_V=1.8 tr_s=9u id_xmcl_pk_A=1.63809E-07 gate_pk_V=0.202854 isup_pk_A=6.33487E-06 ileak_end_A=1.47485E-08 state=off
+RESULT esd7_ramp_core_v1p8_t9u_mp1 vds_pk_V=1.8 vgs_pk_V=0.200563 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mn1 vds_pk_V=0.427821 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mp2 vds_pk_V=0.264174 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mn2 vds_pk_V=1.8 vgs_pk_V=0.427821 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mp3 vds_pk_V=1.8 vgs_pk_V=0.264174 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mn3 vds_pk_V=0.202854 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9u_mcl vds_pk_V=1.8 vgs_pk_V=0.202854 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t9p25u vp_V=1.8 tr_s=9.25u id_xmcl_pk_A=1.51768E-07 gate_pk_V=0.200138 isup_pk_A=5.87007E-06 ileak_end_A=1.49907E-08 state=off
+RESULT esd7_ramp_core_v1p8_t9p25u_mp1 vds_pk_V=1.8 vgs_pk_V=0.195148 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mn1 vds_pk_V=0.423275 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mp2 vds_pk_V=0.256213 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mn2 vds_pk_V=1.8 vgs_pk_V=0.423275 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mp3 vds_pk_V=1.8 vgs_pk_V=0.256213 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mn3 vds_pk_V=0.200138 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p25u_mcl vds_pk_V=1.8 vgs_pk_V=0.200138 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t9p5u vp_V=1.8 tr_s=9.5u id_xmcl_pk_A=1.41926E-07 gate_pk_V=0.197643 isup_pk_A=5.28188E-06 ileak_end_A=1.48074E-08 state=off
+RESULT esd7_ramp_core_v1p8_t9p5u_mp1 vds_pk_V=1.8 vgs_pk_V=0.190017 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mn1 vds_pk_V=0.418759 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mp2 vds_pk_V=0.248952 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mn2 vds_pk_V=1.8 vgs_pk_V=0.418759 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mp3 vds_pk_V=1.80003 vgs_pk_V=0.248952 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mn3 vds_pk_V=0.197643 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p5u_mcl vds_pk_V=1.8 vgs_pk_V=0.197643 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t9p75u vp_V=1.8 tr_s=9.75u id_xmcl_pk_A=1.33224E-07 gate_pk_V=0.195286 isup_pk_A=4.55145E-06 ileak_end_A=1.49333E-08 state=off
+RESULT esd7_ramp_core_v1p8_t9p75u_mp1 vds_pk_V=1.8 vgs_pk_V=0.185149 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mn1 vds_pk_V=0.414805 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mp2 vds_pk_V=0.242409 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mn2 vds_pk_V=1.8 vgs_pk_V=0.414805 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mp3 vds_pk_V=1.80002 vgs_pk_V=0.242409 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mn3 vds_pk_V=0.195286 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t9p75u_mcl vds_pk_V=1.8 vgs_pk_V=0.195286 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t10u vp_V=1.8 tr_s=10u id_xmcl_pk_A=1.25356E-07 gate_pk_V=0.193012 isup_pk_A=3.65031E-06 ileak_end_A=1.48218E-08 state=off
+RESULT esd7_ramp_core_v1p8_t10u_mp1 vds_pk_V=1.8 vgs_pk_V=0.180523 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mn1 vds_pk_V=0.410956 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mp2 vds_pk_V=0.236995 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mn2 vds_pk_V=1.8 vgs_pk_V=0.410956 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mp3 vds_pk_V=1.8 vgs_pk_V=0.236995 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mn3 vds_pk_V=0.193012 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t10u_mcl vds_pk_V=1.8 vgs_pk_V=0.193012 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t12u vp_V=1.8 tr_s=12u id_xmcl_pk_A=8.94589E-08 gate_pk_V=0.181621 isup_pk_A=3.41555E-06 ileak_end_A=1.49049E-08 state=off
+RESULT esd7_ramp_core_v1p8_t12u_mp1 vds_pk_V=1.8 vgs_pk_V=0.150444 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mn1 vds_pk_V=0.384765 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mp2 vds_pk_V=0.206086 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mn2 vds_pk_V=1.8 vgs_pk_V=0.384765 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mp3 vds_pk_V=1.8 vgs_pk_V=0.206086 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mn3 vds_pk_V=0.181621 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t12u_mcl vds_pk_V=1.8 vgs_pk_V=0.181621 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t15u vp_V=1.8 tr_s=15u id_xmcl_pk_A=6.66677E-08 gate_pk_V=0.171745 isup_pk_A=2.32399E-06 ileak_end_A=1.48645E-08 state=off
+RESULT esd7_ramp_core_v1p8_t15u_mp1 vds_pk_V=1.8 vgs_pk_V=0.120358 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mn1 vds_pk_V=0.357559 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mp2 vds_pk_V=0.182502 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mn2 vds_pk_V=1.8 vgs_pk_V=0.357559 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mp3 vds_pk_V=1.8 vgs_pk_V=0.182502 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mn3 vds_pk_V=0.171745 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t15u_mcl vds_pk_V=1.8 vgs_pk_V=0.171745 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t20u vp_V=1.8 tr_s=20u id_xmcl_pk_A=4.9295E-08 gate_pk_V=0.162182 isup_pk_A=1.64368E-06 ileak_end_A=1.48966E-08 state=off
+RESULT esd7_ramp_core_v1p8_t20u_mp1 vds_pk_V=1.8 vgs_pk_V=0.0902698 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mn1 vds_pk_V=0.3288 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mp2 vds_pk_V=0.162691 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mn2 vds_pk_V=1.8 vgs_pk_V=0.3288 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mp3 vds_pk_V=1.8 vgs_pk_V=0.162691 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mn3 vds_pk_V=0.162182 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t20u_mcl vds_pk_V=1.8 vgs_pk_V=0.162182 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p8_t50u vp_V=1.8 tr_s=50u id_xmcl_pk_A=2.42356E-08 gate_pk_V=0.139367 isup_pk_A=4.31696E-07 ileak_end_A=1.49055E-08 state=off
+RESULT esd7_ramp_core_v1p8_t50u_mp1 vds_pk_V=1.8 vgs_pk_V=0.0361124 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mn1 vds_pk_V=0.267793 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mp2 vds_pk_V=0.126357 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mn2 vds_pk_V=1.8 vgs_pk_V=0.267793 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mp3 vds_pk_V=1.8 vgs_pk_V=0.126357 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mn3 vds_pk_V=0.139367 vgs_pk_V=1.8 validity=within_esd7_model_range
+RESULT esd7_ramp_core_v1p8_t50u_mcl vds_pk_V=1.8 vgs_pk_V=0.139367 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t1u vp_V=1.98 tr_s=1u id_xmcl_pk_A=2.5047 gate_pk_V=1.98001 isup_pk_A=2.50544 ileak_end_A=3.04885E-05 state=on
+RESULT esd7_ramp_core_v1p98_t1u_mp1 vds_pk_V=1.98019 vgs_pk_V=1.2532 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mn1 vds_pk_V=1.9396 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mp2 vds_pk_V=1.98007 vgs_pk_V=1.98019 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mn2 vds_pk_V=1.98362 vgs_pk_V=1.9396 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mp3 vds_pk_V=1.98722 vgs_pk_V=1.98007 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mn3 vds_pk_V=1.98001 vgs_pk_V=1.98362 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t1u_mcl vds_pk_V=1.98 vgs_pk_V=1.98001 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_core_v1p98_t2u vp_V=1.98 tr_s=2u id_xmcl_pk_A=1.46118 gate_pk_V=1.50739 isup_pk_A=1.46124 ileak_end_A=2.72169E-08 state=on
+RESULT esd7_ramp_core_v1p98_t2u_mp1 vds_pk_V=1.98 vgs_pk_V=0.857731 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mn1 vds_pk_V=1.29053 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mp2 vds_pk_V=1.45532 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mn2 vds_pk_V=1.98001 vgs_pk_V=1.29053 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mp3 vds_pk_V=1.98006 vgs_pk_V=1.45532 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mn3 vds_pk_V=1.50739 vgs_pk_V=1.98001 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t2u_mcl vds_pk_V=1.98 vgs_pk_V=1.50739 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t3u vp_V=1.98 tr_s=3u id_xmcl_pk_A=0.625367 gate_pk_V=1.12968 isup_pk_A=0.62537 ileak_end_A=1.59809E-08 state=on
+RESULT esd7_ramp_core_v1p98_t3u_mp1 vds_pk_V=1.98 vgs_pk_V=0.628648 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mn1 vds_pk_V=0.966452 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mp2 vds_pk_V=1.09428 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mn2 vds_pk_V=1.98001 vgs_pk_V=0.966452 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mp3 vds_pk_V=1.98004 vgs_pk_V=1.09428 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mn3 vds_pk_V=1.12968 vgs_pk_V=1.98001 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3u_mcl vds_pk_V=1.98 vgs_pk_V=1.12968 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t3p25u vp_V=1.98 tr_s=3.25u id_xmcl_pk_A=0.52055 gate_pk_V=1.07903 isup_pk_A=0.520556 ileak_end_A=1.61737E-08 state=on
+RESULT esd7_ramp_core_v1p98_t3p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.587057 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mn1 vds_pk_V=0.915904 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mp2 vds_pk_V=1.04656 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mn2 vds_pk_V=1.98001 vgs_pk_V=0.915904 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mp3 vds_pk_V=1.98003 vgs_pk_V=1.04656 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mn3 vds_pk_V=1.07903 vgs_pk_V=1.98001 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p25u_mcl vds_pk_V=1.98 vgs_pk_V=1.07903 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t3p5u vp_V=1.98 tr_s=3.5u id_xmcl_pk_A=0.435658 gate_pk_V=1.03672 isup_pk_A=0.435666 ileak_end_A=2.30786E-08 state=on
+RESULT esd7_ramp_core_v1p98_t3p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.550023 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mn1 vds_pk_V=0.861158 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mp2 vds_pk_V=1.00609 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mn2 vds_pk_V=1.98021 vgs_pk_V=0.861158 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mp3 vds_pk_V=1.9815 vgs_pk_V=1.00609 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mn3 vds_pk_V=1.03672 vgs_pk_V=1.98021 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p5u_mcl vds_pk_V=1.98 vgs_pk_V=1.03672 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t3p75u vp_V=1.98 tr_s=3.75u id_xmcl_pk_A=0.367857 gate_pk_V=1.00176 isup_pk_A=0.367859 ileak_end_A=1.76359E-08 state=on
+RESULT esd7_ramp_core_v1p98_t3p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.516918 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mn1 vds_pk_V=0.795509 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mp2 vds_pk_V=0.972688 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.795509 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mp3 vds_pk_V=1.98187 vgs_pk_V=0.972688 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mn3 vds_pk_V=1.00176 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t3p75u_mcl vds_pk_V=1.98 vgs_pk_V=1.00176 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t4u vp_V=1.98 tr_s=4u id_xmcl_pk_A=0.355279 gate_pk_V=0.99497 isup_pk_A=0.355283 ileak_end_A=1.69137E-08 state=on
+RESULT esd7_ramp_core_v1p98_t4u_mp1 vds_pk_V=1.98 vgs_pk_V=0.487215 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mn1 vds_pk_V=0.73692 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mp2 vds_pk_V=0.939912 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mn2 vds_pk_V=1.98013 vgs_pk_V=0.73692 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mp3 vds_pk_V=1.98215 vgs_pk_V=0.939912 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mn3 vds_pk_V=0.99497 vgs_pk_V=1.98013 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4u_mcl vds_pk_V=1.98 vgs_pk_V=0.99497 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t4p25u vp_V=1.98 tr_s=4.25u id_xmcl_pk_A=0.303791 gate_pk_V=0.96709 isup_pk_A=0.303794 ileak_end_A=2.40284E-08 state=on
+RESULT esd7_ramp_core_v1p98_t4p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.460466 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mn1 vds_pk_V=0.68781 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mp2 vds_pk_V=0.910289 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mn2 vds_pk_V=1.98 vgs_pk_V=0.68781 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mp3 vds_pk_V=1.98002 vgs_pk_V=0.910289 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mn3 vds_pk_V=0.96709 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.96709 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t4p5u vp_V=1.98 tr_s=4.5u id_xmcl_pk_A=0.228228 gate_pk_V=0.922217 isup_pk_A=0.228214 ileak_end_A=2.40213E-08 state=on
+RESULT esd7_ramp_core_v1p98_t4p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.436292 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mn1 vds_pk_V=0.646617 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mp2 vds_pk_V=0.886588 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mn2 vds_pk_V=1.98022 vgs_pk_V=0.646617 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mp3 vds_pk_V=1.98183 vgs_pk_V=0.886588 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mn3 vds_pk_V=0.922217 vgs_pk_V=1.98022 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.922217 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t4p75u vp_V=1.98 tr_s=4.75u id_xmcl_pk_A=0.230185 gate_pk_V=0.924818 isup_pk_A=0.230188 ileak_end_A=1.72797E-08 state=on
+RESULT esd7_ramp_core_v1p98_t4p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.414369 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mn1 vds_pk_V=0.612709 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mp2 vds_pk_V=0.855107 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.612709 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mp3 vds_pk_V=1.98002 vgs_pk_V=0.855107 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mn3 vds_pk_V=0.924818 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t4p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.924818 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t5u vp_V=1.98 tr_s=5u id_xmcl_pk_A=0.174961 gate_pk_V=0.888616 isup_pk_A=0.174963 ileak_end_A=1.75833E-08 state=on
+RESULT esd7_ramp_core_v1p98_t5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.39442 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mn1 vds_pk_V=0.584473 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mp2 vds_pk_V=0.829813 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mn2 vds_pk_V=1.98 vgs_pk_V=0.584473 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mp3 vds_pk_V=1.98002 vgs_pk_V=0.829813 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mn3 vds_pk_V=0.888616 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5u_mcl vds_pk_V=1.98 vgs_pk_V=0.888616 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t5p25u vp_V=1.98 tr_s=5.25u id_xmcl_pk_A=0.155538 gate_pk_V=0.875344 isup_pk_A=0.155539 ileak_end_A=2.31508E-08 state=on
+RESULT esd7_ramp_core_v1p98_t5p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.376211 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mn1 vds_pk_V=0.564667 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mp2 vds_pk_V=0.80062 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mn2 vds_pk_V=1.98005 vgs_pk_V=0.564667 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mp3 vds_pk_V=1.98128 vgs_pk_V=0.80062 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mn3 vds_pk_V=0.875344 vgs_pk_V=1.98005 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.875344 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t5p5u vp_V=1.98 tr_s=5.5u id_xmcl_pk_A=0.130527 gate_pk_V=0.856546 isup_pk_A=0.130518 ileak_end_A=2.2422E-08 state=on
+RESULT esd7_ramp_core_v1p98_t5p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.359536 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mn1 vds_pk_V=0.548607 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mp2 vds_pk_V=0.749285 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mn2 vds_pk_V=1.98003 vgs_pk_V=0.548607 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mp3 vds_pk_V=1.98088 vgs_pk_V=0.749285 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mn3 vds_pk_V=0.856546 vgs_pk_V=1.98003 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.856546 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t5p75u vp_V=1.98 tr_s=5.75u id_xmcl_pk_A=0.107908 gate_pk_V=0.837788 isup_pk_A=0.107853 ileak_end_A=1.90282E-08 state=on
+RESULT esd7_ramp_core_v1p98_t5p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.344222 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mn1 vds_pk_V=0.536414 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mp2 vds_pk_V=0.676342 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.536414 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mp3 vds_pk_V=1.98001 vgs_pk_V=0.676342 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mn3 vds_pk_V=0.837788 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t5p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.837788 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t6u vp_V=1.98 tr_s=6u id_xmcl_pk_A=0.0495629 gate_pk_V=0.772455 isup_pk_A=0.049564 ileak_end_A=2.18751E-08 state=on
+RESULT esd7_ramp_core_v1p98_t6u_mp1 vds_pk_V=1.98 vgs_pk_V=0.330117 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mn1 vds_pk_V=0.52559 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mp2 vds_pk_V=0.626213 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mn2 vds_pk_V=1.98001 vgs_pk_V=0.52559 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mp3 vds_pk_V=1.98059 vgs_pk_V=0.626213 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mn3 vds_pk_V=0.772455 vgs_pk_V=1.98001 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6u_mcl vds_pk_V=1.98 vgs_pk_V=0.772455 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t6p25u vp_V=1.98 tr_s=6.25u id_xmcl_pk_A=0.00242257 gate_pk_V=0.600879 isup_pk_A=0.00242301 ileak_end_A=1.93255E-08 state=on
+RESULT esd7_ramp_core_v1p98_t6p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.317091 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mn1 vds_pk_V=0.515761 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mp2 vds_pk_V=0.578691 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mn2 vds_pk_V=1.98 vgs_pk_V=0.515761 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mp3 vds_pk_V=1.98001 vgs_pk_V=0.578691 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mn3 vds_pk_V=0.600879 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.600879 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t6p5u vp_V=1.98 tr_s=6.5u id_xmcl_pk_A=0.000144066 gate_pk_V=0.475925 isup_pk_A=0.000146387 ileak_end_A=2.16228E-08 state=off
+RESULT esd7_ramp_core_v1p98_t6p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.305029 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mn1 vds_pk_V=0.507282 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mp2 vds_pk_V=0.535927 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mn2 vds_pk_V=1.98002 vgs_pk_V=0.507282 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mp3 vds_pk_V=1.98046 vgs_pk_V=0.535927 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mn3 vds_pk_V=0.475925 vgs_pk_V=1.98002 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.475925 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t6p75u vp_V=1.98 tr_s=6.75u id_xmcl_pk_A=1.83879E-05 gate_pk_V=0.390207 isup_pk_A=2.06797E-05 ileak_end_A=1.96205E-08 state=off
+RESULT esd7_ramp_core_v1p98_t6p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.293832 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mn1 vds_pk_V=0.49953 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mp2 vds_pk_V=0.497258 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.49953 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mp3 vds_pk_V=1.98 vgs_pk_V=0.497258 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mn3 vds_pk_V=0.390207 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t6p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.390207 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t7u vp_V=1.98 tr_s=7u id_xmcl_pk_A=4.46802E-06 gate_pk_V=0.332296 isup_pk_A=1.41755E-05 ileak_end_A=2.13185E-08 state=off
+RESULT esd7_ramp_core_v1p98_t7u_mp1 vds_pk_V=1.98 vgs_pk_V=0.283414 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mn1 vds_pk_V=0.492093 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mp2 vds_pk_V=0.462356 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mn2 vds_pk_V=1.98003 vgs_pk_V=0.492093 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mp3 vds_pk_V=1.9803 vgs_pk_V=0.462356 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mn3 vds_pk_V=0.332296 vgs_pk_V=1.98003 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7u_mcl vds_pk_V=1.98 vgs_pk_V=0.332296 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t7p25u vp_V=1.98 tr_s=7.25u id_xmcl_pk_A=1.78085E-06 gate_pk_V=0.295782 isup_pk_A=1.23319E-05 ileak_end_A=1.98486E-08 state=off
+RESULT esd7_ramp_core_v1p98_t7p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.273699 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mn1 vds_pk_V=0.484887 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mp2 vds_pk_V=0.431214 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mn2 vds_pk_V=1.98 vgs_pk_V=0.484887 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mp3 vds_pk_V=1.98 vgs_pk_V=0.431214 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mn3 vds_pk_V=0.295782 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.295782 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t7p5u vp_V=1.98 tr_s=7.5u id_xmcl_pk_A=1.0165E-06 gate_pk_V=0.273211 isup_pk_A=1.06931E-05 ileak_end_A=1.99725E-08 state=off
+RESULT esd7_ramp_core_v1p98_t7p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.264619 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mn1 vds_pk_V=0.477936 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mp2 vds_pk_V=0.403397 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mn2 vds_pk_V=1.98003 vgs_pk_V=0.477936 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mp3 vds_pk_V=1.9802 vgs_pk_V=0.403397 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mn3 vds_pk_V=0.273211 vgs_pk_V=1.98003 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.273211 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t7p75u vp_V=1.98 tr_s=7.75u id_xmcl_pk_A=6.81371E-07 gate_pk_V=0.257212 isup_pk_A=8.9788E-06 ileak_end_A=2.00696E-08 state=off
+RESULT esd7_ramp_core_v1p98_t7p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.256116 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mn1 vds_pk_V=0.471863 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mp2 vds_pk_V=0.37868 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mn2 vds_pk_V=1.98003 vgs_pk_V=0.471863 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mp3 vds_pk_V=1.98016 vgs_pk_V=0.37868 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mn3 vds_pk_V=0.257212 vgs_pk_V=1.98003 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t7p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.257212 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t8u vp_V=1.98 tr_s=8u id_xmcl_pk_A=5.01455E-07 gate_pk_V=0.245019 isup_pk_A=6.991E-06 ileak_end_A=2.08937E-08 state=off
+RESULT esd7_ramp_core_v1p98_t8u_mp1 vds_pk_V=1.98 vgs_pk_V=0.248137 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mn1 vds_pk_V=0.465895 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mp2 vds_pk_V=0.358432 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mn2 vds_pk_V=1.98 vgs_pk_V=0.465895 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mp3 vds_pk_V=1.98 vgs_pk_V=0.358432 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mn3 vds_pk_V=0.245019 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8u_mcl vds_pk_V=1.98 vgs_pk_V=0.245019 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t8p25u vp_V=1.98 tr_s=8.25u id_xmcl_pk_A=3.8796E-07 gate_pk_V=0.234851 isup_pk_A=4.74065E-06 ileak_end_A=2.03585E-08 state=off
+RESULT esd7_ramp_core_v1p98_t8p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.240637 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mn1 vds_pk_V=0.459986 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mp2 vds_pk_V=0.340573 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mn2 vds_pk_V=1.98002 vgs_pk_V=0.459986 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mp3 vds_pk_V=1.98006 vgs_pk_V=0.340573 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mn3 vds_pk_V=0.234851 vgs_pk_V=1.98002 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.234851 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_core_v1p98_t8p5u vp_V=1.98 tr_s=8.5u id_xmcl_pk_A=3.1071E-07 gate_pk_V=0.226848 isup_pk_A=5.89461E-06 ileak_end_A=2.04911E-08 state=off
+RESULT esd7_ramp_core_v1p98_t8p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.233574 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mn1 vds_pk_V=0.45422 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mp2 vds_pk_V=0.324661 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mn2 vds_pk_V=1.98 vgs_pk_V=0.45422 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mp3 vds_pk_V=1.98 vgs_pk_V=0.324661 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mn3 vds_pk_V=0.226848 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.226848 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t8p75u vp_V=1.98 tr_s=8.75u id_xmcl_pk_A=2.70813E-07 gate_pk_V=0.221497 isup_pk_A=7.07806E-06 ileak_end_A=2.0665E-08 state=off
+RESULT esd7_ramp_core_v1p98_t8p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.226911 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mn1 vds_pk_V=0.449225 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mp2 vds_pk_V=0.31037 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.449225 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mp3 vds_pk_V=1.98005 vgs_pk_V=0.31037 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mn3 vds_pk_V=0.221497 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t8p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.221497 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9u vp_V=1.98 tr_s=9u id_xmcl_pk_A=2.38809E-07 gate_pk_V=0.216604 isup_pk_A=7.46344E-06 ileak_end_A=2.02659E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9u_mp1 vds_pk_V=1.98 vgs_pk_V=0.220617 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mn1 vds_pk_V=0.444209 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mp2 vds_pk_V=0.297405 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mn2 vds_pk_V=1.98 vgs_pk_V=0.444209 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mp3 vds_pk_V=1.98 vgs_pk_V=0.297405 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mn3 vds_pk_V=0.216604 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9u_mcl vds_pk_V=1.98 vgs_pk_V=0.216604 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9p25u vp_V=1.98 tr_s=9.25u id_xmcl_pk_A=2.11384E-07 gate_pk_V=0.211848 isup_pk_A=6.95315E-06 ileak_end_A=2.07989E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9p25u_mp1 vds_pk_V=1.98 vgs_pk_V=0.214661 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mn1 vds_pk_V=0.439131 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mp2 vds_pk_V=0.286998 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mn2 vds_pk_V=1.98 vgs_pk_V=0.439131 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mp3 vds_pk_V=1.98 vgs_pk_V=0.286998 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mn3 vds_pk_V=0.211848 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p25u_mcl vds_pk_V=1.98 vgs_pk_V=0.211848 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9p5u vp_V=1.98 tr_s=9.5u id_xmcl_pk_A=1.87507E-07 gate_pk_V=0.20789 isup_pk_A=5.79629E-06 ileak_end_A=2.03609E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9p5u_mp1 vds_pk_V=1.98 vgs_pk_V=0.209017 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mn1 vds_pk_V=0.434706 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mp2 vds_pk_V=0.277538 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mn2 vds_pk_V=1.98 vgs_pk_V=0.434706 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mp3 vds_pk_V=1.98005 vgs_pk_V=0.277538 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mn3 vds_pk_V=0.20789 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p5u_mcl vds_pk_V=1.98 vgs_pk_V=0.20789 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9p65u vp_V=1.98 tr_s=9.65u id_xmcl_pk_A=1.81109E-07 gate_pk_V=0.206293 isup_pk_A=5.96525E-06 ileak_end_A=2.0471E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9p65u_mp1 vds_pk_V=1.98 vgs_pk_V=0.205771 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mn1 vds_pk_V=0.43195 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mp2 vds_pk_V=0.27165 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mn2 vds_pk_V=1.98 vgs_pk_V=0.43195 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mp3 vds_pk_V=1.98002 vgs_pk_V=0.27165 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mn3 vds_pk_V=0.206293 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p65u_mcl vds_pk_V=1.98 vgs_pk_V=0.206293 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9p75u vp_V=1.98 tr_s=9.75u id_xmcl_pk_A=1.73918E-07 gate_pk_V=0.204998 isup_pk_A=4.00589E-06 ileak_end_A=2.06288E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9p75u_mp1 vds_pk_V=1.98 vgs_pk_V=0.203662 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mn1 vds_pk_V=0.43037 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mp2 vds_pk_V=0.268754 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mn2 vds_pk_V=1.98 vgs_pk_V=0.43037 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mp3 vds_pk_V=1.98003 vgs_pk_V=0.268754 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mn3 vds_pk_V=0.204998 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p75u_mcl vds_pk_V=1.98 vgs_pk_V=0.204998 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t9p9u vp_V=1.98 tr_s=9.9u id_xmcl_pk_A=1.65052E-07 gate_pk_V=0.20268 isup_pk_A=6.35314E-06 ileak_end_A=2.06708E-08 state=off
+RESULT esd7_ramp_core_v1p98_t9p9u_mp1 vds_pk_V=1.98 vgs_pk_V=0.200578 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mn1 vds_pk_V=0.4277 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mp2 vds_pk_V=0.264047 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mn2 vds_pk_V=1.98 vgs_pk_V=0.4277 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mp3 vds_pk_V=1.98004 vgs_pk_V=0.264047 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mn3 vds_pk_V=0.20268 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t9p9u_mcl vds_pk_V=1.98 vgs_pk_V=0.20268 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t10u vp_V=1.98 tr_s=10u id_xmcl_pk_A=1.61298E-07 gate_pk_V=0.202088 isup_pk_A=4.76034E-06 ileak_end_A=2.04939E-08 state=off
+RESULT esd7_ramp_core_v1p98_t10u_mp1 vds_pk_V=1.98 vgs_pk_V=0.198573 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mn1 vds_pk_V=0.425908 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mp2 vds_pk_V=0.260598 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mn2 vds_pk_V=1.98 vgs_pk_V=0.425908 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mp3 vds_pk_V=1.98 vgs_pk_V=0.260598 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mn3 vds_pk_V=0.202088 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10u_mcl vds_pk_V=1.98 vgs_pk_V=0.202088 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t10p4u vp_V=1.98 tr_s=10.4u id_xmcl_pk_A=1.43966E-07 gate_pk_V=0.198098 isup_pk_A=4.40489E-06 ileak_end_A=2.06617E-08 state=off
+RESULT esd7_ramp_core_v1p98_t10p4u_mp1 vds_pk_V=1.98 vgs_pk_V=0.190939 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mn1 vds_pk_V=0.41956 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mp2 vds_pk_V=0.250059 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mn2 vds_pk_V=1.98 vgs_pk_V=0.41956 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mp3 vds_pk_V=1.98 vgs_pk_V=0.250059 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mn3 vds_pk_V=0.198098 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t10p4u_mcl vds_pk_V=1.98 vgs_pk_V=0.198098 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t12u vp_V=1.98 tr_s=12u id_xmcl_pk_A=1.04161E-07 gate_pk_V=0.18684 isup_pk_A=3.14915E-06 ileak_end_A=2.0508E-08 state=off
+RESULT esd7_ramp_core_v1p98_t12u_mp1 vds_pk_V=1.98 vgs_pk_V=0.165487 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mn1 vds_pk_V=0.3978 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mp2 vds_pk_V=0.220406 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mn2 vds_pk_V=1.98 vgs_pk_V=0.3978 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mp3 vds_pk_V=1.98 vgs_pk_V=0.220406 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mn3 vds_pk_V=0.18684 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t12u_mcl vds_pk_V=1.98 vgs_pk_V=0.18684 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t15u vp_V=1.98 tr_s=15u id_xmcl_pk_A=7.445E-08 gate_pk_V=0.175655 isup_pk_A=3.27816E-06 ileak_end_A=2.05067E-08 state=off
+RESULT esd7_ramp_core_v1p98_t15u_mp1 vds_pk_V=1.98 vgs_pk_V=0.132393 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mn1 vds_pk_V=0.368652 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mp2 vds_pk_V=0.191293 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mn2 vds_pk_V=1.98 vgs_pk_V=0.368652 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mp3 vds_pk_V=1.98 vgs_pk_V=0.191293 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mn3 vds_pk_V=0.175655 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t15u_mcl vds_pk_V=1.98 vgs_pk_V=0.175655 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t20u vp_V=1.98 tr_s=20u id_xmcl_pk_A=5.41933E-08 gate_pk_V=0.165035 isup_pk_A=2.01367E-06 ileak_end_A=2.0551E-08 state=off
+RESULT esd7_ramp_core_v1p98_t20u_mp1 vds_pk_V=1.98 vgs_pk_V=0.0992964 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mn1 vds_pk_V=0.337669 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mp2 vds_pk_V=0.168387 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mn2 vds_pk_V=1.98 vgs_pk_V=0.337669 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mp3 vds_pk_V=1.98 vgs_pk_V=0.168387 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mn3 vds_pk_V=0.165035 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t20u_mcl vds_pk_V=1.98 vgs_pk_V=0.165035 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_core                                      0
+xrcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t1                                    0
+xrcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrcore.t                                     0
+xrcore.xc1.a                                 0
+xrcore.xc1.b1                                0
+xrcore.g1                         -1.64945e-22
+xrcore.g2                          4.66882e-22
+xrcore.gate                        5.29912e-18
+vr_core#branch                    -5.27877e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_core_v1p98_t50u vp_V=1.98 tr_s=50u id_xmcl_pk_A=2.57742E-08 gate_pk_V=0.141384 isup_pk_A=4.87428E-07 ileak_end_A=2.05633E-08 state=off
+RESULT esd7_ramp_core_v1p98_t50u_mp1 vds_pk_V=1.98 vgs_pk_V=0.0397233 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mn1 vds_pk_V=0.272634 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mp2 vds_pk_V=0.129247 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mn2 vds_pk_V=1.98 vgs_pk_V=0.272634 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mp3 vds_pk_V=1.98 vgs_pk_V=0.129247 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mn3 vds_pk_V=0.141384 vgs_pk_V=1.98 validity=outside_model_validity
+RESULT esd7_ramp_core_v1p98_t50u_mcl vds_pk_V=1.98 vgs_pk_V=0.141384 validity=outside_model_validity
+ngspice-47 done

@@ -1,0 +1,156 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * clamp-powered-pulse-probe: g6 closing probe, hbm pulse into each rail powered through r_s, tt, 27 c
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 1
+RESULT dcop_io vp_nom_V=3.3 rs_ohm=33 vp_dc_V=3.3 i_rs_dc_A=3.88515E-09
+RESULT dcop_core vp_nom_V=1.8 rs_ohm=18 vp_dc_V=1.8 i_rs_dc_A=1.48803E-08
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+np_io                                      3.3
+vp_io                                      3.3
+xpio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra             3.3
+xpio.t1                                    3.3
+xpio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra             3.3
+xpio.t                                     3.3
+xpio.xc1.a                                   0
+xpio.xc1.b1                                  0
+xpio.g1                            6.77302e-09
+xpio.g2                                    3.3
+xpio.gate                           2.6398e-09
+hp_io                                        0
+ch_io                                        0
+np_core                                    1.8
+vp_core                                    1.8
+xpcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra             1.8
+xpcore.t1                                  1.8
+xpcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra             1.8
+xpcore.t                                   1.8
+xpcore.xc1.a                                 0
+xpcore.xc1.b1                                0
+xpcore.g1                          3.27649e-07
+xpcore.g2                                  1.8
+xpcore.gate                        1.80151e-07
+hp_core                                      0
+ch_core                                      0
+vh_core#branch                               0
+vp_core#branch                    -1.48803e-08
+vh_io#branch                                 0
+vp_io#branch                      -3.88515e-09
+
+
+No. of Data Rows : 27612
+tpk_io              =  1.00077e-06
+irspraw_io          =  -3.88427e-09
+irs10raw_io         =  -8.00224e-08
+vg10_io             =  -5.06409e-07
+vp10_io             =  3.30000e+00
+RESULT pulse_io_default vp_nom_V=3.3 rs_ohm=33 vhbm_V=2000 c_F=100p r_ohm=1500 window_s=13u tmax_s=0.5n tol=default id_xmcl_pk_A=1.26189 gate_pk_V=5.03915 vp_pk_V=9.8375 i_rs_pk_A=0.198106 ipulse_pk_A=1.33283 t_pk_s=1.00077E-06 i_rs_t0_A=3.88515E-09 i_rs_0p9us_A=3.88427E-09 i_rs_10us_A=8.00224E-08 i_rs_delta_10us_A=7.61373E-08 gate_10us_V=-5.06409E-07 vp_10us_V=3.3
+RESULT esd7_pulse_io_default_mp1 vds_pk_V=6.18361 vgs_pk_V=6.50547 validity=outside_model_validity
+RESULT esd7_pulse_io_default_mn1 vds_pk_V=6.42708 vgs_pk_V=4.75891 validity=within_esd7_model_range
+RESULT esd7_pulse_io_default_mp2 vds_pk_V=6.48016 vgs_pk_V=6.18361 validity=outside_model_validity
+RESULT esd7_pulse_io_default_mn2 vds_pk_V=7.49997 vgs_pk_V=6.42708 validity=outside_model_validity
+RESULT esd7_pulse_io_default_mp3 vds_pk_V=8.93298 vgs_pk_V=6.48016 validity=outside_model_validity
+RESULT esd7_pulse_io_default_mn3 vds_pk_V=5.03915 vgs_pk_V=7.49997 validity=outside_model_validity
+RESULT esd7_pulse_io_default_mcl vds_pk_V=9.8375 vgs_pk_V=5.03915 validity=within_esd7_model_range
+tpk_core            =  1.00035e-06
+irspraw_core        =  -1.48863e-08
+irs10raw_core       =  -3.13722e-07
+vg10_core           =  -2.12306e-06
+vp10_core           =  1.79999e+00
+RESULT pulse_core_default vp_nom_V=1.8 rs_ohm=18 vhbm_V=2000 c_F=100p r_ohm=1500 window_s=13u tmax_s=0.5n tol=default id_xmcl_pk_A=1.24828 gate_pk_V=1.29897 vp_pk_V=6.66477 i_rs_pk_A=0.270265 ipulse_pk_A=1.33311 t_pk_s=1.00035E-06 i_rs_t0_A=1.48803E-08 i_rs_0p9us_A=1.48863E-08 i_rs_10us_A=3.13722E-07 i_rs_delta_10us_A=2.98842E-07 gate_10us_V=-2.12305E-06 vp_10us_V=1.79999
+RESULT esd7_pulse_core_default_mp1 vds_pk_V=4.67185 vgs_pk_V=4.85413 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mn1 vds_pk_V=3.83785 vgs_pk_V=2.9268 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mp2 vds_pk_V=2.73964 vgs_pk_V=4.67185 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mn2 vds_pk_V=5.36023 vgs_pk_V=3.83785 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mp3 vds_pk_V=5.82813 vgs_pk_V=2.73964 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mn3 vds_pk_V=1.29897 vgs_pk_V=5.36023 validity=outside_model_validity
+RESULT esd7_pulse_core_default_mcl vds_pk_V=6.66477 vgs_pk_V=1.29897 validity=outside_model_validity
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+np_io                                      3.3
+vp_io                                      3.3
+xpio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra             3.3
+xpio.t1                                    3.3
+xpio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra             3.3
+xpio.t                                     3.3
+xpio.xc1.a                                   0
+xpio.xc1.b1                                  0
+xpio.g1                            6.77302e-09
+xpio.g2                                    3.3
+xpio.gate                           2.6398e-09
+hp_io                                        0
+ch_io                                        0
+np_core                                    1.8
+vp_core                                    1.8
+xpcore.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra             1.8
+xpcore.t1                                  1.8
+xpcore.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra             1.8
+xpcore.t                                   1.8
+xpcore.xc1.a                                 0
+xpcore.xc1.b1                                0
+xpcore.g1                          3.27649e-07
+xpcore.g2                                  1.8
+xpcore.gate                        1.80151e-07
+hp_core                                      0
+ch_core                                      0
+vh_core#branch                               0
+vp_core#branch                    -1.48804e-08
+vh_io#branch                                 0
+vp_io#branch                      -3.88507e-09
+
+
+No. of Data Rows : 62321
+tpk_io              =  1.00078e-06
+irspraw_io          =  -3.88427e-09
+irs10raw_io         =  -3.34671e-09
+vg10_io             =  2.63922e-09
+vp10_io             =  3.30000e+00
+RESULT pulse_io_tight vp_nom_V=3.3 rs_ohm=33 vhbm_V=2000 c_F=100p r_ohm=1500 window_s=13u tmax_s=0.5n tol=tight id_xmcl_pk_A=1.26185 gate_pk_V=5.03976 vp_pk_V=9.82203 i_rs_pk_A=0.197637 ipulse_pk_A=1.33283 t_pk_s=1.00078E-06 i_rs_t0_A=3.88507E-09 i_rs_0p9us_A=3.88427E-09 i_rs_10us_A=3.34671E-09 i_rs_delta_10us_A=-5.38362E-10 gate_10us_V=2.63922E-09 vp_10us_V=3.3
+RESULT esd7_pulse_io_tight_mp1 vds_pk_V=6.17935 vgs_pk_V=6.51733 validity=outside_model_validity
+RESULT esd7_pulse_io_tight_mn1 vds_pk_V=6.48039 vgs_pk_V=4.75323 validity=within_esd7_model_range
+RESULT esd7_pulse_io_tight_mp2 vds_pk_V=6.49795 vgs_pk_V=6.17935 validity=outside_model_validity
+RESULT esd7_pulse_io_tight_mn2 vds_pk_V=7.55505 vgs_pk_V=6.48039 validity=outside_model_validity
+RESULT esd7_pulse_io_tight_mp3 vds_pk_V=8.87119 vgs_pk_V=6.49795 validity=outside_model_validity
+RESULT esd7_pulse_io_tight_mn3 vds_pk_V=5.03976 vgs_pk_V=7.55505 validity=outside_model_validity
+RESULT esd7_pulse_io_tight_mcl vds_pk_V=9.82203 vgs_pk_V=5.03976 validity=within_esd7_model_range
+tpk_core            =  1.00030e-06
+irspraw_core        =  -1.48863e-08
+irs10raw_core       =  -1.44893e-08
+vg10_core           =  1.80150e-07
+vp10_core           =  1.80000e+00
+RESULT pulse_core_tight vp_nom_V=1.8 rs_ohm=18 vhbm_V=2000 c_F=100p r_ohm=1500 window_s=13u tmax_s=0.5n tol=tight id_xmcl_pk_A=1.28668 gate_pk_V=1.33777 vp_pk_V=6.63604 i_rs_pk_A=0.268669 ipulse_pk_A=1.33311 t_pk_s=1.0003E-06 i_rs_t0_A=1.48804E-08 i_rs_0p9us_A=1.48863E-08 i_rs_10us_A=1.44893E-08 i_rs_delta_10us_A=-3.9106E-10 gate_10us_V=1.8015E-07 vp_10us_V=1.8
+RESULT esd7_pulse_core_tight_mp1 vds_pk_V=4.67227 vgs_pk_V=4.82739 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mn1 vds_pk_V=3.77755 vgs_pk_V=2.92708 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mp2 vds_pk_V=2.7446 vgs_pk_V=4.67227 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mn2 vds_pk_V=5.36081 vgs_pk_V=3.77755 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mp3 vds_pk_V=5.82849 vgs_pk_V=2.7446 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mn3 vds_pk_V=1.33777 vgs_pk_V=5.36081 validity=outside_model_validity
+RESULT esd7_pulse_core_tight_mcl vds_pk_V=6.63604 vgs_pk_V=1.33777 validity=outside_model_validity
+ngspice-47 done
