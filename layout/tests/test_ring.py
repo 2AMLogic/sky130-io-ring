@@ -8,7 +8,9 @@ name it; the good build must report nothing. Needs `klayout` (pip), no PDK.
 """
 import sys
 import tempfile
+import types
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -251,6 +253,45 @@ class Router(unittest.TestCase):
         self.assertEqual(cr.same_net_column_conflicts(low, [cr.Port("C", 10.35, 9.0, "li")], same), [])
 
 
+class RowWells(unittest.TestCase):
+    """hvnwell.8 between two neighbours of a row is asked of the wells' reach from the row's outer edge."""
+
+    def test_band_runs_inward_from_the_rows_outer_edge(self):
+        """A mirrored (p) row draws a group's frame, and places a child instance mirrored at the
+        row's outer edge, with the item's own y running inward: _row_wells reads each in its own
+        frame, where that y already is the band."""
+        layout = db.Layout()
+        layout.dbu = g.DBU
+        cell = layout.create_cell("probe")
+        y_outer = 50.0
+
+        def band(wells):
+            """(y0, y1) um of the first well _row_wells reports for an item."""
+            return [round(v, 3) for v in wells[0][2][1::2]]
+
+        unit = sb.dev.mos("p", True, 1.5, 0.15, 1, ("a", "b", "c", "VDDIO"))
+        (grp,) = sb._make_groups("p", [unit], None)
+        with mock.patch.dict(sb.WELLS):
+            (_, _, drawn), = sb._draw_group(layout, cell, grp, 0.0, y_outer, True)
+        self.assertEqual(band(sb._row_wells(grp)),
+                         [round(y_outer - v * g.DBU, 3) for v in (drawn.top, drawn.bottom)])
+        child = sb.Built(None, 12.0, 30.0, {}, {}, [("VDDIO", True, g.box(0, 1.0, 12.0, 9.0))])
+        inst = sb._Inst(child, nr.Call("X1", [], "sub"), [])
+        placed = child.wells[0][2].transformed(db.Trans(0, True, g.U(3.0), g.U(y_outer)))
+        self.assertEqual(band(sb._row_wells(inst)),
+                         [round(y_outer - v * g.DBU, 3) for v in (placed.top, placed.bottom)])
+
+    def test_gap_follows_the_placed_wells_of_a_flipped_row(self):
+        """A child instance in a mirrored (p) row whose well is not flush with the row's outer edge
+        gets the gap its placed geometry asks for: GAP_HV_WELL where the two wells' y-extents in
+        the row meet, the plain item gap where they are clear of each other."""
+        for well, gap in (((3.0, 12.0), sb.GAP_HV_WELL), ((26.0, 34.0), sb.GAP_ITEM)):
+            with self.subTest(second_well=well):
+                parent = p_row_block(("A", 12.0, 30.0, (1.0, 9.0)), ("B", 12.0, 60.0, well))
+                (_, _, a), (_, _, b) = parent.wells
+                self.assertEqual(round((b.left - a.right) * g.DBU, 3), gap)
+
+
 class Defects(unittest.TestCase):
     def assert_flags(self, mutate, needle):
         state = build()
@@ -388,11 +429,63 @@ class Defects(unittest.TestCase):
             cells["vss"].shapes(layout.layer(*T.LAYERS["nwell"])).insert(g.box(70, 150, 74, 154))
         self.assert_flags(stray, "WELL:")
 
+    def test_hv_well_hidden_inside_a_corner_wells_frame(self):
+        """A marked well in the empty interior of the corner's L-band well, within 2.0 um of the
+        drawn L, is named: the corner well is measured as its L, not as the square around it."""
+        for b in ((49.0, 119.5, 53.0, 123.5), (119.5, 49.0, 123.5, 53.0)):
+            with self.subTest(well=b):
+                state = build()
+                _, layout, cells, *_ = state
+                with seeded_well(layout, cells["corner"], b):
+                    found = check(*state)
+                self.assertTrue(any("WELL: hvnwell.8" in f for f in found), f"hvnwell.8 not in {found}")
+
+    def test_marked_well_near_a_corner_wells_frame_but_not_its_band(self):
+        """A marked well at the chamfered outer corner, within 2.0 um of the corner well's frame
+        but 3.5 um from the drawn L, is no finding."""
+        state = build()
+        _, layout, cells, *_ = state
+        with seeded_well(layout, cells["corner"], (20.0, 20.0, 23.5, 23.5)):
+            self.assertEqual(check(*state), [])
+
 
 def replace(cell, li, region):
     """Swap one cell's own shapes on layer index `li` for `region`."""
     cell.shapes(li).clear()
     cell.shapes(li).insert(region)
+
+
+@contextmanager
+def seeded_well(layout, cell, b, net="VDDIO"):
+    """A marked (under hvi) n-well box `b` (um) among `cell`'s own shapes, its net on record for the block."""
+    added = [cell.shapes(layout.layer(*T.LAYERS[layer])).insert(g.box(*b)) for layer in ("nwell", "hvi")]
+    saved = T.CELL_WELLS.get(cell.name)
+    T.CELL_WELLS[cell.name] = list(saved or ()) + [(net, g.box(*b))]
+    try:
+        yield
+    finally:
+        for s in added:
+            cell.shapes(s.layer).erase(s)
+        if saved is None:
+            del T.CELL_WELLS[cell.name]
+        else:
+            T.CELL_WELLS[cell.name] = saved
+
+
+def p_row_block(*children):
+    """A block whose mirrored (p) row holds one child cell per (name, w, h, (y0, y1)), each drawn
+    with one thick-oxide VDDIO well spanning its width at that y; returns the block's Built."""
+    layout = db.Layout()
+    layout.dbu = g.DBU
+    ctx = types.SimpleNamespace(layout=layout, subckts={}, blocks={}, block_args={})
+    calls = []
+    for name, w, h, (y0, y1) in children:
+        cell = layout.create_cell(name)
+        ctx.blocks[name] = sb.Built(cell, w, h, {"b": w / 2}, {}, [("VDDIO", True, g.box(0, y0, w, y1))])
+        ctx.subckts[name] = nr.Subckt(name, ["b"], [], [])
+        calls.append(nr.Call(name, ["VDDIO"], name))
+    ctx.subckts["parent"] = nr.Subckt("parent", [], [], calls)
+    return sb.build_block(ctx, "parent", inline=False, assign={c.name: ("p", i) for i, c in enumerate(calls)})
 
 
 def cut_ring(layout, cellname):

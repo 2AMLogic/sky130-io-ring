@@ -140,40 +140,42 @@ def _make_groups(row, units, ring_net):
     return groups
 
 
-def _row_wells(it, flip):
+def _row_wells(it):
     """[(net, under hvi, (x0, y0, x1, y1))] the n-wells an item brings into a row: x from the item's
-    left edge, y from the row's outer edge."""
+    left edge, y from the row's outer edge.
+
+    A mirrored (p) row draws a group's frame and places a child instance (db.Trans(0, True, x,
+    y_outer)) alike, with the item's own y running inward from the row's outer edge, so an
+    instance is read in its child's frame, as a group is in its own.
+    """
     if isinstance(it, _Group):
         wb = it.well()
         return [] if wb is None else [(it.key[0], it.key[1], wb)]
-    out = []
-    for net, hv, b in it.child.wells:
-        x0, y0, x1, y1 = (v * g.DBU for v in (b.left, b.bottom, b.right, b.top))
-        out.append((net, hv, (x0, it.h - y1, x1, it.h - y0) if flip else (x0, y0, x1, y1)))
-    return out
+    return [(net, hv, tuple(v * g.DBU for v in (b.left, b.bottom, b.right, b.top)))
+            for net, hv, b in it.child.wells]
 
 
-def _well_gap(prev, it, flip):
+def _well_gap(prev, it):
     """hvnwell.8 spacing between two neighbours of a row.
 
     An n-well under hvi keeps GAP_HV_WELL from every other n-well whose reach from the row's outer edge meets its own. The rule asks that of wells on different nets; Magic and the PDK's own KLayout deck read no nets, so neither does this.
     """
     need = 0.0
-    for _, ph, (px0, py0, px1, py1) in _row_wells(prev, flip):
-        for _, h, (x0, y0, x1, y1) in _row_wells(it, flip):
+    for _, ph, (px0, py0, px1, py1) in _row_wells(prev):
+        for _, h, (x0, y0, x1, y1) in _row_wells(it):
             if (ph or h) and y0 < py1 and py0 < y1:
                 need = max(need, GAP_HV_WELL - (prev.w - px1) - x0)
     return need
 
 
-def _layout_row(items, x0=0.7, flip=False):
-    """Place a row's items left to right from x0 (a mirrored row: `flip`); return the row's right end."""
+def _layout_row(items, x0=0.7):
+    """Place a row's items left to right from x0; return the row's right end."""
     x = x0
     prev = None
     for it in items:
         if prev is not None:
             x += max(GAP_GROUP if isinstance(it, _Group) or isinstance(prev, _Group) else GAP_ITEM,
-                     _well_gap(prev, it, flip))
+                     _well_gap(prev, it))
         it.x = x
         x += it.w
         prev = it
@@ -285,7 +287,7 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
         for inst in sorted(insts, key=lambda i: assign[i.call.name][1]):
             rows[assign[inst.call.name][0]].append(inst)
     wn = _layout_row(rows["n"], x_left)
-    wp = _layout_row(rows["p"], x_left, flip=True)
+    wp = _layout_row(rows["p"], x_left)
     hn = max([it.h for it in rows["n"]] or [0.0])
     hp = max([it.h for it in rows["p"]] or [0.0])
 
