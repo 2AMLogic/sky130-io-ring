@@ -79,8 +79,14 @@ Each sub-block is its own cell (`gpio_logic`, `gpio_ls`, `gpio_drv`,
 | `res_high_po_1p41` | 1.41 um poly strip, L = 1.0 um under the resistor marker and `rpm`, contacted at both ends |
 
 - Every p group sits in its own n-well, tied by n+ taps; a thick-oxide well is
-  enclosed by `hvi`, and the VDDIO and VDD wells are separate. Substrate taps
-  tie the n groups to VSS.
+  enclosed by `hvi`, and the VDDIO and VDD wells are separate. A well under
+  `hvi` keeps 2.0 um from every other n-well (`hvnwell.8`; the rule says so for
+  wells on different nets, Magic and the PDK's own KLayout deck read no nets):
+  the level-shifter, receiver, logic-to-pull and driver-to-ESD pairs sit at
+  exactly 2.0 um. The ESD diodes' VDDIO well carries no `hvi`: its diodes are
+  `diode_pd2nw_05v5`, whose anode must not lie under `hvi` (there it extracts
+  as `diode_pd2nw_11v0`), so `nwell.11` on that well is an open design question
+  (`spec/klt-rule-coverage.md`). Substrate taps tie the n groups to VSS.
 - LU.1 / LU.4: every pad-connected bank sits inside a closed annulus. The
   driver (10 NMOS, 20 PMOS fingers), the pull pair (`gpio_pulls`) and the ESD
   diodes with the series resistor (`gpio_esd`) each get a p+ tap annulus (VSS)
@@ -90,13 +96,16 @@ Each sub-block is its own cell (`gpio_logic`, `gpio_ls`, `gpio_drv`,
   ring.
 - LU.2: a group without a ring has a tap at each end and another at least every
   `TAP_SPAN` of unit width (`layout/sky130_blocks.py`). A ringed group's taps are its annulus.
-- Fit: the core ends at x = 79.45 um of the 80 um cell width and y = 173.3 um of
+- Fit: the core ends at x = 79.85 um of the 80 um cell width and y = 174.8 um of
   the 195 um depth; the cell outline is unchanged. Rings use 1 um side and 2 um
   top/bottom clearance to keep the widest assembly inside the width.
 - Wiring: li1 / mcon / met1 inside devices, met2 tracks, met3 pins and drops.
   VSS, VDDIO and VDD leave the core on met2 spines at x = 2, 6, 10 um; VSS joins
   the existing tie stack, VDDIO and VDD get a stack on their rail. `PAD` goes
   through a stack on the core's pad track and a met5 strap to the pad metal.
+  A track / drop junction lands a 0.34 um met1 pad; two columns of one net are
+  either merged or 0.48 um apart, across the channel as well as within a row,
+  so no two met1 figures of a cell are closer than `met1.2` (0.14 um).
   Rails and pad are named by labels (`VSS`, `VDDIO`, `VDD`, `PAD`), the six
   signal pins and the eight internal signal nets (`PG`, `NG`, `PUN`, `PDP` and their `_C` sources)
   by labels on their tracks.
@@ -141,6 +150,10 @@ current-density, electromigration or snapback check was made.
   two adjacent sides (`li.5`, `m1.5`, `licon.7`; `spec/klt-rule-coverage.md`).
   The generator checks those three itself on every build; Magic and the PDK
   runset were run once on the fixed streams, and that record is there too.
+  Nor does the deck check the HV n-well spacing (`hvnwell.8`); the generator
+  checks it on the assembled ring the same way. No run here checks `nwell.11`
+  (an n-well on an HV net under `hvi`): the ESD diodes' well and the VDDIO
+  guard band's well are both without the marker.
   `klt tap-distance` is the check for LU.2, run on
   `sky130_ioring_gpio.gds` (klt 0.8.0, 10 um target, foundry figure 15 um):
 
@@ -182,4 +195,7 @@ GPIO (the tech module's count) are closed, and the drawn GPIO devices equal the 
 finger's kind, oxide, W and L, each diode's kind and area, and the resistor's
 L, read back from the geometry and compared with `design/netlists/`; and
 every licon and mcon has its host's enclosure on one of two adjacent sides
-(`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule.
+(`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule; and
+on the assembled ring every n-well overlaps a record naming its net
+(`sky130_blocks.WELLS`, `sky130_cells.CELL_WELLS`) while a well under `hvi`
+keeps 2.0 um from every other well (`hvnwell.8`).

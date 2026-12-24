@@ -146,6 +146,47 @@ class Good(unittest.TestCase):
         self.assertEqual(len(wells), 7 * len(cores))
         self.assertEqual(gen_erc_spec.refreshed(spec, wells, cores), spec)
 
+    def test_wells_of_thick_oxide_groups_are_under_hvi(self):
+        """Every VDDIO group well but the ESD diodes' holds thick-oxide devices, so hvi encloses it."""
+        p, layout, cells, *_ = build()
+        hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
+        marked, bare = {}, {}
+        for name, body, b in wells_in(layout, cells["gpio"]):
+            if body != "VDDIO":
+                continue
+            (marked if (db.Region(b) & hvi).count() else bare)[name] = b
+        self.assertEqual(sorted(bare), ["sky130_ioring_gpio_esd"])
+        self.assertEqual(sorted(marked), ["sky130_ioring_gpio_drv", "sky130_ioring_gpio_ls",
+                                          "sky130_ioring_gpio_pulls", "sky130_ioring_gpio_rcv"])
+        for b in marked.values():
+            self.assertTrue((db.Region(b) - hvi).is_empty(), "a marked well is not enclosed by hvi")
+
+    def test_hvi_over_vdd_wells_is_the_receiver_pfet_only(self):
+        """Of the VDD wells only the receiver's thick-oxide XMP4 well (pfet_g5v0d10v5, body VDD)
+        lies under hvi, and it is enclosed; the ESD diodes' well carries none, because a
+        diode_pd2nw_05v5 anode under hvi extracts as diode_pd2nw_11v0 (pinned deck)."""
+        p, layout, cells, *_ = build()
+        hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
+        under = [(name, b) for name, body, b in wells_in(layout, cells["gpio"])
+                 if body == "VDD" and (db.Region(b) & hvi).count()]
+        self.assertEqual([name for name, _ in under], ["sky130_ioring_gpio_rcv"])
+        self.assertTrue((db.Region(under[0][1]) - hvi).is_empty(), "XMP4's well is not enclosed by hvi")
+        esd = [b for name, body, b in wells_in(layout, cells["gpio"]) if name == "sky130_ioring_gpio_esd"]
+        self.assertEqual(len(esd), 1)
+        self.assertTrue((db.Region(esd[0]) & hvi).is_empty())
+
+    def test_met1_keeps_its_spacing(self):
+        """m1.2 (0.14 um): no two met1 figures in a cell are closer than the rule once
+        connected metal is merged. The channel router lands a via for a drop 0.26 um or
+        more from the last via of its net, so two drops of one net that are neither
+        merged nor 0.48 um apart (0.34 um landings) break the rule; a low and a high
+        port of one net count, not only two ports of a row."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            with self.subTest(cell=kind):
+                met1 = db.Region(cell.begin_shapes_rec(layout.layer(*T.LAYERS["met1"]))).merged()
+                self.assertEqual(met1.space_check(g.U(0.14)).count(), 0)
+
     def test_reproducible_bytes(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             ra, _, _ = G.generate(a, T)
@@ -194,6 +235,20 @@ class Good(unittest.TestCase):
         for name, region in capped.items():
             with self.subTest(layer=name):
                 self.assertTrue((region ^ bare[name]).is_empty())
+
+
+class Router(unittest.TestCase):
+    def test_same_net_columns_across_the_channel(self):
+        """A low and a high port of one net land vias on the same track: 0.34 um apart
+        their landings neither merge nor clear met1.2, so the router must treat the pair
+        like two ports of one row."""
+        low = [cr.Port("A", 10.0, 1.0, "li"), cr.Port("B", 12.0, 1.0, "li")]
+        same = (sb.DROP_W, sb.VIA_PAD + sb.M1_SPACE)
+        for x, conflict in ((10.25, False), (10.35, True), (10.47, True), (10.48, False)):
+            with self.subTest(high_x=x):
+                high = [cr.Port("A", x, 9.0, "li")]
+                self.assertEqual(bool(cr.same_net_column_conflicts(low, high, same)), conflict)
+        self.assertEqual(cr.same_net_column_conflicts(low, [cr.Port("C", 10.35, 9.0, "li")], same), [])
 
 
 class Defects(unittest.TestCase):
@@ -304,6 +359,35 @@ class Defects(unittest.TestCase):
                 found = check(*state)
                 self.assertTrue(any("ENC:" in f and rule in f for f in found), f"{rule!r} not in {found}")
 
+    def test_hv_well_too_close_to_another_well(self):
+        """hvnwell.8: an n-well under hvi closer than 2.0 um to another well is named, on
+        another net (the level shifter's VDD well against its VDDIO well) or the same net
+        (the ESD diodes' well against the driver's, the pair Magic reports without nets)."""
+        def near_vddio(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_ls", "nwell",
+                              lambda b: b.width() == g.U(4.5),
+                              lambda b: db.Box(b.left - g.U(0.2), b.bottom, b.right, b.top))
+
+        def near_driver(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_esd", "nwell",
+                              lambda b: b.width() > g.U(30),
+                              lambda b: db.Box(b.left - g.U(0.4), b.bottom, b.right, b.top))
+
+        for mutate in (near_vddio, near_driver):
+            with self.subTest(case=mutate.__name__):
+                state = build()
+                self.assertTrue(mutate(*state), "the seeded defect changed nothing")
+                found = check(*state)
+                self.assertTrue(any("WELL:" in f and "hvnwell.8" in f and "VDDIO" in f for f in found),
+                                f"hvnwell.8 not in {found}")
+
+    def test_nwell_without_a_net_on_record(self):
+        """A drawn n-well that no generator record names is itself a finding: the spacing
+        check reads each well's net from the record, never from the drawing."""
+        def stray(p, layout, cells, *_):
+            cells["vss"].shapes(layout.layer(*T.LAYERS["nwell"])).insert(g.box(70, 150, 74, 154))
+        self.assert_flags(stray, "WELL:")
+
 
 def replace(cell, li, region):
     """Swap one cell's own shapes on layer index `li` for `region`."""
@@ -320,6 +404,23 @@ def cut_ring(layout, cellname):
     cut = g.box(b.left * g.DBU - 1, (b.bottom + b.top) / 2 * g.DBU - 0.3,
                 b.left * g.DBU + 1, (b.bottom + b.top) / 2 * g.DBU + 0.3)
     replace(cell, li, db.Region(cell.shapes(li)) - db.Region(cut))
+
+
+def wells_in(layout, cell):
+    """[(cell name, body net, box)] of every group well drawn in or below `cell`, in `cell`'s frame.
+
+    WELLS keeps what earlier builds appended, so a well is listed once.
+    """
+    out = {}
+
+    def walk(c, t):
+        for body, (x0, y0, x1, y1) in sb.WELLS.get(c.name, ()):
+            b = g.box(x0, y0, x1, y1).transformed(t)
+            out[(c.name, body, b.left, b.bottom, b.right, b.top)] = (c.name, body, b)
+        for inst in c.each_inst():
+            walk(layout.cell(inst.cell_index), t * inst.trans)
+    walk(cell, db.Trans())
+    return [out[k] for k in sorted(out)]
 
 
 def gates(layout, cellname):

@@ -622,7 +622,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:d83f4c72cbcbc0e90bf20d12ccff657c0d27361f5fed5772214ea23f4c42cf2b",
+      "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
       "role": "layout"
     },
     "klayout_version_mismatch": true

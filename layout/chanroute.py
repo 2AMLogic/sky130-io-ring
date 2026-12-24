@@ -42,6 +42,21 @@ def column_conflicts(ports, sep, same_net=None):
     return bad
 
 
+def same_net_column_conflicts(low_ports, high_ports, same_net):
+    """(a, b) pairs on one net, a low and a high, whose columns are `same_net` = (merge,
+    apart) apart: neither merged nor clear.
+
+    Both drop to their net's one track and land a via there, so their landings
+    face each other like two ports of one row do (column_conflicts).
+    """
+    bad = []
+    for p in low_ports:
+        for q in high_ports:
+            if p.net == q.net and same_net[0] - EPS <= abs(p.x - q.x) < same_net[1] - EPS:
+                bad.append((p, q))
+    return bad
+
+
 def vertical_constraints(low_ports, high_ports, sep):
     """(a, b) pairs: net a's track must lie below net b's.
 

@@ -129,11 +129,11 @@
     "pdk": null,
     "deck": null,
     "input": {
-      "content_hash": "sha256:d83f4c72cbcbc0e90bf20d12ccff657c0d27361f5fed5772214ea23f4c42cf2b",
+      "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
       "role": "layout"
     },
     "spec": {
-      "content_hash": "sha256:64bf00a41ae394dbeeb3f16dd45d99930f9b71761a96b2969b965e32ba010625"
+      "content_hash": "sha256:9f5f7ef8745ede23e809c3262e6c48114030924930a37db61834d91095701e08"
     },
     "devices": [
       {

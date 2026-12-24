@@ -337,8 +337,9 @@ was not read here.
   site, filed as #316, so a clamp-only fix does not close the finding. None
   of them is a latch-up rule (#299, #303) and none changes the committed
   evidence. The contact enclosures (`li.5`, `m1.5`, `licon.7`) are since
-  corrected on the stream (#339, 2026-12-23; "After the fix" below); every
-  other class stands.
+  corrected on the stream (#339, 2026-12-23; "After the fix" below), and so is
+  the HV n-well spacing (#340, 2026-12-24; the second "After the fix" section);
+  every other class stands.
 - The deck side is 2AMLogic/klayout-tools#10366: the two-adjacent-edges rules
   (the `enclosing_adjacent` primitive from klayout-tools#3316 covers
   `via.5a` / `m2.5` / `via2.5` / `via3.5` but not these three) and the
@@ -413,12 +414,119 @@ PDK (`layout/tests/test_ring.py` seeds each defect). These Magic and runset
 runs are one-off readings as above, not committed evidence; the classes stay
 on SIGN.1's "not checked" list until the pinned deck checks them.
 
+### After the fix (#340, 2026-12-24)
+
+The HV n-well spacing was corrected in the generator and the streams
+regenerated. Same tools on the same host as above. The rule text is SkyWater's
+`docs/rules/periphery/periphery.csv` at `9039be3779b9` (the file W11 cites),
+"High Voltage Nwell": nwell.8, "Min space between HV_nwell and any nwell on
+different nets", 2.000 µm; nwell.9, "(Nwell overlapping hvi) must be enclosed by
+hvi"; nwell.11, "Nwell connected to the nets mentioned in the `Power_Net_Hv`
+field of the latcup GUI must be enclosed by hvi", a rule the document says is
+"checked in the latchup run".
+
+**Drawing.** An n-well under `hvi` now keeps 2.0 µm from every other n-well
+(`GAP_HV_WELL`, `_well_gap` in `layout/sky130_blocks.py`): between two groups
+of a block's p row and between two child cells of an assembly, wherever the
+wells' reach from the row's outer edge meets. The rule asks that of wells on
+different nets; Magic and the PDK's own KLayout deck
+(`sky130A.lydrc`: `hvi.and(nwell).separation(nwell, 2.0)`) read no nets, so the
+generator does not either. The driver's and the ESD diodes' VDDIO wells are the
+same-net pair that reading matters for. Group wells on the assembled ring, eight
+GPIO instances, measured as `well_checks` measures them:
+
+| Pair | Nets | Before | After | Pairs |
+|---|---|---|---|---|
+| driver p well to ESD diode well | VDDIO, VDDIO | 1.300 µm | 2.000 µm | 8 |
+| logic p well to pull p well | VDD, VDDIO | 1.600 µm | 2.000 µm | 8 |
+| level shifter HV p well to its inverter p well | VDDIO, VDD | 1.900 µm | 2.000 µm | 32 |
+| receiver HV p well to XMP4's p well | VDDIO, VDD | 1.900 µm | 2.000 µm | 8 |
+| XMP4's p well to the receiver's logic p well | VDD, VDD | 2.400 µm | 2.400 µm | 8 |
+
+Before, 56 pairs under 2.0 µm had a side under `hvi`; after, none. The ring
+draws 260 n-wells, 68 of them under `hvi` (60 on VDDIO, 8 on VDD), and the
+nearest any of them comes to another is 2.000 µm. The guard band's n-well and
+the end caps are on VDDIO by record and lie 27.67 µm from the nearest well
+under `hvi`. Only `gpio` and `ring` changed; `vddio`, `vdd`, `vss`, `corner` and
+`fill_*` are byte-identical. The core ends at x = 79.85 µm of the 80 µm cell
+(was 79.45) and y = 174.8 µm of 195.
+
+The wider rows re-routed the assemblies, and Magic then reported `met1.2`
+(0.14 µm) at one site in each GPIO: a low and a high port of one net in
+`gpio_rcv` whose columns moved from 0.25 µm apart to 0.35 µm, so both landed a
+via and the two 0.34 µm landings sat 0.010 µm apart. The channel router had
+checked same-net columns inside each row only; it now checks them across the
+channel too (`same_net_column_conflicts`, `layout/chanroute.py`) and takes
+0.48 µm (0.34 landing + 0.14) as clear. `layout/tests/test_ring.py` holds
+`met1.2` on every cell.
+
+**Magic.** Top cell flattened, and the PDK's `run_standard_drc.py` sequence
+(hierarchical):
+
+| Stream | Flattened | Hierarchical |
+|---|---|---|
+| before, `d83f4c72…c42cf2b` | 10 messages, 822 rectangles; `nwell.8` 156 and 24 | 10 messages, 556 rectangles; `nwell.8` 85 and 18 |
+| after, `78104c3b…e3d129` | 8 messages, 640 rectangles; `nwell.8` 0 and 0 | 8 messages, 453 rectangles; `nwell.8` 0 and 0 |
+
+No new message. The flattened stream was written by KLayout before the read:
+Magic's own `flatten` left the nine children in place in batch mode on this
+host. Under that procedure the two `x.2` messages count 53 and 93 on both
+streams (the record above has 21 and 21 with its own) and `licon.1b + 2 * li.5`
+went 82 to 80; `licon.1c` 64, `rpm.7 + rpm.3` 170, `capm.8 - via2.4` 76 and
+100 and `poly.9` 4 kept their counts. In the hierarchical listing every other
+message kept its recorded count: 56, 68, 56, 101, 2, 78, 40 and 52. The pinned
+deck stays clean (117 rules, `nwell.enclosed.hvi.1` among them), the ten LVS
+reports `match` with unchanged device counts and the ERC clean
+(`signoff/README.md`).
+
+**The ESD marker was not added.** The ESD block's VDDIO well carries no `hvi`
+still, because its two diodes are `sky130_fd_pr__diode_pd2nw_05v5` and the
+flavour is where the anode sits: in the pinned deck `diode_pd2nw_05v5` lists
+`hvi.drawing (75/20)` under the anode's `excludes`, and `diode_pd2nw_11v0`
+under its `requires`. Controlled copies of the regenerated ring:
+
+- `hvi` = well ± 0.3 µm, the generator's own thick-oxide marker: Magic gives
+  the same 8 messages as the fix and no `nwell.8`, but the pinned `klt lvs` is
+  `mismatch`, 109 of 111 devices matched, "layout: diode_pd2nw_11v0,
+  reference: DIODE_PD2NW_05V5" on `4_P` and `4_LP`.
+- `hvi` over the well except 0.25 µm around each diode's diffusion (a frame):
+  the diodes stay `diode_pd2nw_05v5`, and Magic adds two messages, "All HV
+  nwell can contain only HV diffusion (diff/tap.21)" and "Spacing of N-Diffusion
+  or P-tap to MV nwell < 0.43um (diff/tap.18,20)", 16 rectangles each.
+
+So nwell.11 on this well and the netlisted device are not both satisfiable in
+layout: under `hvi` the diodes are the 11 V device. The foundry library holds
+both constructions (`sky130_ef_io__esd_pdiode_11v0_*`, diode and well under
+`hvi`; the `sky130_fd_io__*lvc*` 5 V cells, neither), read as a comparison
+only (decision 0001). Which one this design wants is a design ruling, left
+open in #340: keep the 5.5 V diodes and their well unmarked, or re-netlist the
+two diodes as `diode_pd2nw_11v0` and mark the well. By the rule's text the
+VDDIO guard band's n-well is an n-well on an HV net without `hvi` as well; it
+is unchanged here, and no run checks it. Not examined: nwell.10's `lv_net` tag,
+which the same section asks for on a net that has both LV wells and a well
+overlapping `hvi`, as VDD has through the receiver's XMP4.
+
+**The receiver's marker is kept.** XMP4's own well
+(`sky130_fd_pr__pfet_g5v0d10v5`, body VDD) is the only VDD well under `hvi` in
+every GPIO and stays enclosed; no other VDD well overlaps `hvi`. In the pinned
+extraction `missing_flavour_markers` and `unbiased_pmos_body_nets` are empty and
+XMP4 (L = 0.5 µm, W = 1.0 µm) extracts with body `VDD`; LVS compares `match`
+with `compare_mos_flavour` on.
+
+**The generator now checks it.** `well_checks` in `layout/sky130_cells.py` runs
+on every build: every n-well on the assembled ring must overlap a record with
+its net (`sky130_blocks.WELLS` for group wells, `CELL_WELLS` for the guard band,
+its end caps and the clamp wells), and a well under `hvi` closer than 2.0 µm to
+another is a finding (`layout/tests/test_ring.py` seeds each defect). These
+Magic runs are one-off readings as above, not committed evidence; the class
+stays on SIGN.1's "not checked" list until the pinned deck checks it.
+
 ## Reconciliation with the committed DRC report (regenerated 2026-11-14)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
 0.9.1 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
-`provenance.input.content_hash` is `sha256:d83f4c72cbcbc0e90bf20d12ccff657c0d27361f5fed5772214ea23f4c42cf2b`,
+`provenance.input.content_hash` is `sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129`,
 the item-2 layout hash). Deck `sky130`,
 `provenance.deck.content_hash` is `sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->
