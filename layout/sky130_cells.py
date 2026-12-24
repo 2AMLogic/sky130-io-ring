@@ -40,7 +40,7 @@ NSDM = (32, 40)
 NSTRIP = (33, 39)
 NWELL_ENDCAP = 0.18
 # n-wells the edge and corner cells draw outside the block builder, each with the
-# net it is tied to: {cell name: [(net, box in the cell's frame)]}. With the group
+# net it is tied to: {cell name: [(net, shape in the cell's frame)]}. With the group
 # wells in sky130_blocks.WELLS it gives every n-well on the ring its net.
 CELL_WELLS = {}
 GUARD_BANDS = (
@@ -86,7 +86,7 @@ class Ctx:
     def add_well(self, cell, net, shape):
         """Draw an n-well tied to `net` and record the two together (well_checks)."""
         self.add(cell, "nwell", shape)
-        CELL_WELLS.setdefault(cell.name, []).append((net, shape.bbox()))
+        CELL_WELLS.setdefault(cell.name, []).append((net, shape))
 
 
 def _stack(ctx, cell, cx, cy, bottom, top, patch=4.0):
@@ -452,7 +452,7 @@ def enclosure_checks(layout, cells, params):
 
 
 def ring_wells(layout, top):
-    """[(net, box)] for every n-well drawn under `top`, in top's frame.
+    """[(net, polygon)] for every n-well drawn under `top`, in top's frame, as drawn.
 
     The net comes from the generator's own record, never from the drawing: a
     drawn n-well takes the net of the record it overlaps, a sky130_blocks group
@@ -462,11 +462,11 @@ def ring_wells(layout, top):
     out = []
     it = top.begin_shapes_rec(layout.layer(*LAYERS["nwell"]))
     while not it.at_end():
-        b, name = it.shape().bbox(), layout.cell(it.cell_index()).name
-        record = [(n, wb) for n, wb in CELL_WELLS.get(name, ())]
-        record += [(body, g.box(*wb)) for body, wb in sb.WELLS.get(name, ())]
-        net = next((n for n, wb in record if b.overlaps(wb)), None)
-        out.append((net, b.transformed(it.trans())))
+        shape, name = it.shape().polygon, layout.cell(it.cell_index()).name
+        record = [(n, db.Region(w)) for n, w in CELL_WELLS.get(name, ())]
+        record += [(body, db.Region(g.box(*wb))) for body, wb in sb.WELLS.get(name, ())]
+        net = next((n for n, w in record if (w & db.Region(shape)).count()), None)
+        out.append((net, shape.transformed(it.trans())))
         it.next()
     return out
 
@@ -482,17 +482,17 @@ def well_checks(layout, top):
     at = lambda b: (f"({b.left * g.DBU:.3f}, {b.bottom * g.DBU:.3f})-"     # noqa: E731
                     f"({b.right * g.DBU:.3f}, {b.top * g.DBU:.3f}) um")
     bad = []
-    lost = [b for net, b in wells if net is None]
+    lost = [p.bbox() for net, p in wells if net is None]
     if lost:
         bad.append(f"WELL: {len(lost)} n-well shape(s) on the ring with no net on record, e.g. at {at(lost[0])}")
     everything = db.Region()
-    everything.insert([b for _, b in wells])
+    everything.insert([p for _, p in wells])
     everything = everything.merged()
     hvi = db.Region(top.begin_shapes_rec(layout.layer(*LAYERS["hvi"]))).merged()
     under = {}
-    for net, b in wells:
-        if (db.Region(b) & hvi).count():
-            under.setdefault(net, db.Region()).insert(b)
+    for net, p in wells:
+        if (db.Region(p) & hvi).count():
+            under.setdefault(net, db.Region()).insert(p)
     off = {}
     for net, region in under.items():
         # one well at a time: a check against a region holding the well itself reports nothing
