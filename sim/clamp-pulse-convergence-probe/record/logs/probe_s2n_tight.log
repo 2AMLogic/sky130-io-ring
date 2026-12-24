@@ -1,0 +1,109 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * clamp-pulse-convergence-probe: g6 convergence probe, unpowered hbm pulse into the io clamp, 100 us window, tightened tolerances, maximum step 2n, tt, 27 c
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+
+No. of Data Rows : 51230
+tab05_io            =  4.08594e-06 from=  2.00000e-11 to=  1.00000e-04
+tab10_io            =  6.58537e-07 from=  2.00000e-11 to=  1.00000e-04
+tf05_io             =  4.08607e-06
+RESULT pulse_io_s2n_tight window_s=100u tmax_s=2n tol=tight reltol=1e-6 abstol=1e-15 vntol=1e-9 vhbm_V=2000 c_F=100p r_ohm=1500 vp_pk_V=8.48876 id_xmcl_pk_A=1.31152 ipulse_pk_A=1.32779 id_over_ipulse=0.987741 precond=met gate_pk_V=5.18912 gate_above_0p5V_s=4.08594E-06 gate_above_1p0V_s=6.58537E-07 gate_first_below_0p5V_s=4.08607E-06 gate_end_V=0.330316 vp_end_V=0.000219199 n_points=51230 t_end_s=0.0001
+RESULT esd7_pulse_io_s2n_tight_mp1 vds_pk_V=2.65715 vgs_pk_V=8.48286 validity=outside_model_validity
+RESULT esd7_pulse_io_s2n_tight_mn1 vds_pk_V=6.81863 vgs_pk_V=0.898112 validity=within_esd7_model_range
+RESULT esd7_pulse_io_s2n_tight_mp2 vds_pk_V=6.83486 vgs_pk_V=2.65715 validity=within_esd7_model_range
+RESULT esd7_pulse_io_s2n_tight_mn2 vds_pk_V=4.45476 vgs_pk_V=6.81863 validity=outside_model_validity
+RESULT esd7_pulse_io_s2n_tight_mp3 vds_pk_V=6.57253 vgs_pk_V=6.83486 validity=outside_model_validity
+RESULT esd7_pulse_io_s2n_tight_mn3 vds_pk_V=5.18912 vgs_pk_V=4.45476 validity=within_esd7_model_range
+RESULT esd7_pulse_io_s2n_tight_mcl vds_pk_V=8.48876 vgs_pk_V=5.18912 validity=within_esd7_model_range
+ga_io_1u            =  8.39042e-01
+g1_io_1u            =  -1.55370e-03
+g2_io_1u            =  3.48398e-01
+tt_io_1u            =  8.48838e-01
+t1_io_1u            =  6.71678e-01
+vh_io_1u            =  4.93675e-01
+RESULT sample_io_s2n_tight_t1u t_s=1u gate_V=0.839042 g1_V=-0.0015537 g2_V=0.348398 t_V=0.848838 t1_V=0.671678 vp_V=0.493675
+ga_io_2u            =  6.11223e-01
+g1_io_2u            =  -3.39222e-02
+g2_io_2u            =  1.08921e-01
+tt_io_2u            =  4.24596e-01
+t1_io_2u            =  2.55555e-01
+vh_io_2u            =  8.62922e-02
+RESULT sample_io_s2n_tight_t2u t_s=2u gate_V=0.611223 g1_V=-0.0339222 g2_V=0.108921 t_V=0.424596 t1_V=0.255555 vp_V=0.0862922
+ga_io_3u            =  5.36047e-01
+g1_io_3u            =  -6.52338e-02
+g2_io_3u            =  6.63958e-02
+tt_io_3u            =  1.91225e-01
+t1_io_3u            =  1.16132e-01
+vh_io_3u            =  4.09501e-02
+RESULT sample_io_s2n_tight_t3u t_s=3u gate_V=0.536047 g1_V=-0.0652338 g2_V=0.0663959 t_V=0.191225 t1_V=0.116132 vp_V=0.0409501
+ga_io_4u            =  5.02154e-01
+g1_io_4u            =  -7.81809e-02
+g2_io_4u            =  5.01182e-02
+tt_io_4u            =  9.04783e-02
+t1_io_4u            =  5.84716e-02
+vh_io_4u            =  2.64267e-02
+RESULT sample_io_s2n_tight_t4u t_s=4u gate_V=0.502154 g1_V=-0.0781809 g2_V=0.0501182 t_V=0.0904783 t1_V=0.0584716 vp_V=0.0264267
+ga_io_5u            =  4.81299e-01
+g1_io_5u            =  -8.48449e-02
+g2_io_5u            =  4.09141e-02
+tt_io_5u            =  4.71232e-02
+t1_io_5u            =  3.30647e-02
+vh_io_5u            =  1.89887e-02
+RESULT sample_io_s2n_tight_t5u t_s=5u gate_V=0.481299 g1_V=-0.0848449 g2_V=0.0409141 t_V=0.0471232 t1_V=0.0330647 vp_V=0.0189887
+ga_io_6u            =  4.66555e-01
+g1_io_6u            =  -8.88077e-02
+g2_io_6u            =  3.47893e-02
+tt_io_6u            =  2.75907e-02
+t1_io_6u            =  2.10086e-02
+vh_io_6u            =  1.44177e-02
+RESULT sample_io_s2n_tight_t6u t_s=6u gate_V=0.466555 g1_V=-0.0888077 g2_V=0.0347893 t_V=0.0275907 t1_V=0.0210086 vp_V=0.0144177
+ga_io_8u            =  4.46312e-01
+g1_io_8u            =  -9.31488e-02
+g2_io_8u            =  2.69604e-02
+tt_io_8u            =  1.30136e-02
+t1_io_8u            =  1.11059e-02
+vh_io_8u            =  9.19534e-03
+RESULT sample_io_s2n_tight_t8u t_s=8u gate_V=0.446312 g1_V=-0.0931488 g2_V=0.0269604 t_V=0.0130136 t1_V=0.0111059 vp_V=0.00919534
+ga_io_9p9u          =  4.33121e-01
+g1_io_9p9u          =  -9.52648e-02
+g2_io_9p9u          =  2.22562e-02
+tt_io_9p9u          =  8.20155e-03
+t1_io_9p9u          =  7.36216e-03
+vh_io_9p9u          =  6.52133e-03
+RESULT sample_io_s2n_tight_t9p9u t_s=9.9u gate_V=0.433121 g1_V=-0.0952648 g2_V=0.0222562 t_V=0.00820155 t1_V=0.00736216 vp_V=0.00652133
+ga_io_10u           =  4.32530e-01
+g1_io_10u           =  -9.53462e-02
+g2_io_10u           =  2.20529e-02
+tt_io_10u           =  8.03698e-03
+t1_io_10u           =  7.22687e-03
+vh_io_10u           =  6.41536e-03
+RESULT sample_io_s2n_tight_t10u t_s=10u gate_V=0.43253 g1_V=-0.0953462 g2_V=0.0220529 t_V=0.00803698 t1_V=0.00722686 vp_V=0.00641536
+ga_io_20u           =  3.96529e-01
+g1_io_20u           =  -9.79707e-02
+g2_io_20u           =  1.08203e-02
+tt_io_20u           =  2.21842e-03
+t1_io_20u           =  2.11868e-03
+vh_io_20u           =  2.01872e-03
+RESULT sample_io_s2n_tight_t20u t_s=20u gate_V=0.396529 g1_V=-0.0979707 g2_V=0.0108203 t_V=0.00221842 t1_V=0.00211868 vp_V=0.00201872
+ga_io_50u           =  3.57240e-01
+g1_io_50u           =  -9.45054e-02
+g2_io_50u           =  5.51604e-04
+tt_io_50u           =  4.81928e-04
+t1_io_50u           =  4.75081e-04
+vh_io_50u           =  4.68183e-04
+RESULT sample_io_s2n_tight_t50u t_s=50u gate_V=0.35724 g1_V=-0.0945054 g2_V=0.000551604 t_V=0.000481928 t1_V=0.000475081 vp_V=0.000468183
+ga_io_99p9u         =  3.30354e-01
+g1_io_99p9u         =  -8.67116e-02
+g2_io_99p9u         =  -5.71610e-03
+tt_io_99p9u         =  2.21252e-04
+t1_io_99p9u         =  2.20382e-04
+vh_io_99p9u         =  2.19457e-04
+RESULT sample_io_s2n_tight_t99p9u t_s=99.9u gate_V=0.330354 g1_V=-0.0867116 g2_V=-0.0057161 t_V=0.000221252 t1_V=0.000220382 vp_V=0.000219457
+ngspice-47 done
