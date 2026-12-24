@@ -205,7 +205,9 @@ Options put to the operator and not chosen:
 
 **Status: the envelope is adopted as a provisional requirement for the
 demonstration ring, the four closing probes are on record and graded, the
-convergence study of item 16 is on record, and gate G6 stays open.**
+convergence study of item 16 is on record, and gate G6 is closed as
+provisional: the operator accepted the five "not established" rows in
+writing on 2026-12-24, and they keep reading "not established".**
 Question: what supply rise time must each rail tolerate
 without false-triggering its clamp, and what must the clamp do after the
 ESD.2 pulse? The operator first authorized a provisional envelope (#301,
@@ -214,11 +216,16 @@ ESD.2 pulse? The operator first authorized a provisional envelope (#301,
 PR #318 proposed it. The operator then adopted it as proposed and asked for
 four closing probes (#301, 2026-12-23, round `20261223-r49`, question
 `r49-q57`, option a,
-<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>).
+<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>),
+and then accepted the five "not established" rows in writing and closed the
+gate as provisional (#301, 2026-12-24, round `decide-20261224T1025Z`,
+question `q8`, option a,
+<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8035292441>).
 This section states the envelope as adopted, grades the drawn clamps against
 it with the two earlier records, the four closing records and the
-convergence record, and lists what still holds the gate open. It changes no
-netlist, trigger constant or row.
+convergence record, and records the closure: what it leaves open and where
+each open row is tracked. It changes no netlist, trigger constant, limit,
+verdict or row.
 
 ### What is on record
 
@@ -542,7 +549,7 @@ model validity.
 On #301 the operator ruled (round `20261223-r49`, question `r49-q57`, option
 a, <https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>):
 adopt the envelope as proposed, 0.2 V/µs with the R2-P and R2-U criteria, and
-run the four closing probes; G6 stays open until they are graded. They are
+run the four closing probes, with G6 open until they were graded. They are
 graded above. The envelope stands as adopted: a slope limit of 0.2 V/µs
 (18.15 µs to 3.63 V, 9.90 µs to 1.98 V), twice the 0.1 V/µs bound of A2 and
 A3, an allowance chosen with the recorded brackets known; R2-P with the
@@ -566,11 +573,46 @@ none fails:
   pulse is outside model validity (items 8 and 9), and that alone holds
   these four rows.
 
-G6 stays open until the operator accepts these gaps in writing or they
-close: the model-validity rows, VDDIO R2-U included, through gate G5 (#300)
+G6 stayed open until the operator accepted these gaps in writing or they
+closed: the model-validity rows, VDDIO R2-U included, through gate G5 (#300)
 sizing, and the 1.98 V row at ratification of PVT.4 or SUP.2. The
 convergence study item 16 named is on record since 2026-12-24 and holds no
 row open by itself.
+
+### Operator ruling, 2026-12-24: gate G6 closed as provisional
+
+On #301 the operator ruled (round `decide-20261224T1025Z`, question `q8`,
+option a,
+<https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8035292441>):
+the five "not established" rows are accepted as known gaps, and gate G6
+closes as provisional. That is the closing condition above, met on its
+second branch. The ruling is linked here and in
+[review section 5](../review-2026-10.md#5-gates-that-remain-and-the-evidence-that-closes-each)
+and [review section 12](../review-2026-10.md#12-g6-addendum-clamp-trigger-requirements-2026-12-22).
+
+The ruling changes no verdict, limit, threshold or trigger constant. The
+envelope stands as adopted on 2026-12-23, and the comparison table is as
+graded: three comparisons pass, a fourth passes at 1.62 V and reads "not
+established" at 1.98 V, none fails, and five rows keep reading "not
+established". None of them becomes a pass by being accepted. The closure
+is the operator's acceptance of the gaps, not a result: it is no evidence
+of post-pulse recovery within model validity on either rail, and no
+model-backed rise limit at 1.98 V.
+
+The gate stops tracking the five rows, so each is named here with the place
+that tracks it now:
+
+| Rows G6 no longer tracks | Why the row reads "not established" | Tracked at |
+|---|---|---|
+| VDDIO R2-P, VDDIO R2-U, core VDD R2-P, core VDD R2-U: the four pulse rows | The pulse leaves the io trigger chain and all seven core-clamp transistors outside model validity (items 8 and 9). VDDIO R2-U has a reading that does not move with the step (item 16); model validity alone holds it | Gate G5 (#300) sizing, which owns the four pulse rows |
+| Core VDD R1 at 1.98 V | The rail is 30 mV above the 1.95 V model range of the 1.8 V devices ([decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5), PVT.4; SUP.2 carries the same 1.98 V figure) | The ratification of PVT.4 or SUP.2 under #2, where the row closes |
+
+What else stays as it was: corner and temperature coverage follows
+ratification of this record (item 3, review section 7 item 3), and the
+other gaps stay as listed above, the "1 µs against the foundry's 2 µs"
+question (item 10) with gate G5 (#300). The envelope stays a provisional
+requirement for the demonstration ring, and this record stays proposed
+until ratified.
 
 ## PDK-independent part
 
