@@ -9,6 +9,11 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-24
+
+- **PR #343**: fix: enclose GPIO and clamp contacts on two adjacent sides
+- **Issue #339** (closed): Layout: fix li.5, m1.5 and licon.7 contact enclosures in the GPIO and clamp cells
+
 ### 2026-12-23
 
 - **PR #338**: fix(sim): name diode-unit-probe card fields for the per-um domain
@@ -314,9 +319,4 @@ triage role. Newest first.
 - **PR #37**: feat(layout): generate closed sky130 I/O ring stream and cite it for T1 item 2
 - **Issue #34** (closed): T1 item 9 (testbenches shipped): testbench inventory over the PDK smoke and the cell benches, attested with klt signoff --attest 9
 - **Issue #31** (closed): T1 item 2 (layout): drawn GDS for every ring cell and the assembled ring, generated and abutment-clean by construction
-
-### 2026-10-24
-
-- **PR #25**: docs: install ee-key and market-key reviewer trees; route spec review before ratification
-- **Issue #23** (closed): Install the EE-key and market-key ratification reviewer trees (2am#5346 stage 2)
 
