@@ -11,6 +11,12 @@ triage role. Newest first.
 
 ### 2026-12-24
 
+- **PR #352**: chore(loom): resync installed Loom to v0.20.176
+- **PR #350**: docs(sim): add four G6 closing probes and grade the clamp envelope
+- **PR #348**: fix: keep HV n-wells 2.0 um from every other well in the GPIO
+- **PR #346**: fix: run the PDK-free gates from one script in ci.yml and check:ci
+- **Issue #345** (closed): ci: keep the PDK-free gate list in one script so check:ci stops drifting from CI
+- **Issue #347** (closed): ci: guard the one PDK-free gate list against the two surfaces that still restate it by hand
 - **PR #343**: fix: enclose GPIO and clamp contacts on two adjacent sides
 - **Issue #339** (closed): Layout: fix li.5, m1.5 and licon.7 contact enclosures in the GPIO and clamp cells
 
