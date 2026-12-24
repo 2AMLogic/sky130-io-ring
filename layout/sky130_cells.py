@@ -24,6 +24,7 @@ import klayout.db as db
 import ringgeom as g
 import sky130_blocks as sb
 import sky130_clamp as clamp
+import sky130_devices as dev
 from sky130_devices import LAYERS  # noqa: F401  (LAYERS is part of this module's API)
 
 PREFIX = "sky130_ioring_"
@@ -378,6 +379,57 @@ def device_checks(layout, cells, params):
             extra = [x for x in d if x not in w or d.count(x) > w.count(x)]
             bad.append(f"DEV: gpio {name}: netlist has {len(w)}, drawn {len(d)}; "
                        f"undrawn {sorted(set(missing))[:4]}, unexpected {sorted(set(extra))[:4]}")
+    return bad
+
+
+# rule -> (host, cut layers, um): the host must pass the cut by the value on
+# one of two adjacent sides at every corner of the cut. The pinned klt deck
+# holds li.5 and licon.7 at a zero floor and m1.5 at m1.4's 0.03, so the
+# generator checks them.
+ADJACENT_ENCLOSURE = {
+    "li.5": ("li1", ("licon1",), dev.LI_ENC),
+    "m1.5": ("met1", ("mcon",), dev.M1_ENC),
+    "licon.7": ("tap", ("licon1", "tap"), dev.TAP_ENC),
+}
+
+
+def under_enclosed_contacts(layout, cell):
+    """{rule: cuts} in `cell` (hierarchy flattened) whose host is short on both
+    of two adjacent sides of the cut.
+
+    The PDK runset's own formulation of the rule (sky130A_mr.drc, li.5 / m1.5):
+    a cut fails where two adjacent edges of it each have less than the rule's
+    host enclosure.
+    """
+    regions = {}
+
+    def region(name):
+        if name not in regions:
+            regions[name] = db.Region(cell.begin_shapes_rec(layout.layer(*LAYERS[name]))).merged()
+        return regions[name]
+
+    out = {}
+    for rule, (host, cut, need) in ADJACENT_ENCLOSURE.items():
+        cuts = region(cut[0])
+        for also in cut[1:]:
+            cuts = cuts & region(also)
+        under = region(host).edges().enclosing_check(
+            cuts.edges(), g.U(need), False, db.Edges.Projection).second_edges()
+        corners = under.width_check(1, False, db.Edges.Euclidian, ignore_angle=100.0)
+        bad = cuts.interacting(corners.polygons(1))
+        if bad.count():
+            out[rule] = bad
+    return out
+
+
+def enclosure_checks(layout, cells, params):
+    """Findings (strings) where a cut lacks its rule's host enclosure on both of two adjacent sides."""
+    bad = []
+    for kind, cell in cells.items():
+        for rule, cuts in under_enclosed_contacts(layout, cell).items():
+            host, _, need = ADJACENT_ENCLOSURE[rule]
+            bad.append(f"ENC: {kind} {rule}: {cuts.count()} cuts with less than {need} um of "
+                       f"{host} on both of two adjacent sides")
     return bad
 
 

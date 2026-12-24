@@ -82,8 +82,8 @@ def mos_row(d, x0, ry, nf, W, L, kind, hv, s_net, d_net, g_net):
         d("poly", g.box(xa, ry + 0.9, xa + L, yd1 + ENDCAP))
     # source / drain contacts, li1 strips
     cys = dev.contacts(0.0, W)
-    s_top = yd0 + cys[-1] + dev.LICON / 2 + 0.08
-    d_bot = yd0 + cys[0] - dev.LICON / 2 - 0.08
+    s_top = yd0 + cys[-1] + dev.LICON / 2 + dev.LI_ENC
+    d_bot = yd0 + cys[0] - dev.LICON / 2 - dev.LI_ENC
     for i in range(nf + 1):
         xc = x0 + i * pitch + SDW / 2
         for cy in cys:
@@ -98,8 +98,9 @@ def mos_row(d, x0, ry, nf, W, L, kind, hv, s_net, d_net, g_net):
     d(timp, g.box(x0 - dev.SDM_EXT, ry + TAP_Y[0] - dev.SDM_EXT,
                   xend + dev.SDM_EXT, ry + TAP_Y[1] + dev.SDM_EXT))
     d("li1", g.box(x0, ys - LI_W / 2, xend, ys + LI_W / 2))
-    xc = x0 + 0.2
-    while xc <= xend - 0.2:
+    margin = dev.LICON / 2 + dev.TAP_ENC
+    xc = x0 + margin
+    while xc <= xend - margin:
         d("licon1", g.cbox(xc, ys, dev.LICON))
         xc += 0.68
     # met1 buses: source/tap (mcon every 3 um) and drain

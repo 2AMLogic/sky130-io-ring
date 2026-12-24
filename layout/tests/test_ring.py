@@ -278,6 +278,32 @@ class Defects(unittest.TestCase):
                         g.box(T.DEPTH, y, T.DEPTH + 0.18, y + 1))
                 self.assert_flags(spill, "CELL.7")
 
+    def test_contact_without_enclosure_on_two_adjacent_sides(self):
+        """li.5 / m1.5 / licon.7: a host pulled back on both sides of a cut's corner is named."""
+        def short_li1(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_drv", "li1",
+                              lambda b: b.width() == g.U(sb.dev.LI_W) and b.height() > b.width(),
+                              lambda b: db.Box(b.left, b.bottom, b.right, b.top - g.U(0.03)))
+
+        def short_met1(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_logic", "met1",
+                              lambda b: b.width() == g.U(sb.DROP_W) and b.height() > b.width(),
+                              lambda b: db.Box(b.left + g.U(0.015), b.bottom + g.U(0.015),
+                                               b.right - g.U(0.015), b.top))
+
+        def short_tap(p, layout, *_):
+            h = g.U(T.clamp.TAP_Y[1] - T.clamp.TAP_Y[0])
+            return edit_boxes(layout, "sky130_ioring_vddio", "tap",
+                              lambda b: b.height() == h and b.width() > h,
+                              lambda b: db.Box(b.left + g.U(0.01), b.bottom, b.right - g.U(0.01), b.top))
+
+        for rule, mutate in (("li.5", short_li1), ("m1.5", short_met1), ("licon.7", short_tap)):
+            with self.subTest(rule=rule):
+                state = build()
+                self.assertTrue(mutate(*state), "the seeded defect changed nothing")
+                found = check(*state)
+                self.assertTrue(any("ENC:" in f and rule in f for f in found), f"{rule!r} not in {found}")
+
 
 def replace(cell, li, region):
     """Swap one cell's own shapes on layer index `li` for `region`."""
@@ -314,6 +340,21 @@ def erase(layout, cellname, layer, keep_if):
     for b in kept:
         cell.shapes(li).insert(b)
     return n - len(kept)
+
+
+def edit_boxes(layout, cellname, layer, pick, new_box):
+    """Replace, among one cell's own boxes on `layer`, each box `pick` accepts by `new_box(box)`.
+
+    Returns how many boxes changed.
+    """
+    cell = layout.cell(cellname)
+    li = layout.layer(*T.LAYERS[layer])
+    old = [s.box for s in cell.shapes(li).each()]
+    new = [new_box(b) if pick(b) else b for b in old]
+    cell.shapes(li).clear()
+    for b in new:
+        cell.shapes(li).insert(b)
+    return sum(1 for a, b in zip(old, new) if a != b)
 
 
 class Devices(unittest.TestCase):
@@ -374,6 +415,62 @@ class Devices(unittest.TestCase):
         def drop(p, layout, *_):
             return erase(layout, "sky130_ioring_gpio_esd", "res.mark", lambda b: False)
         self.assert_flags(drop)
+
+
+class Contacts(unittest.TestCase):
+    """li.5, m1.5, licon.7: a host must pass a cut on one of two adjacent sides of the cut."""
+
+    def under(self, rule, **layers):
+        """Cuts of `rule` flagged in a fresh cell drawn with {layer: [(x0, y0, x1, y1) um, ...]}."""
+        layout = db.Layout()
+        layout.dbu = g.DBU
+        cell = layout.create_cell("probe")
+        for name, boxes in layers.items():
+            shapes = cell.shapes(layout.layer(*T.LAYERS[name]))
+            for b in boxes:
+                shapes.insert(g.box(*b))
+        return T.under_enclosed_contacts(layout, cell).get(rule, db.Region()).count()
+
+    def test_licon_under_li1(self):
+        """li.5: 0.08 of li1 on one of two adjacent sides of a licon."""
+        cut = (0, 0, 0.17, 0.17)
+        for side, end, want in ((0.015, 0.06, 1), (0.015, 0.075, 1), (0.015, 0.08, 0),
+                                (0.0, 0.08, 0), (0.08, 0.0, 0), (0.075, 0.0, 1), (0.015, 0.015, 1)):
+            with self.subTest(side=side, end=end):
+                self.assertEqual(self.under("li.5", licon1=[cut],
+                                            li1=[(-side, -end, 0.17 + side, 0.17 + end)]), want)
+
+    def test_licon_grid_under_li1(self):
+        """li.5: a li1 box 0.015 outside a licon grid fails at the grid's corners only; 0.08 clears it."""
+        grid = [(0.68 * i, 0.68 * j, 0.68 * i + 0.17, 0.68 * j + 0.17) for i in range(3) for j in range(3)]
+        for over, want in ((0.015, 4), (0.08, 0)):
+            with self.subTest(over=over):
+                self.assertEqual(self.under("li.5", licon1=grid,
+                                            li1=[(-over, -over, 1.53 + over, 1.53 + over)]), want)
+
+    def test_mcon_under_met1(self):
+        """m1.5: 0.06 of met1 on one of two adjacent sides of an mcon."""
+        cut = (0, 0, 0.17, 0.17)
+        for side, end, want in ((0.045, 0.045, 1), (0.06, 0.045, 0), (0.045, 0.055, 1), (0.045, 0.06, 0)):
+            with self.subTest(side=side, end=end):
+                self.assertEqual(self.under("m1.5", mcon=[cut],
+                                            met1=[(-side, -end, 0.17 + side, 0.34)]), want)
+
+    def test_licon_under_tap(self):
+        """licon.7: 0.12 of tap on one of two adjacent sides of a tap licon; off the tap it is no tap contact."""
+        for end, want in ((0.115, 1), (0.11, 1), (0.12, 0)):
+            with self.subTest(end=end):
+                self.assertEqual(self.under("licon.7", licon1=[(0, 0, 0.17, 0.17)],
+                                            tap=[(-end, -0.085, 1.0, 0.255)]), want)
+        self.assertEqual(self.under("licon.7", licon1=[(0, 0, 0.17, 0.17)],
+                                    tap=[(0.3, -0.085, 1.0, 0.255)]), 0)
+
+    def test_every_contact_keeps_two_adjacent_sides(self):
+        """No cut in any cell lacks its host's enclosure on both of two adjacent sides."""
+        _, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            with self.subTest(cell=kind):
+                self.assertEqual(T.under_enclosed_contacts(layout, cell), {})
 
 
 def clamp_drawn(layout, cell):

@@ -98,8 +98,11 @@ decks and rule ids differ.
 
 ## Cross-check against Magic and the PDK runset (2026-12-22)
 
-Issue #308. Magic's `drc(full)` reports 14 error kinds on the committed ring
-that the pinned klt deck does not. Each is classified below as a **deck
+Issue #308. Magic's `drc(full)` reported 14 error kinds on the committed ring
+of 2026-12-22 that the pinned klt deck does not. The table and the evidence
+below are that day's record; #339 (2026-12-23) corrected the three contact
+enclosures, and "After the fix" at the end of this section is the result on
+the current stream. Each kind is classified below as a **deck
 coverage gap** (a rule the foundry has and the deck lacks or mis-thresholds),
 a **Magic read artifact** (part of a message comes from how Magic derives
 types, not from geometry a foundry rule forbids), a **geometry violation** the
@@ -118,7 +121,7 @@ deck `sha256:029ef177…`, 153 rules, 54 NOT ENFORCED) and klt
 
 | Item | Value |
 |---|---|
-| Stream | `layout/gds/sky130_ioring_ring.gds`, SHA-256 `e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0`, the committed report's `provenance.input.content_hash` |
+| Stream | `layout/gds/sky130_ioring_ring.gds`, SHA-256 `e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0`, at the time the committed report's `provenance.input.content_hash` |
 | Sequence | the PDK's `libs.tech/magic/run_standard_drc.py <path>.gds` with `PDK_ROOT` at open_pdks `f6eeac7d` and `PDK=sky130A`: the installed `sky130A.magicrc`, `drc euclidean on`, `drc style drc(full)`, `gds flatten true`, `gds read`, `load sky130_ioring_ring`, `select top cell`, `expand`, `drc catchup`, `drc listall why` |
 | Result | 14 messages, 7371 rectangles, 9 s wall; the same messages and counts as the baseline table in #308, and byte-identical across two runs on this host |
 
@@ -333,7 +336,9 @@ was not read here.
   precision-resistor finding; the GPIO's `res_high_po_1p41` is the second
   site, filed as #316, so a clamp-only fix does not close the finding. None
   of them is a latch-up rule (#299, #303) and none changes the committed
-  evidence.
+  evidence. The contact enclosures (`li.5`, `m1.5`, `licon.7`) are since
+  corrected on the stream (#339, 2026-12-23; "After the fix" below); every
+  other class stands.
 - The deck side is 2AMLogic/klayout-tools#10366: the two-adjacent-edges rules
   (the `enclosing_adjacent` primitive from klayout-tools#3316 covers
   `via.5a` / `m2.5` / `via2.5` / `via3.5` but not these three) and the
@@ -350,15 +355,70 @@ was not read here.
   Raising that limit to 90° still gives zero findings on tap. Magic detects
   the 16 diagonal edges by checking their directions.
 - The native engine was run here for the first time, which answers "Not
-  checked in this survey" for one stream only: the runset's own result on the
-  ring is `li.5` 150 and `m1.5` 384 items, nothing else.
+  checked in this survey" for one stream only: on the 2026-12-22 ring the
+  runset's own result was `li.5` 150 and `m1.5` 384 items, nothing else; on
+  the after-fix stream it is no item.
+
+### After the fix (#339, 2026-12-23)
+
+The three contact-enclosure classes were corrected in the generator and the
+streams regenerated. Same tools on the same host as above (Magic 8.3 revision
+683, open_pdks `f6eeac7d`, `sky130A_mr.drc` `2024.2.11_01.09` under KLayout
+0.30.12, signoff pin `klt 0.9.1` with `klayout==0.30.13`). The per-cut count
+is the generator's own check of the rule (`enclosure_checks` in
+`layout/sky130_cells.py`: the runset's formulation, under the generator's
+`klayout==0.30.10`), which reproduces the 2026-12-22 counts on the old stream
+exactly.
+
+| Stream | Magic `drc(full)`, top cell flattened | Magic, `run_standard_drc.py` | Cuts under-enclosed `li.5` / `m1.5` / `licon.7` | Runset items |
+|---|---|---|---|---|
+| before, `e694e6e9…cc420e0` | 14 messages, 13 000 rectangles | 14 messages, 7371 rectangles | 1536 / 1056 / 92 | `li.5` 150, `m1.5` 384 |
+| after, `d83f4c72…c42cf2b` | 10 messages, 718 rectangles | 10 messages, 556 rectangles | 0 / 0 / 0 | none |
+
+The three messages are gone and nothing new replaces them. Flattened: `li.5`
+7268 → 0, `met1.5` 4640 → 0, `licon.7` 374 → 0 (P-tap 278, N-tap 96), while
+each of the other ten keeps its count (`rpm.7 + rpm.3` 170, `nwell.8` 156 and
+24, `capm.8 - via2.4` 100 and 76, `licon.1b + 2 * li.5` 82, `licon.1c` 64,
+`x.2` 21 and 21, `poly.9` 4). Hierarchical: 4038, 2494, 211 and 72 → 0, the
+same ten messages keeping their 556 rectangles. Standalone: `gpio` 742 `li.5`
+and 530 `met1.5` rectangles → 0; `vddio` 32 P-tap and 12 N-tap → 0; `vdd` 36
+and 12 → 0; no other message moved. `licon.1b + 2 * li.5` in that list is
+not the diffusion-contact rule: it is the `xpc` terminal-width message of the
+precision-resistor finding above, unchanged and still open (#311, #316). The
+diffusion-contact message, "Local interconnect overlap of diffusion contact
+< 16 in one direction (li.5)", is gone.
+
+Measured cut by cut, 1536 licons under li1, 1056 mcons under met1 and 92 tap
+licons became 0, 0 and 0 on a stream with the same 100 788 licons (86 140 on
+`diff`, 14 648 on `tap`) and 6876 mcons: no contact was added, moved between
+nets or removed. Per cell, `gpio` 192 and 132 → 0, `vddio` 11 → 0, `vdd` 12 →
+0. The runset on the after-fix stream reports no item at all (`feol`, `beol`
+and `offgrid` on): `li.5` 150 → 0 and `m1.5` 384 → 0, nothing new. The
+pinned deck stays clean, ERC stays clean and the ten LVS reports still compare
+`match` with unchanged device counts (`signoff/README.md`).
+
+The drawing changed in four places. The li1 over a source or drain column
+ends 0.08 µm past its end licons (`LI_ENC`, was 0.06;
+`layout/sky130_devices.py`). The diode's li1 plate ends 0.08 µm past the
+grid's outer licons (was 0.015). The met1 drop over a port's mcon is 0.29 µm
+wide and ends 0.145 µm past it (was 0.26 and 0.13; `layout/sky130_blocks.py`).
+The clamp's tap-strip licons sit at least 0.12 µm inside the strip ends (were
+0.115; `layout/sky130_clamp.py`). `corner`, `fill_*` and `vss` are
+byte-identical and no cell outline moved. The rule asks for the enclosure on
+one of two adjacent sides, so each value sits exactly at it, as the clamp's
+source and drain li1 already did.
+
+The generator now checks all three on every build, so CI holds them without a
+PDK (`layout/tests/test_ring.py` seeds each defect). These Magic and runset
+runs are one-off readings as above, not committed evidence; the classes stay
+on SIGN.1's "not checked" list until the pinned deck checks them.
 
 ## Reconciliation with the committed DRC report (regenerated 2026-11-14)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
 0.9.1 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
-`provenance.input.content_hash` is `sha256:e694e6e96e8f81e013c34f5008961cac2998ac885713542028c697db3cc420e0`,
+`provenance.input.content_hash` is `sha256:d83f4c72cbcbc0e90bf20d12ccff657c0d27361f5fed5772214ea23f4c42cf2b`,
 the item-2 layout hash). Deck `sky130`,
 `provenance.deck.content_hash` is `sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->
