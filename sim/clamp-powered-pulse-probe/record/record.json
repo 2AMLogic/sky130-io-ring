@@ -253,6 +253,107 @@
           "window_s": "13u"
         }
       }
+    },
+    "srcchk": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/srcchk.log",
+      "results": {
+        "esd7_srcchk_core_mcl": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 4.78012,
+          "vgs_pk_V": 1.44861
+        },
+        "esd7_srcchk_core_mn1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.69021,
+          "vgs_pk_V": 0.379111
+        },
+        "esd7_srcchk_core_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.1666,
+          "vgs_pk_V": 3.69021
+        },
+        "esd7_srcchk_core_mn3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 1.44861,
+          "vgs_pk_V": 3.1666
+        },
+        "esd7_srcchk_core_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 1.33802,
+          "vgs_pk_V": 4.77861
+        },
+        "esd7_srcchk_core_mp2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.31256,
+          "vgs_pk_V": 1.33802
+        },
+        "esd7_srcchk_core_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.68839,
+          "vgs_pk_V": 3.31256
+        },
+        "esd7_srcchk_io_mcl": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 8.50992,
+          "vgs_pk_V": 5.19979
+        },
+        "esd7_srcchk_io_mn1": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 6.8594,
+          "vgs_pk_V": 0.855418
+        },
+        "esd7_srcchk_io_mn2": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 4.75078,
+          "vgs_pk_V": 6.8594
+        },
+        "esd7_srcchk_io_mn3": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 5.19979,
+          "vgs_pk_V": 4.75078
+        },
+        "esd7_srcchk_io_mp1": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 3.05463,
+          "vgs_pk_V": 8.504
+        },
+        "esd7_srcchk_io_mp2": {
+          "validity": "within_esd7_model_range",
+          "vds_pk_V": 6.85102,
+          "vgs_pk_V": 3.05463
+        },
+        "esd7_srcchk_io_mp3": {
+          "validity": "outside_model_validity",
+          "vds_pk_V": 6.60822,
+          "vgs_pk_V": 6.85102
+        },
+        "srcchk_core": {
+          "c_F": "100p",
+          "id_xmcl_pk_A": 1.35189,
+          "ipulse_pk_A": 1.33317,
+          "r_ohm": 1500.0,
+          "start": "uic",
+          "tmax_s": "0.2n",
+          "vhbm_V": 2000.0,
+          "vp_end_V": 0.771241,
+          "vp_pk_V": 4.78012,
+          "window_s": "1.5u"
+        },
+        "srcchk_io": {
+          "c_F": "100p",
+          "id_xmcl_pk_A": 1.31398,
+          "ipulse_pk_A": 1.33292,
+          "r_ohm": 1500.0,
+          "start": "uic",
+          "tmax_s": "0.2n",
+          "vhbm_V": 2000.0,
+          "vp_end_V": 1.47142,
+          "vp_pk_V": 8.50992,
+          "window_s": "1.5u"
+        }
+      }
     }
   },
   "temp_c": 27,
