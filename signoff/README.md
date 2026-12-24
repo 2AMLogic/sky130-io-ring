@@ -113,6 +113,8 @@ The pin moved 0.7.0 -> 0.8.0 because `--attest` first ships in 0.8.0; the record
 
 ## What CI checks (`.github/workflows/ci.yml`, no PDK, ngspice or klayout)
 
+The PDK-free Python and bash gates are one list, `scripts/ci/pdk_free_gates.sh`, which the workflow runs as one step and `pnpm check:ci` runs locally; the bullets below name those commands as the script does. The steps that need `klt` or the `klayout` module are spelled out in `ci.yml` itself.
+
 - `klt signoff --attest 9 --check`: the item-9 envelope still reproduces from the inventory and listed files (cold start skipped, see above).
 - `scripts/ci/test_checkers.py`: the checkers reject seeded defects (run first).
 - `scripts/ci/check_evidence_format.py`: `design/ layout/ sim/ measurements/ spec/` each have a README; every sim record (`sim/<experiment>/record{,s}/*.json`) has `kind`, `pdk_revision` (40-hex), `pdk_variant`, `runs`, and only repo-relative paths (keys such as `log`, `netlist`, `path`, `file`, `dir`), each of which must resolve — relative to the record's own directory — to an existing file or directory. The separator in a path key is load-bearing: the key counts as path-shaped only when the path word is the whole key or follows an underscore (`log`, `log_dir`, `out_file`). A bare-suffix spelling (`logdir`, `logfile`, `basedir`, `netlistdir`) is malformed by convention (2AMLogic/sky130-io-ring#134) and silently unchecked — the checker never inspects such a key's value, so a dangling or absolute path under it passes CI. Passes trivially with no records.
