@@ -11,6 +11,10 @@ triage role. Newest first.
 
 ### 2026-12-24
 
+- **PR #341**: Bump Repo Skills 0.29.20 -> 0.29.29
+- **PR #355**: fix(layout): one y convention in _row_wells, and measure ring wells as drawn polygons
+- **PR #354**: sim: add the io clamp pulse convergence probe (G6, decision 0004 item 16)
+- **Issue #349** (closed): Layout: one y convention in _row_wells, and measure wells as polygons not bboxes
 - **PR #352**: chore(loom): resync installed Loom to v0.20.176
 - **PR #350**: docs(sim): add four G6 closing probes and grade the clamp envelope
 - **PR #348**: fix: keep HV n-wells 2.0 um from every other well in the GPIO
