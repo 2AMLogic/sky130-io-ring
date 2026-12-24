@@ -204,8 +204,9 @@ Options put to the operator and not chosen:
 ## Gate G6 evidence and proposal, 2026-12-22
 
 **Status: the envelope is adopted as a provisional requirement for the
-demonstration ring, the four closing probes are on record and graded, and
-gate G6 stays open.** Question: what supply rise time must each rail tolerate
+demonstration ring, the four closing probes are on record and graded, the
+convergence study of item 16 is on record, and gate G6 stays open.**
+Question: what supply rise time must each rail tolerate
 without false-triggering its clamp, and what must the clamp do after the
 ESD.2 pulse? The operator first authorized a provisional envelope (#301,
 2026-12-22, option b,
@@ -215,8 +216,9 @@ four closing probes (#301, 2026-12-23, round `20261223-r49`, question
 `r49-q57`, option a,
 <https://github.com/2AMLogic/sky130-io-ring/issues/301#issuecomment-8016461873>).
 This section states the envelope as adopted, grades the drawn clamps against
-it with the two earlier records and the four closing records, and lists what
-still holds the gate open. It changes no netlist, trigger constant or row.
+it with the two earlier records, the four closing records and the
+convergence record, and lists what still holds the gate open. It changes no
+netlist, trigger constant or row.
 
 ### What is on record
 
@@ -228,6 +230,7 @@ still holds the gate open. It changes no netlist, trigger constant or row.
 | `sim/clamp-core-sup-ramp-probe/` (closing) | Same | Sweeps to 1.62, 1.80 and 1.98 V: off at 5.5, 6.0 and 6.5 µs (0.295, 0.300, 0.305 V/µs), on at 5.25, 5.75 and 6.25 µs (0.309, 0.313, 0.317 V/µs). Off at the limit slope (8.1, 9 and 9.9 µs) and at every longer rise. At 1.62 and 1.80 V every transistor within 1.95 V; at 1.98 V every row above it | The pulse; a model-backed result at 1.98 V |
 | `sim/clamp-powered-pulse-probe/` (closing) | Same, pulse into a rail at nominal behind 33 Ω (io) or 18 Ω (core), default and tightened tolerances | Both clamps conduct the pulse (1.25 to 1.29 A of a 1.333 A peak). Source current 10 µs after the clamp's peak: +76 nA and −0.5 nA from its pre-pulse value (io), +299 nA and −0.4 nA (core), against the 1 µA limit. The io rail peaks at 9.84 V, the core rail at 6.66 V | A pulse within model validity: five io trigger devices and all seven core transistors leave their ranges |
 | `sim/clamp-pulse-window-probe/` (closing) | Same, the first probe's deck with 10 µs (0.2 ns step), 100 µs (2 ns) and 1 ms (20 ns) windows | The 10 µs run reproduces the first probe's rows. Core: GATE above 0.5 V for 1.397 to 1.406 µs in all four runs, below 0.5 V from then to 1 ms. io: above 0.5 V for more than 9.9 µs at 0.2 ns, 3.14 µs at 2 ns, 4.09 µs at 2 ns with tightened tolerances, 0.93 µs at 20 ns, where the pulse peak is not resolved | A converged io recovery time |
+| `sim/clamp-pulse-convergence-probe/` (item 16, 2026-12-24) | Same, the first probe's deck for the io clamp alone, at the tightened tolerances, 100 µs window, maximum step halved from 2 ns to 0.0625 ns | io: GATE above 0.5 V for 4.086 µs at 2 ns and 4.054 µs at 0.0625 ns, every consecutive pair within 1 % and the 32-fold refinement within 0.79 %; one downward crossing in every run. Precondition met (1.3115 A, 98 % of the peak). Peak VP 8.510 to 8.511 V from 0.5 ns on. `XMP1`, `XMN2` and `XMP3` outside 5.5 V in every run (VGS 8.50, 6.86 and 6.85 V at the finest step) | A reading within model validity; the default tolerances at fine steps; the core clamp |
 
 Every io transistor stays within 11.0 V / 5.5 V in every ramp case. In the
 pulse `XMP1`, `XMN2` and `XMP3` of the io trigger chain are outside model
@@ -355,14 +358,16 @@ can speak to, and it is a simulation check that no pin could measure.
 | Core VDD | R1 at 1.62 and 1.98 V | core supply ramp probe | off at 0.295 and 0.305 V/µs; off at the limit slope (8.1 and 9.9 µs) and at every longer rise to 50 µs, with peak GATE 0.203 V and peak clamp current 164 and 165 nA there. At 1.62 V every transistor within 1.95 V; at 1.98 V every transistor row above it | **Pass** at 1.62 V. **Not established** at 1.98 V: the reading is within the limit, but the rail is 30 mV above the 1.95 V model range, and [decision 0003](0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5) requires bias evidence for every 1.8 V device before a pass at 1.98 V (tt, 27 C) |
 | VDDIO | R2-P | powered pulse probe | precondition met: 1.262 A, 94.7 % of the 1.333 A pulse peak. Source current 10 µs after the peak, less its pre-pulse value: +76.1 nA (default tolerances) and −0.54 nA (tightened); GATE below 1 µV and the rail at 3.3 V then | **Not established**: the reading is within ±1 µA, so in simulation the clamp releases, but five trigger-chain devices leave the 5.5 V range in the pulse (item 8), so the state it recovers from is not within model validity (tt, 27 C) |
 | Core VDD | R2-P | powered pulse probe | precondition met: 1.25 to 1.29 A, 94 to 97 % of the peak. Change in source current 10 µs after the peak: +299 nA (default) and −0.39 nA (tightened); GATE below 3 µV and the rail at 1.8 V then | **Not established**: the reading is within ±1 µA, but all seven clamp transistors leave the 1.95 V range in the pulse (item 9) (tt, 27 C) |
-| VDDIO | R2-U | first probe, pulse; pulse window probe | GATE above 0.5 V for more than 9.9 µs at the first probe's 0.2 ns step; 3.14 µs at 2 ns; 4.09 µs at 2 ns with tightened tolerances; 0.93 µs at 20 ns, a step that does not resolve the pulse peak | **Not established**: the reading moves by more than a factor of three with the solver's step and tolerances, so there is no value to score (item 16). If the 0.2 ns reading were right it would exceed the 10 µs limit. The trigger chain is also outside model validity in the pulse (item 8) |
+| VDDIO | R2-U | first probe, pulse; pulse window probe; convergence probe | At the tightened tolerances GATE above 0.5 V for 4.086 µs at a 2 ns maximum step, 4.076, 4.066, 4.061 and 4.056 µs at 1 to 0.125 ns and 4.054 µs at 0.0625 ns: every consecutive pair within 1 %, the 32-fold refinement within 0.79 %. Precondition met (1.3115 A, 98 % of the peak). With the default tolerances the same deck read more than 9.9 µs at 0.2 ns and 3.14 µs at 2 ns | **Not established**: the reading is 2.5 times inside the 10 µs limit and, at the tightened tolerances, does not move with the step beyond 0.79 % (item 16), but three trigger-chain devices are outside model validity in the pulse (item 8), so it is not a model-backed result (tt, 27 C) |
 | Core VDD | R2-U | first probe, pulse; pulse window probe | GATE above 0.5 V for 1.397 to 1.406 µs in four runs that differ in window, step and tolerances, and below 0.5 V from then to 1 ms; precondition met (1.34 to 1.35 A) | **Not established**: the reading is 7.1 times inside the limit and the same in every run (tt, 27 C), but all seven clamp transistors are outside model validity in the pulse (item 9) |
 
 Three comparisons pass and a fourth passes at one of its two voltages; none
 fails. Four comparisons are not established, and so is the fourth at 1.98 V.
 Of those, four are blocked by model validity in the pulse (items 8 and 9) or
-at the 1.98 V rail (decision 0003), which no probe of the drawn clamps lifts,
-and one by the solver (item 16).
+at the 1.98 V rail (decision 0003), which no probe of the drawn clamps lifts.
+The fifth, VDDIO R2-U, was blocked by the solver as well (item 16); since the
+convergence probe it has a reading that does not move with the step beyond
+0.79 %, and model validity (item 8) alone holds it.
 
 Where the recorded transitions lie. The io clamp is on at 0.699, 0.695, 0.691
 and 0.690 V/µs and off at 0.660, 0.660, 0.660 and 0.667 V/µs at 2.97, 3.30,
@@ -386,7 +391,8 @@ points GATE peaks at 0.203 to 0.252 V, 0.15 V or more below either value.
 
 The conduction precondition is met in every pulse record: both clamps
 conduct the unpowered pulse (1.31 and 1.35 A of a 1.33 A peak, first probe;
-the same in the pulse window and source-check runs) and the powered pulse
+the same in the pulse window and source-check runs, and 1.31 A of 1.33 A in
+the convergence probe) and the powered pulse
 (1.25 to 1.29 A of 1.333 A). In the powered pulse the source through R_S
 takes 0.198 A (io) and 0.270 A (core) at the clamp's peak and the rail peaks
 at 9.84 V and 6.66 V, above the 8.59 V and 4.78 V of the unpowered pulse. For
@@ -450,8 +456,9 @@ model validity.
 7. Closed as to the window, 2026-12-24. The pulse window probe runs the
    same deck for 10 µs, 100 µs and 1 ms. At the first probe's step GATE is
    still above 0.5 V at the end of the 10 µs window (0.514 V); at 2 ns it
-   falls below at 3.1 to 4.1 µs. The io recovery time stays open for the
-   reason in item 16.
+   falls below at 3.1 to 4.1 µs. The convergence probe (item 16) now reads
+   the io recovery time within the window, at the tightened tolerances; it
+   stays open on model validity (item 8).
 8. Three io trigger-chain devices leave model validity in the pulse: their
    recorded VGS magnitudes (8.6, 6.9 and 6.8 V) are above the 5.5 V range.
    Blocks the io trigger's pulse behaviour under ESD.7, including the state
@@ -489,12 +496,18 @@ model validity.
     the io clamp's nodes after the unpowered pulse: in its 10 µs run T falls
     from 0.850 V at 1 µs to 0.4 mV at 9.9 µs while GATE falls from 0.835 V to
     0.514 V and G2 from 0.511 V to 0.172 V, and in its other runs the same
-    nodes end elsewhere (item 16). Which path sets the tail is still not on
-    record. The 1.4 µs figure is a 27 C one, and it is the same at every
-    window, step and tolerance the probe ran.
+    nodes end elsewhere (item 16). The six runs of the convergence probe, all
+    at the tightened tolerances, end the same way: T at 8 to 9 mV and GATE at
+    0.432 to 0.433 V at 9.9 µs, T at 0.2 mV and GATE at 0.328 to 0.330 V at
+    99.9 µs. Which path sets the tail is still not on record. The 1.4 µs
+    figure is a 27 C one, and it is the same at every window, step and
+    tolerance the probe ran.
 13. Default-tolerance transients carry µA-level timestep artifacts
     (follow-up probe, finding 2). An R2-P reading must be taken at the
-    tightened tolerances or against a DC operating point.
+    tightened tolerances or against a DC operating point. In the unpowered
+    pulse the default tolerances move the io clamp's recovery reading the
+    same way (item 16); the convergence probe reads R2-U at the tightened
+    tolerances.
 14. Every ramp on record is linear from 0, and R1 is stated for that shape
     only. Whether a slope limit carries to another waveform (an exponential
     or stepped rise, a rise from a partly charged rail) is not established.
@@ -505,17 +518,24 @@ model validity.
     2026-12-23 as a provisional requirement for the demonstration ring; a
     board with less decoupling or more inrush current than A2 and A3 is
     outside it.
-16. The io clamp's unpowered recovery does not converge with the solver's
-    settings. The pulse window probe reads the time GATE spends above 0.5 V
-    as more than 9.9 µs at a 0.2 ns maximum step, 3.14 µs at 2 ns, 4.09 µs at
-    2 ns with tightened tolerances, and 0.93 µs at 20 ns, where the pulse peak
-    itself is not resolved (peak rail 6.755 V against 8.593 V). The nodes
-    after the pulse differ with the setting: at 9.9 µs T reads 0.4 mV,
-    0.270 V and 0.008 V in the first three runs. Blocks R2-U for VDDIO. No
-    setting on record is shown to be right. Closing evidence: one
-    single-corner record of the same deck at finer steps with tightened
-    tolerances together, showing where the reading stops moving, or an
-    operator statement of the settings at which R2-U is read.
+16. Closed as to the step, 2026-12-24. The pulse convergence probe runs
+    the same deck for the io clamp alone at the tightened tolerances
+    (reltol 1e-6, abstol 1e-15, vntol 1e-9) over 100 µs, halving the maximum
+    step from 2 ns to 0.0625 ns. The time GATE spends above 0.5 V reads
+    4.086, 4.076, 4.066, 4.061, 4.056 and 4.054 µs: every consecutive pair
+    is within the 1 % agreement fixed before the runs (the largest change is
+    0.24 %) and the 32-fold refinement within 0.79 %, so the reading stops
+    moving at 2 ns by that rule. It does not become constant: each halving
+    lowers it, by 9.85, 9.63, 5.96, 4.04 and 2.51 ns, a shrinking decrement.
+    The 2 ns run reproduces the pulse window probe's tightened row (4.08594
+    against 4.08587 µs). The readings at the default tolerances (more than
+    9.9 µs at 0.2 ns, 3.14 µs at 2 ns, 0.93 µs at 20 ns) are reproduced by
+    no run at the tightened tolerances: at 2 ns the tolerances alone move the
+    reading by 30 %, at 0.2 ns by more than a factor of 2.4, so the step
+    dependence was the default tolerances'. What stays open: the reading is
+    outside model validity (item 8); the record does not say why the default
+    tolerances move it; GATE at 100 µs still moves by 2 mV across the steps;
+    and only one tolerance setting, integration method and order were run.
 
 ### Operator ruling, 2026-12-23, and what holds G6 open
 
@@ -540,15 +560,17 @@ none fails:
 - **Core VDD, R1 at 1.98 V.** The SUP.2 upper limit is above the 1.8 V model
   range (decision 0003). This is a property of the supply row, not of the
   clamp.
-- **Core VDD, R2-P and R2-U, and VDDIO, R2-P and R2-U.** The readings are
-  within the limits, except VDDIO R2-U which has no reading. The pulse is
-  outside model validity (items 8 and 9), and for VDDIO R2-U the reading
-  does not converge (item 16).
+- **Core VDD, R2-P and R2-U, and VDDIO, R2-P and R2-U.** Every reading is
+  within the limits. VDDIO R2-U reads 4.05 µs at the tightened tolerances,
+  the same within 0.79 % from a 2 ns to a 0.0625 ns step (item 16). The
+  pulse is outside model validity (items 8 and 9), and that alone holds
+  these four rows.
 
 G6 stays open until the operator accepts these gaps in writing or they
-close: the model-validity rows through gate G5 (#300) sizing, the 1.98 V row
-at ratification of PVT.4 or SUP.2, and the VDDIO R2-U row through the
-convergence study item 16 names.
+close: the model-validity rows, VDDIO R2-U included, through gate G5 (#300)
+sizing, and the 1.98 V row at ratification of PVT.4 or SUP.2. The
+convergence study item 16 named is on record since 2026-12-24 and holds no
+row open by itself.
 
 ## PDK-independent part
 
