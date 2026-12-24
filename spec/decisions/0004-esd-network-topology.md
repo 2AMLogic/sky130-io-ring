@@ -588,7 +588,7 @@ the five "not established" rows are accepted as known gaps, and gate G6
 closes as provisional. That is the closing condition above, met on its
 second branch. The ruling is linked here and in
 [review section 5](../review-2026-10.md#5-gates-that-remain-and-the-evidence-that-closes-each)
-and [review section 12](../review-2026-10.md#12-g6-addendum-clamp-trigger-requirements-2026-10-22).
+and [review section 12](../review-2026-10.md#12-g6-addendum-clamp-trigger-requirements-2026-12-22).
 
 The ruling changes no verdict, limit, threshold or trigger constant. The
 envelope stands as adopted on 2026-12-23, and the comparison table is as
