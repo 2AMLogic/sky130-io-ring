@@ -9,8 +9,13 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-25
+
+- **Issue #301** (closed): G6: Set clamp trigger requirements using transient evidence
+
 ### 2026-12-24
 
+- **PR #357**: docs(spec): close gate G6 as provisional on the operator's 2026-12-24 ruling
 - **PR #341**: Bump Repo Skills 0.29.20 -> 0.29.29
 - **PR #355**: fix(layout): one y convention in _row_wells, and measure ring wells as drawn polygons
 - **PR #354**: sim: add the io clamp pulse convergence probe (G6, decision 0004 item 16)
