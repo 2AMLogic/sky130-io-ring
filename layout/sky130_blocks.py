@@ -37,14 +37,19 @@ TRACK_PITCH = 0.5
 TRACK_PITCH_M3 = 0.7        # met3 drops need 0.3 um between their ends
 SEP_LI = 0.6                # met1 drops: minimum column separation of distinct nets
 SEP_M3 = 0.85               # met3 drops / exports
+DROP_W = dev.LICON + 2 * dev.M1_ENC   # met1 drop: its mcon enclosed on every side (m1.5)
+VIA_PAD = 0.34               # met1 landing at a track / drop junction
+M1_SPACE = 0.14              # um, met1.2: space between met1 figures that do not touch
 GAP_UNIT = 0.6              # between units of one group
-GAP_GROUP = 2.5             # between groups (n-well spacing 1.27 + well margins)
-GAP_ITEM = 1.1             # child cells: their wells sit 0.1 inside the cell edge (n-well spacing 1.27)
+GAP_GROUP = 2.5             # between groups; two unringed groups' wells end 0.3 inside their edges
+GAP_ITEM = 1.1              # between child cells
 WELL_MARGIN = 0.6
 HVI_MARGIN = 0.4
+GAP_HV_WELL = 2.0           # um, hvnwell.8: an n-well under hvi to any other n-well (_well_gap)
 RING_W = 0.5
 
-Built = namedtuple("Built", "cell w h pin_x extra")
+# wells: [(body net, under hvi, box)] of every n-well drawn in the cell's own frame
+Built = namedtuple("Built", "cell w h pin_x extra wells")
 
 # n-wells the generator drew, by body net, from the netlist (not from the drawing):
 # {cell name: [(body net, (x0, y0, x1, y1) um in the cell's frame)]}.
@@ -84,6 +89,23 @@ class _Group:
         self.w = self.core_w + 2 * self.pad_x
         self.h = self.core_h + 2 * self.pad_y
 
+    def active(self):
+        """(x0, y0, x1, y1) um a well or hvi must cover: the units' diffusion, the whole group when ringed."""
+        ax0 = min(self.pad_x + ux + u.active[0] for u, ux in self.placed)
+        ax1 = max(self.pad_x + ux + u.active[2] for u, ux in self.placed)
+        ay0 = self.pad_y + min(u.active[1] for u, _ in self.placed)
+        ay1 = self.pad_y + max(u.active[3] for u, _ in self.placed)
+        if self.ring_net:                      # the n-well must enclose its own guard ring
+            return 0.0, 0.0, self.w, self.h
+        return ax0, ay0, ax1, ay1
+
+    def well(self):
+        """The n-well a p group needs, (x0, y0, x1, y1) um in its own frame; None for an n group (substrate)."""
+        if self.row != "p":
+            return None
+        ax0, ay0, ax1, ay1 = self.active()
+        return ax0 - WELL_MARGIN, ay0 - WELL_MARGIN, ax1 + WELL_MARGIN, ay1 + WELL_MARGIN
+
 
 class _Inst:
     def __init__(self, child, call, sub_pins):
@@ -118,12 +140,42 @@ def _make_groups(row, units, ring_net):
     return groups
 
 
+def _row_wells(it):
+    """[(net, under hvi, (x0, y0, x1, y1))] the n-wells an item brings into a row: x from the item's
+    left edge, y from the row's outer edge.
+
+    A mirrored (p) row draws a group's frame and places a child instance (db.Trans(0, True, x,
+    y_outer)) alike, with the item's own y running inward from the row's outer edge, so an
+    instance is read in its child's frame, as a group is in its own.
+    """
+    if isinstance(it, _Group):
+        wb = it.well()
+        return [] if wb is None else [(it.key[0], it.key[1], wb)]
+    return [(net, hv, tuple(v * g.DBU for v in (b.left, b.bottom, b.right, b.top)))
+            for net, hv, b in it.child.wells]
+
+
+def _well_gap(prev, it):
+    """hvnwell.8 spacing between two neighbours of a row.
+
+    An n-well under hvi keeps GAP_HV_WELL from every other n-well whose reach from the row's outer edge meets its own. The rule asks that of wells on different nets; Magic and the PDK's own KLayout deck read no nets, so neither does this.
+    """
+    need = 0.0
+    for _, ph, (px0, py0, px1, py1) in _row_wells(prev):
+        for _, h, (x0, y0, x1, y1) in _row_wells(it):
+            if (ph or h) and y0 < py1 and py0 < y1:
+                need = max(need, GAP_HV_WELL - (prev.w - px1) - x0)
+    return need
+
+
 def _layout_row(items, x0=0.7):
+    """Place a row's items left to right from x0; return the row's right end."""
     x = x0
     prev = None
     for it in items:
         if prev is not None:
-            x += GAP_GROUP if isinstance(it, _Group) or isinstance(prev, _Group) else GAP_ITEM
+            x += max(GAP_GROUP if isinstance(it, _Group) or isinstance(prev, _Group) else GAP_ITEM,
+                     _well_gap(prev, it))
         it.x = x
         x += it.w
         prev = it
@@ -140,7 +192,7 @@ class _Emit:
     def drop(self, p, y):
         lo, hi = sorted((p.y, y))
         if p.kind == "li":
-            self.pen.box("met1", p.x - 0.13, lo - 0.13, p.x + 0.13, hi + 0.17)
+            self.pen.box("met1", p.x - DROP_W / 2, lo - DROP_W / 2, p.x + DROP_W / 2, hi + 0.17)
             self.pen.cbox("mcon", p.x, p.y, 0.17)
         elif p.kind == "m3":
             self.pen.box("met3", p.x - 0.2, lo - 0.2, p.x + 0.2, hi + 0.2)
@@ -151,7 +203,7 @@ class _Emit:
 
     def via(self, p, y):
         if p.kind == "li":
-            self.pen.cbox("met1", p.x, y, 0.34)
+            self.pen.cbox("met1", p.x, y, VIA_PAD)
             self.pen.cbox("via", p.x, y, 0.15)
         elif p.kind in ("m3", "exp"):
             self.pen.cbox("via2", p.x, y, 0.2)
@@ -276,7 +328,7 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
     fixed = {(a, b): TRACK_PITCH for a, b in zip(chain, chain[1:])}
     if land:
         fixed.update({(n, land[0]): TRACK_PITCH for n in nets if n != land[0]})
-    sep = {"li": (SEP_LI, TRACK_PITCH, (0.26, 0.45)), "m3": (SEP_M3, TRACK_PITCH_M3, (0.4, 0.7))}
+    sep = {"li": (SEP_LI, TRACK_PITCH, (DROP_W, VIA_PAD + M1_SPACE)), "m3": (SEP_M3, TRACK_PITCH_M3, (0.4, 0.7))}
     dx = 0.0
     while True:
         got = collect(dx, 0.0)
@@ -284,7 +336,8 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
         for kind, (s_, d_, same) in sep.items():
             lo = [p for p in got["n"] if p.kind == kind]
             hi = [p for p in got["p"] if p.kind == kind]
-            hard |= bool(cr.column_conflicts(lo, s_, same) or cr.column_conflicts(hi, s_, same))
+            hard |= bool(cr.column_conflicts(lo, s_, same) or cr.column_conflicts(hi, s_, same)
+                         or cr.same_net_column_conflicts(lo, hi, same))
             for pair in cr.vertical_constraints(lo, hi, s_):
                 need[pair] = max(need.get(pair, 0.0), d_)
         order = None if hard else cr.order_nets(sub.pins + [n for n in nets if n not in sub.pins], need)
@@ -326,22 +379,22 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
             db.Text(net, g.U(x0), g.U(tracks[net])))
 
     # ---- draw rows
+    wells = []
     for r, items in rows.items():
         flip = r == "p"
         shift = dx if flip else 0.0
         for it in items:
             if isinstance(it, _Group):
-                _draw_group(layout, cell, it, it.x + shift, Y_N0 if r == "n" else y_outer, flip)
+                wells += _draw_group(layout, cell, it, it.x + shift, Y_N0 if r == "n" else y_outer, flip)
             else:
                 x0 = it.x + shift
-                if flip:
-                    t = db.Trans(0, True, g.U(x0), g.U(y_outer))
-                else:
-                    t = db.Trans(0, False, g.U(x0), g.U(Y_N0))
+                t = (db.Trans(0, True, g.U(x0), g.U(y_outer)) if flip
+                     else db.Trans(0, False, g.U(x0), g.U(Y_N0)))
                 cell.insert(db.CellInstArray(it.child.cell.cell_index(), t))
+                wells += [(net, hv, b.transformed(t)) for net, hv, b in it.child.wells]
 
     extra = {"land": (land[1], tracks[land[0]])} if land else {}
-    built = Built(cell, wcell, height, pin_x, extra)
+    built = Built(cell, wcell, height, pin_x, extra, wells)
     ctx.blocks[sname] = built
     return built
 
@@ -362,30 +415,31 @@ def _ring_port(grp, row, shift, xy, ports):
 
 
 def _draw_group(layout, cell, grp, gx, base_y, flip):
-    """Draw a group's units, its well / hvi / guard ring. (gx, base_y) = local origin."""
+    """Draw a group's units, its well / hvi / guard ring. (gx, base_y) = local origin.
+
+    Returns [(body net, under hvi, box)] for a p group (its well, in the cell's frame), [] for an n group.
+    """
     pen = dev.Pen(layout, cell, gx, base_y, flip)
     for u, ux in grp.placed:
         ox, oy = pen.pt(grp.pad_x + ux, grp.pad_y)
         u.draw(dev.Pen(layout, cell, ox, oy, flip))
-    ax0 = min(grp.pad_x + ux + u.active[0] for u, ux in grp.placed)
-    ax1 = max(grp.pad_x + ux + u.active[2] for u, ux in grp.placed)
-    ay0 = grp.pad_y + min(u.active[1] for u, _ in grp.placed)
-    ay1 = grp.pad_y + max(u.active[3] for u, _ in grp.placed)
     thick = grp.key[1]
-    if grp.ring_net:                      # the n-well must enclose its own guard ring
-        ax0, ay0, ax1, ay1 = 0.0, 0.0, grp.w, grp.h
-    if grp.row == "p":
-        wb = (ax0 - WELL_MARGIN, ay0 - WELL_MARGIN, ax1 + WELL_MARGIN, ay1 + WELL_MARGIN)
+    wells = []
+    wb = grp.well()
+    if wb is not None:
         pen.box("nwell", *wb)
         (x0, y0), (x1, y1) = pen.pt(wb[0], wb[1]), pen.pt(wb[2], wb[3])
-        WELLS.setdefault(cell.name, []).append(
-            (grp.key[0], (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))))
+        x0, y0, x1, y1 = min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
+        WELLS.setdefault(cell.name, []).append((grp.key[0], (x0, y0, x1, y1)))
+        wells.append((grp.key[0], thick, db.Box(g.U(x0), g.U(y0), g.U(x1), g.U(y1))))
         if thick:
             pen.box("hvi", wb[0] - 0.3, wb[1] - 0.3, wb[2] + 0.3, wb[3] + 0.3)
     elif thick:
+        ax0, ay0, ax1, ay1 = grp.active()
         pen.box("hvi", ax0 - HVI_MARGIN, ay0 - HVI_MARGIN, ax1 + HVI_MARGIN, ay1 + HVI_MARGIN)
     if grp.ring_net:
         _draw_ring(pen, grp)
+    return wells
 
 
 def _draw_ring(pen, grp):

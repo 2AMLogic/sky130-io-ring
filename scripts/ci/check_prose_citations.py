@@ -16,45 +16,20 @@ region the checker extracts and asserts — it never regenerates narrative:
     (sha256:ba0f9788...942e6), or Unicode head-only (ba0f9788…) — must match
     a hash present anywhere in the named source;
   - every count written as `field` is N or `field` (N[,)] must equal the
-    source's value (len() for lists, the scalar for ints; an optional
-    `coverage.` prefix on the field name is stripped);
-  - a hash pinned to its role, written `dotted.path` is `sha256:...`, must
-    equal the value at that JSON path in the source. A bare token only
-    asserts set-membership anywhere in the source, so a current hash quoted
-    in the wrong role (the input-stream hash cited where the deck hash
-    belongs) would pass; the pinned form closes that. Pinning is opt-in per
-    citation; abbreviated hash forms match the pinned value the same way.
-  - a near-miss pin is an error too (#146): a backticked path name that
-    resolves to a hash in the source, on a line that also carries a hash
-    token, but which is not written in the pinned form — a phrasing edit
-    ("is now", "=", backticks dropped around the hash) silently de-pins the
-    role and the citation degrades to set-membership. The error names the
-    canonical form so the fix is mechanical. A path name on a line with no
-    hash is prose about the path, not a citation, and stays silent;
-    cite:historical does not excuse a near-miss (the escape excuses hashes
-    absent from the source, and a near-miss path resolves in it by
-    definition).
-  - a split pin is an error too (#148): the pinned form is single-line by
-    convention, so a backticked path name that resolves to a hash and ends
-    its line carrying no hash — only a pin connector (`is`, `is now`, `=`,
-    `:`) or whitespace after the name — arms a one-line lookahead; a hash
-    token on the immediately-next line of the same region means the hash
-    reflowed off the pin line and the citation silently degraded to
-    set-membership (even when the reflowed hash is the correct value — a
-    split pin asserts membership either way). The error names the canonical
-    single-line form so the fix is mechanical. The boundaries: a blank line
-    ends the lookahead (a reflow never inserts a paragraph break; #151), a
-    line whose first token is a list marker (`-`, `*`, `+`, a digit with
-    `.` or `)`) or a table-cell pipe, each recognized only when followed by
-    whitespace, never arms a candidate — the whitespace is part of the
-    recognized prefix, so a bare pipe with no space (a one-column table
-    row like |`deck`) is not a cell start and its line is checked — and
-    sentence punctuation after the name disqualifies one — a resolving
-    name ending a sentence above an unrelated hash is prose. The lookahead
-    is region-bounded: it never crosses cite:end, cite:begin, a fence, or
-    end of file. A path name written without backticks is not scanned at
-    all: the canonical grammar has always required them, so a bare name is
-    prose by definition (#148 row 3, out of scope).
+    source's value (len() for lists, the scalar for ints). Unqualified
+    names refer to `coverage`; dotted paths can cite other sections such
+    as `parasitics.r_count` in a simulation record;
+  - every sha256: token must be pinned to its role, written
+    `dotted.path` is `sha256:...` on one line, and must equal the value at
+    that JSON path in the source (abbreviated forms are matched against it).
+    Membership alone would let a current hash be quoted in the wrong role
+    (the input-stream hash cited where the deck hash belongs), so an
+    unpinned hash is an error even when the source contains it. That covers
+    casual prose mentions (pin them or move them outside the region), a pin
+    reflowed across lines, and a path name written without backticks. A
+    hash held only in a list or array in the source cannot be cited, because
+    pins follow object keys. The one unpinned hash allowed is a
+    cite:historical one, absent from the source (below).
 
 Set-membership also cannot see an *omitted* citation (the other half of
 #130), so a begin marker may declare the coverage fields the region must
@@ -90,13 +65,7 @@ citations of contents or of predecessor reports, not of this source's counts.
 Missing/unreadable source, nested or unterminated regions, cite:end without
 begin, count fields absent from the source, a requires= field the region
 never count-cites, a role path absent from the source, a role-pinned hash
-that disagrees with the path's value, a near-miss pin (a backticked
-path name that resolves to a hash on a hash-carrying line but is not
-written in the pinned form), and a split pin (a resolving name ending its
-line hash-free with a hash token on the region's immediately-next line —
-a blank line ends the lookahead, and a candidate line whose first token
-is the module rule's list-marker or table-cell prefix never arms one;
-#151) are hard errors.
+that disagrees with the path's value, and an unpinned hash are hard errors.
 
 Usage:
     python3 -I scripts/ci/check_prose_citations.py .    # exit 1 on any
@@ -117,10 +86,7 @@ HASH_RE = re.compile(
 PATH_HASH = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]*)` is `(sha256:[^`]+)`")
 COUNT_IS = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]*)` is (\d+)\b")
 COUNT_PAREN = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]*)` \((\d+)[,)]")
-SPLIT_TAIL = re.compile(r"^(?:\s*(?:is now|is|=|:))?\s*$")
-LIST_OR_TABLE_CELL = re.compile(r"^\s*(?:[-*+]|\d+[.)]|\|)\s")
 FIELD_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*")
-BACKTICKED = re.compile(r"`([^`]+)`")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 SKIP_PARTS = {"node_modules", "target", "__pycache__"}
@@ -176,7 +142,7 @@ def collect_hashes(node, out):
             collect_hashes(v, out)
 
 
-def load_source(root, source):
+def load_source(root, source, *, require_coverage=False):
     """Return (hashes, coverage, data) or a list of error strings."""
     path = root / source
     if not path.is_file():
@@ -190,7 +156,7 @@ def load_source(root, source):
     hashes = set()
     collect_hashes(data, hashes)
     cov = data.get("coverage")
-    if not isinstance(cov, dict):
+    if not isinstance(cov, dict) and (require_coverage or "coverage" in data):
         return [f"cite:begin source={source}: no coverage object"]
     return hashes, cov, data
 
@@ -229,19 +195,18 @@ def hash_matches(m, hashes):
     return any(h.startswith(head) for h in hashes)
 
 
-def count_name(field):
-    return (field.split("coverage.", 1)[1]
-            if field.startswith("coverage.") else field)
-
-
 def assert_count(region, where, field, cited, errors):
-    source, cov = region["source"], region["cov"]
-    name = count_name(field)
-    if name not in cov:
+    source = region["source"]
+    path = field if "." in field else f"coverage.{field}"
+    if path.startswith("coverage."):
+        cov = region["cov"] or {}
+        v = cov.get(path.removeprefix("coverage."), MISSING)
+    else:
+        v = resolve_path(region["data"], path)
+    if v is MISSING:
         errors.append(f"{where}: `{field}` names a field absent from "
-                      f"{source} coverage")
+                      f"{source} at `{path}`")
         return
-    v = cov[name]
     if isinstance(v, list):
         expected = len(v)
     elif isinstance(v, int) and not isinstance(v, bool):
@@ -251,7 +216,8 @@ def assert_count(region, where, field, cited, errors):
         return
     if cited != expected:
         errors.append(f"{where}: `{field}` is cited as {cited} but {source} "
-                      f"coverage.{name} is {expected}")
+                      f"{path} is {expected}")
+    region["asserted"].add(path)
 
 
 MISSING = object()
@@ -293,87 +259,6 @@ def assert_path_hash(region, where, path, token, errors):
                       f"{path} is {node}")
 
 
-def resolves_to_hash(region, path):
-    """Near-miss condition 2: does this dotted path resolve to a string
-    carrying a hash in the region's source?"""
-    data = region["data"]
-    if data is None:
-        return False
-    node = resolve_path(data, path)
-    return isinstance(node, str) and bool(HEX64.search(node))
-
-
-def check_near_miss_pin(region, where, line, pinned, errors):
-    """Near-miss pin (#146): a backticked name that resolves to a hash in
-    the region's source and shares its line with a hash token, but is not
-    part of a recognised pin, is a phrasing edit away from a role pin —
-    the citation has silently degraded to set-membership. The error names
-    the canonical form so the fix is mechanical. A hash-free line stays
-    quiet here (a name ending its line with a pin connector is the
-    split-pin candidate instead); cite:historical does not excuse a
-    near-miss — the escape excuses hashes absent from the source, and a
-    near-miss path resolves in it by definition."""
-    if region["data"] is None or not HASH_RE.search(line):
-        return
-    for m in BACKTICKED.finditer(line):
-        name = m.group(1)
-        if not FIELD_NAME.fullmatch(name):
-            continue
-        if any(s <= m.start() and m.end() <= e for s, e in pinned):
-            continue
-        if resolves_to_hash(region, name):
-            errors.append(
-                f"{where}: `{name}` resolves to a hash in "
-                f"{region['source']} but this line does not write it as a "
-                f"role pin, so the citation asserts set-membership only — "
-                f"write `{name}` is `sha256:...` to pin it")
-
-
-def split_pin_candidate(region, line):
-    """Split-pin candidate (#148, narrowed by #151): on a hash-free line, a
-    backticked name that resolves to a hash in the region's source and ends
-    the line — apart from a pin connector (`is`, `is now`, `=`, `:`) or
-    whitespace — arms the one-line lookahead in check_split_pin. A line
-    whose first token matches the module rule's list-marker or table-cell
-    prefix (LIST_OR_TABLE_CELL) never arms one — structured prose, not a
-    reflow; the trailing whitespace in that regex is part of the prefix
-    and is load-bearing: `0.9.1` version prose is not an ordered-list
-    marker, and a bare pipe with no space is not a cell start. Nor does
-    sentence punctuation after the name. Bare (unbackticked) names are
-    never scanned: the canonical grammar has always required them."""
-    if HASH_RE.search(line):
-        return None
-    if LIST_OR_TABLE_CELL.match(line):
-        return None
-    for m in BACKTICKED.finditer(line):
-        name = m.group(1)
-        if not FIELD_NAME.fullmatch(name):
-            continue
-        if not resolves_to_hash(region, name):
-            continue
-        if SPLIT_TAIL.match(line[m.end():]):
-            return name
-    return None
-
-
-def check_split_pin(region, pending, where, line, errors):
-    """Complete a split-pin candidate: a hash token on the immediately-next
-    line of a candidate is the error, whatever the hash's value — a split
-    pin asserts set-membership either way, so the value is never consulted
-    and the error names the canonical single-line form. check_file clears
-    the candidate on every in-region line, blank ones included, so a
-    paragraph break ends the lookahead; cite:historical on the hash line
-    does not excuse the split (same reasoning as the near-miss)."""
-    if pending is None or not HASH_RE.search(line):
-        return
-    name, name_where = pending
-    errors.append(
-        f"{name_where}: `{name}` resolves to a hash in "
-        f"{region['source']} but its role pin is split across lines, so "
-        f"the citation asserts set-membership only — write `{name}` is "
-        f"`sha256:...` on one line to pin it")
-
-
 def check_requires(region, where, errors):
     """The omitted-citation half of #130: a region that declares requires=
     must carry an asserted count citation for each named coverage field.
@@ -385,7 +270,7 @@ def check_requires(region, where, errors):
         if name not in region["cov"]:
             errors.append(f"{where}: requires= names `{name}`, absent from "
                           f"{region['source']} coverage")
-        elif name not in region["asserted"]:
+        elif f"coverage.{name}" not in region["asserted"]:
             errors.append(f"{where}: region opened at line {region['line']} "
                           f"(source={region['source']}) requires a count "
                           f"citation for `{name}` but asserts none")
@@ -393,6 +278,7 @@ def check_requires(region, where, errors):
 
 def check_line(region, where, line, errors):
     historical = has_historical(line)
+    pins = list(PATH_HASH.finditer(line))
     for m in HASH_RE.finditer(line):
         token = m.group(0)
         hit = hash_matches(m, region["hashes"])
@@ -403,15 +289,17 @@ def check_line(region, where, line, errors):
         elif not hit and not historical:
             errors.append(f"{where}: {token} does not match any hash in "
                           f"{region['source']}")
-    pinned = [p.span() for p in PATH_HASH.finditer(line)]
-    for m in PATH_HASH.finditer(line):
+        elif hit and not any(p.start(2) <= m.start() and m.end() <= p.end(2)
+                             for p in pins):
+            errors.append(f"{where}: {token} is not pinned to its role — "
+                          f"write `dotted.path` is `sha256:...` on one line, "
+                          f"naming its path in {region['source']}, or move it "
+                          f"outside the cite region")
+    for m in pins:
         assert_path_hash(region, where, m.group(1), m.group(2), errors)
-    check_near_miss_pin(region, where, line, pinned, errors)
     for m in COUNT_IS.finditer(line):
-        region["asserted"].add(count_name(m.group(1)))
         assert_count(region, where, m.group(1), int(m.group(2)), errors)
     for m in COUNT_PAREN.finditer(line):
-        region["asserted"].add(count_name(m.group(1)))
         assert_count(region, where, m.group(1), int(m.group(2)), errors)
 
 
@@ -420,21 +308,16 @@ def check_file(root, rel, text, errors):
         return
     region = None
     fence = None
-    pending = None          # (name, where) from #148's split-pin lookahead
     for n, line in enumerate(text.splitlines(), 1):
         new_fence = fence_state(line, fence)
         if new_fence is not fence:
             fence = new_fence
-            pending = None  # fenced syntax never completes a pin
             continue          # the fence delimiter line itself is inert
         if fence is not None:
             continue          # fenced code is example syntax, never asserted
         where = f"{rel}:{n}"
         b = find_marker(BEGIN, line)
         e = find_marker(END, line)
-        if b or e:
-            pending = None    # a marker line bounds the region: the
-                              # lookahead never crosses one (#148)
         if b and e:
             errors.append(f"{where}: cite:begin and cite:end on one line")
             continue
@@ -449,7 +332,9 @@ def check_file(root, rel, text, errors):
                               f"{region['line']})")
                 continue
             source = attrs["source"]
-            loaded = load_source(root, source)
+            loaded = load_source(
+                root, source, require_coverage=bool(attrs["requires"])
+            )
             region = {"source": source, "line": n, "hashes": None,
                       "cov": None, "data": None,
                       "requires": attrs["requires"], "asserted": set()}
@@ -466,13 +351,6 @@ def check_file(root, rel, text, errors):
             region = None
             continue
         if region is not None and region["hashes"] is not None:
-            check_split_pin(region, pending, where, line, errors)
-            pending = None    # the lookahead is the immediately-next line
-                              # only (#151): a blank line ends it
-            if line.strip():
-                name = split_pin_candidate(region, line)
-                if name is not None:
-                    pending = (name, where)
             check_line(region, where, line, errors)
     if region is not None:
         errors.append(f"{rel}:{region['line']}: unterminated cite region "

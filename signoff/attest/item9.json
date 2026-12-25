@@ -7,6 +7,6 @@
   "cold_start": {"argv": ["bash", "sim/pdk-smoke/cold-start.sh"], "local_only": true},
   "pins": {
     "pdk": {"name": "sky130A", "revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"},
-    "tools": {"klt": "0.8.0", "ngspice": "46", "xschem": "3.4.7", "ciel": "2.6.1"}
+    "tools": {"klt": "0.10.10", "ngspice": "46", "xschem": "3.4.7", "ciel": "2.6.1"}
   }
 }

@@ -4,21 +4,23 @@
 `klt lvs --check` re-hashes the inputs a report was made from; this checker
 reads what the report *says*. Every committed LVS report must:
 
-  1. compare `match` and carry `body_verification.status: "verified"`;
-  2. carry exactly the per-stream `counts.devices` and
-     `body_verification.device_count` pinned in EXPECTATIONS below — a
-     silent change in what the compare covered fails here. To move one,
-     regenerate the report and update EXPECTATIONS in the same PR;
-  3. agree with its declared `body_inspection` kind (see EXPECTATIONS).
+  1. compare `match`;
+  2. carry exactly the per-stream `counts.devices`,
+     `body_verification.device_count` and `body_verification.inspected_count`
+     pinned in EXPECTATIONS below — a silent change in what the compare or the
+     body check covered fails here. To move one, regenerate the report and
+     update EXPECTATIONS in the same PR;
+  3. carry the `body_verification.status` its declared `body_inspection` kind
+     allows: `honest` streams (bodies inspected, all resolved) read `verified`
+     with a nonzero `inspected_count`; `vacuous` streams (zero devices on both
+     sides) read `unchecked` with `inspected_count: 0`. No stream may read
+     `verified` with `inspected_count: 0`.
 
 `body_verification.device_count` counts bodies that FAILED to resolve to a
-named net, not bodies inspected (klt 0.9.1; 2AMLogic/klayout-tools#5749), so
-0 is the healthy value and no coverage floor is asserted from it. Streams
-whose body check inspects nothing are declared here rather than implied by
-the `verified` string: `empty_inspection` (devices present, none eligible —
-`vddio`, whose clamp is entirely thick-oxide and extracts into the flavoured
-class the body check does not read) and `vacuous` (zero devices on both
-sides). `honest` means eligible bodies were inspected and all resolved.
+named net, so 0 is the healthy value; `inspected_count` is the coverage figure
+(one total, with no thick/thin split). Before klt 0.10 the report had no such
+figure and `vddio`, whose clamp is entirely thick-oxide, read `verified` over
+nothing (2AMLogic/klayout-tools#5749).
 
   check_lvs_reports.py [REPO_ROOT]
 """
@@ -29,42 +31,49 @@ from pathlib import Path
 LVS_REL = "signoff/evidence/lvs"
 
 HONEST = "honest"
-EMPTY_INSPECTION = "empty_inspection"
 VACUOUS = "vacuous"
+BODY_STATUS = {HONEST: "verified", VACUOUS: "unchecked"}
 
 DEVICE_KEYS = ("layout", "reference", "matched")
 
-# Per-stream expectations, from the committed reports at klt 0.9.1.
+# Per-stream expectations, from the committed reports at klt 0.10.10.
 # `body_inspection` kinds:
-#   honest           - eligible bodies were inspected and all resolved: the
-#                      gpio receiver/logic devices, the vdd cells' thin-oxide
-#                      clamp bodies (815 of them across the ring), which a
-#                      dropped rail label flips to `unverified`
-#   empty_inspection - devices present but none eligible: vddio's clamp is
-#                      entirely thick-oxide (signoff/README.md, "Regenerate
-#                      the LVS reports"; 2AMLogic/klayout-tools#5749)
-#   vacuous          - zero devices on both sides; nothing to inspect
+#   honest  - MOS bodies were inspected and all resolved: the gpio
+#             receiver/logic devices, the vdd cells' thin-oxide clamp bodies,
+#             which a dropped rail label flips to `unverified`, and vddio's
+#             thick-oxide clamp bodies
+#   vacuous - zero devices on both sides; nothing to inspect, reads `unchecked`
 EXPECTATIONS = {
     "ring.json": {"devices": {"layout": 6040, "reference": 6040, "matched": 6040},
-                  "body_device_count": 0, "body_inspection": HONEST},
+                 "body_device_count": 0, "body_inspected_count": 5968,
+                 "body_inspection": HONEST},
     "sky130_ioring_gpio.json": {"devices": {"layout": 111, "reference": 111, "matched": 111},
-                                "body_device_count": 0, "body_inspection": HONEST},
+                               "body_device_count": 0, "body_inspected_count": 106,
+                               "body_inspection": HONEST},
     "sky130_ioring_vdd.json": {"devices": {"layout": 844, "reference": 844, "matched": 844},
-                               "body_device_count": 0, "body_inspection": HONEST},
+                              "body_device_count": 0, "body_inspected_count": 840,
+                              "body_inspection": HONEST},
     "sky130_ioring_vddio.json": {"devices": {"layout": 444, "reference": 444, "matched": 444},
-                                 "body_device_count": 0, "body_inspection": EMPTY_INSPECTION},
+                                "body_device_count": 0, "body_inspected_count": 440,
+                                "body_inspection": HONEST},
     "sky130_ioring_vss.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                               "body_device_count": 0, "body_inspection": VACUOUS},
+                              "body_device_count": 0, "body_inspected_count": 0,
+                              "body_inspection": VACUOUS},
     "sky130_ioring_corner.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                                  "body_device_count": 0, "body_inspection": VACUOUS},
+                                 "body_device_count": 0, "body_inspected_count": 0,
+                                 "body_inspection": VACUOUS},
     "sky130_ioring_fill_1.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                                  "body_device_count": 0, "body_inspection": VACUOUS},
+                                 "body_device_count": 0, "body_inspected_count": 0,
+                                 "body_inspection": VACUOUS},
     "sky130_ioring_fill_5.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                                  "body_device_count": 0, "body_inspection": VACUOUS},
+                                 "body_device_count": 0, "body_inspected_count": 0,
+                                 "body_inspection": VACUOUS},
     "sky130_ioring_fill_10.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                                   "body_device_count": 0, "body_inspection": VACUOUS},
+                                  "body_device_count": 0, "body_inspected_count": 0,
+                                  "body_inspection": VACUOUS},
     "sky130_ioring_fill_20.json": {"devices": {"layout": 0, "reference": 0, "matched": 0},
-                                   "body_device_count": 0, "body_inspection": VACUOUS},
+                                  "body_device_count": 0, "body_inspected_count": 0,
+                                  "body_inspection": VACUOUS},
 }
 
 
@@ -98,24 +107,29 @@ def check_report(text, where, expect=None):
                               f"{expect['devices'][key]!r}")
     else:
         errors.append(f"{where}: missing counts.devices block")
+    kind = expect["body_inspection"]
     bv = rep.get("body_verification")
     if not isinstance(bv, dict):
         errors.append(f"{where}: missing body_verification block")
     else:
         bv_status = bv.get("status")
-        if bv_status != "verified":
-            errors.append(f"{where}: body_verification.status {bv_status!r} != 'verified'")
-        if "device_count" not in bv:
-            errors.append(f"{where}: body_verification lacks device_count")
-        elif bv["device_count"] != expect["body_device_count"]:
-            errors.append(f"{where}: body_verification.device_count {bv['device_count']!r} "
-                          f"!= {expect['body_device_count']!r}")
-    kind = expect["body_inspection"]
+        if bv_status != BODY_STATUS[kind]:
+            errors.append(f"{where}: body_verification.status {bv_status!r} != "
+                          f"{BODY_STATUS[kind]!r} ({kind} stream)")
+        if bv_status == "verified" and not bv.get("inspected_count"):
+            errors.append(f"{where}: body_verification reads 'verified' but inspected "
+                          f"nothing (inspected_count {bv.get('inspected_count')!r})")
+        for key, want in (("device_count", expect["body_device_count"]),
+                          ("inspected_count", expect["body_inspected_count"])):
+            if key not in bv:
+                errors.append(f"{where}: body_verification lacks {key}")
+            elif bv[key] != want:
+                errors.append(f"{where}: body_verification.{key} {bv[key]!r} != {want!r}")
     if devices is not None:
         if kind == VACUOUS and devices.get("layout") not in (None, 0):
             errors.append(f"{where}: declared body_inspection {VACUOUS!r} but "
                           f"counts.devices.layout is {devices.get('layout')!r}")
-        if kind in (HONEST, EMPTY_INSPECTION) and devices.get("matched") == 0:
+        if kind == HONEST and devices.get("matched") == 0:
             errors.append(f"{where}: declared body_inspection {kind!r} but "
                           f"counts.devices.matched is 0")
     return errors

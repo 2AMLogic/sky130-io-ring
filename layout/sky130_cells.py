@@ -17,13 +17,12 @@ netlist W / L / m, wired, with guard rings round the pad-connected banks (driver
 vddio / vdd, the supply clamp devices (sky130_clamp.py). Nothing here is
 ESD-rated; DRC and LVS results are in signoff/.
 """
-import functools
-
 import klayout.db as db
 
 import ringgeom as g
 import sky130_blocks as sb
 import sky130_clamp as clamp
+import sky130_devices as dev
 from sky130_devices import LAYERS  # noqa: F401  (LAYERS is part of this module's API)
 
 PREFIX = "sky130_ioring_"
@@ -40,6 +39,10 @@ NWELL = (24, 48)
 NSDM = (32, 40)
 NSTRIP = (33, 39)
 NWELL_ENDCAP = 0.18
+# n-wells the edge and corner cells draw outside the block builder, each with the
+# net it is tied to: {cell name: [(net, shape in the cell's frame)]}. With the group
+# wells in sky130_blocks.WELLS it gives every n-well on the ring its net.
+CELL_WELLS = {}
 GUARD_BANDS = (
     ("tap", PSTRIP),
     ("psdm", (PSTRIP[0] - 1, PSTRIP[1] + 1)),
@@ -80,6 +83,11 @@ class Ctx:
     def add(self, cell, name, shape):
         cell.shapes(self.li[name]).insert(shape)
 
+    def add_well(self, cell, net, shape):
+        """Draw an n-well tied to `net` and record the two together (well_checks)."""
+        self.add(cell, "nwell", shape)
+        CELL_WELLS.setdefault(cell.name, []).append((net, shape))
+
 
 def _stack(ctx, cell, cx, cy, bottom, top, patch=4.0):
     """Via stack at (cx, cy) from layer `bottom` up to `top` with landing patches."""
@@ -112,9 +120,12 @@ def _edge_common(ctx, cell, w):
         # named net, and an unnamed tap conductor leaves bodies "unverified"
         _label(ctx, cell, ctx.rail_layer[net] + ".label", net, w / 2, (b0 + b1) / 2)
     for layer, (b0, b1) in GUARD_BANDS:
-        ctx.add(cell, layer, g.box(0, b0, w, b1))
+        if layer == "nwell":                  # the n+ guard strip's own well, tied to VDDIO
+            ctx.add_well(cell, "VDDIO", g.box(0, b0, w, b1))
+        else:
+            ctx.add(cell, layer, g.box(0, b0, w, b1))
     for cap in _edge_nwell_caps(w):
-        ctx.add(cell, "nwell", cap)
+        ctx.add_well(cell, "VDDIO", cap)
     ctx.add(cell, "prBoundary", g.box(0, 0, w, DEPTH))
     for y0, y1 in (PSTRIP, NSTRIP):
         for b in g.row(0.5, w - 0.5, (y0 + y1) / 2, 0.17, 1.0):
@@ -273,8 +284,13 @@ def build_edge(ctx, kind, w):
         if kind in ("vddio", "vdd"):
             net = "VDDIO" if kind == "vddio" else "VDD"
             b0, b1 = RAIL_BANDS[net]
-            clamp.build_clamp(functools.partial(ctx.add, cell), kind == "vdd",
-                              (ctx.rail_layer[net], (b0 + b1) / 2), width=w)
+
+            def d(layer, shape):              # the clamp's own n-well is tied to the clamp's supply
+                if layer == "nwell":
+                    ctx.add_well(cell, net, shape)
+                else:
+                    ctx.add(cell, layer, shape)
+            clamp.build_clamp(d, kind == "vdd", (ctx.rail_layer[net], (b0 + b1) / 2), width=w)
     return cell
 
 
@@ -301,9 +317,12 @@ def build_corner(ctx, depth):
     for net, (b0, b1) in RAIL_BANDS.items():
         band(ctx.rail_layer[net], b0, b1)
     for layer, (b0, b1) in GUARD_BANDS:
-        band(layer, b0, b1)
+        if layer == "nwell":                  # the n+ guard strip's own well, tied to VDDIO
+            ctx.add_well(cell, "VDDIO", g.l_band(b0, b1, depth, c, c))
+        else:
+            band(layer, b0, b1)
     for cap in _corner_nwell_caps(depth):
-        ctx.add(cell, "nwell", cap)
+        ctx.add_well(cell, "VDDIO", cap)
     # contacts along both arms, clear of the mitred corner
     for strip in (PSTRIP, NSTRIP):
         mid = (strip[0] + strip[1]) / 2
@@ -378,6 +397,112 @@ def device_checks(layout, cells, params):
             extra = [x for x in d if x not in w or d.count(x) > w.count(x)]
             bad.append(f"DEV: gpio {name}: netlist has {len(w)}, drawn {len(d)}; "
                        f"undrawn {sorted(set(missing))[:4]}, unexpected {sorted(set(extra))[:4]}")
+    return bad
+
+
+# rule -> (host, cut layers, um): the host must pass the cut by the value on
+# one of two adjacent sides at every corner of the cut. The pinned klt deck
+# holds li.5 and licon.7 at a zero floor and m1.5 at m1.4's 0.03, so the
+# generator checks them.
+ADJACENT_ENCLOSURE = {
+    "li.5": ("li1", ("licon1",), dev.LI_ENC),
+    "m1.5": ("met1", ("mcon",), dev.M1_ENC),
+    "licon.7": ("tap", ("licon1", "tap"), dev.TAP_ENC),
+}
+
+
+def under_enclosed_contacts(layout, cell):
+    """{rule: cuts} in `cell` (hierarchy flattened) whose host is short on both
+    of two adjacent sides of the cut.
+
+    The PDK runset's own formulation of the rule (sky130A_mr.drc, li.5 / m1.5):
+    a cut fails where two adjacent edges of it each have less than the rule's
+    host enclosure.
+    """
+    regions = {}
+
+    def region(name):
+        if name not in regions:
+            regions[name] = db.Region(cell.begin_shapes_rec(layout.layer(*LAYERS[name]))).merged()
+        return regions[name]
+
+    out = {}
+    for rule, (host, cut, need) in ADJACENT_ENCLOSURE.items():
+        cuts = region(cut[0])
+        for also in cut[1:]:
+            cuts = cuts & region(also)
+        under = region(host).edges().enclosing_check(
+            cuts.edges(), g.U(need), False, db.Edges.Projection).second_edges()
+        corners = under.width_check(1, False, db.Edges.Euclidian, ignore_angle=100.0)
+        bad = cuts.interacting(corners.polygons(1))
+        if bad.count():
+            out[rule] = bad
+    return out
+
+
+def enclosure_checks(layout, cells, params):
+    """Findings (strings) where a cut lacks its rule's host enclosure on both of two adjacent sides."""
+    bad = []
+    for kind, cell in cells.items():
+        for rule, cuts in under_enclosed_contacts(layout, cell).items():
+            host, _, need = ADJACENT_ENCLOSURE[rule]
+            bad.append(f"ENC: {kind} {rule}: {cuts.count()} cuts with less than {need} um of "
+                       f"{host} on both of two adjacent sides")
+    return bad
+
+
+def ring_wells(layout, top):
+    """[(net, polygon)] for every n-well drawn under `top`, in top's frame, as drawn.
+
+    The net comes from the generator's own record, never from the drawing: a
+    drawn n-well takes the net of the record it overlaps, a sky130_blocks group
+    well's entry in WELLS (the body net it was drawn for) or a CELL_WELLS entry.
+    A well overlapping no record has net None.
+    """
+    out = []
+    it = top.begin_shapes_rec(layout.layer(*LAYERS["nwell"]))
+    while not it.at_end():
+        shape, name = it.shape().polygon, layout.cell(it.cell_index()).name
+        record = [(n, db.Region(w)) for n, w in CELL_WELLS.get(name, ())]
+        record += [(body, db.Region(g.box(*wb))) for body, wb in sb.WELLS.get(name, ())]
+        net = next((n for n, w in record if (w & db.Region(shape)).count()), None)
+        out.append((net, shape.transformed(it.trans())))
+        it.next()
+    return out
+
+
+def well_checks(layout, top):
+    """Findings (strings) on the n-wells of the assembled ring `top`, read from the drawn nwell and hvi.
+
+    hvnwell.8: an n-well under hvi keeps sky130_blocks.GAP_HV_WELL from every other n-well. The rule asks
+    that of wells on different nets; Magic and the PDK's KLayout deck read no nets, so the
+    check does not either. And every drawn n-well must overlap a record with its net.
+    """
+    wells = ring_wells(layout, top)
+    at = lambda b: (f"({b.left * g.DBU:.3f}, {b.bottom * g.DBU:.3f})-"     # noqa: E731
+                    f"({b.right * g.DBU:.3f}, {b.top * g.DBU:.3f}) um")
+    bad = []
+    lost = [p.bbox() for net, p in wells if net is None]
+    if lost:
+        bad.append(f"WELL: {len(lost)} n-well shape(s) on the ring with no net on record, e.g. at {at(lost[0])}")
+    everything = db.Region()
+    everything.insert([p for _, p in wells])
+    everything = everything.merged()
+    hvi = db.Region(top.begin_shapes_rec(layout.layer(*LAYERS["hvi"]))).merged()
+    under = {}
+    for net, p in wells:
+        if (db.Region(p) & hvi).count():
+            under.setdefault(net, db.Region()).insert(p)
+    off = {}
+    for net, region in under.items():
+        # one well at a time: a check against a region holding the well itself reports nothing
+        for s in region.merged().each():
+            near = db.Region(s).separation_check(everything.not_interacting(db.Region(s)), g.U(sb.GAP_HV_WELL))
+            if near.count():
+                off.setdefault(net, [0, near.bbox()])[0] += 1
+    for net, (count, where) in off.items():
+        bad.append(f"WELL: hvnwell.8: {count} n-well(s) under hvi on {net or 'an unrecorded net'} closer than "
+                   f"{sb.GAP_HV_WELL} um to another well, e.g. at {at(where)}")
     return bad
 
 

@@ -1,0 +1,33 @@
+# Work Log Archive — 2026-10
+
+Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
+
+### 2026-10-24
+
+- **PR #25**: docs: install ee-key and market-key reviewer trees; route spec review before ratification
+- **Issue #23** (closed): Install the EE-key and market-key ratification reviewer trees (2am#5346 stage 2)
+
+### 2026-10-23
+
+- **PR #18**: ci: run spec/check_spec.py and PDK resolver self-test as gates
+- **Issue #17** (closed): Wire spec/check_spec.py into CI: documented gate is never run
+### 2026-10-22
+
+- **PR #20**: docs(spec): evidence review of proposed I/O-ring spec; fix ESD paths, limits, latch-up sourcing
+
+### 2026-10-21
+
+- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
+
+### 2026-10-20
+
+- **PR #12**: build: wire check:ci to the PDK-free checks
+- **Issue #10** (closed): Wire package.json check:ci stubs to the existing PDK-free checks
+### 2026-10-17
+
+- **PR #9**: ci: add signoff manifest, committed record and PDK-free evidence checks
+- **PR #8**: feat(sim): pin sky130 PDK, add revision-refusing resolver and smoke record
+- **PR #6**: docs(spec): propose I/O ring spec, decision records and klt rule coverage
+- **PR #1**: chore(loom): Install Loom 0.19.1180
+- **Issue #5** (closed): T1 item 10: add a block manifest, a committed signoff record and a PDK-free CI that keeps evidence formats valid
+- **Issue #4** (closed): T1 item 9: pin sky130 (open_pdks f6eeac7 via ciel), split the harness for the port, and commit a smoke simulation

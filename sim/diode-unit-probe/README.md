@@ -13,8 +13,13 @@ rating is stated anywhere.
 
 ```sh
 bash sim/diode-unit-probe/run.sh /tmp/x     # ~10 s; default OUTDIR sim/diode-unit-probe/record
-diff -r sim/diode-unit-probe/record /tmp/x  # empty unless tool versions differ
+diff -r sim/diode-unit-probe/record /tmp/x  # differs only in the cards_* field names, units_comment and tools
 ```
+
+The committed record predates the corrected `cards_*` field names and the
+qualified `units_comment` (erratum below), so those lines always differ, and
+`tools` reports the installed versions; no measured value differs when the
+tool versions match.
 
 `run.sh` refuses to overwrite an existing output directory.
 
@@ -263,3 +268,11 @@ record's `conclusion` string is correct. The convention that prevents the
 shape in future records is R1/R2 in `sim/README.md` ("Record field
 conventions"), enforced by `scripts/ci/check_evidence_format.py` with this
 record grandfathered.
+
+`run.sh` now emits the corrected names: `cj_prescaled_F_per_um2` and
+`cjsw_prescaled_F_per_um`, one key per figure, and `units_comment` prefixed
+`pre-conversion_source_units_`. A fresh run's record therefore passes
+`check_evidence_format.py` without the grandfather; `scripts/ci/test_checkers.py`
+runs the emitted card line through the parser and the checker on every CI run.
+Only the committed `record/` keeps the old names, which is why the grandfather
+entry stays.

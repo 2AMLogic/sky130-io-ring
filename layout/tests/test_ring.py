@@ -8,7 +8,9 @@ name it; the good build must report nothing. Needs `klayout` (pip), no PDK.
 """
 import sys
 import tempfile
+import types
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -146,6 +148,47 @@ class Good(unittest.TestCase):
         self.assertEqual(len(wells), 7 * len(cores))
         self.assertEqual(gen_erc_spec.refreshed(spec, wells, cores), spec)
 
+    def test_wells_of_thick_oxide_groups_are_under_hvi(self):
+        """Every VDDIO group well but the ESD diodes' holds thick-oxide devices, so hvi encloses it."""
+        p, layout, cells, *_ = build()
+        hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
+        marked, bare = {}, {}
+        for name, body, b in wells_in(layout, cells["gpio"]):
+            if body != "VDDIO":
+                continue
+            (marked if (db.Region(b) & hvi).count() else bare)[name] = b
+        self.assertEqual(sorted(bare), ["sky130_ioring_gpio_esd"])
+        self.assertEqual(sorted(marked), ["sky130_ioring_gpio_drv", "sky130_ioring_gpio_ls",
+                                          "sky130_ioring_gpio_pulls", "sky130_ioring_gpio_rcv"])
+        for b in marked.values():
+            self.assertTrue((db.Region(b) - hvi).is_empty(), "a marked well is not enclosed by hvi")
+
+    def test_hvi_over_vdd_wells_is_the_receiver_pfet_only(self):
+        """Of the VDD wells only the receiver's thick-oxide XMP4 well (pfet_g5v0d10v5, body VDD)
+        lies under hvi, and it is enclosed; the ESD diodes' well carries none, because a
+        diode_pd2nw_05v5 anode under hvi extracts as diode_pd2nw_11v0 (pinned deck)."""
+        p, layout, cells, *_ = build()
+        hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
+        under = [(name, b) for name, body, b in wells_in(layout, cells["gpio"])
+                 if body == "VDD" and (db.Region(b) & hvi).count()]
+        self.assertEqual([name for name, _ in under], ["sky130_ioring_gpio_rcv"])
+        self.assertTrue((db.Region(under[0][1]) - hvi).is_empty(), "XMP4's well is not enclosed by hvi")
+        esd = [b for name, body, b in wells_in(layout, cells["gpio"]) if name == "sky130_ioring_gpio_esd"]
+        self.assertEqual(len(esd), 1)
+        self.assertTrue((db.Region(esd[0]) & hvi).is_empty())
+
+    def test_met1_keeps_its_spacing(self):
+        """m1.2 (0.14 um): no two met1 figures in a cell are closer than the rule once
+        connected metal is merged. The channel router lands a via for a drop 0.26 um or
+        more from the last via of its net, so two drops of one net that are neither
+        merged nor 0.48 um apart (0.34 um landings) break the rule; a low and a high
+        port of one net count, not only two ports of a row."""
+        p, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            with self.subTest(cell=kind):
+                met1 = db.Region(cell.begin_shapes_rec(layout.layer(*T.LAYERS["met1"]))).merged()
+                self.assertEqual(met1.space_check(g.U(0.14)).count(), 0)
+
     def test_reproducible_bytes(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             ra, _, _ = G.generate(a, T)
@@ -194,6 +237,59 @@ class Good(unittest.TestCase):
         for name, region in capped.items():
             with self.subTest(layer=name):
                 self.assertTrue((region ^ bare[name]).is_empty())
+
+
+class Router(unittest.TestCase):
+    def test_same_net_columns_across_the_channel(self):
+        """A low and a high port of one net land vias on the same track: 0.34 um apart
+        their landings neither merge nor clear met1.2, so the router must treat the pair
+        like two ports of one row."""
+        low = [cr.Port("A", 10.0, 1.0, "li"), cr.Port("B", 12.0, 1.0, "li")]
+        same = (sb.DROP_W, sb.VIA_PAD + sb.M1_SPACE)
+        for x, conflict in ((10.25, False), (10.35, True), (10.47, True), (10.48, False)):
+            with self.subTest(high_x=x):
+                high = [cr.Port("A", x, 9.0, "li")]
+                self.assertEqual(bool(cr.same_net_column_conflicts(low, high, same)), conflict)
+        self.assertEqual(cr.same_net_column_conflicts(low, [cr.Port("C", 10.35, 9.0, "li")], same), [])
+
+
+class RowWells(unittest.TestCase):
+    """hvnwell.8 between two neighbours of a row is asked of the wells' reach from the row's outer edge."""
+
+    def test_band_runs_inward_from_the_rows_outer_edge(self):
+        """A mirrored (p) row draws a group's frame, and places a child instance mirrored at the
+        row's outer edge, with the item's own y running inward: _row_wells reads each in its own
+        frame, where that y already is the band."""
+        layout = db.Layout()
+        layout.dbu = g.DBU
+        cell = layout.create_cell("probe")
+        y_outer = 50.0
+
+        def band(wells):
+            """(y0, y1) um of the first well _row_wells reports for an item."""
+            return [round(v, 3) for v in wells[0][2][1::2]]
+
+        unit = sb.dev.mos("p", True, 1.5, 0.15, 1, ("a", "b", "c", "VDDIO"))
+        (grp,) = sb._make_groups("p", [unit], None)
+        with mock.patch.dict(sb.WELLS):
+            (_, _, drawn), = sb._draw_group(layout, cell, grp, 0.0, y_outer, True)
+        self.assertEqual(band(sb._row_wells(grp)),
+                         [round(y_outer - v * g.DBU, 3) for v in (drawn.top, drawn.bottom)])
+        child = sb.Built(None, 12.0, 30.0, {}, {}, [("VDDIO", True, g.box(0, 1.0, 12.0, 9.0))])
+        inst = sb._Inst(child, nr.Call("X1", [], "sub"), [])
+        placed = child.wells[0][2].transformed(db.Trans(0, True, g.U(3.0), g.U(y_outer)))
+        self.assertEqual(band(sb._row_wells(inst)),
+                         [round(y_outer - v * g.DBU, 3) for v in (placed.top, placed.bottom)])
+
+    def test_gap_follows_the_placed_wells_of_a_flipped_row(self):
+        """A child instance in a mirrored (p) row whose well is not flush with the row's outer edge
+        gets the gap its placed geometry asks for: GAP_HV_WELL where the two wells' y-extents in
+        the row meet, the plain item gap where they are clear of each other."""
+        for well, gap in (((3.0, 12.0), sb.GAP_HV_WELL), ((26.0, 34.0), sb.GAP_ITEM)):
+            with self.subTest(second_well=well):
+                parent = p_row_block(("A", 12.0, 30.0, (1.0, 9.0)), ("B", 12.0, 60.0, well))
+                (_, _, a), (_, _, b) = parent.wells
+                self.assertEqual(round((b.left - a.right) * g.DBU, 3), gap)
 
 
 class Defects(unittest.TestCase):
@@ -278,11 +374,118 @@ class Defects(unittest.TestCase):
                         g.box(T.DEPTH, y, T.DEPTH + 0.18, y + 1))
                 self.assert_flags(spill, "CELL.7")
 
+    def test_contact_without_enclosure_on_two_adjacent_sides(self):
+        """li.5 / m1.5 / licon.7: a host pulled back on both sides of a cut's corner is named."""
+        def short_li1(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_drv", "li1",
+                              lambda b: b.width() == g.U(sb.dev.LI_W) and b.height() > b.width(),
+                              lambda b: db.Box(b.left, b.bottom, b.right, b.top - g.U(0.03)))
+
+        def short_met1(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_logic", "met1",
+                              lambda b: b.width() == g.U(sb.DROP_W) and b.height() > b.width(),
+                              lambda b: db.Box(b.left + g.U(0.015), b.bottom + g.U(0.015),
+                                               b.right - g.U(0.015), b.top))
+
+        def short_tap(p, layout, *_):
+            h = g.U(T.clamp.TAP_Y[1] - T.clamp.TAP_Y[0])
+            return edit_boxes(layout, "sky130_ioring_vddio", "tap",
+                              lambda b: b.height() == h and b.width() > h,
+                              lambda b: db.Box(b.left + g.U(0.01), b.bottom, b.right - g.U(0.01), b.top))
+
+        for rule, mutate in (("li.5", short_li1), ("m1.5", short_met1), ("licon.7", short_tap)):
+            with self.subTest(rule=rule):
+                state = build()
+                self.assertTrue(mutate(*state), "the seeded defect changed nothing")
+                found = check(*state)
+                self.assertTrue(any("ENC:" in f and rule in f for f in found), f"{rule!r} not in {found}")
+
+    def test_hv_well_too_close_to_another_well(self):
+        """hvnwell.8: an n-well under hvi closer than 2.0 um to another well is named, on
+        another net (the level shifter's VDD well against its VDDIO well) or the same net
+        (the ESD diodes' well against the driver's, the pair Magic reports without nets)."""
+        def near_vddio(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_ls", "nwell",
+                              lambda b: b.width() == g.U(4.5),
+                              lambda b: db.Box(b.left - g.U(0.2), b.bottom, b.right, b.top))
+
+        def near_driver(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_esd", "nwell",
+                              lambda b: b.width() > g.U(30),
+                              lambda b: db.Box(b.left - g.U(0.4), b.bottom, b.right, b.top))
+
+        for mutate in (near_vddio, near_driver):
+            with self.subTest(case=mutate.__name__):
+                state = build()
+                self.assertTrue(mutate(*state), "the seeded defect changed nothing")
+                found = check(*state)
+                self.assertTrue(any("WELL:" in f and "hvnwell.8" in f and "VDDIO" in f for f in found),
+                                f"hvnwell.8 not in {found}")
+
+    def test_nwell_without_a_net_on_record(self):
+        """A drawn n-well that no generator record names is itself a finding: the spacing
+        check reads each well's net from the record, never from the drawing."""
+        def stray(p, layout, cells, *_):
+            cells["vss"].shapes(layout.layer(*T.LAYERS["nwell"])).insert(g.box(70, 150, 74, 154))
+        self.assert_flags(stray, "WELL:")
+
+    def test_hv_well_hidden_inside_a_corner_wells_frame(self):
+        """A marked well in the empty interior of the corner's L-band well, within 2.0 um of the
+        drawn L, is named: the corner well is measured as its L, not as the square around it."""
+        for b in ((49.0, 119.5, 53.0, 123.5), (119.5, 49.0, 123.5, 53.0)):
+            with self.subTest(well=b):
+                state = build()
+                _, layout, cells, *_ = state
+                with seeded_well(layout, cells["corner"], b):
+                    found = check(*state)
+                self.assertTrue(any("WELL: hvnwell.8" in f for f in found), f"hvnwell.8 not in {found}")
+
+    def test_marked_well_near_a_corner_wells_frame_but_not_its_band(self):
+        """A marked well at the chamfered outer corner, within 2.0 um of the corner well's frame
+        but 3.5 um from the drawn L, is no finding."""
+        state = build()
+        _, layout, cells, *_ = state
+        with seeded_well(layout, cells["corner"], (20.0, 20.0, 23.5, 23.5)):
+            self.assertEqual(check(*state), [])
+
 
 def replace(cell, li, region):
     """Swap one cell's own shapes on layer index `li` for `region`."""
     cell.shapes(li).clear()
     cell.shapes(li).insert(region)
+
+
+@contextmanager
+def seeded_well(layout, cell, b, net="VDDIO"):
+    """A marked (under hvi) n-well box `b` (um) among `cell`'s own shapes, its net on record for the block."""
+    added = [cell.shapes(layout.layer(*T.LAYERS[layer])).insert(g.box(*b)) for layer in ("nwell", "hvi")]
+    saved = T.CELL_WELLS.get(cell.name)
+    T.CELL_WELLS[cell.name] = list(saved or ()) + [(net, g.box(*b))]
+    try:
+        yield
+    finally:
+        for s in added:
+            cell.shapes(s.layer).erase(s)
+        if saved is None:
+            del T.CELL_WELLS[cell.name]
+        else:
+            T.CELL_WELLS[cell.name] = saved
+
+
+def p_row_block(*children):
+    """A block whose mirrored (p) row holds one child cell per (name, w, h, (y0, y1)), each drawn
+    with one thick-oxide VDDIO well spanning its width at that y; returns the block's Built."""
+    layout = db.Layout()
+    layout.dbu = g.DBU
+    ctx = types.SimpleNamespace(layout=layout, subckts={}, blocks={}, block_args={})
+    calls = []
+    for name, w, h, (y0, y1) in children:
+        cell = layout.create_cell(name)
+        ctx.blocks[name] = sb.Built(cell, w, h, {"b": w / 2}, {}, [("VDDIO", True, g.box(0, y0, w, y1))])
+        ctx.subckts[name] = nr.Subckt(name, ["b"], [], [])
+        calls.append(nr.Call(name, ["VDDIO"], name))
+    ctx.subckts["parent"] = nr.Subckt("parent", [], [], calls)
+    return sb.build_block(ctx, "parent", inline=False, assign={c.name: ("p", i) for i, c in enumerate(calls)})
 
 
 def cut_ring(layout, cellname):
@@ -294,6 +497,23 @@ def cut_ring(layout, cellname):
     cut = g.box(b.left * g.DBU - 1, (b.bottom + b.top) / 2 * g.DBU - 0.3,
                 b.left * g.DBU + 1, (b.bottom + b.top) / 2 * g.DBU + 0.3)
     replace(cell, li, db.Region(cell.shapes(li)) - db.Region(cut))
+
+
+def wells_in(layout, cell):
+    """[(cell name, body net, box)] of every group well drawn in or below `cell`, in `cell`'s frame.
+
+    WELLS keeps what earlier builds appended, so a well is listed once.
+    """
+    out = {}
+
+    def walk(c, t):
+        for body, (x0, y0, x1, y1) in sb.WELLS.get(c.name, ()):
+            b = g.box(x0, y0, x1, y1).transformed(t)
+            out[(c.name, body, b.left, b.bottom, b.right, b.top)] = (c.name, body, b)
+        for inst in c.each_inst():
+            walk(layout.cell(inst.cell_index), t * inst.trans)
+    walk(cell, db.Trans())
+    return [out[k] for k in sorted(out)]
 
 
 def gates(layout, cellname):
@@ -314,6 +534,21 @@ def erase(layout, cellname, layer, keep_if):
     for b in kept:
         cell.shapes(li).insert(b)
     return n - len(kept)
+
+
+def edit_boxes(layout, cellname, layer, pick, new_box):
+    """Replace, among one cell's own boxes on `layer`, each box `pick` accepts by `new_box(box)`.
+
+    Returns how many boxes changed.
+    """
+    cell = layout.cell(cellname)
+    li = layout.layer(*T.LAYERS[layer])
+    old = [s.box for s in cell.shapes(li).each()]
+    new = [new_box(b) if pick(b) else b for b in old]
+    cell.shapes(li).clear()
+    for b in new:
+        cell.shapes(li).insert(b)
+    return sum(1 for a, b in zip(old, new) if a != b)
 
 
 class Devices(unittest.TestCase):
@@ -374,6 +609,62 @@ class Devices(unittest.TestCase):
         def drop(p, layout, *_):
             return erase(layout, "sky130_ioring_gpio_esd", "res.mark", lambda b: False)
         self.assert_flags(drop)
+
+
+class Contacts(unittest.TestCase):
+    """li.5, m1.5, licon.7: a host must pass a cut on one of two adjacent sides of the cut."""
+
+    def under(self, rule, **layers):
+        """Cuts of `rule` flagged in a fresh cell drawn with {layer: [(x0, y0, x1, y1) um, ...]}."""
+        layout = db.Layout()
+        layout.dbu = g.DBU
+        cell = layout.create_cell("probe")
+        for name, boxes in layers.items():
+            shapes = cell.shapes(layout.layer(*T.LAYERS[name]))
+            for b in boxes:
+                shapes.insert(g.box(*b))
+        return T.under_enclosed_contacts(layout, cell).get(rule, db.Region()).count()
+
+    def test_licon_under_li1(self):
+        """li.5: 0.08 of li1 on one of two adjacent sides of a licon."""
+        cut = (0, 0, 0.17, 0.17)
+        for side, end, want in ((0.015, 0.06, 1), (0.015, 0.075, 1), (0.015, 0.08, 0),
+                                (0.0, 0.08, 0), (0.08, 0.0, 0), (0.075, 0.0, 1), (0.015, 0.015, 1)):
+            with self.subTest(side=side, end=end):
+                self.assertEqual(self.under("li.5", licon1=[cut],
+                                            li1=[(-side, -end, 0.17 + side, 0.17 + end)]), want)
+
+    def test_licon_grid_under_li1(self):
+        """li.5: a li1 box 0.015 outside a licon grid fails at the grid's corners only; 0.08 clears it."""
+        grid = [(0.68 * i, 0.68 * j, 0.68 * i + 0.17, 0.68 * j + 0.17) for i in range(3) for j in range(3)]
+        for over, want in ((0.015, 4), (0.08, 0)):
+            with self.subTest(over=over):
+                self.assertEqual(self.under("li.5", licon1=grid,
+                                            li1=[(-over, -over, 1.53 + over, 1.53 + over)]), want)
+
+    def test_mcon_under_met1(self):
+        """m1.5: 0.06 of met1 on one of two adjacent sides of an mcon."""
+        cut = (0, 0, 0.17, 0.17)
+        for side, end, want in ((0.045, 0.045, 1), (0.06, 0.045, 0), (0.045, 0.055, 1), (0.045, 0.06, 0)):
+            with self.subTest(side=side, end=end):
+                self.assertEqual(self.under("m1.5", mcon=[cut],
+                                            met1=[(-side, -end, 0.17 + side, 0.34)]), want)
+
+    def test_licon_under_tap(self):
+        """licon.7: 0.12 of tap on one of two adjacent sides of a tap licon; off the tap it is no tap contact."""
+        for end, want in ((0.115, 1), (0.11, 1), (0.12, 0)):
+            with self.subTest(end=end):
+                self.assertEqual(self.under("licon.7", licon1=[(0, 0, 0.17, 0.17)],
+                                            tap=[(-end, -0.085, 1.0, 0.255)]), want)
+        self.assertEqual(self.under("licon.7", licon1=[(0, 0, 0.17, 0.17)],
+                                    tap=[(0.3, -0.085, 1.0, 0.255)]), 0)
+
+    def test_every_contact_keeps_two_adjacent_sides(self):
+        """No cut in any cell lacks its host's enclosure on both of two adjacent sides."""
+        _, layout, cells, *_ = build()
+        for kind, cell in cells.items():
+            with self.subTest(cell=kind):
+                self.assertEqual(T.under_enclosed_contacts(layout, cell), {})
 
 
 def clamp_drawn(layout, cell):

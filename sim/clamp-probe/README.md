@@ -4,7 +4,7 @@ Gate G6 **single-corner probe** of the two RC supply clamps: `sky130_ioring_clam
 
 ```sh
 bash sim/clamp-probe/run.sh /tmp/x          # ~1 min; default OUTDIR sim/clamp-probe/record
-diff -r sim/clamp-probe/record /tmp/x       # empty unless tool versions differ
+diff -r sim/clamp-probe/record /tmp/x       # differs in the core-row labels and their deck lines, the record note and tool versions
 ```
 
 `run.sh` refuses to overwrite an existing output directory. The 8 power-up ramps and the 2 HBM pulses run one after another in a single ngspice process (the sky130 library is loaded once); there is no corner or Monte Carlo set here (`spec/review-2026-10.md` section 7 item 3 holds those).
@@ -13,7 +13,7 @@ diff -r sim/clamp-probe/record /tmp/x       # empty unless tool versions differ
 
 - **Power-up ramp**: VP from 0 to the nominal supply (5.0 V io, 1.8 V core) with a linear rise of 1 us, 10 us, 100 us and 1 ms, then 50 us held at nominal. Ideal voltage source, VSS grounded, no load on VP.
 - **HBM pulse (ESD.2)**: 100 pF charged to 2 kV discharged through 1.5 kohm into VP, VSS grounded, 10 us window. The pulse itself decays with tau = 150 ns (R x C).
-- **ESD.7 comparison**: for every probe, the peak |VDS| and |VGS| of each clamp transistor (`esd7_*` lines). For the io clamp (`nfet/pfet_g5v0d10v5`) the limits are VDS <= 11.0 V and VGS <= 5.5 V; a value beyond them is labelled `outside_model_validity`. The core clamp uses the thin-oxide family, for which no validity range is on record (`review-2026-10.md` did not read one), so it is labelled `no_validity_range_on_record`, neither pass nor fail.
+- **ESD.7 comparison**: for every probe, the peak |VDS| and |VGS| of each clamp transistor (`esd7_*` lines). For the io clamp (`nfet/pfet_g5v0d10v5`) the limits are VDS <= 11.0 V and VGS <= 5.5 V; a value beyond them is labelled `outside_model_validity`. The core clamp uses the thin-oxide family (`nfet/pfet_01v8`), whose model range is VDS and VGS up to 1.95 V in magnitude ([decision 0003](../../spec/decisions/0003-pvt-corner-set.md#core-vdd-high-point-against-the-18-v-model-range-pvt4-pvt5)). The runner compares its peaks with that limit and prints the same two labels. The peaks are unsigned and VBS is not checked, so `within_esd7_model_range` on a core row is not an ESD.7 pass. The committed log prints `no_validity_range_on_record` on its core rows because it was run before that range was on record.
 
 ## Results (tt, 27 C)
 
@@ -39,7 +39,9 @@ HBM pulse (2 kV, 100 pF, 1.5 kohm):
 
 The pulse peaks at 1.33 A (2000 V / 1500 ohm); both clamps carry about all of it. The "above" thresholds (0.5 V and 1.0 V) are round probe values, not an extracted threshold voltage of the clamp NMOS.
 
-ESD.7 (io clamp): in the ramps every transistor stays within 11.0 V / 5.5 V. In the HBM pulse the clamp NMOS `XMCL` itself reaches VDS 8.59 V and VGS 5.19 V (within), but `XMP1` (VGS 8.6 V), `XMN2` (VGS 6.9 V) and `XMP3` (VGS 6.8 V) of the trigger chain are **outside model validity**, so their HBM behaviour is not established by this probe. The core-clamp voltages are in the record, unjudged.
+ESD.7 (io clamp): in the ramps every transistor stays within 11.0 V / 5.5 V. In the HBM pulse the clamp NMOS `XMCL` itself reaches VDS 8.59 V and VGS 5.19 V (within), but `XMP1` (VGS 8.6 V), `XMN2` (VGS 6.9 V) and `XMP3` (VGS 6.8 V) of the trigger chain are **outside model validity**, so their HBM behaviour is not established by this probe.
+
+Model range (core clamp): against the 1.95 V limit, the recorded peaks put all seven transistors **outside model validity** in the HBM pulse, so the core clamp's HBM behaviour is not established by this probe either. In the ramps every core peak is below 1.95 V, which is not an ESD.7 pass (above).
 
 ## G6 finding (a probe result for the reviewers; nothing is changed)
 

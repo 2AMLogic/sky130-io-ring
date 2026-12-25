@@ -5,9 +5,11 @@ CI runs this before trusting the checkers' verdicts. Stdlib only.
 """
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,9 +17,14 @@ import unittest
 from pathlib import Path
 
 import check_append_only as ao
+import check_drc_native_reports as dn
 import check_evidence_format as ef
 import check_lvs_reports as lr
 from prose_citation_cases import ProseCitations
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "sim/lib"))
+
+import simrec as sr
 
 GOOD = {
     "kind": "pdk-smoke",
@@ -404,6 +411,83 @@ class SimrecExpect(unittest.TestCase):
         self.assertTrue(record["all_converged"])
 
 
+class DiodeUnitProbeCards(unittest.TestCase):
+    """The card fields sim/diode-unit-probe/run.sh emits must satisfy R1 and R2.
+
+    Its committed record is grandfathered; a fresh one from the same runner is
+    not, so the emitter's RESULT line goes through the real parser and the real
+    checker under a path no grandfather covers. PDK-free: the runner's function
+    definitions run against fake model cards; its preamble (PDK, ngspice) is
+    never executed.
+    """
+
+    RUN_SH = Path(__file__).resolve().parents[2] / "sim/diode-unit-probe/run.sh"
+    FRESH = "sim/diode-unit-probe/record-fresh/record.json"
+    # model, stem, cj and cjsw as the card writes them, and the same two
+    # figures pre-scaled (F/um^2, F/um).
+    MODELS = (
+        ("pd2nw", "sky130_fd_pr__diode_pd2nw_05v5", "0.00074079", "9.88e-011",
+         7.4079e-16, 9.88e-17),
+        ("pw2nd", "sky130_fd_pr__diode_pw2nd_05v5", "0.0013459", "3.6001e-011",
+         1.3459e-15, 3.6001e-17),
+    )
+    # The pd2nw card's other parameters, standing in for both models.
+    REST = ("+ js = 2.1483e-017\n+ jsw = 8.04e-016\n+ n = 1.3632\n+ rs = 600\n"
+            "+ ik = '4.76e-008/1e-12'\n+ pb = 0.6587\n+ mj = 0.34629\n"
+            "+ php = 0.7418\n+ mjsw = 0.29781\n+ tref = 30\n+ area = 1.0e+12\n")
+
+    @classmethod
+    def runner_functions(cls):
+        """Every top-level function definition of run.sh, and nothing else."""
+        defs, inside = [], False
+        for line in cls.RUN_SH.read_text().splitlines(keepends=True):
+            if re.match(r"^[a-z_]+\(\) \{", line):
+                inside = True
+            if inside:
+                defs.append(line)
+            if inside and line == "}\n":
+                inside = False
+        return "".join(defs)
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as t:
+            mdir = Path(t)
+            for _, stem, cj, cjsw, _, _ in cls.MODELS:
+                (mdir / f"{stem}.model.spice").write_text(
+                    f".model {stem} d\n"
+                    f"+ cj = '{cj}*1e-12*sky130_fd_pr__pfet_01v8__ajunction_mult'\n"
+                    f"+ cjsw = '{cjsw}*1e-6*sky130_fd_pr__pfet_01v8__pjunction_mult'\n"
+                    + cls.REST)
+            deck = subprocess.run(
+                ["bash", "-c", cls.runner_functions() + '\nmdir="$1"; emit 27\n',
+                 "bash", str(mdir)],
+                capture_output=True, text=True, check=True).stdout
+        lines = [ln[len('echo "'):-1] for ln in deck.splitlines()
+                 if ln.startswith('echo "RESULT cards_')]
+        cls.results, _ = sr.parse_log("\n".join(lines))
+        assert len(cls.results) == len(cls.MODELS), deck
+
+    def test_card_fields_pass_the_evidence_check_ungrandfathered(self):
+        rec = copy.deepcopy(GOOD)
+        rec["runs"] = {"m": {"results": self.results}}
+        self.assertEqual(ef.check_record(json.dumps(rec), self.FRESH), [])
+
+    def test_one_card_figure_per_capacitance_parameter_named_for_its_domain(self):
+        for m, _, _, _, cj, cjsw in self.MODELS:
+            card = self.results[f"cards_{m}"]
+            self.assertEqual(sorted(k for k in card if k.startswith("cj")),
+                             ["cj_prescaled_F_per_um2", "cjsw_prescaled_F_per_um"], m)
+            self.assertEqual(card["cj_prescaled_F_per_um2"], cj, m)
+            self.assertEqual(card["cjsw_prescaled_F_per_um"], cjsw, m)
+
+    def test_units_comment_names_pre_conversion_source_units(self):
+        for m, card in self.results.items():
+            units = card["units_comment"]
+            self.assertTrue(units.startswith("pre-conversion_source_units_"),
+                            f"{m}: {units}")
+
+
 class AppendOnly(unittest.TestCase):
     def test_add_passes(self):
         self.assertEqual(ao.violations("A\tsim/exp/record/new.json\nM\tREADME.md\n"), [])
@@ -510,8 +594,10 @@ class LvsReports(unittest.TestCase):
             "status": "match",
             "mismatch_count": 0,
             "counts": {"devices": dict(exp["devices"])},
-            "body_verification": {"status": "verified", "device_classes": [],
+            "body_verification": {"status": lr.BODY_STATUS[exp["body_inspection"]],
+                                  "device_classes": [],
                                   "device_count": exp["body_device_count"],
+                                  "inspected_count": exp["body_inspected_count"],
                                   "finding_count": 0},
         })
 
@@ -573,11 +659,35 @@ class LvsReports(unittest.TestCase):
         errors = lr.check_report(self.mutated(seed), "r", self.expect())
         self.assertTrue(any("body_verification.device_count" in e for e in errors))
 
-    def test_zero_device_count_is_not_a_coverage_floor(self):
-        # device_count counts unresolved bodies, not inspected ones (klt#5749):
-        # the vacuous and empty-inspection streams carry 0 and must pass
-        for name in ("sky130_ioring_vss.json", "sky130_ioring_vddio.json"):
-            self.assertEqual(lr.check_report(self.good(name), "r", self.expect(name)), [])
+    def test_vacuous_stream_reads_unchecked(self):
+        name = "sky130_ioring_vss.json"
+        self.assertEqual(lr.check_report(self.good(name), "r", self.expect(name)), [])
+
+    def test_verified_with_nothing_inspected_rejected(self):
+        # the klt 0.9.1 vddio shape (klt#5749), on every stream
+        def seed(r):
+            r["body_verification"].update(status="verified", inspected_count=0)
+        for name in lr.EXPECTATIONS:
+            errors = lr.check_report(self.mutated(seed, name), "r", self.expect(name))
+            self.assertTrue(any("inspected nothing" in e for e in errors), name)
+
+    def test_unchecked_on_stream_with_devices_rejected(self):
+        def seed(r):
+            r["body_verification"].update(status="unchecked", inspected_count=0)
+        errors = lr.check_report(self.mutated(seed), "r", self.expect())
+        self.assertTrue(any("body_verification.status" in e for e in errors))
+
+    def test_inspected_count_drift_rejected(self):
+        def seed(r):
+            r["body_verification"]["inspected_count"] -= 1
+        errors = lr.check_report(self.mutated(seed), "r", self.expect())
+        self.assertTrue(any("body_verification.inspected_count" in e for e in errors))
+
+    def test_missing_inspected_count_rejected(self):
+        errors = lr.check_report(
+            self.mutated(lambda r: r["body_verification"].pop("inspected_count")),
+            "r", self.expect())
+        self.assertTrue(any("lacks inspected_count" in e for e in errors))
 
     def test_unknown_report_rejected(self):
         errors = lr.check_report(self.good(), "r", None)
@@ -648,6 +758,93 @@ class LvsReports(unittest.TestCase):
             errors, n = lr.check_tree(t)
             self.assertEqual(n, 0)
             self.assertEqual(len(errors), len(lr.EXPECTATIONS))
+
+
+class DrcNativeReports(unittest.TestCase):
+    REV = "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+
+    def populate(self, root):
+        root = Path(root)
+        (root / "sim").mkdir()
+        (root / "sim/pdk.json").write_text(json.dumps({"open_pdks_revision": self.REV}))
+        (root / dn.GDS_REL).mkdir(parents=True)
+        out = root / dn.REPORT_REL
+        out.mkdir(parents=True)
+        for name, cell in dn.STREAMS.items():
+            data = f"stream {cell}".encode()
+            (root / dn.GDS_REL / f"{cell}.gds").write_bytes(data)
+            (out / name).write_text(json.dumps(self.good(cell, data)))
+        return out
+
+    def good(self, cell, data):
+        return {
+            "engine": "klayout", "top": cell, "status": "coverage_unknown",
+            "violation_count": 0, "deck": f"$PDK_ROOT/drc/{dn.DECK_NAME}",
+            "provenance": {
+                "klt_version": "0.10.10", "klayout_version": "0.30.12",
+                "input": {"content_hash": "sha256:" + hashlib.sha256(data).hexdigest()},
+                "deck": {"name": dn.DECK_NAME, "content_hash": dn.DECK_HASH,
+                         "options": {k: "true" for k in dn.OPTIONS}},
+                "pdk": {"version": f"open_pdks {self.REV}"},
+            },
+        }
+
+    def errors_after(self, mutate):
+        with tempfile.TemporaryDirectory() as t:
+            out = self.populate(t)
+            mutate(Path(t), out)
+            return dn.check_tree(t)
+
+    def rewrite(self, fn):
+        def mutate(_root, out):
+            rep = json.loads((out / "ring.json").read_text())
+            fn(rep)
+            (out / "ring.json").write_text(json.dumps(rep))
+        return mutate
+
+    def test_good_tree_passes(self):
+        self.assertEqual(self.errors_after(lambda root, out: None), [])
+
+    def test_missing_report_rejected(self):
+        for name in dn.STREAMS:
+            errors = self.errors_after(lambda root, out: (out / name).unlink())
+            self.assertTrue(any("report file absent" in e and name in e for e in errors))
+
+    def test_one_changed_gds_byte_rejected(self):
+        def mutate(root, _out):
+            gds = root / dn.GDS_REL / "sky130_ioring_vdd.gds"
+            data = bytearray(gds.read_bytes())
+            data[0] ^= 1
+            gds.write_bytes(bytes(data))
+        errors = self.errors_after(mutate)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("input SHA-256", errors[0])
+
+    def test_other_deck_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"].update(name="sky130A.lydrc")))
+        self.assertTrue(any("deck name" in e for e in errors), errors)
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"].update(content_hash="sha256:00")))
+        self.assertTrue(any("deck content hash" in e for e in errors), errors)
+
+    def test_disabled_rule_group_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"]["options"].update(feol="false")))
+        self.assertTrue(any("option feol" in e for e in errors), errors)
+
+    def test_violations_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r.update(status="violations", violation_count=2)))
+        self.assertTrue(any("violation_count" in e for e in errors), errors)
+
+    def test_host_path_rejected(self):
+        errors = self.errors_after(self.rewrite(lambda r: r.update(note="/home/u/x")))
+        self.assertTrue(any("host path" in e for e in errors), errors)
+
+    def test_unexpected_report_rejected(self):
+        errors = self.errors_after(lambda root, out: (out / "extra.json").write_text("{}"))
+        self.assertTrue(any("unexpected report" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

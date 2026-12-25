@@ -3,21 +3,21 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 10/10 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 18/18 attestation checks passed (klt signoff --attest)",
   "source": "signoff/attest/item9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 10,
-    "passed_count": 10,
+    "check_count": 18,
+    "passed_count": 18,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/clamp-probe/run.sh",
         "passed": true,
-        "content_hash": "sha256:4f02dea68dba2cfbeff537f00d405f1de5bb9cc52c8350f62097dd3ed71d403e"
+        "content_hash": "sha256:37ef63911e1f1ccfea0f9df37097754fabb9a32c4462068e25ffc3b0ca21e383"
       },
       {
         "check": "present",
@@ -31,7 +31,7 @@
         "role": "testbench",
         "path": "sim/lib/clamp_common.sh",
         "passed": true,
-        "content_hash": "sha256:10a9326f28ce3b2387fa0083d4895e1cf1dc05ded4f665e191fedd585d970551"
+        "content_hash": "sha256:4b3a002b8e188ce9b19907a9752c9b25cdd0aacfe14da8149568829d3966d57d"
       },
       {
         "check": "present",
@@ -74,6 +74,55 @@
         "local_only": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/clamp-probe/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/gpio-probe/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/lib/clamp_common.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/lib/gpio_measurements.sp",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/lib/smoke_devices.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pdk-smoke/cold-start.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pdk-smoke/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -88,16 +137,26 @@
         "passed": true,
         "value": {
           "ciel": "2.6.1",
-          "klt": "0.8.0",
+          "klt": "0.10.10",
           "ngspice": "46",
           "xschem": "3.4.7"
         }
+      },
+      {
+        "check": "pin",
+        "role": "tool_version",
+        "tool": "klt",
+        "passed": true,
+        "value": "0.10.10"
       }
-    ]
+    ],
+    "description": "PDK smoke, the G6 single-corner RC clamp probe (power-up ramps and an HBM pulse, tt only) and the first GPIO single-corner probe (function, levels, edges, delays, thresholds, leakage, pulls; tt, 27 C, nominal rails). Probes, not item-5 evidence."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -105,7 +164,7 @@
         "path": "signoff/attest/item9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:74cbcf55503d4f7534f5848cbad5e04da4942a322780e7a8710eb01f136677dc"
+      "content_hash": "sha256:57d932028e2b14532c1f7939b80e292619d51014a85bd090d9760135c5bb20f7"
     }
   }
 }

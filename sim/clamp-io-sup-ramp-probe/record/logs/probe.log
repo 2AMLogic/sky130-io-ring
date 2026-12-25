@@ -1,0 +1,3541 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * clamp-io-sup-ramp-probe: g6 closing probe, vddio clamp rise-time sweep at the sup.1 voltages, tt, 27 c
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t1u vp_V=2.97 tr_s=1u id_xmcl_pk_A=0.583382 gate_pk_V=2.9721 isup_pk_A=0.583394 ileak_end_A=3.4503E-05 state=on
+RESULT esd7_ramp_io_v2p97_t1u_mp1 vds_pk_V=2.97123 vgs_pk_V=1.87937 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mn1 vds_pk_V=2.82976 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mp2 vds_pk_V=2.97055 vgs_pk_V=2.97123 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mn2 vds_pk_V=2.98165 vgs_pk_V=2.82976 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mp3 vds_pk_V=2.98461 vgs_pk_V=2.97055 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mn3 vds_pk_V=2.9721 vgs_pk_V=2.98165 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t1u_mcl vds_pk_V=2.97 vgs_pk_V=2.9721 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_io_v2p97_t2u vp_V=2.97 tr_s=2u id_xmcl_pk_A=0.307037 gate_pk_V=2.10649 isup_pk_A=0.307064 ileak_end_A=6.17044E-09 state=on
+RESULT esd7_ramp_io_v2p97_t2u_mp1 vds_pk_V=2.97003 vgs_pk_V=1.28671 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mn1 vds_pk_V=1.84763 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mp2 vds_pk_V=2.08643 vgs_pk_V=2.97003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mn2 vds_pk_V=2.97012 vgs_pk_V=1.84763 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mp3 vds_pk_V=2.97016 vgs_pk_V=2.08643 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mn3 vds_pk_V=2.10649 vgs_pk_V=2.97012 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t2u_mcl vds_pk_V=2.97 vgs_pk_V=2.10649 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t3u vp_V=2.97 tr_s=3u id_xmcl_pk_A=0.122111 gate_pk_V=1.48023 isup_pk_A=0.122119 ileak_end_A=3.09542E-09 state=on
+RESULT esd7_ramp_io_v2p97_t3u_mp1 vds_pk_V=2.97 vgs_pk_V=0.943093 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mn1 vds_pk_V=0.708119 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mp2 vds_pk_V=1.27339 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mn2 vds_pk_V=2.97015 vgs_pk_V=0.708119 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mp3 vds_pk_V=2.97481 vgs_pk_V=1.27339 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mn3 vds_pk_V=1.48023 vgs_pk_V=2.97015 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3u_mcl vds_pk_V=2.97 vgs_pk_V=1.48023 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t3p25u vp_V=2.97 tr_s=3.25u id_xmcl_pk_A=0.0977515 gate_pk_V=1.38611 isup_pk_A=0.097759 ileak_end_A=2.0417E-09 state=on
+RESULT esd7_ramp_io_v2p97_t3p25u_mp1 vds_pk_V=2.97 vgs_pk_V=0.88071 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mn1 vds_pk_V=0.670482 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mp2 vds_pk_V=1.02809 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mn2 vds_pk_V=2.97002 vgs_pk_V=0.670482 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mp3 vds_pk_V=2.97008 vgs_pk_V=1.02809 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mn3 vds_pk_V=1.38611 vgs_pk_V=2.97002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p25u_mcl vds_pk_V=2.97 vgs_pk_V=1.38611 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_io_v2p97_t3p5u vp_V=2.97 tr_s=3.5u id_xmcl_pk_A=0.0647823 gate_pk_V=1.24735 isup_pk_A=0.064785 ileak_end_A=2.43724E-09 state=on
+RESULT esd7_ramp_io_v2p97_t3p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.825158 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mn1 vds_pk_V=0.639896 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mp2 vds_pk_V=0.924462 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mn2 vds_pk_V=2.97025 vgs_pk_V=0.639896 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mp3 vds_pk_V=2.97006 vgs_pk_V=0.924462 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mn3 vds_pk_V=1.24735 vgs_pk_V=2.97025 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p5u_mcl vds_pk_V=2.97 vgs_pk_V=1.24735 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t3p75u vp_V=2.97 tr_s=3.75u id_xmcl_pk_A=0.00455733 gate_pk_V=0.869794 isup_pk_A=0.00456224 ileak_end_A=3.45772E-09 state=on
+RESULT esd7_ramp_io_v2p97_t3p75u_mp1 vds_pk_V=2.97 vgs_pk_V=0.775501 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mn1 vds_pk_V=0.622988 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mp2 vds_pk_V=0.88738 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mn2 vds_pk_V=2.97 vgs_pk_V=0.622988 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mp3 vds_pk_V=2.97182 vgs_pk_V=0.88738 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mn3 vds_pk_V=0.869794 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t3p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.869794 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t4u vp_V=2.97 tr_s=4u id_xmcl_pk_A=0.000119863 gate_pk_V=0.651257 isup_pk_A=0.000124514 ileak_end_A=3.41073E-09 state=on
+RESULT esd7_ramp_io_v2p97_t4u_mp1 vds_pk_V=2.97 vgs_pk_V=0.730945 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mn1 vds_pk_V=0.610352 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mp2 vds_pk_V=0.856979 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.610352 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mp3 vds_pk_V=2.97012 vgs_pk_V=0.856979 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mn3 vds_pk_V=0.651257 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4u_mcl vds_pk_V=2.97 vgs_pk_V=0.651257 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t4p25u vp_V=2.97 tr_s=4.25u id_xmcl_pk_A=1.13476E-05 gate_pk_V=0.519705 isup_pk_A=1.55945E-05 ileak_end_A=3.61953E-09 state=on
+RESULT esd7_ramp_io_v2p97_t4p25u_mp1 vds_pk_V=2.97 vgs_pk_V=0.690819 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mn1 vds_pk_V=0.59971 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mp2 vds_pk_V=0.826011 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.59971 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.826011 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mn3 vds_pk_V=0.519705 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.519705 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t4p5u vp_V=2.97 tr_s=4.5u id_xmcl_pk_A=2.72137E-06 gate_pk_V=0.440487 isup_pk_A=1.49819E-05 ileak_end_A=3.61017E-09 state=off
+RESULT esd7_ramp_io_v2p97_t4p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.654555 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mn1 vds_pk_V=0.590557 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mp2 vds_pk_V=0.794699 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mn2 vds_pk_V=2.97046 vgs_pk_V=0.590557 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mp3 vds_pk_V=2.97079 vgs_pk_V=0.794699 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mn3 vds_pk_V=0.440487 vgs_pk_V=2.97046 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.440487 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t4p75u vp_V=2.97 tr_s=4.75u id_xmcl_pk_A=1.16194E-06 gate_pk_V=0.393401 isup_pk_A=1.46111E-05 ileak_end_A=3.33503E-09 state=off
+RESULT esd7_ramp_io_v2p97_t4p75u_mp1 vds_pk_V=2.97001 vgs_pk_V=0.621667 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mn1 vds_pk_V=0.58192 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mp2 vds_pk_V=0.764096 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.58192 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.764096 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mn3 vds_pk_V=0.393401 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t4p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.393401 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t5u vp_V=2.97 tr_s=5u id_xmcl_pk_A=7.49365E-07 gate_pk_V=0.368607 isup_pk_A=1.38568E-05 ileak_end_A=3.59226E-09 state=off
+RESULT esd7_ramp_io_v2p97_t5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.591741 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mn1 vds_pk_V=0.573644 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mp2 vds_pk_V=0.735437 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mn2 vds_pk_V=2.97032 vgs_pk_V=0.573644 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mp3 vds_pk_V=2.97067 vgs_pk_V=0.735437 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mn3 vds_pk_V=0.368607 vgs_pk_V=2.97032 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5u_mcl vds_pk_V=2.97 vgs_pk_V=0.368607 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t5p25u vp_V=2.97 tr_s=5.25u id_xmcl_pk_A=5.49862E-07 gate_pk_V=0.351954 isup_pk_A=1.31683E-05 ileak_end_A=3.34461E-09 state=off
+RESULT esd7_ramp_io_v2p97_t5p25u_mp1 vds_pk_V=2.97001 vgs_pk_V=0.564423 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mn1 vds_pk_V=0.565606 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mp2 vds_pk_V=0.709578 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.565606 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.709578 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mn3 vds_pk_V=0.351954 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.351954 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t5p5u vp_V=2.97 tr_s=5.5u id_xmcl_pk_A=4.38059E-07 gate_pk_V=0.339848 isup_pk_A=1.25929E-05 ileak_end_A=3.5692E-09 state=off
+RESULT esd7_ramp_io_v2p97_t5p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.539409 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mn1 vds_pk_V=0.557707 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mp2 vds_pk_V=0.686422 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mn2 vds_pk_V=2.97021 vgs_pk_V=0.557707 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mp3 vds_pk_V=2.97056 vgs_pk_V=0.686422 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mn3 vds_pk_V=0.339848 vgs_pk_V=2.97021 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.339848 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t5p75u vp_V=2.97 tr_s=5.75u id_xmcl_pk_A=3.66433E-07 gate_pk_V=0.330421 isup_pk_A=1.21059E-05 ileak_end_A=3.35291E-09 state=off
+RESULT esd7_ramp_io_v2p97_t5p75u_mp1 vds_pk_V=2.97001 vgs_pk_V=0.516435 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mn1 vds_pk_V=0.550299 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mp2 vds_pk_V=0.665716 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mn2 vds_pk_V=2.97 vgs_pk_V=0.550299 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.665716 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mn3 vds_pk_V=0.330421 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t5p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.330421 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t6u vp_V=2.97 tr_s=6u id_xmcl_pk_A=3.13348E-07 gate_pk_V=0.3228 isup_pk_A=1.16612E-05 ileak_end_A=3.57958E-09 state=off
+RESULT esd7_ramp_io_v2p97_t6u_mp1 vds_pk_V=2.97 vgs_pk_V=0.495274 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mn1 vds_pk_V=0.543663 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mp2 vds_pk_V=0.647242 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mn2 vds_pk_V=2.97018 vgs_pk_V=0.543663 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mp3 vds_pk_V=2.97048 vgs_pk_V=0.647242 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mn3 vds_pk_V=0.3228 vgs_pk_V=2.97018 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6u_mcl vds_pk_V=2.97 vgs_pk_V=0.3228 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t6p25u vp_V=2.97 tr_s=6.25u id_xmcl_pk_A=2.82636E-07 gate_pk_V=0.317823 isup_pk_A=1.12018E-05 ileak_end_A=3.36788E-09 state=off
+RESULT esd7_ramp_io_v2p97_t6p25u_mp1 vds_pk_V=2.97002 vgs_pk_V=0.475732 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mn1 vds_pk_V=0.537019 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mp2 vds_pk_V=0.630716 vgs_pk_V=2.97002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mn2 vds_pk_V=2.97 vgs_pk_V=0.537019 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.630716 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mn3 vds_pk_V=0.317823 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.317823 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t6p5u vp_V=2.97 tr_s=6.5u id_xmcl_pk_A=2.60387E-07 gate_pk_V=0.313646 isup_pk_A=1.0631E-05 ileak_end_A=3.58429E-09 state=off
+RESULT esd7_ramp_io_v2p97_t6p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.457636 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mn1 vds_pk_V=0.530294 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mp2 vds_pk_V=0.615853 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mn2 vds_pk_V=2.97019 vgs_pk_V=0.530294 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mp3 vds_pk_V=2.9704 vgs_pk_V=0.615853 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mn3 vds_pk_V=0.313646 vgs_pk_V=2.97019 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.313646 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t6p75u vp_V=2.97 tr_s=6.75u id_xmcl_pk_A=2.42507E-07 gate_pk_V=0.31004 isup_pk_A=9.80136E-06 ileak_end_A=3.39651E-09 state=off
+RESULT esd7_ramp_io_v2p97_t6p75u_mp1 vds_pk_V=2.97003 vgs_pk_V=0.440839 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mn1 vds_pk_V=0.524138 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mp2 vds_pk_V=0.602376 vgs_pk_V=2.97003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mn2 vds_pk_V=2.97 vgs_pk_V=0.524138 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mp3 vds_pk_V=2.97001 vgs_pk_V=0.602376 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mn3 vds_pk_V=0.31004 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t6p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.31004 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t7u vp_V=2.97 tr_s=7u id_xmcl_pk_A=2.27621E-07 gate_pk_V=0.306839 isup_pk_A=8.48945E-06 ileak_end_A=3.56496E-09 state=off
+RESULT esd7_ramp_io_v2p97_t7u_mp1 vds_pk_V=2.97 vgs_pk_V=0.425209 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mn1 vds_pk_V=0.518442 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mp2 vds_pk_V=0.589967 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mn2 vds_pk_V=2.97015 vgs_pk_V=0.518442 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mp3 vds_pk_V=2.97028 vgs_pk_V=0.589967 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mn3 vds_pk_V=0.306839 vgs_pk_V=2.97015 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7u_mcl vds_pk_V=2.97 vgs_pk_V=0.306839 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t7p25u vp_V=2.97 tr_s=7.25u id_xmcl_pk_A=2.14837E-07 gate_pk_V=0.303919 isup_pk_A=6.27259E-06 ileak_end_A=3.44452E-09 state=off
+RESULT esd7_ramp_io_v2p97_t7p25u_mp1 vds_pk_V=2.97002 vgs_pk_V=0.410634 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mn1 vds_pk_V=0.512548 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mp2 vds_pk_V=0.578295 vgs_pk_V=2.97002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mn2 vds_pk_V=2.97 vgs_pk_V=0.512548 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mp3 vds_pk_V=2.97 vgs_pk_V=0.578295 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mn3 vds_pk_V=0.303919 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.303919 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t7p5u vp_V=2.97 tr_s=7.5u id_xmcl_pk_A=2.03326E-07 gate_pk_V=0.301126 isup_pk_A=6.45781E-06 ileak_end_A=3.48003E-09 state=off
+RESULT esd7_ramp_io_v2p97_t7p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.397012 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mn1 vds_pk_V=0.506976 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mp2 vds_pk_V=0.566936 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mn2 vds_pk_V=2.9701 vgs_pk_V=0.506976 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mp3 vds_pk_V=2.97 vgs_pk_V=0.566936 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mn3 vds_pk_V=0.301126 vgs_pk_V=2.9701 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.301126 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t7p75u vp_V=2.97 tr_s=7.75u id_xmcl_pk_A=1.91853E-07 gate_pk_V=0.298137 isup_pk_A=8.49789E-06 ileak_end_A=3.56538E-09 state=off
+RESULT esd7_ramp_io_v2p97_t7p75u_mp1 vds_pk_V=2.97 vgs_pk_V=0.384255 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mn1 vds_pk_V=0.501928 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mp2 vds_pk_V=0.554828 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mn2 vds_pk_V=2.97006 vgs_pk_V=0.501928 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mp3 vds_pk_V=2.97 vgs_pk_V=0.554828 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mn3 vds_pk_V=0.298137 vgs_pk_V=2.97006 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t7p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.298137 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t8u vp_V=2.97 tr_s=8u id_xmcl_pk_A=1.7864E-07 gate_pk_V=0.294382 isup_pk_A=9.33467E-06 ileak_end_A=3.46768E-09 state=off
+RESULT esd7_ramp_io_v2p97_t8u_mp1 vds_pk_V=2.97 vgs_pk_V=0.372285 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mn1 vds_pk_V=0.496582 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mp2 vds_pk_V=0.543489 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mn2 vds_pk_V=2.97 vgs_pk_V=0.496582 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mp3 vds_pk_V=2.97026 vgs_pk_V=0.543489 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mn3 vds_pk_V=0.294382 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8u_mcl vds_pk_V=2.97 vgs_pk_V=0.294382 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t8p25u vp_V=2.97 tr_s=8.25u id_xmcl_pk_A=1.63529E-07 gate_pk_V=0.29043 isup_pk_A=9.33385E-06 ileak_end_A=3.6197E-09 state=off
+RESULT esd7_ramp_io_v2p97_t8p25u_mp1 vds_pk_V=2.97 vgs_pk_V=0.361033 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mn1 vds_pk_V=0.491816 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mp2 vds_pk_V=0.536407 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mn2 vds_pk_V=2.97 vgs_pk_V=0.491816 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mp3 vds_pk_V=2.97 vgs_pk_V=0.536407 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mn3 vds_pk_V=0.29043 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.29043 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v2p97_t8p5u vp_V=2.97 tr_s=8.5u id_xmcl_pk_A=1.58473E-07 gate_pk_V=0.288858 isup_pk_A=8.66615E-06 ileak_end_A=3.56269E-09 state=off
+RESULT esd7_ramp_io_v2p97_t8p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.350436 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mn1 vds_pk_V=0.48715 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mp2 vds_pk_V=0.52933 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mn2 vds_pk_V=2.97006 vgs_pk_V=0.48715 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mp3 vds_pk_V=2.97023 vgs_pk_V=0.52933 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mn3 vds_pk_V=0.288858 vgs_pk_V=2.97006 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.288858 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t8p75u vp_V=2.97 tr_s=8.75u id_xmcl_pk_A=1.53646E-07 gate_pk_V=0.287297 isup_pk_A=6.77189E-06 ileak_end_A=3.55018E-09 state=off
+RESULT esd7_ramp_io_v2p97_t8p75u_mp1 vds_pk_V=2.97 vgs_pk_V=0.340441 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mn1 vds_pk_V=0.482323 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mp2 vds_pk_V=0.521728 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mn2 vds_pk_V=2.97005 vgs_pk_V=0.482323 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mp3 vds_pk_V=2.97016 vgs_pk_V=0.521728 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mn3 vds_pk_V=0.287297 vgs_pk_V=2.97005 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t8p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.287297 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t9u vp_V=2.97 tr_s=9u id_xmcl_pk_A=1.48349E-07 gate_pk_V=0.285488 isup_pk_A=5.56022E-06 ileak_end_A=3.48931E-09 state=off
+RESULT esd7_ramp_io_v2p97_t9u_mp1 vds_pk_V=2.97 vgs_pk_V=0.330998 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mn1 vds_pk_V=0.478219 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mp2 vds_pk_V=0.512806 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mn2 vds_pk_V=2.97 vgs_pk_V=0.478219 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mp3 vds_pk_V=2.97 vgs_pk_V=0.512806 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mn3 vds_pk_V=0.285488 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9u_mcl vds_pk_V=2.97 vgs_pk_V=0.285488 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t9p25u vp_V=2.97 tr_s=9.25u id_xmcl_pk_A=1.40681E-07 gate_pk_V=0.282655 isup_pk_A=7.99854E-06 ileak_end_A=3.47201E-09 state=off
+RESULT esd7_ramp_io_v2p97_t9p25u_mp1 vds_pk_V=2.97 vgs_pk_V=0.322062 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mn1 vds_pk_V=0.473711 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mp2 vds_pk_V=0.505732 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mn2 vds_pk_V=2.97 vgs_pk_V=0.473711 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mp3 vds_pk_V=2.97015 vgs_pk_V=0.505732 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mn3 vds_pk_V=0.282655 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p25u_mcl vds_pk_V=2.97 vgs_pk_V=0.282655 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t9p5u vp_V=2.97 tr_s=9.5u id_xmcl_pk_A=1.31248E-07 gate_pk_V=0.279601 isup_pk_A=8.42813E-06 ileak_end_A=3.60447E-09 state=off
+RESULT esd7_ramp_io_v2p97_t9p5u_mp1 vds_pk_V=2.97 vgs_pk_V=0.313595 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mn1 vds_pk_V=0.469831 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mp2 vds_pk_V=0.500866 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mn2 vds_pk_V=2.97 vgs_pk_V=0.469831 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mp3 vds_pk_V=2.97 vgs_pk_V=0.500866 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mn3 vds_pk_V=0.279601 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p5u_mcl vds_pk_V=2.97 vgs_pk_V=0.279601 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t9p75u vp_V=2.97 tr_s=9.75u id_xmcl_pk_A=1.28788E-07 gate_pk_V=0.278644 isup_pk_A=7.53414E-06 ileak_end_A=3.42191E-09 state=off
+RESULT esd7_ramp_io_v2p97_t9p75u_mp1 vds_pk_V=2.97 vgs_pk_V=0.30556 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mn1 vds_pk_V=0.465764 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mp2 vds_pk_V=0.495011 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mn2 vds_pk_V=2.97 vgs_pk_V=0.465764 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mp3 vds_pk_V=2.97 vgs_pk_V=0.495011 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mn3 vds_pk_V=0.278644 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t9p75u_mcl vds_pk_V=2.97 vgs_pk_V=0.278644 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t10u vp_V=2.97 tr_s=10u id_xmcl_pk_A=1.25825E-07 gate_pk_V=0.277433 isup_pk_A=4.5737E-06 ileak_end_A=3.52792E-09 state=off
+RESULT esd7_ramp_io_v2p97_t10u_mp1 vds_pk_V=2.97 vgs_pk_V=0.297926 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mn1 vds_pk_V=0.461981 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mp2 vds_pk_V=0.487139 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mn2 vds_pk_V=2.97002 vgs_pk_V=0.461981 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mp3 vds_pk_V=2.97008 vgs_pk_V=0.487139 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mn3 vds_pk_V=0.277433 vgs_pk_V=2.97002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t10u_mcl vds_pk_V=2.97 vgs_pk_V=0.277433 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t12u vp_V=2.97 tr_s=12u id_xmcl_pk_A=9.5643E-08 gate_pk_V=0.263688 isup_pk_A=5.84123E-06 ileak_end_A=3.49204E-09 state=off
+RESULT esd7_ramp_io_v2p97_t12u_mp1 vds_pk_V=2.97 vgs_pk_V=0.248288 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mn1 vds_pk_V=0.435317 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mp2 vds_pk_V=0.452973 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mn2 vds_pk_V=2.97 vgs_pk_V=0.435317 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mp3 vds_pk_V=2.97003 vgs_pk_V=0.452973 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mn3 vds_pk_V=0.263688 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t12u_mcl vds_pk_V=2.97 vgs_pk_V=0.263688 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t14p6u vp_V=2.97 tr_s=14.6u id_xmcl_pk_A=7.56433E-08 gate_pk_V=0.252693 isup_pk_A=5.55113E-06 ileak_end_A=3.53985E-09 state=off
+RESULT esd7_ramp_io_v2p97_t14p6u_mp1 vds_pk_V=2.97 vgs_pk_V=0.204078 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mn1 vds_pk_V=0.408691 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mp2 vds_pk_V=0.42102 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.408691 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mp3 vds_pk_V=2.97 vgs_pk_V=0.42102 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mn3 vds_pk_V=0.252693 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p6u_mcl vds_pk_V=2.97 vgs_pk_V=0.252693 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t14p85u vp_V=2.97 tr_s=14.85u id_xmcl_pk_A=7.47043E-08 gate_pk_V=0.251926 isup_pk_A=4.28658E-06 ileak_end_A=3.46424E-09 state=off
+RESULT esd7_ramp_io_v2p97_t14p85u_mp1 vds_pk_V=2.97 vgs_pk_V=0.200642 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mn1 vds_pk_V=0.406495 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mp2 vds_pk_V=0.418463 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mn2 vds_pk_V=2.97 vgs_pk_V=0.406495 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mp3 vds_pk_V=2.97 vgs_pk_V=0.418463 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mn3 vds_pk_V=0.251926 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t14p85u_mcl vds_pk_V=2.97 vgs_pk_V=0.251926 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t15u vp_V=2.97 tr_s=15u id_xmcl_pk_A=7.34844E-08 gate_pk_V=0.251278 isup_pk_A=5.35996E-06 ileak_end_A=3.46718E-09 state=off
+RESULT esd7_ramp_io_v2p97_t15u_mp1 vds_pk_V=2.97 vgs_pk_V=0.198636 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mn1 vds_pk_V=0.405084 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mp2 vds_pk_V=0.417365 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mn2 vds_pk_V=2.97001 vgs_pk_V=0.405084 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mp3 vds_pk_V=2.97 vgs_pk_V=0.417365 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mn3 vds_pk_V=0.251278 vgs_pk_V=2.97001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15u_mcl vds_pk_V=2.97 vgs_pk_V=0.251278 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t15p35u vp_V=2.97 tr_s=15.35u id_xmcl_pk_A=7.19676E-08 gate_pk_V=0.250212 isup_pk_A=5.07062E-06 ileak_end_A=3.52386E-09 state=off
+RESULT esd7_ramp_io_v2p97_t15p35u_mp1 vds_pk_V=2.97 vgs_pk_V=0.194107 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mn1 vds_pk_V=0.402274 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mp2 vds_pk_V=0.414094 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mn2 vds_pk_V=2.97 vgs_pk_V=0.402274 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mp3 vds_pk_V=2.97003 vgs_pk_V=0.414094 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mn3 vds_pk_V=0.250212 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t15p35u_mcl vds_pk_V=2.97 vgs_pk_V=0.250212 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t20u vp_V=2.97 tr_s=20u id_xmcl_pk_A=5.44011E-08 gate_pk_V=0.236585 isup_pk_A=2.51415E-06 ileak_end_A=3.50501E-09 state=off
+RESULT esd7_ramp_io_v2p97_t20u_mp1 vds_pk_V=2.97 vgs_pk_V=0.148981 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mn1 vds_pk_V=0.370442 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mp2 vds_pk_V=0.381889 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mn2 vds_pk_V=2.97 vgs_pk_V=0.370442 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mp3 vds_pk_V=2.97 vgs_pk_V=0.381889 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mn3 vds_pk_V=0.236585 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t20u_mcl vds_pk_V=2.97 vgs_pk_V=0.236585 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v2p97_t50u vp_V=2.97 tr_s=50u id_xmcl_pk_A=2.82729E-08 gate_pk_V=0.204513 isup_pk_A=7.49492E-07 ileak_end_A=3.52365E-09 state=off
+RESULT esd7_ramp_io_v2p97_t50u_mp1 vds_pk_V=2.97 vgs_pk_V=0.0596182 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mn1 vds_pk_V=0.287924 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mp2 vds_pk_V=0.311208 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mn2 vds_pk_V=2.97 vgs_pk_V=0.287924 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mp3 vds_pk_V=2.97 vgs_pk_V=0.311208 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mn3 vds_pk_V=0.204513 vgs_pk_V=2.97 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v2p97_t50u_mcl vds_pk_V=2.97 vgs_pk_V=0.204513 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t1u vp_V=3.3 tr_s=1u id_xmcl_pk_A=0.690161 gate_pk_V=3.30027 isup_pk_A=0.69022 ileak_end_A=3.91783E-05 state=on
+RESULT esd7_ramp_io_v3p3_t1u_mp1 vds_pk_V=3.30102 vgs_pk_V=2.08814 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mn1 vds_pk_V=3.08962 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mp2 vds_pk_V=3.30002 vgs_pk_V=3.30102 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mn2 vds_pk_V=3.31159 vgs_pk_V=3.08962 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mp3 vds_pk_V=3.31516 vgs_pk_V=3.30002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mn3 vds_pk_V=3.30027 vgs_pk_V=3.31159 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t1u_mcl vds_pk_V=3.3 vgs_pk_V=3.30027 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_io_v3p3_t2u vp_V=3.3 tr_s=2u id_xmcl_pk_A=0.370902 gate_pk_V=2.31013 isup_pk_A=0.370922 ileak_end_A=6.69046E-09 state=on
+RESULT esd7_ramp_io_v3p3_t2u_mp1 vds_pk_V=3.30003 vgs_pk_V=1.42962 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mn1 vds_pk_V=1.98614 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mp2 vds_pk_V=2.28995 vgs_pk_V=3.30003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mn2 vds_pk_V=3.30011 vgs_pk_V=1.98614 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mp3 vds_pk_V=3.30014 vgs_pk_V=2.28995 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mn3 vds_pk_V=2.31013 vgs_pk_V=3.30011 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t2u_mcl vds_pk_V=3.3 vgs_pk_V=2.31013 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t3u vp_V=3.3 tr_s=3u id_xmcl_pk_A=0.152765 gate_pk_V=1.59137 isup_pk_A=0.152768 ileak_end_A=2.35806E-09 state=on
+RESULT esd7_ramp_io_v3p3_t3u_mp1 vds_pk_V=3.3 vgs_pk_V=1.04784 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mn1 vds_pk_V=0.868602 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mp2 vds_pk_V=1.55558 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mn2 vds_pk_V=3.30002 vgs_pk_V=0.868602 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mp3 vds_pk_V=3.30006 vgs_pk_V=1.55558 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mn3 vds_pk_V=1.59137 vgs_pk_V=3.30002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3u_mcl vds_pk_V=3.3 vgs_pk_V=1.59137 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t3p25u vp_V=3.3 tr_s=3.25u id_xmcl_pk_A=0.132033 gate_pk_V=1.51621 isup_pk_A=0.132042 ileak_end_A=4.0827E-09 state=on
+RESULT esd7_ramp_io_v3p3_t3p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.978532 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mn1 vds_pk_V=0.720223 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mp2 vds_pk_V=1.35053 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mn2 vds_pk_V=3.30101 vgs_pk_V=0.720223 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mp3 vds_pk_V=3.30463 vgs_pk_V=1.35053 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mn3 vds_pk_V=1.51621 vgs_pk_V=3.30101 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p25u_mcl vds_pk_V=3.3 vgs_pk_V=1.51621 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t3p5u vp_V=3.3 tr_s=3.5u id_xmcl_pk_A=0.106173 gate_pk_V=1.42017 isup_pk_A=0.106182 ileak_end_A=3.61104E-09 state=on
+RESULT esd7_ramp_io_v3p3_t3p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.916812 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mn1 vds_pk_V=0.683461 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mp2 vds_pk_V=1.10419 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mn2 vds_pk_V=3.30001 vgs_pk_V=0.683461 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mp3 vds_pk_V=3.30002 vgs_pk_V=1.10419 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mn3 vds_pk_V=1.42017 vgs_pk_V=3.30001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p5u_mcl vds_pk_V=3.3 vgs_pk_V=1.42017 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t3p75u vp_V=3.3 tr_s=3.75u id_xmcl_pk_A=0.0998536 gate_pk_V=1.39676 isup_pk_A=0.0998561 ileak_end_A=3.69107E-09 state=on
+RESULT esd7_ramp_io_v3p3_t3p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.861639 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mn1 vds_pk_V=0.653097 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mp2 vds_pk_V=0.951381 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mn2 vds_pk_V=3.30001 vgs_pk_V=0.653097 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mp3 vds_pk_V=3.30077 vgs_pk_V=0.951381 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mn3 vds_pk_V=1.39676 vgs_pk_V=3.30001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t3p75u_mcl vds_pk_V=3.3 vgs_pk_V=1.39676 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t4u vp_V=3.3 tr_s=4u id_xmcl_pk_A=0.0272415 gate_pk_V=1.05839 isup_pk_A=0.0272472 ileak_end_A=4.14127E-09 state=on
+RESULT esd7_ramp_io_v3p3_t4u_mp1 vds_pk_V=3.3 vgs_pk_V=0.812135 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mn1 vds_pk_V=0.631636 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mp2 vds_pk_V=0.909476 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mn2 vds_pk_V=3.30058 vgs_pk_V=0.631636 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mp3 vds_pk_V=3.30002 vgs_pk_V=0.909476 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mn3 vds_pk_V=1.05839 vgs_pk_V=3.30058 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4u_mcl vds_pk_V=3.3 vgs_pk_V=1.05839 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t4p25u vp_V=3.3 tr_s=4.25u id_xmcl_pk_A=0.00130677 gate_pk_V=0.788343 isup_pk_A=0.0013118 ileak_end_A=3.75625E-09 state=on
+RESULT esd7_ramp_io_v3p3_t4p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.767554 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mn1 vds_pk_V=0.618996 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mp2 vds_pk_V=0.8788 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mn2 vds_pk_V=3.3 vgs_pk_V=0.618996 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mp3 vds_pk_V=3.30079 vgs_pk_V=0.8788 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mn3 vds_pk_V=0.788343 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.788343 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t4p5u vp_V=3.3 tr_s=4.5u id_xmcl_pk_A=7.08465E-05 gate_pk_V=0.621738 isup_pk_A=7.52542E-05 ileak_end_A=3.75478E-09 state=on
+RESULT esd7_ramp_io_v3p3_t4p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.727262 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mn1 vds_pk_V=0.607986 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mp2 vds_pk_V=0.850553 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mn2 vds_pk_V=3.30032 vgs_pk_V=0.607986 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.850553 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mn3 vds_pk_V=0.621738 vgs_pk_V=3.30032 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.621738 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t4p75u vp_V=3.3 tr_s=4.75u id_xmcl_pk_A=1.06296E-05 gate_pk_V=0.515898 isup_pk_A=1.58877E-05 ileak_end_A=3.95965E-09 state=on
+RESULT esd7_ramp_io_v3p3_t4p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.690722 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mn1 vds_pk_V=0.599088 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mp2 vds_pk_V=0.823203 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mn2 vds_pk_V=3.3 vgs_pk_V=0.599088 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mp3 vds_pk_V=3.30044 vgs_pk_V=0.823203 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mn3 vds_pk_V=0.515898 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t4p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.515898 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t5u vp_V=3.3 tr_s=5u id_xmcl_pk_A=3.14784E-06 gate_pk_V=0.448286 isup_pk_A=1.43563E-05 ileak_end_A=3.7679E-09 state=off
+RESULT esd7_ramp_io_v3p3_t5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.657473 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mn1 vds_pk_V=0.590862 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mp2 vds_pk_V=0.796407 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mn2 vds_pk_V=3.30024 vgs_pk_V=0.590862 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.796407 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mn3 vds_pk_V=0.448286 vgs_pk_V=3.30024 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5u_mcl vds_pk_V=3.3 vgs_pk_V=0.448286 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t5p25u vp_V=3.3 tr_s=5.25u id_xmcl_pk_A=1.4537E-06 gate_pk_V=0.405554 isup_pk_A=1.37307E-05 ileak_end_A=3.96041E-09 state=off
+RESULT esd7_ramp_io_v3p3_t5p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.627121 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mn1 vds_pk_V=0.582778 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mp2 vds_pk_V=0.77044 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mn2 vds_pk_V=3.3 vgs_pk_V=0.582778 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mp3 vds_pk_V=3.3005 vgs_pk_V=0.77044 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mn3 vds_pk_V=0.405554 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.405554 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t5p5u vp_V=3.3 tr_s=5.5u id_xmcl_pk_A=8.85555E-07 gate_pk_V=0.378306 isup_pk_A=1.33372E-05 ileak_end_A=3.69927E-09 state=off
+RESULT esd7_ramp_io_v3p3_t5p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.599328 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mn1 vds_pk_V=0.574671 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mp2 vds_pk_V=0.745447 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mn2 vds_pk_V=3.30011 vgs_pk_V=0.574671 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.745447 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mn3 vds_pk_V=0.378306 vgs_pk_V=3.30011 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.378306 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t5p75u vp_V=3.3 tr_s=5.75u id_xmcl_pk_A=6.39034E-07 gate_pk_V=0.360512 isup_pk_A=1.29998E-05 ileak_end_A=3.9624E-09 state=off
+RESULT esd7_ramp_io_v3p3_t5p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.573802 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mn1 vds_pk_V=0.567806 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mp2 vds_pk_V=0.721857 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mn2 vds_pk_V=3.3 vgs_pk_V=0.567806 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mp3 vds_pk_V=3.30052 vgs_pk_V=0.721857 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mn3 vds_pk_V=0.360512 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t5p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.360512 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t6u vp_V=3.3 tr_s=6u id_xmcl_pk_A=5.03883E-07 gate_pk_V=0.347644 isup_pk_A=1.26771E-05 ileak_end_A=3.66375E-09 state=off
+RESULT esd7_ramp_io_v3p3_t6u_mp1 vds_pk_V=3.3 vgs_pk_V=0.550292 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mn1 vds_pk_V=0.561047 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mp2 vds_pk_V=0.699204 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mn2 vds_pk_V=3.3 vgs_pk_V=0.561047 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.699204 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mn3 vds_pk_V=0.347644 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6u_mcl vds_pk_V=3.3 vgs_pk_V=0.347644 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t6p25u vp_V=3.3 tr_s=6.25u id_xmcl_pk_A=4.10437E-07 gate_pk_V=0.336556 isup_pk_A=1.22984E-05 ileak_end_A=4.0042E-09 state=off
+RESULT esd7_ramp_io_v3p3_t6p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.528579 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mn1 vds_pk_V=0.554052 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mp2 vds_pk_V=0.677104 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mn2 vds_pk_V=3.30012 vgs_pk_V=0.554052 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mp3 vds_pk_V=3.30047 vgs_pk_V=0.677104 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mn3 vds_pk_V=0.336556 vgs_pk_V=3.30012 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.336556 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t6p5u vp_V=3.3 tr_s=6.5u id_xmcl_pk_A=3.36598E-07 gate_pk_V=0.326808 isup_pk_A=1.16431E-05 ileak_end_A=3.69834E-09 state=off
+RESULT esd7_ramp_io_v3p3_t6p5u_mp1 vds_pk_V=3.30003 vgs_pk_V=0.508474 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mn1 vds_pk_V=0.547613 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mp2 vds_pk_V=0.658675 vgs_pk_V=3.30003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mn2 vds_pk_V=3.3 vgs_pk_V=0.547613 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.658675 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mn3 vds_pk_V=0.326808 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.326808 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t6p75u vp_V=3.3 tr_s=6.75u id_xmcl_pk_A=3.10713E-07 gate_pk_V=0.322638 isup_pk_A=1.00668E-05 ileak_end_A=4.02336E-09 state=off
+RESULT esd7_ramp_io_v3p3_t6p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.489811 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mn1 vds_pk_V=0.541696 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mp2 vds_pk_V=0.644195 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mn2 vds_pk_V=3.30021 vgs_pk_V=0.541696 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mp3 vds_pk_V=3.30035 vgs_pk_V=0.644195 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mn3 vds_pk_V=0.322638 vgs_pk_V=3.30021 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t6p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.322638 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t7u vp_V=3.3 tr_s=7u id_xmcl_pk_A=2.90106E-07 gate_pk_V=0.31908 isup_pk_A=6.33467E-06 ileak_end_A=3.80434E-09 state=off
+RESULT esd7_ramp_io_v3p3_t7u_mp1 vds_pk_V=3.30002 vgs_pk_V=0.472445 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mn1 vds_pk_V=0.535387 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mp2 vds_pk_V=0.630497 vgs_pk_V=3.30002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mn2 vds_pk_V=3.3 vgs_pk_V=0.535387 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mp3 vds_pk_V=3.3 vgs_pk_V=0.630497 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mn3 vds_pk_V=0.31908 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7u_mcl vds_pk_V=3.3 vgs_pk_V=0.31908 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t7p25u vp_V=3.3 tr_s=7.25u id_xmcl_pk_A=2.71926E-07 gate_pk_V=0.315714 isup_pk_A=8.88533E-06 ileak_end_A=3.82798E-09 state=off
+RESULT esd7_ramp_io_v3p3_t7p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.456251 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mn1 vds_pk_V=0.529794 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mp2 vds_pk_V=0.616476 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mn2 vds_pk_V=3.30011 vgs_pk_V=0.529794 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mp3 vds_pk_V=3.3 vgs_pk_V=0.616476 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mn3 vds_pk_V=0.315714 vgs_pk_V=3.30011 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.315714 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t7p5u vp_V=3.3 tr_s=7.5u id_xmcl_pk_A=2.52091E-07 gate_pk_V=0.311705 isup_pk_A=1.04378E-05 ileak_end_A=3.81137E-09 state=off
+RESULT esd7_ramp_io_v3p3_t7p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.441116 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mn1 vds_pk_V=0.52435 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mp2 vds_pk_V=0.601871 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mn2 vds_pk_V=3.3 vgs_pk_V=0.52435 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mp3 vds_pk_V=3.30031 vgs_pk_V=0.601871 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mn3 vds_pk_V=0.311705 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.311705 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t7p75u vp_V=3.3 tr_s=7.75u id_xmcl_pk_A=2.20476E-07 gate_pk_V=0.305288 isup_pk_A=1.04055E-05 ileak_end_A=3.77032E-09 state=off
+RESULT esd7_ramp_io_v3p3_t7p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.426942 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mn1 vds_pk_V=0.518572 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mp2 vds_pk_V=0.588068 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mn2 vds_pk_V=3.30008 vgs_pk_V=0.518572 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mp3 vds_pk_V=3.30032 vgs_pk_V=0.588068 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mn3 vds_pk_V=0.305288 vgs_pk_V=3.30008 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t7p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.305288 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t8u vp_V=3.3 tr_s=8u id_xmcl_pk_A=2.13057E-07 gate_pk_V=0.303545 isup_pk_A=9.1572E-06 ileak_end_A=4.03885E-09 state=off
+RESULT esd7_ramp_io_v3p3_t8u_mp1 vds_pk_V=3.30002 vgs_pk_V=0.413643 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mn1 vds_pk_V=0.513838 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mp2 vds_pk_V=0.579456 vgs_pk_V=3.30002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mn2 vds_pk_V=3.3 vgs_pk_V=0.513838 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mp3 vds_pk_V=3.3 vgs_pk_V=0.579456 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mn3 vds_pk_V=0.303545 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8u_mcl vds_pk_V=3.3 vgs_pk_V=0.303545 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t8p25u vp_V=3.3 tr_s=8.25u id_xmcl_pk_A=2.0583E-07 gate_pk_V=0.301768 isup_pk_A=5.37792E-06 ileak_end_A=3.82972E-09 state=off
+RESULT esd7_ramp_io_v3p3_t8p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.40114 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mn1 vds_pk_V=0.508547 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mp2 vds_pk_V=0.5703 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mn2 vds_pk_V=3.30009 vgs_pk_V=0.508547 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mp3 vds_pk_V=3.30009 vgs_pk_V=0.5703 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mn3 vds_pk_V=0.301768 vgs_pk_V=3.30009 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.301768 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t8p5u vp_V=3.3 tr_s=8.5u id_xmcl_pk_A=1.96237E-07 gate_pk_V=0.299232 isup_pk_A=8.99104E-06 ileak_end_A=3.9482E-09 state=off
+RESULT esd7_ramp_io_v3p3_t8p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.389367 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mn1 vds_pk_V=0.503951 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mp2 vds_pk_V=0.558766 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mn2 vds_pk_V=3.3 vgs_pk_V=0.503951 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mp3 vds_pk_V=3.30019 vgs_pk_V=0.558766 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mn3 vds_pk_V=0.299232 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.299232 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t8p75u vp_V=3.3 tr_s=8.75u id_xmcl_pk_A=1.76024E-07 gate_pk_V=0.294077 isup_pk_A=9.56996E-06 ileak_end_A=3.98495E-09 state=off
+RESULT esd7_ramp_io_v3p3_t8p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.378262 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mn1 vds_pk_V=0.499208 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mp2 vds_pk_V=0.549054 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mn2 vds_pk_V=3.30002 vgs_pk_V=0.499208 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mp3 vds_pk_V=3.30025 vgs_pk_V=0.549054 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mn3 vds_pk_V=0.294077 vgs_pk_V=3.30002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t8p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.294077 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t9u vp_V=3.3 tr_s=9u id_xmcl_pk_A=1.72566E-07 gate_pk_V=0.29306 isup_pk_A=8.34034E-06 ileak_end_A=3.75118E-09 state=off
+RESULT esd7_ramp_io_v3p3_t9u_mp1 vds_pk_V=3.30001 vgs_pk_V=0.367769 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mn1 vds_pk_V=0.494711 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mp2 vds_pk_V=0.542871 vgs_pk_V=3.30001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mn2 vds_pk_V=3.3 vgs_pk_V=0.494711 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mp3 vds_pk_V=3.3 vgs_pk_V=0.542871 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mn3 vds_pk_V=0.29306 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9u_mcl vds_pk_V=3.3 vgs_pk_V=0.29306 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t9p25u vp_V=3.3 tr_s=9.25u id_xmcl_pk_A=1.68362E-07 gate_pk_V=0.291762 isup_pk_A=5.56122E-06 ileak_end_A=3.92809E-09 state=off
+RESULT esd7_ramp_io_v3p3_t9p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.357841 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mn1 vds_pk_V=0.490399 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mp2 vds_pk_V=0.534964 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mn2 vds_pk_V=3.3 vgs_pk_V=0.490399 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mp3 vds_pk_V=3.3 vgs_pk_V=0.534964 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mn3 vds_pk_V=0.291762 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.291762 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t9p5u vp_V=3.3 tr_s=9.5u id_xmcl_pk_A=1.59079E-07 gate_pk_V=0.288653 isup_pk_A=8.76627E-06 ileak_end_A=4.0142E-09 state=off
+RESULT esd7_ramp_io_v3p3_t9p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.348433 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mn1 vds_pk_V=0.486095 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mp2 vds_pk_V=0.524976 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mn2 vds_pk_V=3.30001 vgs_pk_V=0.486095 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mp3 vds_pk_V=3.3 vgs_pk_V=0.524976 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mn3 vds_pk_V=0.288653 vgs_pk_V=3.30001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.288653 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t9p75u vp_V=3.3 tr_s=9.75u id_xmcl_pk_A=1.49531E-07 gate_pk_V=0.286002 isup_pk_A=8.60754E-06 ileak_end_A=3.74364E-09 state=off
+RESULT esd7_ramp_io_v3p3_t9p75u_mp1 vds_pk_V=3.3 vgs_pk_V=0.339506 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mn1 vds_pk_V=0.482114 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mp2 vds_pk_V=0.520529 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mn2 vds_pk_V=3.3 vgs_pk_V=0.482114 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mp3 vds_pk_V=3.3 vgs_pk_V=0.520529 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mn3 vds_pk_V=0.286002 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t9p75u_mcl vds_pk_V=3.3 vgs_pk_V=0.286002 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t10u vp_V=3.3 tr_s=10u id_xmcl_pk_A=1.47346E-07 gate_pk_V=0.285216 isup_pk_A=5.42027E-06 ileak_end_A=3.94307E-09 state=off
+RESULT esd7_ramp_io_v3p3_t10u_mp1 vds_pk_V=3.3 vgs_pk_V=0.331024 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mn1 vds_pk_V=0.478057 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mp2 vds_pk_V=0.514099 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mn2 vds_pk_V=3.30004 vgs_pk_V=0.478057 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mp3 vds_pk_V=3.3001 vgs_pk_V=0.514099 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mn3 vds_pk_V=0.285216 vgs_pk_V=3.30004 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t10u_mcl vds_pk_V=3.3 vgs_pk_V=0.285216 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t12u vp_V=3.3 tr_s=12u id_xmcl_pk_A=1.11147E-07 gate_pk_V=0.271431 isup_pk_A=6.86486E-06 ileak_end_A=3.81626E-09 state=off
+RESULT esd7_ramp_io_v3p3_t12u_mp1 vds_pk_V=3.3 vgs_pk_V=0.275872 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mn1 vds_pk_V=0.450577 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mp2 vds_pk_V=0.472322 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mn2 vds_pk_V=3.3 vgs_pk_V=0.450577 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mp3 vds_pk_V=3.3001 vgs_pk_V=0.472322 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mn3 vds_pk_V=0.271431 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t12u_mcl vds_pk_V=3.3 vgs_pk_V=0.271431 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t15u vp_V=3.3 tr_s=15u id_xmcl_pk_A=8.36262E-08 gate_pk_V=0.257527 isup_pk_A=5.40153E-06 ileak_end_A=3.93471E-09 state=off
+RESULT esd7_ramp_io_v3p3_t15u_mp1 vds_pk_V=3.3 vgs_pk_V=0.220704 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mn1 vds_pk_V=0.41905 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mp2 vds_pk_V=0.432687 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mn2 vds_pk_V=3.3 vgs_pk_V=0.41905 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mp3 vds_pk_V=3.30005 vgs_pk_V=0.432687 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mn3 vds_pk_V=0.257527 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t15u_mcl vds_pk_V=3.3 vgs_pk_V=0.257527 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p3_t16p25u vp_V=3.3 tr_s=16.25u id_xmcl_pk_A=7.47967E-08 gate_pk_V=0.251765 isup_pk_A=3.609E-06 ileak_end_A=3.89353E-09 state=off
+RESULT esd7_ramp_io_v3p3_t16p25u_mp1 vds_pk_V=3.3 vgs_pk_V=0.203729 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mn1 vds_pk_V=0.408301 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mp2 vds_pk_V=0.42013 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mn2 vds_pk_V=3.3 vgs_pk_V=0.408301 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mp3 vds_pk_V=3.30001 vgs_pk_V=0.42013 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mn3 vds_pk_V=0.251765 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p25u_mcl vds_pk_V=3.3 vgs_pk_V=0.251765 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t16p5u vp_V=3.3 tr_s=16.5u id_xmcl_pk_A=7.43598E-08 gate_pk_V=0.251847 isup_pk_A=5.39046E-06 ileak_end_A=3.85785E-09 state=off
+RESULT esd7_ramp_io_v3p3_t16p5u_mp1 vds_pk_V=3.3 vgs_pk_V=0.200642 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mn1 vds_pk_V=0.406503 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mp2 vds_pk_V=0.41866 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mn2 vds_pk_V=3.3 vgs_pk_V=0.406503 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mp3 vds_pk_V=3.30003 vgs_pk_V=0.41866 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mn3 vds_pk_V=0.251847 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t16p5u_mcl vds_pk_V=3.3 vgs_pk_V=0.251847 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t17u vp_V=3.3 tr_s=17u id_xmcl_pk_A=7.18764E-08 gate_pk_V=0.250195 isup_pk_A=5.18532E-06 ileak_end_A=3.93796E-09 state=off
+RESULT esd7_ramp_io_v3p3_t17u_mp1 vds_pk_V=3.3 vgs_pk_V=0.194742 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mn1 vds_pk_V=0.402501 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mp2 vds_pk_V=0.414573 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mn2 vds_pk_V=3.30001 vgs_pk_V=0.402501 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mp3 vds_pk_V=3.3 vgs_pk_V=0.414573 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mn3 vds_pk_V=0.250195 vgs_pk_V=3.30001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t17u_mcl vds_pk_V=3.3 vgs_pk_V=0.250195 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t20u vp_V=3.3 tr_s=20u id_xmcl_pk_A=6.00858E-08 gate_pk_V=0.24127 isup_pk_A=3.88242E-06 ileak_end_A=3.91838E-09 state=off
+RESULT esd7_ramp_io_v3p3_t20u_mp1 vds_pk_V=3.3 vgs_pk_V=0.165533 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mn1 vds_pk_V=0.382684 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mp2 vds_pk_V=0.393435 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mn2 vds_pk_V=3.3 vgs_pk_V=0.382684 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mp3 vds_pk_V=3.3 vgs_pk_V=0.393435 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mn3 vds_pk_V=0.24127 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t20u_mcl vds_pk_V=3.3 vgs_pk_V=0.24127 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p3_t50u vp_V=3.3 tr_s=50u id_xmcl_pk_A=2.98547E-08 gate_pk_V=0.207287 isup_pk_A=8.9155E-07 ileak_end_A=3.91017E-09 state=off
+RESULT esd7_ramp_io_v3p3_t50u_mp1 vds_pk_V=3.3 vgs_pk_V=0.0662398 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mn1 vds_pk_V=0.295671 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mp2 vds_pk_V=0.317215 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mn2 vds_pk_V=3.3 vgs_pk_V=0.295671 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mp3 vds_pk_V=3.3 vgs_pk_V=0.317215 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mn3 vds_pk_V=0.207287 vgs_pk_V=3.3 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p3_t50u_mcl vds_pk_V=3.3 vgs_pk_V=0.207287 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_io_v3p63_t1u vp_V=3.63 tr_s=1u id_xmcl_pk_A=0.797972 gate_pk_V=3.63011 isup_pk_A=0.798128 ileak_end_A=-4.39545E-05 state=on
+RESULT esd7_ramp_io_v3p63_t1u_mp1 vds_pk_V=3.63105 vgs_pk_V=2.2969 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mn1 vds_pk_V=3.34995 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mp2 vds_pk_V=3.63004 vgs_pk_V=3.63105 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mn2 vds_pk_V=3.6412 vgs_pk_V=3.34995 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mp3 vds_pk_V=3.64581 vgs_pk_V=3.63004 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mn3 vds_pk_V=3.63011 vgs_pk_V=3.6412 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t1u_mcl vds_pk_V=3.63 vgs_pk_V=3.63011 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1015
+RESULT ramp_io_v3p63_t2u vp_V=3.63 tr_s=2u id_xmcl_pk_A=0.443395 gate_pk_V=2.53791 isup_pk_A=0.443531 ileak_end_A=8.13895E-09 state=on
+RESULT esd7_ramp_io_v3p63_t2u_mp1 vds_pk_V=3.63003 vgs_pk_V=1.57252 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mn1 vds_pk_V=2.11871 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mp2 vds_pk_V=2.44026 vgs_pk_V=3.63003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mn2 vds_pk_V=3.6301 vgs_pk_V=2.11871 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mp3 vds_pk_V=3.63014 vgs_pk_V=2.44026 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mn3 vds_pk_V=2.53791 vgs_pk_V=3.6301 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t2u_mcl vds_pk_V=3.63 vgs_pk_V=2.53791 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t3u vp_V=3.63 tr_s=3u id_xmcl_pk_A=0.196156 gate_pk_V=1.74143 isup_pk_A=0.196177 ileak_end_A=1.47715E-09 state=on
+RESULT esd7_ramp_io_v3p63_t3u_mp1 vds_pk_V=3.63001 vgs_pk_V=1.15259 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mn1 vds_pk_V=1.42096 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mp2 vds_pk_V=1.74525 vgs_pk_V=3.63001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mn2 vds_pk_V=3.63005 vgs_pk_V=1.42096 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mp3 vds_pk_V=3.63009 vgs_pk_V=1.74525 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mn3 vds_pk_V=1.74143 vgs_pk_V=3.63005 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3u_mcl vds_pk_V=3.63 vgs_pk_V=1.74143 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t3p25u vp_V=3.63 tr_s=3.25u id_xmcl_pk_A=0.156026 gate_pk_V=1.60256 isup_pk_A=0.15605 ileak_end_A=2.9195E-09 state=on
+RESULT esd7_ramp_io_v3p63_t3p25u_mp1 vds_pk_V=3.63 vgs_pk_V=1.07635 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mn1 vds_pk_V=0.927102 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mp2 vds_pk_V=1.6027 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mn2 vds_pk_V=3.63001 vgs_pk_V=0.927102 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mp3 vds_pk_V=3.63004 vgs_pk_V=1.6027 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mn3 vds_pk_V=1.60256 vgs_pk_V=3.63001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p25u_mcl vds_pk_V=3.63 vgs_pk_V=1.60256 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t3p5u vp_V=3.63 tr_s=3.5u id_xmcl_pk_A=0.129602 gate_pk_V=1.50768 isup_pk_A=0.129621 ileak_end_A=4.48343E-09 state=on
+RESULT esd7_ramp_io_v3p63_t3p5u_mp1 vds_pk_V=3.63 vgs_pk_V=1.00846 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mn1 vds_pk_V=0.727825 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mp2 vds_pk_V=1.43053 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mn2 vds_pk_V=3.6303 vgs_pk_V=0.727825 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mp3 vds_pk_V=3.63121 vgs_pk_V=1.43053 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mn3 vds_pk_V=1.50768 vgs_pk_V=3.6303 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p5u_mcl vds_pk_V=3.63 vgs_pk_V=1.50768 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t3p75u vp_V=3.63 tr_s=3.75u id_xmcl_pk_A=0.122301 gate_pk_V=1.48165 isup_pk_A=0.122302 ileak_end_A=6.03951E-09 state=on
+RESULT esd7_ramp_io_v3p63_t3p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.947773 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mn1 vds_pk_V=0.698992 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mp2 vds_pk_V=1.19492 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mn2 vds_pk_V=3.63002 vgs_pk_V=0.698992 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mp3 vds_pk_V=3.63005 vgs_pk_V=1.19492 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mn3 vds_pk_V=1.48165 vgs_pk_V=3.63002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t3p75u_mcl vds_pk_V=3.63 vgs_pk_V=1.48165 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t4u vp_V=3.63 tr_s=4u id_xmcl_pk_A=0.0981909 gate_pk_V=1.38992 isup_pk_A=0.0981925 ileak_end_A=3.67275E-09 state=on
+RESULT esd7_ramp_io_v3p63_t4u_mp1 vds_pk_V=3.63 vgs_pk_V=0.893321 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mn1 vds_pk_V=0.667244 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mp2 vds_pk_V=1.00381 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mn2 vds_pk_V=3.6306 vgs_pk_V=0.667244 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mp3 vds_pk_V=3.63315 vgs_pk_V=1.00381 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mn3 vds_pk_V=1.38992 vgs_pk_V=3.6306 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4u_mcl vds_pk_V=3.63 vgs_pk_V=1.38992 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t4p25u vp_V=3.63 tr_s=4.25u id_xmcl_pk_A=0.0647847 gate_pk_V=1.24817 isup_pk_A=0.0647926 ileak_end_A=5.23042E-09 state=on
+RESULT esd7_ramp_io_v3p63_t4p25u_mp1 vds_pk_V=3.63 vgs_pk_V=0.844284 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mn1 vds_pk_V=0.642333 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mp2 vds_pk_V=0.930971 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mn2 vds_pk_V=3.63001 vgs_pk_V=0.642333 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mp3 vds_pk_V=3.63003 vgs_pk_V=0.930971 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mn3 vds_pk_V=1.24817 vgs_pk_V=3.63001 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p25u_mcl vds_pk_V=3.63 vgs_pk_V=1.24817 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t4p5u vp_V=3.63 tr_s=4.5u id_xmcl_pk_A=0.00985506 gate_pk_V=0.933608 isup_pk_A=0.00986123 ileak_end_A=4.5005E-09 state=on
+RESULT esd7_ramp_io_v3p63_t4p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.799966 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mn1 vds_pk_V=0.626501 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mp2 vds_pk_V=0.898884 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mn2 vds_pk_V=3.63042 vgs_pk_V=0.626501 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mp3 vds_pk_V=3.63052 vgs_pk_V=0.898884 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mn3 vds_pk_V=0.933608 vgs_pk_V=3.63042 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.933608 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t4p75u vp_V=3.63 tr_s=4.75u id_xmcl_pk_A=0.000510544 gate_pk_V=0.733294 isup_pk_A=0.000515469 ileak_end_A=4.42131E-09 state=on
+RESULT esd7_ramp_io_v3p63_t4p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.759774 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mn1 vds_pk_V=0.615925 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mp2 vds_pk_V=0.871134 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mn2 vds_pk_V=3.63 vgs_pk_V=0.615925 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mp3 vds_pk_V=3.6305 vgs_pk_V=0.871134 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mn3 vds_pk_V=0.733294 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t4p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.733294 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t5u vp_V=3.63 tr_s=5u id_xmcl_pk_A=4.9554E-05 gate_pk_V=0.601656 isup_pk_A=5.36945E-05 ileak_end_A=3.88896E-09 state=on
+RESULT esd7_ramp_io_v3p63_t5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.723201 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mn1 vds_pk_V=0.606186 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mp2 vds_pk_V=0.844983 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mn2 vds_pk_V=3.63023 vgs_pk_V=0.606186 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mp3 vds_pk_V=3.63001 vgs_pk_V=0.844983 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mn3 vds_pk_V=0.601656 vgs_pk_V=3.63023 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5u_mcl vds_pk_V=3.63 vgs_pk_V=0.601656 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t5p25u vp_V=3.63 tr_s=5.25u id_xmcl_pk_A=1.02009E-05 gate_pk_V=0.513409 isup_pk_A=1.90598E-05 ileak_end_A=4.46344E-09 state=on
+RESULT esd7_ramp_io_v3p63_t5p25u_mp1 vds_pk_V=3.63 vgs_pk_V=0.689816 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mn1 vds_pk_V=0.598517 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mp2 vds_pk_V=0.819343 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mn2 vds_pk_V=3.63 vgs_pk_V=0.598517 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mp3 vds_pk_V=3.63084 vgs_pk_V=0.819343 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mn3 vds_pk_V=0.513409 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p25u_mcl vds_pk_V=3.63 vgs_pk_V=0.513409 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t5p5u vp_V=3.63 tr_s=5.5u id_xmcl_pk_A=3.45524E-06 gate_pk_V=0.453144 isup_pk_A=1.69447E-05 ileak_end_A=3.88423E-09 state=off
+RESULT esd7_ramp_io_v3p63_t5p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.659245 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mn1 vds_pk_V=0.590741 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mp2 vds_pk_V=0.793356 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mn2 vds_pk_V=3.63 vgs_pk_V=0.590741 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mp3 vds_pk_V=3.63001 vgs_pk_V=0.793356 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mn3 vds_pk_V=0.453144 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.453144 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t5p75u vp_V=3.63 tr_s=5.75u id_xmcl_pk_A=1.56101E-06 gate_pk_V=0.409006 isup_pk_A=1.53161E-05 ileak_end_A=3.93972E-09 state=off
+RESULT esd7_ramp_io_v3p63_t5p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.631168 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mn1 vds_pk_V=0.582952 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mp2 vds_pk_V=0.766451 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mn2 vds_pk_V=3.63 vgs_pk_V=0.582952 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mp3 vds_pk_V=3.63001 vgs_pk_V=0.766451 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mn3 vds_pk_V=0.409006 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t5p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.409006 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t6u vp_V=3.63 tr_s=6u id_xmcl_pk_A=8.30932E-07 gate_pk_V=0.375166 isup_pk_A=1.31738E-05 ileak_end_A=4.52974E-09 state=off
+RESULT esd7_ramp_io_v3p63_t6u_mp1 vds_pk_V=3.63 vgs_pk_V=0.605308 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mn1 vds_pk_V=0.576588 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mp2 vds_pk_V=0.746276 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mn2 vds_pk_V=3.63029 vgs_pk_V=0.576588 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mp3 vds_pk_V=3.63049 vgs_pk_V=0.746276 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mn3 vds_pk_V=0.375166 vgs_pk_V=3.63029 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6u_mcl vds_pk_V=3.63 vgs_pk_V=0.375166 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t6p25u vp_V=3.63 tr_s=6.25u id_xmcl_pk_A=6.38296E-07 gate_pk_V=0.360703 isup_pk_A=8.3339E-06 ileak_end_A=4.44668E-09 state=off
+RESULT esd7_ramp_io_v3p63_t6p25u_mp1 vds_pk_V=3.63 vgs_pk_V=0.581425 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mn1 vds_pk_V=0.569796 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mp2 vds_pk_V=0.72685 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mn2 vds_pk_V=3.63025 vgs_pk_V=0.569796 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mp3 vds_pk_V=3.63026 vgs_pk_V=0.72685 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mn3 vds_pk_V=0.360703 vgs_pk_V=3.63025 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p25u_mcl vds_pk_V=3.63 vgs_pk_V=0.360703 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t6p5u vp_V=3.63 tr_s=6.5u id_xmcl_pk_A=5.29559E-07 gate_pk_V=0.350527 isup_pk_A=1.07488E-05 ileak_end_A=4.35786E-09 state=off
+RESULT esd7_ramp_io_v3p63_t6p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.55931 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mn1 vds_pk_V=0.563122 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mp2 vds_pk_V=0.708143 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mn2 vds_pk_V=3.63 vgs_pk_V=0.563122 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mp3 vds_pk_V=3.63024 vgs_pk_V=0.708143 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mn3 vds_pk_V=0.350527 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.350527 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t6p75u vp_V=3.63 tr_s=6.75u id_xmcl_pk_A=4.5464E-07 gate_pk_V=0.34224 isup_pk_A=1.21975E-05 ileak_end_A=4.02159E-09 state=off
+RESULT esd7_ramp_io_v3p63_t6p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.538781 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mn1 vds_pk_V=0.557355 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mp2 vds_pk_V=0.688936 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mn2 vds_pk_V=3.63 vgs_pk_V=0.557355 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mp3 vds_pk_V=3.63001 vgs_pk_V=0.688936 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mn3 vds_pk_V=0.34224 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t6p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.34224 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t7u vp_V=3.63 tr_s=7u id_xmcl_pk_A=3.72191E-07 gate_pk_V=0.331257 isup_pk_A=1.19895E-05 ileak_end_A=4.48684E-09 state=off
+RESULT esd7_ramp_io_v3p63_t7u_mp1 vds_pk_V=3.63 vgs_pk_V=0.519679 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mn1 vds_pk_V=0.55095 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mp2 vds_pk_V=0.667438 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mn2 vds_pk_V=3.63015 vgs_pk_V=0.55095 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mp3 vds_pk_V=3.6304 vgs_pk_V=0.667438 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mn3 vds_pk_V=0.331257 vgs_pk_V=3.63015 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7u_mcl vds_pk_V=3.63 vgs_pk_V=0.331257 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t7p25u vp_V=3.63 tr_s=7.25u id_xmcl_pk_A=3.31384E-07 gate_pk_V=0.325959 isup_pk_A=1.00261E-05 ileak_end_A=4.05084E-09 state=off
+RESULT esd7_ramp_io_v3p63_t7p25u_mp1 vds_pk_V=3.63003 vgs_pk_V=0.501866 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mn1 vds_pk_V=0.545518 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mp2 vds_pk_V=0.654267 vgs_pk_V=3.63003 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mn2 vds_pk_V=3.63 vgs_pk_V=0.545518 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mp3 vds_pk_V=3.63 vgs_pk_V=0.654267 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mn3 vds_pk_V=0.325959 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p25u_mcl vds_pk_V=3.63 vgs_pk_V=0.325959 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t7p5u vp_V=3.63 tr_s=7.5u id_xmcl_pk_A=3.1346E-07 gate_pk_V=0.323012 isup_pk_A=7.68906E-06 ileak_end_A=4.24711E-09 state=off
+RESULT esd7_ramp_io_v3p63_t7p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.485218 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mn1 vds_pk_V=0.539894 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mp2 vds_pk_V=0.641825 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mn2 vds_pk_V=3.63013 vgs_pk_V=0.539894 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mp3 vds_pk_V=3.63 vgs_pk_V=0.641825 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mn3 vds_pk_V=0.323012 vgs_pk_V=3.63013 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.323012 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t7p75u vp_V=3.63 tr_s=7.75u id_xmcl_pk_A=2.92343E-07 gate_pk_V=0.319252 isup_pk_A=1.08527E-05 ileak_end_A=4.50751E-09 state=off
+RESULT esd7_ramp_io_v3p63_t7p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.469627 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mn1 vds_pk_V=0.534397 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mp2 vds_pk_V=0.626946 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mn2 vds_pk_V=3.63 vgs_pk_V=0.534397 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mp3 vds_pk_V=3.63 vgs_pk_V=0.626946 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mn3 vds_pk_V=0.319252 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t7p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.319252 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t8u vp_V=3.63 tr_s=8u id_xmcl_pk_A=2.5262E-07 gate_pk_V=0.312129 isup_pk_A=1.06965E-05 ileak_end_A=4.09522E-09 state=off
+RESULT esd7_ramp_io_v3p63_t8u_mp1 vds_pk_V=3.63 vgs_pk_V=0.454999 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mn1 vds_pk_V=0.529387 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mp2 vds_pk_V=0.611507 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mn2 vds_pk_V=3.63012 vgs_pk_V=0.529387 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mp3 vds_pk_V=3.63031 vgs_pk_V=0.611507 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mn3 vds_pk_V=0.312129 vgs_pk_V=3.63012 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8u_mcl vds_pk_V=3.63 vgs_pk_V=0.312129 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t8p25u vp_V=3.63 tr_s=8.25u id_xmcl_pk_A=2.45888E-07 gate_pk_V=0.310712 isup_pk_A=7.46685E-06 ileak_end_A=4.45096E-09 state=off
+RESULT esd7_ramp_io_v3p63_t8p25u_mp1 vds_pk_V=3.63002 vgs_pk_V=0.441247 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mn1 vds_pk_V=0.524018 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mp2 vds_pk_V=0.602999 vgs_pk_V=3.63002 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mn2 vds_pk_V=3.63 vgs_pk_V=0.524018 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mp3 vds_pk_V=3.63 vgs_pk_V=0.602999 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mn3 vds_pk_V=0.310712 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p25u_mcl vds_pk_V=3.63 vgs_pk_V=0.310712 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t8p5u vp_V=3.63 tr_s=8.5u id_xmcl_pk_A=2.36864E-07 gate_pk_V=0.308698 isup_pk_A=9.3261E-06 ileak_end_A=4.14647E-09 state=off
+RESULT esd7_ramp_io_v3p63_t8p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.428297 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mn1 vds_pk_V=0.519483 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mp2 vds_pk_V=0.59206 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mn2 vds_pk_V=3.63006 vgs_pk_V=0.519483 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mp3 vds_pk_V=3.63 vgs_pk_V=0.59206 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mn3 vds_pk_V=0.308698 vgs_pk_V=3.63006 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.308698 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t8p75u vp_V=3.63 tr_s=8.75u id_xmcl_pk_A=2.10588E-07 gate_pk_V=0.302523 isup_pk_A=1.01522E-05 ileak_end_A=4.04583E-09 state=off
+RESULT esd7_ramp_io_v3p63_t8p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.416081 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mn1 vds_pk_V=0.514362 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mp2 vds_pk_V=0.578501 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mn2 vds_pk_V=3.63 vgs_pk_V=0.514362 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mp3 vds_pk_V=3.63 vgs_pk_V=0.578501 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mn3 vds_pk_V=0.302523 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t8p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.302523 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t9u vp_V=3.63 tr_s=9u id_xmcl_pk_A=2.05621E-07 gate_pk_V=0.301758 isup_pk_A=7.97152E-06 ileak_end_A=4.43076E-09 state=off
+RESULT esd7_ramp_io_v3p63_t9u_mp1 vds_pk_V=3.63 vgs_pk_V=0.40454 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mn1 vds_pk_V=0.510176 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mp2 vds_pk_V=0.572306 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mn2 vds_pk_V=3.63009 vgs_pk_V=0.510176 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mp3 vds_pk_V=3.63019 vgs_pk_V=0.572306 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mn3 vds_pk_V=0.301758 vgs_pk_V=3.63009 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9u_mcl vds_pk_V=3.63 vgs_pk_V=0.301758 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t9p25u vp_V=3.63 tr_s=9.25u id_xmcl_pk_A=2.00197E-07 gate_pk_V=0.30029 isup_pk_A=8.33338E-06 ileak_end_A=4.38638E-09 state=off
+RESULT esd7_ramp_io_v3p63_t9p25u_mp1 vds_pk_V=3.63 vgs_pk_V=0.393619 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mn1 vds_pk_V=0.505374 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mp2 vds_pk_V=0.563057 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mn2 vds_pk_V=3.63005 vgs_pk_V=0.505374 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mp3 vds_pk_V=3.63 vgs_pk_V=0.563057 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mn3 vds_pk_V=0.30029 vgs_pk_V=3.63005 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p25u_mcl vds_pk_V=3.63 vgs_pk_V=0.30029 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t9p5u vp_V=3.63 tr_s=9.5u id_xmcl_pk_A=1.80065E-07 gate_pk_V=0.295201 isup_pk_A=9.56718E-06 ileak_end_A=4.12205E-09 state=off
+RESULT esd7_ramp_io_v3p63_t9p5u_mp1 vds_pk_V=3.63 vgs_pk_V=0.383271 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mn1 vds_pk_V=0.501429 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mp2 vds_pk_V=0.552745 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mn2 vds_pk_V=3.63004 vgs_pk_V=0.501429 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mp3 vds_pk_V=3.63022 vgs_pk_V=0.552745 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mn3 vds_pk_V=0.295201 vgs_pk_V=3.63004 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p5u_mcl vds_pk_V=3.63 vgs_pk_V=0.295201 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t9p75u vp_V=3.63 tr_s=9.75u id_xmcl_pk_A=1.78683E-07 gate_pk_V=0.294767 isup_pk_A=6.97908E-06 ileak_end_A=4.40029E-09 state=off
+RESULT esd7_ramp_io_v3p63_t9p75u_mp1 vds_pk_V=3.63 vgs_pk_V=0.373451 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mn1 vds_pk_V=0.496989 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mp2 vds_pk_V=0.547567 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mn2 vds_pk_V=3.63006 vgs_pk_V=0.496989 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mp3 vds_pk_V=3.63015 vgs_pk_V=0.547567 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mn3 vds_pk_V=0.294767 vgs_pk_V=3.63006 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t9p75u_mcl vds_pk_V=3.63 vgs_pk_V=0.294767 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t10u vp_V=3.63 tr_s=10u id_xmcl_pk_A=1.73489E-07 gate_pk_V=0.293103 isup_pk_A=8.48112E-06 ileak_end_A=4.37973E-09 state=off
+RESULT esd7_ramp_io_v3p63_t10u_mp1 vds_pk_V=3.63 vgs_pk_V=0.364121 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mn1 vds_pk_V=0.493189 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mp2 vds_pk_V=0.537913 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mn2 vds_pk_V=3.63 vgs_pk_V=0.493189 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mp3 vds_pk_V=3.63015 vgs_pk_V=0.537913 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mn3 vds_pk_V=0.293103 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t10u_mcl vds_pk_V=3.63 vgs_pk_V=0.293103 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t12u vp_V=3.63 tr_s=12u id_xmcl_pk_A=1.2392E-07 gate_pk_V=0.276789 isup_pk_A=8.0615E-06 ileak_end_A=4.16546E-09 state=off
+RESULT esd7_ramp_io_v3p63_t12u_mp1 vds_pk_V=3.63 vgs_pk_V=0.303455 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mn1 vds_pk_V=0.464696 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mp2 vds_pk_V=0.492756 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mn2 vds_pk_V=3.63 vgs_pk_V=0.464696 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mp3 vds_pk_V=3.63013 vgs_pk_V=0.492756 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mn3 vds_pk_V=0.276789 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t12u_mcl vds_pk_V=3.63 vgs_pk_V=0.276789 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t15u vp_V=3.63 tr_s=15u id_xmcl_pk_A=9.42864E-08 gate_pk_V=0.263213 isup_pk_A=4.35044E-06 ileak_end_A=4.28572E-09 state=off
+RESULT esd7_ramp_io_v3p63_t15u_mp1 vds_pk_V=3.63 vgs_pk_V=0.242772 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mn1 vds_pk_V=0.432097 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mp2 vds_pk_V=0.44853 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mn2 vds_pk_V=3.63 vgs_pk_V=0.432097 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mp3 vds_pk_V=3.63 vgs_pk_V=0.44853 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mn3 vds_pk_V=0.263213 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t15u_mcl vds_pk_V=3.63 vgs_pk_V=0.263213 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t17p9u vp_V=3.63 tr_s=17.9u id_xmcl_pk_A=7.55683E-08 gate_pk_V=0.252624 isup_pk_A=5.33273E-06 ileak_end_A=4.22685E-09 state=off
+RESULT esd7_ramp_io_v3p63_t17p9u_mp1 vds_pk_V=3.63 vgs_pk_V=0.203444 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mn1 vds_pk_V=0.408224 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mp2 vds_pk_V=0.420457 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mn2 vds_pk_V=3.63 vgs_pk_V=0.408224 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mp3 vds_pk_V=3.63003 vgs_pk_V=0.420457 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mn3 vds_pk_V=0.252624 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t17p9u_mcl vds_pk_V=3.63 vgs_pk_V=0.252624 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1014
+RESULT ramp_io_v3p63_t18p15u vp_V=3.63 tr_s=18.15u id_xmcl_pk_A=7.25061E-08 gate_pk_V=0.250665 isup_pk_A=4.11268E-06 ileak_end_A=4.30238E-09 state=off
+RESULT esd7_ramp_io_v3p63_t18p15u_mp1 vds_pk_V=3.63 vgs_pk_V=0.200642 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mn1 vds_pk_V=0.406369 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mp2 vds_pk_V=0.417369 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mn2 vds_pk_V=3.63 vgs_pk_V=0.406369 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mp3 vds_pk_V=3.63 vgs_pk_V=0.417369 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mn3 vds_pk_V=0.250665 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p15u_mcl vds_pk_V=3.63 vgs_pk_V=0.250665 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t18p65u vp_V=3.63 tr_s=18.65u id_xmcl_pk_A=7.10183E-08 gate_pk_V=0.24965 isup_pk_A=4.59859E-06 ileak_end_A=4.32809E-09 state=off
+RESULT esd7_ramp_io_v3p63_t18p65u_mp1 vds_pk_V=3.63 vgs_pk_V=0.195264 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mn1 vds_pk_V=0.402996 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mp2 vds_pk_V=0.413953 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mn2 vds_pk_V=3.63 vgs_pk_V=0.402996 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mp3 vds_pk_V=3.63 vgs_pk_V=0.413953 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mn3 vds_pk_V=0.24965 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t18p65u_mcl vds_pk_V=3.63 vgs_pk_V=0.24965 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t20u vp_V=3.63 tr_s=20u id_xmcl_pk_A=6.56554E-08 gate_pk_V=0.245413 isup_pk_A=2.87404E-06 ileak_end_A=4.27212E-09 state=off
+RESULT esd7_ramp_io_v3p63_t20u_mp1 vds_pk_V=3.63 vgs_pk_V=0.182085 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mn1 vds_pk_V=0.394126 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mp2 vds_pk_V=0.404389 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mn2 vds_pk_V=3.63 vgs_pk_V=0.394126 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mp3 vds_pk_V=3.63001 vgs_pk_V=0.404389 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mn3 vds_pk_V=0.245413 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t20u_mcl vds_pk_V=3.63 vgs_pk_V=0.245413 validity=within_esd7_model_range
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vr_io                                        0
+xrio.xr1.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t1                                      0
+xrio.xr2.xsky130_fd_pr__res_xhigh_po_0p69.ra               0
+xrio.t                                       0
+xrio.xc1.a                                   0
+xrio.xc1.b1                                  0
+xrio.g1                            1.27183e-18
+xrio.g2                            -1.8154e-18
+xrio.gate                         -8.55706e-18
+vr_io#branch                      -1.77548e-28
+
+
+No. of Data Rows : 1013
+RESULT ramp_io_v3p63_t50u vp_V=3.63 tr_s=50u id_xmcl_pk_A=3.14741E-08 gate_pk_V=0.209846 isup_pk_A=9.78389E-07 ileak_end_A=4.30442E-09 state=off
+RESULT esd7_ramp_io_v3p63_t50u_mp1 vds_pk_V=3.63 vgs_pk_V=0.0728593 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mn1 vds_pk_V=0.302954 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mp2 vds_pk_V=0.323005 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mn2 vds_pk_V=3.63 vgs_pk_V=0.302954 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mp3 vds_pk_V=3.63 vgs_pk_V=0.323005 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mn3 vds_pk_V=0.209846 vgs_pk_V=3.63 validity=within_esd7_model_range
+RESULT esd7_ramp_io_v3p63_t50u_mcl vds_pk_V=3.63 vgs_pk_V=0.209846 validity=within_esd7_model_range
+ngspice-47 done

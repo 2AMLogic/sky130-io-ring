@@ -16,6 +16,10 @@
 #                                $PDK_ROOT / $WORK / $REPO tokens.
 # run_common_ngspice SP LOG [TAG]  one ngspice -b run in $work; warns on a
 #                                non-zero exit, never aborts the probe.
+# run_common_ngspice_strict SP LOG TAG  as above, but a non-zero exit is fatal:
+#                                the scrubbed log is preserved at
+#                                ${out}/logs/TAG.log and the probe exits with
+#                                ngspice's status, even if the log holds results.
 # run_common_tools_json [TOOL...]  the JSON for the record's "tools" object.
 #                                A tool is probed only if named (default: all
 #                                three); the value is its version, "absent"
@@ -57,6 +61,16 @@ run_common_ngspice() { # SP LOG [TAG]
     else
       echo "run.sh: ngspice exited ${rc}" >&2
     fi
+  fi
+}
+
+run_common_ngspice_strict() { # SP LOG TAG
+  local sp="$1" log="$2" tag="$3" rc=0
+  (cd "${work}" && ngspice -b -o "${log}" "${sp}" </dev/null >/dev/null 2>&1) || rc=$?
+  if [ "${rc}" -ne 0 ]; then
+    echo "run.sh: ngspice (${tag}) exited ${rc}; failing the probe" >&2
+    if [ -f "${log}" ]; then run_common_scrub < "${log}" > "${out}/logs/${tag}.log"; fi
+    exit "${rc}"
   fi
 }
 

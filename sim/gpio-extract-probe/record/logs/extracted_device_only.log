@@ -1,0 +1,93 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * gpio-extract-probe (extracted_device_only): tt, 27 c, nominal rails
+
+Warning: Model issue on line 4842 :
+  .model xo.xd.x1.x$111:rhead_model r sw_et=0 isnoisy=0 rsh=    3.45831200 ...
+unrecognized parameter (sw_et) - ignored
+unrecognized parameter (isnoisy) - ignored
+unrecognized parameter (p2) - ignored
+unrecognized parameter (q2) - ignored
+
+Warning: Model issue on line 4843 :
+  .model xo.xd.x1.x$111:rbody_model r sw_et=0 isnoisy=0 rsh=    3.17388500 ...
+unrecognized parameter (sw_et) - ignored
+unrecognized parameter (isnoisy) - ignored
+unrecognized parameter (p2) - ignored
+unrecognized parameter (q2) - ignored
+unrecognized parameter (p3) - ignored
+unrecognized parameter (q3) - ignored
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Warning: sky130_fd_pr__diode_pd2nw_05v5: IKR too small - model effect disabled!
+Warning: sky130_fd_pr__diode_pw2nd_05v5: IKR too small - model effect disabled!
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vddio                                      3.3
+vdd                                        1.8
+xo.a                                         0
+xo.oe                                      1.8
+xo.ie                                      1.8
+xo.pu                                        0
+xo.pd                                        0
+p_o                                3.03633e-09
+xo.xd.x1.\$9                       3.27364e-07
+xo.xd.x1.\$11                              1.8
+xo.xd.x1.\$13                              1.8
+xo.xd.x1.ng_c                              1.8
+xo.xd.x1.pd_c                      3.27364e-07
+xo.xd.x1.\$19                              1.8
+xo.xd.x1.pg_c                              1.8
+xo.xd.x1.\$3                       1.57102e-10
+xo.xd.x1.pun_c                             1.8
+xo.xd.x1.\$4                         0.0212945
+xo.xd.x1.\$5                         0.0212945
+xo.xd.x1.\$6                         0.0212945
+xo.xd.x1.\$7                         0.0212945
+xo.xd.x1.\$26                      3.27364e-07
+xo.xd.x1.\$28                      3.27364e-07
+xo.xd.x1.\$30                      3.27364e-07
+xo.xd.x1.\$41                              1.8
+xo.xd.x1.\$39                              1.8
+xo.xd.x1.\$38                      7.26804e-09
+xo.xd.x1.\$42                      1.57102e-10
+y_o                                3.27364e-07
+xo.xd.x1.\$21                              1.8
+xo.xd.x1.pdp                       3.18476e-09
+xo.xd.x1.\$25                      3.18476e-09
+xo.xd.x1.pg                                3.3
+xo.xd.x1.\$27                      3.18476e-09
+xo.xd.x1.ng                                3.3
+xo.xd.x1.\$29                      3.18476e-09
+xo.xd.x1.pun                               3.3
+xo.xd.x1.\$40                              3.3
+xo.xd.x1.\$37                              3.3
+xo.xd.x1.rxg                       4.69587e-09
+xo.xd.x1.\$43                          2.59115
+xo.xd.x1.\$36                              3.3
+xo.xd.x1.x$111.rb                  3.96392e-09
+v.xo.vpd#branch                              0
+v.xo.vpu#branch                              0
+v.xo.vie#branch                              0
+v.xo.voe#branch                              0
+v.xo.va#branch                               0
+vdd#branch                        -1.93871e-09
+vddio#branch                      -1.74991e-10
+
+
+No. of Data Rows : 3020
+tr_s                =  1.63725e-09 targ=  8.04387e-09 trig=  6.40662e-09
+tf_s                =  2.24873e-09 targ=  3.03592e-08 trig=  2.81104e-08
+RESULT edge_rate_10pF row=GE.3,GE.4 tr_20_80_s=1.63725E-09 tf_80_20_s=2.24873E-09 slew_rise_V_per_ns=1.20934 slew_fall_V_per_ns=0.880497 stimulus_edge_s=1e-10 proposed_target=GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V
+dout_r              =  2.07104e-09 targ=  7.12104e-09 trig=  5.05000e-09
+dout_f              =  4.20544e-09 targ=  2.93554e-08 trig=  2.51500e-08
+RESULT delay_output_path_10pF row=GE.7 a_rise_to_pad_rise_s=2.07104E-09 a_fall_to_pad_fall_s=4.20544E-09 a_threshold_V=0.9 pad_threshold_V=1.65 proposed_target=le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V
+ngspice-47 done

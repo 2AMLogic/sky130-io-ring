@@ -122,21 +122,20 @@ emit() { # temp_c
   echo "save all"
 
   # ---- what the cards themselves say, with the pre-multiplier figures. The
-  # "; Units:" comments are copied verbatim alongside, because what those
-  # comments DESCRIBE is one of the findings of this probe.
+  # "; Units:" comments are copied alongside, prefixed as the pre-conversion
+  # source units they describe, because what those comments DESCRIBE is one of
+  # the findings of this probe.
   for m in pd2nw pw2nd; do
     stem="$(cards "$m")"; mf="${mdir}/${stem}.model.spice"
     echo "echo \"RESULT cards_${m} model=${stem}" \
-      "cj_card_F_per_m2=$(num "$(mparam "$mf" cj)")" \
-      "cj_prescaled=$(num "$(sed -E 's/sky130_fd_pr__[a-z0-9_]+__(a|p)junction_mult/1/g' <<<"$(mparam "$mf" cj)")")" \
-      "cjsw_card_F_per_m=$(num "$(mparam "$mf" cjsw)")" \
-      "cjsw_prescaled=$(num "$(sed -E 's/sky130_fd_pr__[a-z0-9_]+__(a|p)junction_mult/1/g' <<<"$(mparam "$mf" cjsw)")")" \
+      "cj_prescaled_F_per_um2=$(num "$(mparam "$mf" cj)")" \
+      "cjsw_prescaled_F_per_um=$(num "$(mparam "$mf" cjsw)")" \
       "js=$(num "$(mparam "$mf" js)") jsw=$(num "$(mparam "$mf" jsw)")" \
       "n=$(num "$(mparam "$mf" n)") rs=$(num "$(mparam "$mf" rs)")" \
       "ik=$(num "$(mparam "$mf" ik)") pb=$(num "$(mparam "$mf" pb)") mj=$(num "$(mparam "$mf" mj)")" \
       "php=$(num "$(mparam "$mf" php)") mjsw=$(num "$(mparam "$mf" mjsw)")" \
       "tref=$(num "$(mparam "$mf" tref)") area_model_default=$(num "$(mparam "$mf" area)")" \
-      "units_comment=cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm\""
+      "units_comment=pre-conversion_source_units_cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm\""
   done
 
   # ---- capacitance path and forward current path, bias by bias. Biases <= 0

@@ -5,6 +5,92 @@ triage role. Newest first.
 
 ## Entries
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-25
+
+- **PR #364**: feat(signoff): move the klt pin to 0.10.10 and regenerate the evidence (#358)
+- **PR #362**: ci: require a role pin for every hash in cite regions
+- **PR #361**: Commit native-deck DRC reports and bind them to their streams
+- **Issue #358** (closed): Move the klt signoff pin past 0.9.1 and regenerate the DRC, LVS and ERC evidence
+- **Issue #351** (closed): Require role pins for every hash in cite regions and drop the near-miss and split-pin heuristics
+- **Issue #359** (closed): Commit native KLayout-deck DRC reports for the ring and its device cells
+- **Issue #301** (closed): G6: Set clamp trigger requirements using transient evidence
+
+### 2026-12-24
+
+- **PR #357**: docs(spec): close gate G6 as provisional on the operator's 2026-12-24 ruling
+- **PR #341**: Bump Repo Skills 0.29.20 -> 0.29.29
+- **PR #355**: fix(layout): one y convention in _row_wells, and measure ring wells as drawn polygons
+- **PR #354**: sim: add the io clamp pulse convergence probe (G6, decision 0004 item 16)
+- **Issue #349** (closed): Layout: one y convention in _row_wells, and measure wells as polygons not bboxes
+- **PR #352**: chore(loom): resync installed Loom to v0.20.176
+- **PR #350**: docs(sim): add four G6 closing probes and grade the clamp envelope
+- **PR #348**: fix: keep HV n-wells 2.0 um from every other well in the GPIO
+- **PR #346**: fix: run the PDK-free gates from one script in ci.yml and check:ci
+- **Issue #345** (closed): ci: keep the PDK-free gate list in one script so check:ci stops drifting from CI
+- **Issue #347** (closed): ci: guard the one PDK-free gate list against the two surfaces that still restate it by hand
+- **PR #343**: fix: enclose GPIO and clamp contacts on two adjacent sides
+- **Issue #339** (closed): Layout: fix li.5, m1.5 and licon.7 contact enclosures in the GPIO and clamp cells
+
+### 2026-12-23
+
+- **PR #338**: fix(sim): name diode-unit-probe card fields for the per-um domain
+- **PR #337**: docs(spec): propose keeping the drawn GPIO receiver as it is
+- **PR #333**: docs(spec): propose an NMOS-only pad for the 5.5 V stretch
+- **PR #334**: fix(sim): compare core-clamp peaks with the 1.95 V model range
+- **Issue #336** (closed): Drop the duplicate card fields from sim/diode-unit-probe/run.sh: any new record it writes fails the evidence-format check
+- **Issue #335** (closed): Four receiver devices of the drawn GPIO leave their adopted signed ranges at a normal 3.3 V pad
+- **Issue #298** (closed): G3: Resolve the 5.5 V pad-tolerance stretch target
+- **Issue #331** (closed): Core-clamp ESD.7 probes still print no_validity_range_on_record; decision 0003 records the 1.95 V range
+- **PR #330**: docs: record the core clamp as outside model validity in the pulse
+- **PR #328**: docs(spec): record model validity as the adopted G1 stress limit
+- **Issue #329** (closed): Decision 0004 item 9 says no thin-oxide validity range is on record; decision 0003 records one
+- **Issue #296** (closed): G1: Establish 5 V device and diode simulation limits
+
+### 2026-12-22
+
+- **PR #327**: docs: point signoff generators to the pinned regeneration commands
+- **Issue #319** (closed): Drop the stale regeneration command from the three signoff generator docstrings (it omits the KLayout engine pin)
+- **PR #325**: docs: quantify clamp trigger node settling against the rail
+- **PR #323**: docs(sim): fix clamp-trigger-probe 5 us bound and 7.75 us GATE cell
+- **PR #314**: docs: record gate G2 skew evidence and the PVT set adoption
+- **PR #321**: docs(sim): correct two clamp-trigger-probe README statements
+- **PR #318**: docs: propose G6 clamp trigger envelope and compare the clamps
+- **PR #312**: docs: classify the Magic drc(full) errors the pinned klt deck misses
+- **PR #317**: chore(loom): resync installed Loom to v0.20.165
+- **PR #315**: docs(spec): record the G8 tool-coverage disposition and tracker
+- **PR #310**: chore(loom): resync installed Loom to v0.20.164
+- **PR #307**: docs(spec): adopt foundry 6 µm tap limit and record the G4 method
+- **Issue #324** (closed): clamp-trigger-probe README: the G2 rail claim and the "seven digits" claim go beyond the log
+- **Issue #322** (closed): Correct the clamp-trigger probe’s 5 µs settling bound and 7.75 µs I/O table entry
+- **Issue #297** (closed): G2: Record 5 V skew-corner evidence and decide the PVT set
+- **Issue #320** (closed): clamp-trigger-probe README: two statements disagree with its own log
+- **Issue #308** (closed): SIGN.1: classify the 14 Magic drc(full) error kinds the pinned klt deck does not report
+- **Issue #303** (closed): G8: Resolve the latch-up and ESD tool-coverage disposition
+- **PR #306**: docs: record gate G1 device limit evidence in decision 0004
+
+### 2026-12-21
+
+- **PR #295**: docs: refresh the roadmap to 2026-12-21
+
+### 2026-12-17
+
+- **PR #293**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #292**: chore(loom): resync installed Loom to v0.20.144
+- **PR #291**: chore(loom): resync installed Loom to v0.20.136
+
+### 2026-12-13
+
+- **PR #287**: chore(loom): resync installed Loom to v0.20.125
+- **PR #289**: feat: add single-cell GPIO post-layout extraction probe and binder
+- **Issue #288** (closed): T1 item 7 — qualify a single GPIO extraction against the existing probe
+
 ### 2026-12-08
 
 - **PR #285**: chore(loom): resync installed Loom to v0.20.112
@@ -255,34 +341,3 @@ triage role. Newest first.
 - **Issue #34** (closed): T1 item 9 (testbenches shipped): testbench inventory over the PDK smoke and the cell benches, attested with klt signoff --attest 9
 - **Issue #31** (closed): T1 item 2 (layout): drawn GDS for every ring cell and the assembled ring, generated and abutment-clean by construction
 
-### 2026-10-24
-
-- **PR #25**: docs: install ee-key and market-key reviewer trees; route spec review before ratification
-- **Issue #23** (closed): Install the EE-key and market-key ratification reviewer trees (2am#5346 stage 2)
-
-### 2026-10-23
-
-- **PR #18**: ci: run spec/check_spec.py and PDK resolver self-test as gates
-- **Issue #17** (closed): Wire spec/check_spec.py into CI: documented gate is never run
-
-### 2026-10-22
-
-- **PR #20**: docs(spec): evidence review of proposed I/O-ring spec; fix ESD paths, limits, latch-up sourcing
-
-### 2026-10-21
-
-- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #12**: build: wire check:ci to the PDK-free checks
-- **Issue #10** (closed): Wire package.json check:ci stubs to the existing PDK-free checks
-
-### 2026-10-17
-
-- **PR #9**: ci: add signoff manifest, committed record and PDK-free evidence checks
-- **PR #8**: feat(sim): pin sky130 PDK, add revision-refusing resolver and smoke record
-- **PR #6**: docs(spec): propose I/O ring spec, decision records and klt rule coverage
-- **PR #1**: chore(loom): Install Loom 0.19.1180
-- **Issue #5** (closed): T1 item 10: add a block manifest, a committed signoff record and a PDK-free CI that keeps evidence formats valid
-- **Issue #4** (closed): T1 item 9: pin sky130 (open_pdks f6eeac7 via ciel), split the harness for the port, and commit a smoke simulation
