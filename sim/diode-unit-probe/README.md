@@ -4,7 +4,9 @@ Settles the **unit convention of the instance `area` / `perim` parameters** of
 `sky130_fd_pr__diode_pd2nw_05v5` and `sky130_fd_pr__diode_pw2nd_05v5`
 (2AMLogic/sky130-io-ring#107), so that G1 sizing (decision 0004) has a defined
 starting point. PR #105's `sim/diode-probe/` deliberately declined to infer
-the unit; this probe settles it by measurement.
+the unit; this probe settles it by measurement. The 11 V card
+`sky130_fd_pr__diode_pd2nw_11v0`, which the GPIO pad diodes carry since #340,
+is measured the same way ("The 11 V card" below).
 
 `tt` corner, 27 C, plus a companion deck at 30 C (the cards' own `tref`).
 Two ngspice processes, each a single-corner run of operating points only — no
@@ -22,6 +24,53 @@ qualified `units_comment` (erratum below), so those lines always differ, and
 tool versions match.
 
 `run.sh` refuses to overwrite an existing output directory.
+
+## The 11 V card (2026-12-25, #340)
+
+Since #340 the GPIO pad diodes `XDP` and `XDLP` are netlisted as
+`sky130_fd_pr__diode_pd2nw_11v0`, because their n-well sits under `hvi` and
+the deck extracts that construction as the 11 V device. A model change
+invalidates the unit statement for that card until it is measured, so the
+same method was run on it: `run.sh` takes the pd2nw card as a second argument
+and refuses a card with no conclusion on record.
+
+```sh
+bash sim/diode-unit-probe/run.sh /tmp/x sky130_fd_pr__diode_pd2nw_11v0   # record-pd2nw-11v0/
+```
+
+`record-pd2nw-11v0/` is that run. `record/` and the `main` tree reproduce each
+other (checked 2026-12-25: byte-identical apart from the erratum below), so
+the `record/` column below is the 5.5 V card measured the same way on the same
+host. The `pw2nd` rows are the same card in both records and are bit-identical.
+
+| coefficient | 5.5 V card | 11 V card | What the ratio is |
+|---|---|---|---|
+| `cj_eff` (27 C) | 7.380e-16 F/unit, × 0.9963 | 7.793e-16 F/unit, × 1.0050 | the tt `ajunction_mult` of the family each card names: 0.99626 (`pfet_01v8`), 1.0050 (`pfet_g5v0d10v5`) |
+| `cjsw_eff` (27 C) | 9.889e-17 F/unit, × 1.0009 | 9.961e-17 F/unit, × 1.0090 | the tt `pjunction_mult` of the same family: 1.0009, 1.0090 |
+| `cj_eff`, `cjsw_eff` (30 C) | × 1.0000, × 1.0020 | × 1.0079, × 1.0091 | the multiplier times three degrees of the card's own temperature coefficients |
+| `js_eff` (30 C) | 2.151e-17 A/unit, × 1.0010 | 2.148e-17 A/unit, × 1.0000 | raw card figure, per instance unit |
+| `jsw_eff` (30 C) | 8.015e-16 A/unit, × 0.9969 | 4.020e-18 A/unit, × 1.0000 | raw card figure, per instance unit |
+| `js_eff`, `jsw_eff` (27 C) | × 0.7175, × 0.6339 | × 0.6924, × 0.6058 | the temperature artifact of running 3 C below `tref`; larger here because `xti` is 10.0 against 5.2 |
+
+**The instance `area` is um^2 and `perim` is um for the 11 V card.** The 11 V
+card carries the same pre-scaling as the 5.5 V card (`cj` × 1e-12, `cjsw` ×
+1e-6, `ik` / 1e-12; `js`, `jsw`, `rs` with no factor), and the measured
+per-unit coefficients land on it: under the refuted C3 reading each would be
+1e12 times off. The forced-current anchors at 1.33333 A fit
+`V = n*Vt*ln(I/isat + 1) + I*rs/area` with `isat = js*area + jsw*perim` to
+4e-4 % at 30 C (1.41783 V measured against 1.417832 V at `a=2500 p=200`;
+1.04783 against 1.047834 V at `a=25000 p=2000`; 0.204439 against 0.204439 V
+at `a=2e14 p=6e7`), so the current is linear in instance area for this card
+too. The `perim=` / `pj=` alias reads back `perim = 1` on the `pj=` instance
+as before.
+
+What differs is the physics, not the unit. `jsw` is 4.02e-18 against
+8.04e-16, so the sidewall no longer dominates a small diode's saturation
+current: at the design placeholders `isat` is 4.54e-15 A for `XDP`
+(`area=200 perim=60`) against 5.25e-14 A, and 2.71e-16 A for `XDLP`
+(`area=10 perim=14`) against 1.15e-14 A. `cj` is 4.7 % higher and `cjsw`
+about equal; near 0 V the `a=2500 p=200` instance holds 1.968 pF against
+1.865 pF.
 
 ## Conclusion
 

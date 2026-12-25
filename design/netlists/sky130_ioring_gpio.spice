@@ -75,10 +75,10 @@ XMPD PAD PDP VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=1 nf=1 ad=0.29 as=0.29 p
 ** sch_path: design/xschem/sky130_ioring_gpio_esd.sch
 .subckt sky130_ioring_gpio_esd PAD RXG VDDIO VSS
 *.PININFO PAD:B RXG:O VDDIO:B VSS:B
-XDP PAD VDDIO sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60
+XDP PAD VDDIO sky130_fd_pr__diode_pd2nw_11v0 area=200 perim=60
 XDN VSS PAD sky130_fd_pr__diode_pw2nd_05v5 area=200 perim=60
 XRS RXG PAD VSS sky130_fd_pr__res_high_po_1p41 L=1.0 mult=1 m=1
-XDLP RXG VDDIO sky130_fd_pr__diode_pd2nw_05v5 area=10 perim=14
+XDLP RXG VDDIO sky130_fd_pr__diode_pd2nw_11v0 area=10 perim=14
 XDLN VSS RXG sky130_fd_pr__diode_pw2nd_05v5 area=10 perim=14
 .ends
 

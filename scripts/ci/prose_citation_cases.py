@@ -25,6 +25,7 @@ class ProseCitations(unittest.TestCase):
         "signoff/evidence/drc/ring.json",
         GPIO_README,
         "sim/gpio-extract-probe/record/record.json",
+        "sim/gpio-extract-probe/record-pd2nw-11v0/record.json",
     )
     BEGIN = ("<!-- cite:begin source=signoff/evidence/drc/ring.json "
              "requires=rules_checked,rules_skipped,deck_scope -->")
@@ -40,8 +41,8 @@ class ProseCitations(unittest.TestCase):
     # are spelled out here, never read back from it.
     DECK_HASH = ("293a797ec83ffe99843aefb706a2af00"
                  "6bb4a99ebb918687cc7f4ada0c7fa257")
-    INPUT_HASH = ("78104c3b7734c0df31b465e56e3379"
-                  "14c885cc0328be99c67563f25848e3d129")
+    INPUT_HASH = ("4b9fc9bc73ad6d9c21ca8c6d"
+                  "14aecba07d1dad5adc3e0ad9b079a94cd675bfca")
     DECK_PIN = ("`provenance.deck.content_hash` is `sha256:"
                 + DECK_HASH + "`")
 

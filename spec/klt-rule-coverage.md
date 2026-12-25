@@ -341,7 +341,8 @@ was not read here.
   of them is a latch-up rule (#299, #303) and none changes the committed
   evidence. The contact enclosures (`li.5`, `m1.5`, `licon.7`) are since
   corrected on the stream (#339, 2026-12-23; "After the fix" below), and so is
-  the HV n-well spacing (#340, 2026-12-24; the second "After the fix" section);
+  the HV n-well spacing (#340, 2026-12-24; the second "After the fix" section)
+   and the ESD diodes' well marker (#340, 2026-12-25; "The ESD marker" below);
   every other class stands.
 - The deck side is 2AMLogic/klayout-tools#10366: the two-adjacent-edges rules
   (the `enclosing_adjacent` primitive from klayout-tools#3316 covers
@@ -482,8 +483,8 @@ deck pinned at that date stayed clean (117 rules, `nwell.enclosed.hvi.1` among
 them), the ten LVS reports `match` with unchanged device counts and the ERC clean
 (`signoff/README.md`).
 
-**The ESD marker was not added.** The ESD block's VDDIO well carries no `hvi`
-still, because its two diodes are `sky130_fd_pr__diode_pd2nw_05v5` and the
+**The ESD marker was not added at this stage (2026-12-24).** The ESD block's VDDIO
+well carried no `hvi` then, because its two diodes were `sky130_fd_pr__diode_pd2nw_05v5` and the
 flavour is where the anode sits: in the pinned deck `diode_pd2nw_05v5` lists
 `hvi.drawing (75/20)` under the anode's `excludes`, and `diode_pd2nw_11v0`
 under its `requires`. Controlled copies of the regenerated ring:
@@ -501,8 +502,8 @@ So nwell.11 on this well and the netlisted device are not both satisfiable in
 layout: under `hvi` the diodes are the 11 V device. The foundry library holds
 both constructions (`sky130_ef_io__esd_pdiode_11v0_*`, diode and well under
 `hvi`; the `sky130_fd_io__*lvc*` 5 V cells, neither), read as a comparison
-only (decision 0001). Which one this design wants is a design ruling, left
-open in #340: keep the 5.5 V diodes and their well unmarked, or re-netlist the
+only (decision 0001). Which one this design wants was a design ruling, taken
+on 2026-12-25 (next section): re-netlist the
 two diodes as `diode_pd2nw_11v0` and mark the well. By the rule's text the
 VDDIO guard band's n-well is an n-well on an HV net without `hvi` as well; it
 is unchanged here, and no run checks it. Not examined: nwell.10's `lv_net` tag,
@@ -524,12 +525,79 @@ another is a finding (`layout/tests/test_ring.py` seeds each defect). These
 Magic runs are one-off readings as above, not committed evidence; the class
 stays on SIGN.1's "not checked" list until the pinned deck checks it.
 
+### The ESD marker (#340, 2026-12-25)
+
+**Decision.** XDP and XDLP are netlisted as `sky130_fd_pr__diode_pd2nw_11v0`,
+and the ESD block's VDDIO well is enclosed by `hvi`, as the foundry
+high-voltage pad is built (`sky130_ef_io__esd_pdiode_11v0_*`, diode and well
+under `hvi`; comparison only, decision 0001). The direction is the review note
+of 2026-12-25 on #340, auto-selected under `--yolo` at 60 % confidence and not
+an operator ruling; it is recorded in decision 0004, "ESD diode flavour".
+Connectivity, `area` and `perim` are unchanged (`area=200 perim=60` and
+`area=10 perim=14`); XDN and XDLN stay `diode_pw2nd_05v5`. No spec row moved:
+ESD.7's junction range is 5.0 V for the 11 V variants too.
+
+**Drawing.** `DIODE_MODELS` in `layout/sky130_devices.py` maps a diode model to
+(kind, anode under `hvi`) as `MOS_MODELS` maps a MOS model to (kind, thick),
+with `diode_pd2nw_11v0: ("p", True)`. A diode unit carries that flag into the
+group key, so the existing gate in `_draw_group` (`layout/sky130_blocks.py`)
+encloses the well: `hvi` = well ± 0.3 µm, the generator's own thick-oxide
+marker, over the whole ringed ESD group. Nothing else was drawn or moved. The
+only geometric change on the assembled ring is one `hvi` box (75/20) in
+`sky130_ioring_gpio_esd`, (−0.2, 18.65)–(32.6, 36.7) µm in the cell's frame
+around its well at (0.1, 18.95)–(32.3, 36.4); `vddio`, `vdd`, `vss`, `corner`
+and `fill_*` are byte-identical, and the core still ends at x = 79.85 µm of the
+80 µm cell and y = 174.8 µm of 195. Both p+ diodes lie under the marker and in
+the well, both n+ diodes outside both. The ring draws 260 n-wells, 76 under
+`hvi` (68 before): the nearest other well is 2.000 µm away for 72 of them and
+12.15 µm for 4, and each ESD well is 2.000 µm from the driver's, the pair both
+marked and both on VDDIO. `well_checks` reads the marker from the drawing, so
+the ESD well is in the HV spacing check with no change to the check. The device
+census reads a diode's flavour from the marker as it reads a MOS's, so an 11 V
+diode drawn without `hvi` is a finding (`layout/tests/test_ring.py`,
+`test_esd_diode_without_hvi`).
+
+**Magic.** Same tools on the same host as above, top cell flattened by KLayout
+before the read, and the PDK's `run_standard_drc.py` sequence (hierarchical):
+
+| Stream | Flattened | Hierarchical |
+|---|---|---|
+| before, `78104c3b…e3d129` | 8 messages, 640 rectangles; `nwell.8` 0 and 0 | 8 messages, 453 rectangles |
+| after, `4b9fc9bc…675bfca` | 8 messages, 640 rectangles; `nwell.8` 0 and 0 | 8 messages, 453 rectangles |
+
+No new message, and every message keeps its count: flattened `rpm.7 + rpm.3`
+170, `capm.8 - via2.4` 76 and 100, `x.2` 53 and 93, `licon.1c` 64,
+`licon.1b + 2 * li.5` 80, `poly.9` 4; hierarchical 101, 56, 78, 68, 52, 40, 56
+and 2. These Magic runs are one-off readings, as the two sections above are.
+
+**Pinned klt.** `klt lvs` (0.10.10, `compare_mos_flavour` on) is `match` on all
+ten streams with unchanged device counts (`gpio` 111, `ring` 6040) and bodies
+verified (106 and 5968). `klt extract` on the `gpio` stream writes
+`$109 PAD VDDIO diode_pd2nw_11v0 A=200P P=60U` and
+`$110 RXG VDDIO diode_pd2nw_11v0 A=10P P=14U`; the two `pw2nd` diodes are as
+before. DRC is `clean_partial` with no violation and ERC is clean
+(`signoff/README.md`).
+
+**What this does not close.** No run here checks `nwell.11`: the marker is on
+this well as the rule's text asks, and the class stays on SIGN.1's "not
+checked" list until a deck checks it. The VDDIO guard band's n-well and
+nwell.10's `lv_net` tag are as above.
+
+**Simulation.** The diode card changes with the flavour (`cj`, `cjsw`, `mjsw`,
+`php`, the temperature coefficients, `jsw`, `xti`), so the probes that simulate
+these diodes were re-run as new records (`sim/*/record-pd2nw-11v0`; each probe
+README says what moved). The instance unit is um² / um for the 11 V card as
+measured for the 5.5 V one (`sim/diode-unit-probe/`). At the placeholder areas
+the ESD.2 peak puts XDP outside its 5.0 V validity range on either card
+(5.17 V with the 11 V card, 5.08 V with the 5.5 V; `sim/diode-probe/`): that
+excursion belongs to the unsized area (gate G1), and is reported, not tuned.
+
 ## Reconciliation with the committed DRC report (regenerated 2026-12-25)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
 0.10.10 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
-`provenance.input.content_hash` is `sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129`,
+`provenance.input.content_hash` is `sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca`,
 the item-2 layout hash). Deck `sky130`,
 `provenance.deck.content_hash` is `sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->

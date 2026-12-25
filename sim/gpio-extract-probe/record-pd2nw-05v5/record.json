@@ -1,0 +1,805 @@
+{
+  "all_converged": true,
+  "body_ties": {
+    "allowed_rails": [
+      "VSS",
+      "VDD",
+      "VDDIO"
+    ],
+    "body_ties_by_block": [
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_logic",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 14,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_logic",
+        "body_net": "VDD",
+        "class": "pfet",
+        "count": 14,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_ls",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 3,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_ls",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 12,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_ls",
+        "body_net": "VDD",
+        "class": "pfet",
+        "count": 3,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_ls",
+        "body_net": "VDDIO",
+        "class": "pfet",
+        "count": 6,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_pulls",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 1,
+        "l_um": 4.0
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_a/sky130_ioring_gpio_pulls",
+        "body_net": "VDDIO",
+        "class": "pfet",
+        "count": 1,
+        "l_um": 4.0
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_drv",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 10,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_drv",
+        "body_net": "VDDIO",
+        "class": "pfet",
+        "count": 20,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_esd",
+        "body_net": "VSS",
+        "class": "res_high_po",
+        "count": 1,
+        "l_um": 1.0
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_ls",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 1,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_ls",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 4,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_ls",
+        "body_net": "VDD",
+        "class": "pfet",
+        "count": 1,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_ls",
+        "body_net": "VDDIO",
+        "class": "pfet",
+        "count": 2,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_rcv",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 3,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_rcv",
+        "body_net": "VSS",
+        "class": "nfet",
+        "count": 4,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_rcv",
+        "body_net": "VDD",
+        "class": "pfet",
+        "count": 3,
+        "l_um": 0.15
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_rcv",
+        "body_net": "VDD",
+        "class": "pfet",
+        "count": 1,
+        "l_um": 0.5
+      },
+      {
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_rcv",
+        "body_net": "VDDIO",
+        "class": "pfet",
+        "count": 3,
+        "l_um": 0.5
+      }
+    ],
+    "checked_body_devices": 107,
+    "diodes": [
+      {
+        "anode": "VSS",
+        "area_um2": 10.0,
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_esd",
+        "cathode": "RXG",
+        "class": "diode_pw2nd_05v5",
+        "name": "$107",
+        "perimeter_um": 14.0
+      },
+      {
+        "anode": "VSS",
+        "area_um2": 200.0,
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_esd",
+        "cathode": "PAD",
+        "class": "diode_pw2nd_05v5",
+        "name": "$108",
+        "perimeter_um": 60.0
+      },
+      {
+        "anode": "PAD",
+        "area_um2": 200.0,
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_esd",
+        "cathode": "VDDIO",
+        "class": "diode_pd2nw_05v5",
+        "name": "$109",
+        "perimeter_um": 60.0
+      },
+      {
+        "anode": "RXG",
+        "area_um2": 10.0,
+        "block": "sky130_ioring_gpio_core/sky130_ioring_gpio_asm_b/sky130_ioring_gpio_esd",
+        "cathode": "VDDIO",
+        "class": "diode_pd2nw_05v5",
+        "name": "$110",
+        "perimeter_um": 14.0
+      }
+    ],
+    "total_devices": 111,
+    "unbiased_device_count": 0
+  },
+  "cell_identity": {
+    "bbox_dbu": [
+      -180,
+      0,
+      80180,
+      195000
+    ],
+    "dbu_um": 0.001,
+    "geometry_and_text_diffs": 0,
+    "geometry_layers_compared": 25,
+    "ring_instance_count": 8,
+    "ring_top": "sky130_ioring_ring",
+    "subcell_count": 10,
+    "text_labels_compared": 19
+  },
+  "comparison": {
+    "extracted_vs_vsubs_shunt": [
+      {
+        "delta": -3.61e-12,
+        "delta_pct": -0.1438,
+        "extracted": 2.51002e-09,
+        "extracted_vsubs_shunt": 2.50641e-09,
+        "field": "a_rise_to_pad_rise_s",
+        "result": "delay_output_path_10pF",
+        "unit": "s"
+      },
+      {
+        "delta": 1.063e-11,
+        "delta_pct": 0.2042,
+        "extracted": 5.20506e-09,
+        "extracted_vsubs_shunt": 5.21569e-09,
+        "field": "a_fall_to_pad_fall_s",
+        "result": "delay_output_path_10pF",
+        "unit": "s"
+      },
+      {
+        "delta": 1.88e-12,
+        "delta_pct": 0.1019,
+        "extracted": 1.84563e-09,
+        "extracted_vsubs_shunt": 1.84751e-09,
+        "field": "tr_20_80_s",
+        "result": "edge_rate_10pF",
+        "unit": "s"
+      },
+      {
+        "delta": 3.914e-11,
+        "delta_pct": 1.4722,
+        "extracted": 2.65859e-09,
+        "extracted_vsubs_shunt": 2.69773e-09,
+        "field": "tf_80_20_s",
+        "result": "edge_rate_10pF",
+        "unit": "s"
+      },
+      {
+        "delta": -0.00109,
+        "delta_pct": -0.1016,
+        "extracted": 1.0728,
+        "extracted_vsubs_shunt": 1.07171,
+        "field": "slew_rise_V_per_ns",
+        "result": "edge_rate_10pF",
+        "unit": "V/ns"
+      },
+      {
+        "delta": -0.010804,
+        "delta_pct": -1.4507,
+        "extracted": 0.744755,
+        "extracted_vsubs_shunt": 0.733951,
+        "field": "slew_fall_V_per_ns",
+        "result": "edge_rate_10pF",
+        "unit": "V/ns"
+      }
+    ],
+    "schematic_vs_device_only": [
+      {
+        "delta": -8.2e-13,
+        "delta_pct": -0.0396,
+        "extracted_device_only": 2.07104e-09,
+        "field": "a_rise_to_pad_rise_s",
+        "result": "delay_output_path_10pF",
+        "schematic": 2.07186e-09,
+        "unit": "s"
+      },
+      {
+        "delta": -9.34e-12,
+        "delta_pct": -0.2216,
+        "extracted_device_only": 4.20544e-09,
+        "field": "a_fall_to_pad_fall_s",
+        "result": "delay_output_path_10pF",
+        "schematic": 4.21478e-09,
+        "unit": "s"
+      },
+      {
+        "delta": -2.6e-12,
+        "delta_pct": -0.1586,
+        "extracted_device_only": 1.63725e-09,
+        "field": "tr_20_80_s",
+        "result": "edge_rate_10pF",
+        "schematic": 1.63985e-09,
+        "unit": "s"
+      },
+      {
+        "delta": -3.32e-12,
+        "delta_pct": -0.1474,
+        "extracted_device_only": 2.24873e-09,
+        "field": "tf_80_20_s",
+        "result": "edge_rate_10pF",
+        "schematic": 2.25205e-09,
+        "unit": "s"
+      },
+      {
+        "delta": 0.00192,
+        "delta_pct": 0.159,
+        "extracted_device_only": 1.20934,
+        "field": "slew_rise_V_per_ns",
+        "result": "edge_rate_10pF",
+        "schematic": 1.20742,
+        "unit": "V/ns"
+      },
+      {
+        "delta": 0.001297,
+        "delta_pct": 0.1475,
+        "extracted_device_only": 0.880497,
+        "field": "slew_fall_V_per_ns",
+        "result": "edge_rate_10pF",
+        "schematic": 0.8792,
+        "unit": "V/ns"
+      }
+    ],
+    "schematic_vs_extracted": [
+      {
+        "delta": 4.3816e-10,
+        "delta_pct": 21.1481,
+        "extracted": 2.51002e-09,
+        "field": "a_rise_to_pad_rise_s",
+        "result": "delay_output_path_10pF",
+        "schematic": 2.07186e-09,
+        "unit": "s"
+      },
+      {
+        "delta": 9.9028e-10,
+        "delta_pct": 23.4954,
+        "extracted": 5.20506e-09,
+        "field": "a_fall_to_pad_fall_s",
+        "result": "delay_output_path_10pF",
+        "schematic": 4.21478e-09,
+        "unit": "s"
+      },
+      {
+        "delta": 2.0578e-10,
+        "delta_pct": 12.5487,
+        "extracted": 1.84563e-09,
+        "field": "tr_20_80_s",
+        "result": "edge_rate_10pF",
+        "schematic": 1.63985e-09,
+        "unit": "s"
+      },
+      {
+        "delta": 4.0654e-10,
+        "delta_pct": 18.052,
+        "extracted": 2.65859e-09,
+        "field": "tf_80_20_s",
+        "result": "edge_rate_10pF",
+        "schematic": 2.25205e-09,
+        "unit": "s"
+      },
+      {
+        "delta": -0.13462,
+        "delta_pct": -11.1494,
+        "extracted": 1.0728,
+        "field": "slew_rise_V_per_ns",
+        "result": "edge_rate_10pF",
+        "schematic": 1.20742,
+        "unit": "V/ns"
+      },
+      {
+        "delta": -0.134445,
+        "delta_pct": -15.2917,
+        "extracted": 0.744755,
+        "field": "slew_fall_V_per_ns",
+        "result": "edge_rate_10pF",
+        "schematic": 0.8792,
+        "unit": "V/ns"
+      }
+    ]
+  },
+  "corner": "tt",
+  "kind": "probe",
+  "note": "Exploratory single-cell, single-path (A->PAD, GE.7/GE.3-4), single-corner (tt, 27 C, VDDIO 3.30 V, VDD 1.80 V) post-layout comparison while spec ratification (#2) is pending. The unmodified klt extract --pdk netlist reproduces the sky130 junction diode gap (2AMLogic/klayout-tools#9882). The paired comparison uses the audited 4-diode binding shim documented in raw_extract_reproducer. T1 item 7 requires a full-corner report against the ratified spec.",
+  "parasitics": {
+    "c_count": 43,
+    "cc_count": 252,
+    "integrity_nets_with_findings": 0,
+    "r_count": 435,
+    "required_net_parasitics": {
+      "A": {
+        "capacitance_ff": 7.566702,
+        "resistance_ohm": 1406.8571,
+        "terminal_count": 4
+      },
+      "NG": {
+        "capacitance_ff": 18.767273,
+        "resistance_ohm": 4193.3642,
+        "terminal_count": 14
+      },
+      "NG_C": {
+        "capacitance_ff": 12.189928,
+        "resistance_ohm": 1951.31,
+        "terminal_count": 7
+      },
+      "OE": {
+        "capacitance_ff": 7.197397,
+        "resistance_ohm": 1405.1374,
+        "terminal_count": 4
+      },
+      "PAD": {
+        "capacitance_ff": 93.014471,
+        "resistance_ohm": 8047.7949,
+        "terminal_count": 35
+      },
+      "PG": {
+        "capacitance_ff": 22.924524,
+        "resistance_ohm": 7523.788,
+        "terminal_count": 24
+      },
+      "PG_C": {
+        "capacitance_ff": 10.370138,
+        "resistance_ohm": 1923.7909,
+        "terminal_count": 7
+      },
+      "VDD": {
+        "capacitance_ff": 77.872224,
+        "resistance_ohm": 8043.1126,
+        "terminal_count": 43
+      },
+      "VDDIO": {
+        "capacitance_ff": 119.211464,
+        "resistance_ohm": 14728.9808,
+        "terminal_count": 65
+      },
+      "VSS": {
+        "capacitance_ff": 149.986592,
+        "resistance_ohm": 21200.0363,
+        "terminal_count": 100
+      }
+    },
+    "spice_card_counts": {
+      "c": 43,
+      "cc": 252,
+      "r": 435
+    },
+    "substrate_dc_tie": {
+      "mode": "shunt",
+      "nets": [
+        {
+          "device": "Rvsubs_dctie",
+          "net": "vsubs"
+        }
+      ],
+      "node_scope": "global",
+      "resistance_ohm": 1000000000000.0
+    },
+    "total_capacitance_ff": 711.562187,
+    "total_coupling_capacitance_ff": 12.627953,
+    "total_resistance_ohm": 107906.5924
+  },
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "pdk_variant": "sky130A",
+  "pin_mapping": {
+    "canonical_gpio_dut_order": [
+      "A",
+      "OE",
+      "IE",
+      "PU",
+      "PD",
+      "Y",
+      "PAD",
+      "VDDIO",
+      "VDD",
+      "VSS"
+    ],
+    "extracted_subckt_order": [
+      "A",
+      "IE",
+      "OE",
+      "PAD",
+      "PD",
+      "PU",
+      "VDD",
+      "VDDIO",
+      "VSS",
+      "Y"
+    ],
+    "internal_labels_kept_internal": [
+      "NG",
+      "NG_C",
+      "PDP",
+      "PD_C",
+      "PG",
+      "PG_C",
+      "PUN",
+      "PUN_C",
+      "RXG"
+    ],
+    "pin_labels": [
+      {
+        "layer": "72/5",
+        "name": "PAD",
+        "owner_cell": "sky130_ioring_gpio",
+        "x_um": 40.0,
+        "y_um": 147.5
+      },
+      {
+        "layer": "70/5",
+        "name": "VDD",
+        "owner_cell": "sky130_ioring_gpio",
+        "x_um": 40.0,
+        "y_um": 56.0
+      },
+      {
+        "layer": "71/5",
+        "name": "VDDIO",
+        "owner_cell": "sky130_ioring_gpio",
+        "x_um": 40.0,
+        "y_um": 36.0
+      },
+      {
+        "layer": "72/5",
+        "name": "VSS",
+        "owner_cell": "sky130_ioring_gpio",
+        "x_um": 40.0,
+        "y_um": 16.0
+      },
+      {
+        "layer": "69/5",
+        "name": "A",
+        "owner_cell": "sky130_ioring_gpio_asm_a",
+        "x_um": 14.1,
+        "y_um": 89.14
+      },
+      {
+        "layer": "69/5",
+        "name": "OE",
+        "owner_cell": "sky130_ioring_gpio_asm_a",
+        "x_um": 14.95,
+        "y_um": 89.64
+      },
+      {
+        "layer": "69/5",
+        "name": "PD",
+        "owner_cell": "sky130_ioring_gpio_asm_a",
+        "x_um": 16.65,
+        "y_um": 92.04
+      },
+      {
+        "layer": "69/5",
+        "name": "PU",
+        "owner_cell": "sky130_ioring_gpio_asm_a",
+        "x_um": 15.8,
+        "y_um": 90.84
+      },
+      {
+        "layer": "69/5",
+        "name": "IE",
+        "owner_cell": "sky130_ioring_gpio_asm_b",
+        "x_um": 36.45,
+        "y_um": 155.08
+      },
+      {
+        "layer": "69/5",
+        "name": "Y",
+        "owner_cell": "sky130_ioring_gpio_asm_b",
+        "x_um": 37.3,
+        "y_um": 154.58
+      }
+    ],
+    "pin_map_mismatch_negative_control": {
+      "description": "Swapping OE and IE in the extracted gpio_dut adapter call is rejected by sim/lib/pex_bind.py before ngspice runs.",
+      "diagnostic": "pex_bind: pin-map mismatch rejected before simulation: pin[1]: header declares 'IE' (expected 'IE'), adapter binds 'OE'; pin[2]: header declares 'OE' (expected 'OE'), adapter binds 'IE'",
+      "exit_code": 2,
+      "ngspice_invoked": false,
+      "rejected": true,
+      "tested_call_args": [
+        "A",
+        "OE",
+        "IE",
+        "PAD",
+        "PD",
+        "PU",
+        "VDD",
+        "VDDIO",
+        "VSS",
+        "Y"
+      ]
+    },
+    "schematic_subckt_order": [
+      "A",
+      "OE",
+      "IE",
+      "PU",
+      "PD",
+      "Y",
+      "PAD",
+      "VDDIO",
+      "VDD",
+      "VSS"
+    ]
+  },
+  "probe": "single-cell GPIO post-layout extraction qualification (delay_output_path_10pF / GE.7 and edge_rate_10pF / GE.3-4)",
+  "provenance": {
+    "cell": "sky130_ioring_gpio",
+    "extract_deck": "sky130",
+    "extract_deck_sha256": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+    "extracted_netlist_normalized_sha256": "0301e428d6969afcd7dcdcdb03361d87f0d09b4a2640aa4adb167b967ad6df15",
+    "extracted_netlist_sha256": "ff0e1a624a7a092d381930d77b5e6cef9a2b604f617a09af2a215780b9472bd1",
+    "lvs_body_verification": "verified",
+    "lvs_report": "signoff/evidence/lvs/sky130_ioring_gpio.json",
+    "lvs_status": "match",
+    "measurement_deck": "sim/lib/gpio_measurements.sp",
+    "ring_gds": "layout/gds/sky130_ioring_ring.gds",
+    "ring_gds_sha256": "78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+    "ring_top_extract_sha256_match": true,
+    "schematic_source": "design/netlists/sky130_ioring_gpio.spice",
+    "schematic_source_sha256": "93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac",
+    "standalone_gds": "layout/gds/sky130_ioring_gpio.gds",
+    "standalone_gds_sha256": "94ca0a60ce03193fd0628ecdd2153399f03b55ce925dff2227d9290362eecaef"
+  },
+  "raw_extract_reproducer": {
+    "bound_netlist": "netlists/gpio_extracted_bound.spice",
+    "diagnostic_lines": [
+      "warning, can't find model 'diode_pw2nd_05v5' from line",
+      "warning, can't find model 'diode_pw2nd_05v5' from line",
+      "warning, can't find model 'diode_pd2nw_05v5' from line",
+      "warning, can't find model 'diode_pd2nw_05v5' from line",
+      "Error on line 341 or its substitute:",
+      "could not find a valid modelname"
+    ],
+    "exit_code": 1,
+    "exploratory_diode_binding": [
+      {
+        "area_um2": 10.0,
+        "bound_subckt": "sky130_fd_pr__diode_pw2nd_05v5",
+        "class": "diode_pw2nd_05v5",
+        "instance": "$107",
+        "original": "D$107 VSS__t45 RXG__t1 diode_pw2nd_05v5 A=10P P=14U",
+        "perimeter_um": 14.0,
+        "rewritten": "X$107 VSS__t45 RXG__t1 sky130_fd_pr__diode_pw2nd_05v5 area=10 perim=14"
+      },
+      {
+        "area_um2": 200.0,
+        "bound_subckt": "sky130_fd_pr__diode_pw2nd_05v5",
+        "class": "diode_pw2nd_05v5",
+        "instance": "$108",
+        "original": "D$108 VSS__t46 PAD__t2 diode_pw2nd_05v5 A=200P P=60U",
+        "perimeter_um": 60.0,
+        "rewritten": "X$108 VSS__t46 PAD__t2 sky130_fd_pr__diode_pw2nd_05v5 area=200 perim=60"
+      },
+      {
+        "area_um2": 200.0,
+        "bound_subckt": "sky130_fd_pr__diode_pd2nw_05v5",
+        "class": "diode_pd2nw_05v5",
+        "instance": "$109",
+        "original": "D$109 PAD__t4 VDDIO__t11 diode_pd2nw_05v5 A=200P P=60U",
+        "perimeter_um": 60.0,
+        "rewritten": "X$109 PAD__t4 VDDIO__t11 sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60"
+      },
+      {
+        "area_um2": 10.0,
+        "bound_subckt": "sky130_fd_pr__diode_pd2nw_05v5",
+        "class": "diode_pd2nw_05v5",
+        "instance": "$110",
+        "original": "D$110 RXG__t3 VDDIO__t12 diode_pd2nw_05v5 A=10P P=14U",
+        "perimeter_um": 14.0,
+        "rewritten": "X$110 RXG__t3 VDDIO__t12 sky130_fd_pr__diode_pd2nw_05v5 area=10 perim=14"
+      }
+    ],
+    "log": "logs/raw_unmodified_extract.log",
+    "netlist": "netlists/raw_unmodified_extract.sp",
+    "raw_netlist": "netlists/gpio_extracted_raw.spice",
+    "resistor_model_note": "klt extract --pdk binds the ESD resistor as sky130_fd_pr__res_high_po l=1 w=1.41 (schematic uses sky130_fd_pr__res_high_po_1p41 L=1.0); left unmodified (device-only A-to-PAD delay matches schematic within 0.22%).",
+    "summary": "Pinned klt extract --deck sky130 --pdk sky130A writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U). ngspice rejects the unmodified netlist before analysis.",
+    "upstream_issue": "https://github.com/2AMLogic/klayout-tools/issues/9882"
+  },
+  "runs": {
+    "extracted": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/extracted.log",
+      "results": {
+        "delay_output_path_10pF": {
+          "a_fall_to_pad_fall_s": 5.20506e-09,
+          "a_rise_to_pad_rise_s": 2.51002e-09,
+          "a_threshold_V": 0.9,
+          "pad_threshold_V": 1.65,
+          "proposed_target": "le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V",
+          "row": "GE.7"
+        },
+        "edge_rate_10pF": {
+          "proposed_target": "GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V",
+          "row": "GE.3,GE.4",
+          "slew_fall_V_per_ns": 0.744755,
+          "slew_rise_V_per_ns": 1.0728,
+          "stimulus_edge_s": 1e-10,
+          "tf_80_20_s": 2.65859e-09,
+          "tr_20_80_s": 1.84563e-09
+        }
+      }
+    },
+    "extracted_device_only": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/extracted_device_only.log",
+      "results": {
+        "delay_output_path_10pF": {
+          "a_fall_to_pad_fall_s": 4.20544e-09,
+          "a_rise_to_pad_rise_s": 2.07104e-09,
+          "a_threshold_V": 0.9,
+          "pad_threshold_V": 1.65,
+          "proposed_target": "le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V",
+          "row": "GE.7"
+        },
+        "edge_rate_10pF": {
+          "proposed_target": "GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V",
+          "row": "GE.3,GE.4",
+          "slew_fall_V_per_ns": 0.880497,
+          "slew_rise_V_per_ns": 1.20934,
+          "stimulus_edge_s": 1e-10,
+          "tf_80_20_s": 2.24873e-09,
+          "tr_20_80_s": 1.63725e-09
+        }
+      }
+    },
+    "extracted_vsubs_shunt": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/extracted_vsubs_shunt.log",
+      "results": {
+        "delay_output_path_10pF": {
+          "a_fall_to_pad_fall_s": 5.21569e-09,
+          "a_rise_to_pad_rise_s": 2.50641e-09,
+          "a_threshold_V": 0.9,
+          "pad_threshold_V": 1.65,
+          "proposed_target": "le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V",
+          "row": "GE.7"
+        },
+        "edge_rate_10pF": {
+          "proposed_target": "GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V",
+          "row": "GE.3,GE.4",
+          "slew_fall_V_per_ns": 0.733951,
+          "slew_rise_V_per_ns": 1.07171,
+          "stimulus_edge_s": 1e-10,
+          "tf_80_20_s": 2.69773e-09,
+          "tr_20_80_s": 1.84751e-09
+        }
+      }
+    },
+    "schematic": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/schematic.log",
+      "results": {
+        "delay_output_path_10pF": {
+          "a_fall_to_pad_fall_s": 4.21478e-09,
+          "a_rise_to_pad_rise_s": 2.07186e-09,
+          "a_threshold_V": 0.9,
+          "pad_threshold_V": 1.65,
+          "proposed_target": "le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V",
+          "row": "GE.7"
+        },
+        "edge_rate_10pF": {
+          "proposed_target": "GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V",
+          "row": "GE.3,GE.4",
+          "slew_fall_V_per_ns": 0.8792,
+          "slew_rise_V_per_ns": 1.20742,
+          "stimulus_edge_s": 1e-10,
+          "tf_80_20_s": 2.25205e-09,
+          "tr_20_80_s": 1.63985e-09
+        }
+      }
+    }
+  },
+  "snapshots": {
+    "extracted_bound_netlist": "netlists/gpio_extracted_bound.spice",
+    "extracted_device_only_netlist": "netlists/gpio_extracted_device_only.spice",
+    "extracted_raw_netlist": "netlists/gpio_extracted_raw.spice",
+    "schematic_netlist": "netlists/sky130_ioring_gpio.spice"
+  },
+  "substrate_node_vsubs": {
+    "active_device_bodies_on_vsubs": 0,
+    "extracted_tie": {
+      "mode": "shunt",
+      "nets": [
+        {
+          "device": "Rvsubs_dctie",
+          "net": "vsubs"
+        }
+      ],
+      "node_scope": "global",
+      "resistance_ohm": 1000000000000.0
+    },
+    "primary_leg_treatment": "Primary 'extracted' run grounds .GLOBAL vsubs via 'Vvsubs vsubs 0 dc 0' so the 43 parasitic net-to-substrate capacitors return to VSS rather than floating capacitively during the 60 ns transient (the physical layout ties p-substrate to VSS via continuous p+ tap strips and guard rings).",
+    "sensitivity_leg": "extracted_vsubs_shunt omits Vvsubs and leaves vsubs on klt's default 1e12 ohm Rvsubs_dctie shunt; comparison.extracted_vs_vsubs_shunt bounds the sensitivity."
+  },
+  "temp_c": 27,
+  "tools": {
+    "ciel": "absent",
+    "klayout": "0.30.13",
+    "klt": "0.9.1",
+    "ngspice": "47",
+    "xschem": "3.4.7"
+  },
+  "vdd_v": 1.8,
+  "vddio_v": 3.3
+}

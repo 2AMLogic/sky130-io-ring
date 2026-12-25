@@ -18,8 +18,10 @@ The record is `kind: probe`: it is **not** item-5 evidence.
 
 ```sh
 bash sim/receiver-offstate-probe/run.sh /tmp/x        # ~10 s; default OUTDIR .../record
-diff -r sim/receiver-offstate-probe/record /tmp/x     # empty unless tool versions differ
+diff -r sim/receiver-offstate-probe/record-pd2nw-11v0 /tmp/x  # empty unless tool versions differ
 ```
+
+A second record, `record-pd2nw-11v0/`, is the same run after the pad diodes `XDP` and `XDLP` were re-netlisted as `sky130_fd_pr__diode_pd2nw_11v0` (#340). `main` at `0b1b4df` reproduces `record/` byte for byte on the host that made it (checked 2026-12-25), so `record/` is its baseline. Of the 16 fields, 13 are bit-identical; the three that move are the nanovolt readings (`schn_minus_vddio_V` at `reltol` 1e-5: −38.7 → −38.6 nV; `p1_minus_vddio_V`: −20.04 → −19.96 nV at 1e-5 and 536.785 → 536.783 nV at the default). The verdict below is unchanged: the +53 µV at the default tolerance is solver residue.
 
 ## Results
 

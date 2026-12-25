@@ -5,7 +5,8 @@ The ERC spec classifies n-wells by box: a tie checks only the wells whose body
 net the netlist says it is. The ring draws 7 VDD-body n-wells in every GPIO core
 (the 1.8 V logic and the receiver's thick-oxide VDD pfet) next to the VDDIO
 wells (level shifters, driver, pulls, ESD diodes), and no layer separates the
-two classes (the ESD diode wells carry no hvi, the receiver's VDD pfet does).
+two classes (hvi sits on both: the ESD diode wells since #340 and the receiver's
+VDD pfet well).
 The boxes therefore come from the generator's own record of which body net each
 well was drawn for (`sky130_blocks.WELLS`), never from the drawn connectivity: a
 tap that is not on the net its well was drawn for must still fail the tie.

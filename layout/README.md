@@ -75,18 +75,20 @@ Each sub-block is its own cell (`gpio_logic`, `gpio_ls`, `gpio_drv`,
 | Netlist devices | Drawn as |
 |---|---|
 | `nfet_01v8`, `pfet_01v8`, `nfet_g5v0d10v5`, `pfet_g5v0d10v5` (`m` = `m` fingers) | one poly gate per finger at the netlist W and L over shared diffusion strips; 52 n + 54 p fingers, of which 31 n + 33 p are thick-oxide (`hvi`) |
-| `diode_pd2nw_05v5`, `diode_pw2nd_05v5` | rectangular diff under the diode marker (p+ in an n-well, n+ in the substrate). The drawn rectangles are 200 um2 / 60 um (pad pair) and 10 um2 / 14 um (local pair) — the netlist `area` / `perim` values themselves: `sim/diode-unit-probe/` (#107) measured the instance unit as um2 / um, and since #116 the generator carries the values unscaled (`sky130_devices.py` takes `area` in um2 and `perim` in um), so the drawn and netlisted figures agree. The magnitudes remain placeholders pending gate G1 sizing |
+| `diode_pd2nw_11v0`, `diode_pw2nd_05v5` | rectangular diff under the diode marker (p+ in an n-well under `hvi`, n+ in the substrate). The drawn rectangles are 200 um2 / 60 um (pad pair) and 10 um2 / 14 um (local pair) — the netlist `area` / `perim` values themselves: `sim/diode-unit-probe/` (#107) measured the instance unit as um2 / um, and since #116 the generator carries the values unscaled (`sky130_devices.py` takes `area` in um2 and `perim` in um), so the drawn and netlisted figures agree. The magnitudes remain placeholders pending gate G1 sizing |
 | `res_high_po_1p41` | 1.41 um poly strip, L = 1.0 um under the resistor marker and `rpm`, contacted at both ends |
 
-- Every p group sits in its own n-well, tied by n+ taps; a thick-oxide well is
-  enclosed by `hvi`, and the VDDIO and VDD wells are separate. A well under
+- Every p group sits in its own n-well, tied by n+ taps; a well holding
+  thick-oxide devices, and the ESD diodes' well, is enclosed by `hvi`, and the
+  VDDIO and VDD wells are separate. A well under
   `hvi` keeps 2.0 um from every other n-well (`hvnwell.8`; the rule says so for
   wells on different nets, Magic and the PDK's own KLayout deck read no nets):
   the level-shifter, receiver, logic-to-pull and driver-to-ESD pairs sit at
-  exactly 2.0 um. The ESD diodes' VDDIO well carries no `hvi`: its diodes are
-  `diode_pd2nw_05v5`, whose anode must not lie under `hvi` (there it extracts
-  as `diode_pd2nw_11v0`), so `nwell.11` on that well is an open design question
-  (`spec/klt-rule-coverage.md`). Substrate taps tie the n groups to VSS.
+  exactly 2.0 um. The ESD diodes are `diode_pd2nw_11v0`, the pd2nw device whose
+  anode sits under `hvi`: since #340 their VDDIO well carries the marker (what
+  `nwell.11` asks), and in the pinned deck it extracts as that device.
+  `DIODE_MODELS` in `sky130_devices.py` names the diode models that take it.
+  Substrate taps tie the n groups to VSS.
 - LU.1 / LU.4: every pad-connected bank sits inside a closed annulus. The
   driver (10 NMOS, 20 PMOS fingers), the pull pair (`gpio_pulls`) and the ESD
   diodes with the series resistor (`gpio_esd`) each get a p+ tap annulus (VSS)
@@ -152,8 +154,8 @@ current-density, electromigration or snapback check was made.
   runset were run once on the fixed streams, and that record is there too.
   Nor does the deck check the HV n-well spacing (`hvnwell.8`); the generator
   checks it on the assembled ring the same way. No run here checks `nwell.11`
-  (an n-well on an HV net under `hvi`): the ESD diodes' well and the VDDIO
-  guard band's well are both without the marker.
+  (an n-well on an HV net under `hvi`): the ESD diodes' well carries the marker
+  since #340, the VDDIO guard band's well does not.
   `klt tap-distance` is the check for LU.2, run on
   `sky130_ioring_gpio.gds` (klt 0.8.0, 10 um target, foundry figure 15 um):
 
@@ -173,7 +175,8 @@ current-density, electromigration or snapback check was made.
   generator's own self-check plus the tap-distance result, not a deck result.
   Nothing here is an ESD rating.
 - LVS of this cell is `match` with klt 0.10.10: the four diode cards resolve
-  (2AMLogic/klayout-tools#4319), so all devices, pins and nets compare. Not
+  (2AMLogic/klayout-tools#4319), the two p+ diodes as `diode_pd2nw_11v0`
+  (#340), so all devices, pins and nets compare. Not
   compared: the resistor `L`/`W`/`A`/`P`, and its `R` is a placeholder
   (`signoff/README.md`). ERC on the ring is clean (`signoff/README.md`). The
   comparison is flat (`signoff/README.md`).
@@ -192,7 +195,7 @@ depth x depth frame but their two Nwell end caps (`edge_frame_bbox` and
 instances tile the ring with no gap or overlap, each continuous conductor
 covers an independently constructed closed ring, the guard annuli in the
 GPIO (the tech module's count) are closed, and the drawn GPIO devices equal the netlists': each MOS
-finger's kind, oxide, W and L, each diode's kind and area, and the resistor's
+finger's kind, oxide, W and L, each diode's kind, marker and area, and the resistor's
 L, read back from the geometry and compared with `design/netlists/`; and
 every licon and mcon has its host's enclosure on one of two adjacent sides
 (`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule; and

@@ -68,7 +68,8 @@ name across all 44 instances, which is what ring-seam LVS connects on.
 - I/O domain (VDDIO 3.3 V): `nfet_g5v0d10v5` / `pfet_g5v0d10v5` (decision 0002).
   Core domain (VDD 1.8 V): `nfet_01v8` / `pfet_01v8`. The level-down inverter
   runs `g5v0d10v5` devices from VDD so no thin-oxide gate sees the VDDIO swing.
-- ESD (decision 0004, ESD.3-ESD.5): diode PAD to VDDIO (`diode_pd2nw_05v5`) and
+- ESD (decision 0004, ESD.3-ESD.5): diode PAD to VDDIO (`diode_pd2nw_11v0`, the
+  P+/n-well device whose anode sits under `hvi`, since #340) and
   VSS to PAD (`diode_pw2nd_05v5`); series resistor (`res_high_po_1p41`) from PAD
   into the receiver, plus a local diode clamp at the receiver gate; RC-triggered
   large NMOS clamps with an xhigh-poly / MIM RC (~1 us) and a three-stage

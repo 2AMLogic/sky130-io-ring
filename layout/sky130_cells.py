@@ -348,14 +348,19 @@ def build_cells(layout, params, kinds):
 
 # ---- device census: the generator's own check that drawn devices are the netlist's ----
 def _expected_devices(subckts):
-    """(kind, thick, W, L) per extracted MOS finger of the gpio netlist, plus diode / resistor lists."""
+    """(kind, thick, W, L) per extracted MOS finger of the gpio netlist, plus diode / resistor lists.
+
+    A diode is (kind, thick, area): thick says its anode sits under hvi, which is the
+    flavour the deck extracts, so the marker and the netlisted model are checked together.
+    """
     mos, dio, res = [], [], []
     for d in sb.flatten(subckts, subckts[PREFIX + "gpio"]):
         if d.model in sb.dev.MOS_MODELS:
             kind, thick = sb.dev.MOS_MODELS[d.model]
             mos += [(kind, thick, round(d.params["W"], 3), round(d.params["L"], 3))] * int(d.params["m"])
         elif d.model in sb.dev.DIODE_MODELS:
-            dio.append((sb.dev.DIODE_MODELS[d.model], round(d.params["area"], 3)))
+            kind, thick = sb.dev.DIODE_MODELS[d.model]
+            dio.append((kind, thick, round(d.params["area"], 3)))
         else:
             res.append(round(d.params["L"], 3))
     return sorted(mos), sorted(dio), sorted(res)
@@ -378,7 +383,8 @@ def _drawn_devices(layout, cell):
     nsdm = region("nsdm")
     for m in region("diode.mark").each():
         one = db.Region(m)
-        dio.append(("n" if (one & nsdm).count() else "p", round(m.area() * g.DBU * g.DBU, 3)))
+        dio.append(("n" if (one & nsdm).count() else "p", bool((one & hvi).count()),
+                    round(m.area() * g.DBU * g.DBU, 3)))
     res = [round(m.bbox().width() * g.DBU, 3) for m in region("res.mark").each()]
     return sorted(mos), sorted(dio), sorted(res)
 

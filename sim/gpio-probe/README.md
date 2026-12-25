@@ -2,11 +2,11 @@
 
 First **single-corner probe** of the drawn GPIO cell (`sky130_ioring_gpio`, `design/netlists/`, included unchanged). `tt`, 27 C, nominal rails (VDDIO 3.30 V, VDD 1.80 V), one ngspice process. The record is `kind: probe`: it is **not** item-5 evidence, ratifies nothing and grades no spec row.
 
-Two records now sit here. `record/` is the original baseline (pull-up PMOS `MPU` at W = 1, L = 4 um). `record-mpu-w2p5/` re-runs the same bench and deck after the pull-up resize (#181) with only `MPU` widened to W = 2.5 um (L, nf and the pull-down device untouched); both were produced by this `run.sh` at the same pinned operating point, so the two `record.json` files differ only where the resized pull-up can reach.
+Three records now sit here. `record/` is the original baseline (pull-up PMOS `MPU` at W = 1, L = 4 um). `record-mpu-w2p5/` re-runs the same bench and deck after the pull-up resize (#181) with only `MPU` widened to W = 2.5 um (L, nf and the pull-down device untouched); both were produced by this `run.sh` at the same pinned operating point, so the two `record.json` files differ only where the resized pull-up can reach. `record-pd2nw-11v0/` re-runs it a third time after the pad diodes `XDP` and `XDLP` were re-netlisted as `sky130_fd_pr__diode_pd2nw_11v0` (#340); `main` at `0b1b4df` reproduces `record-mpu-w2p5/` byte for byte on the host that made it (checked 2026-12-25), so that record is its baseline.
 
 ```sh
 bash sim/gpio-probe/run.sh /tmp/x          # ~2 min; default OUTDIR sim/gpio-probe/record
-diff -r sim/gpio-probe/record /tmp/x       # empty unless tool versions differ
+diff -r sim/gpio-probe/record-pd2nw-11v0 /tmp/x  # empty unless tool versions differ
 ```
 
 `run.sh` refuses an existing output directory (records are append-only). It binds the cell (a `gpio_dut` adapter subcircuit), the pinned model library and the rails; the stimuli, loads and `.meas`-style extraction are in [`sim/lib/gpio_measurements.sp`](../lib/gpio_measurements.sp), which names no PDK, model or path, so the port takes it by pinned reference and the later corner request (#7) reuses it unchanged. A record is `converged` only if every `RESULT` line the deck can print is present and finite (`simrec.py --expect`).
@@ -42,6 +42,7 @@ Currents `i_pad_into_dut_A` are what the PAD force source supplies into the pin 
   | pull-up `st_pu_mid.i_pad_into_dut_A` | -1.68415e-05 | -4.12051e-05 |
 
   The pull-up lands inside the proposed range at tt and mid-way between its bounds; the pull-down and pulls-off rows are bit-identical, so the resize moved nothing else in the control path. This is one corner: the row binds at all corners and is not re-graded here; the row itself is not edited.
+- #340 (pad diode model), `record-pd2nw-11v0/` against `record-mpu-w2p5/`: 165 of the 194 fields are bit-identical, among them every function row, `st_voh`, `st_vol`, both pull resistances (40,043.5 and 30,769.9 ohm) and every `leakage_sweep` point but the one at 0 V. The 29 that move are the pad-path delays and edge rates, by at most 0.32 % (`delay_input_path.pad_fall_to_y_fall_s` 260.9 → 261.7 ps); the thresholds, by at most 0.03 %; the floating pad level with the pulls off (`st_off_free.pad_V` 1.29467 → 1.29387 V); and the current into the cell at PAD = 0 V (76.0 → 75.9 pA). `input_thresholds.y_at_0p3_falling_V` (0.66 → −1.18 mV) and `y_at_0p7_rising_V` (1.778 → 1.796 V) are Y sampled where it crosses a level and move most in relative terms. No reading above changes.
 - GE.7: the output-path fall delay is 4.2 ns at tt, against a proposed 5 ns at the ss / 125 C corner, which this probe does not run.
 - GE.1 / GE.2 / GE.3 / GE.5 / GE.6 / GE.8 / GF.7 values sit in the record next to their targets; compare only with the corner in mind.
 
