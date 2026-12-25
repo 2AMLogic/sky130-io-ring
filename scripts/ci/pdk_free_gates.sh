@@ -30,5 +30,6 @@ run python3 -I scripts/ci/check_prose_citations.py .
 run bash sim/lib/test_pdk_env.sh
 run python3 -I sim/lib/test_pex_bind.py
 run python3 -I scripts/ci/check_lvs_reports.py .
+run python3 -I scripts/ci/check_drc_native_reports.py .
 
 echo "pdk-free gates: ${gates} passed"

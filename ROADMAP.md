@@ -41,8 +41,10 @@ cover is stated in [`signoff/README.md`](signoff/README.md). In short:
 - DRC is clean on the deck's modeled rules. Latch-up distance, guard-ring
   construction and ESD rules are **not checked by any klt sky130 deck**, and
   the thick-oxide marker width / spacing rules exist only in the PDK's native
-  KLayout deck, which was read but never run here
-  ([`spec/klt-rule-coverage.md`](spec/klt-rule-coverage.md)).
+  KLayout deck. That deck has been run on the ring, `gpio`, `vddio` and `vdd`:
+  no items, status `coverage_unknown`, which is not `clean`
+  ([`signoff/README.md`](signoff/README.md), "Regenerate the native-deck DRC
+  reports"; [`spec/klt-rule-coverage.md`](spec/klt-rule-coverage.md)).
 - LVS is a flat comparison. The GPIO resistor's geometry is not compared and
   its `R` is a placeholder. With klt 0.9.1 the `vddio` body check reads
   `verified` even though it inspected no thick-oxide MOS bodies. The fix for
@@ -143,8 +145,10 @@ the two steps below.
   drawn GPIO stays outside those ranges at 5.5 V. Next is ESD sizing (G5, #300):
   its diode string adds three diode drops to the pad-to-VSS path.
 - **Thick-oxide marker rules** (`hvi.*`, `hvntm.*`): checkable only through
-  `klt drc --engine klayout`. Question first: is a run on the ring
-  reproducible in CI?
+  `klt drc --engine klayout`. The run is reproducible on a host with the PDK
+  and its reports are committed (`signoff/evidence/drc-native/`); CI has no PDK
+  and checks only that they match the streams. Rerunning the deck in CI would
+  need the PDK and a `klayout` application there.
 - **The rest of the maturity ladder** in the README: shuttle seat, then
   measured silicon. `measurements/` is empty until tape-out.
 
