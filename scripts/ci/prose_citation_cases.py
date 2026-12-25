@@ -288,104 +288,64 @@ class ProseCitations(unittest.TestCase):
         self.assertTrue(any("names a path absent from" in e for e in errors),
                         errors)
 
-    # --- near-miss pins (#146): a de-pinned role must be loud, not a ---
-    # --- silent fall-back to set-membership                        ---
+    # --- mandatory role pins (#351): an unpinned hash is an error -------
 
-    def test_unbackticked_hash_pin_rejected(self):
-        # Variant 1: backticks dropped around the hash. The cited hash is
-        # the input hash — present in the source — so bare set-membership
-        # passes and only the near-miss catches the de-pinned deck role.
+    def assert_unpinned(self, replacement):
+        """Replace the spec's deck pin; exactly one unpinned-hash error."""
         errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is sha256:"
-            + self.INPUT_HASH)
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "spec/klt-rule-coverage.md" in e
-                            and "role pin" in e for e in errors), errors)
+            "spec/klt-rule-coverage.md", self.DECK_PIN, replacement)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("spec/klt-rule-coverage.md", errors[0])
+        self.assertIn("not pinned to its role", errors[0])
+        self.assertIn("`dotted.path` is `sha256:...`", errors[0])
 
-    def test_inserted_word_pin_rejected(self):
-        # Variant 2: one inserted word ("is now") un-recognises the pin even
-        # though the hash is still the correct deck hash — the pin stopped
-        # being *asserted*, which is exactly the rot this guards.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is now `sha256:"
-            + self.DECK_HASH + "`")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "role pin" in e for e in errors), errors)
+    def test_bare_current_hash_rejected(self):
+        for token in ("sha256:" + self.DECK_HASH, "sha256:029ef177...0bf7c",
+                      "029ef177…"):
+            with self.subTest(token=token):
+                self.assert_unpinned(f"the deck is `{token}`")
 
-    def test_equals_separator_pin_rejected(self):
-        # Variant 3: "=" in place of "is".
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` = `sha256:"
-            + self.DECK_HASH + "`")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "role pin" in e for e in errors), errors)
+    def test_unrecognised_pin_phrasings_rejected(self):
+        # The input hash is in the source, so membership alone would pass
+        # each of these with the wrong hash in the deck's role.
+        path = "`provenance.deck.content_hash`"
+        token = "sha256:" + self.INPUT_HASH
+        for text in (
+                f"{path} is {token}",           # hash backticks dropped
+                f"{path} is now `{token}`",     # inserted word
+                f"{path} = `{token}`",
+                f"provenance.deck.content_hash is `{token}`",
+                f"{path} is\n`{token}`",        # reflowed
+                f"{path}\n`{token}`",
+                f"{path} is\n\n`{token}`",
+                f"- {path}\n- the input stream is `{token}`",
+                f"Named by {path}.\nThe input stream is `{token}`"):
+            with self.subTest(text=text):
+                self.assert_unpinned(text)
 
-    def test_error_names_canonical_pin_form(self):
-        # The near-miss message must carry the fix: the canonical `path` is
-        # `sha256:...` spelling, readable straight off the CI log.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` = `sha256:"
-            + self.DECK_HASH + "`")
-        self.assertTrue(any("`provenance.deck.content_hash` is `sha256:...`"
-                            in e for e in errors), errors)
+    def test_pin_does_not_cover_a_second_hash_on_its_line(self):
+        self.assert_unpinned(
+            self.DECK_PIN + ", input `sha256:" + self.INPUT_HASH + "`")
 
-    def test_resolving_path_on_hash_free_line_passes(self):
-        # Condition 3: a path name on a line carrying no hash token is
-        # prose about the path, not a citation — it must stay silent.
+    def test_hash_after_region_end_is_not_scanned(self):
         self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md",
-            "Deck `sky130`,",
+            "spec/klt-rule-coverage.md", self.END,
+            self.END + "\n`sha256:" + self.INPUT_HASH + "`"), [])
+
+    def test_path_mention_without_hash_passes(self):
+        self.assertEqual(self.check_after_replacement(
+            "spec/klt-rule-coverage.md", "Deck `sky130`,",
             "Deck hash `provenance.deck.content_hash`,"), [])
 
-    def test_non_hash_resolving_path_beside_hash_passes(self):
-        # Condition 2: a path resolving to a list (`coverage.rules_skipped`)
-        # or an int (`deck_scope`) is not a hash value, so the near-miss
-        # must not trip when a hash shares the line; the count paths behave
-        # exactly as before.
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md",
-            "Deck `sky130`,",
-            "Deck `sky130` (`coverage.rules_skipped` enumerates 36 "
-            "and `deck_scope` counts 23; ref sha256:"
-            + self.INPUT_HASH + "),"), [])
-
-    def test_correct_pin_and_near_miss_on_one_line_rejected(self):
-        # The documented two-paths shape: a correct canonical pin for one
-        # path and a bare mention of a second path that also resolves to a
-        # hash. This is intended to fire, not a defect: suppressing a
-        # near-miss on a line that already carries a recognised pin would
-        # re-open the hole for a line that pins one path and de-pins the
-        # next on the same line. The fix is to pin both canonically.
+    def test_historical_escape_on_current_unpinned_hash_rejected(self):
         errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md",
-            "`provenance.input.content_hash` is `sha256:"
-            + self.INPUT_HASH + "`,",
-            "`provenance.input.content_hash` is `sha256:"
-            + self.INPUT_HASH
-            + "` and `provenance.deck.content_hash` differs,")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "role pin" in e for e in errors), errors)
+            "spec/klt-rule-coverage.md", self.DECK_PIN,
+            "`sha256:" + self.INPUT_HASH + "`" + self.ESCAPE)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("matches the source", errors[0])
 
-    def test_historical_escape_does_not_excuse_near_miss(self):
-        # Edge case the issue leaves open, decided here: cite:historical
-        # excuses hashes *absent from the source*; a near-miss path resolves
-        # in the source by definition, so the escape cannot re-canonise an
-        # unrecognised pin and the near-miss still errors.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md",
-            "`released: true` (newer content than the `ba0f9788…` "
-            "pinned",
-            "`provenance.deck.content_hash` was `released: true` "
-            "(newer content than the `ba0f9788…` pinned")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "role pin" in e for e in errors), errors)
-
-    def test_fenced_near_miss_syntax_is_inert(self):
-        # Scope: inside a region a fence is inert, so near-miss syntax
+    def test_fenced_unpinned_syntax_is_inert(self):
+        # Scope: inside a region a fence is inert, so unpinned-hash syntax
         # written as example documentation inside it asserts nothing.
         self.assertEqual(self.check_after_replacement(
             "spec/klt-rule-coverage.md",
@@ -418,151 +378,3 @@ class ProseCitations(unittest.TestCase):
             "Quoted from the report's `coverage` block:",
             "Quoted from the report's `coverage` block:\n\n"
             "```\nsha256:" + "f" * 64 + "\n```\n"), [])
-
-    # --- split pins (#148): the hash reflowed off the pin line ---------
-
-    def test_split_reflow_wrong_hash_rejected(self):
-        # Row 4: the pin reflowed — the name ends its line carrying no
-        # hash, and the hash (here the input hash, present in the source,
-        # so bare set-membership passes) landed on the next line. The role
-        # pin stopped being asserted; the one-line lookahead must be loud.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n`sha256:"
-            + self.INPUT_HASH + "`")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "split across lines" in e
-                            and "spec/klt-rule-coverage.md" in e
-                            for e in errors), errors)
-
-    def test_split_reflow_correct_hash_still_rejected(self):
-        # Even with the reflowed hash still the correct deck value, the
-        # split pin asserts set-membership only — the de-pin is the
-        # defect, so the value is never consulted and this stays an error.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n`sha256:"
-            + self.DECK_HASH + "`")
-        self.assertTrue(any("provenance.deck.content_hash" in e
-                            and "split across lines" in e for e in errors),
-                        errors)
-
-    def test_split_reflow_without_connector_rejected(self):
-        # A reflow that drops the connector entirely leaves the bare name
-        # as the line's last token; the lookahead still completes it. (A
-        # connector is optional; sentence punctuation is not.)
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash`\n`sha256:"
-            + self.INPUT_HASH + "`")
-        self.assertEqual(len(errors), 1, errors)
-        self.assertIn("split across lines", errors[0])
-
-    def test_split_reflow_error_names_canonical_single_line_form(self):
-        # The split-pin message must carry the fix — the canonical
-        # single-line spelling — readable straight off the CI log.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n`sha256:"
-            + self.INPUT_HASH + "`")
-        self.assertTrue(any("`provenance.deck.content_hash` is `sha256:...`"
-                            " on one line" in e for e in errors), errors)
-
-    def test_adversarial_sentence_name_passes(self):
-        # The measured false positive the narrowing exists for: a
-        # resolving name ending a sentence (punctuation after the closing
-        # backtick), with an unrelated hash opening the next line. Prose,
-        # not a pin — the naive lookahead fires here, the narrowed rule
-        # must stay quiet.
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "The deck is named by `provenance.deck.content_hash`.\n"
-            "The input stream is `sha256:"
-            + self.INPUT_HASH + "`"), [])
-
-    def test_split_candidate_without_following_hash_passes(self):
-        # The lookahead alone asserts nothing: a candidate line whose next
-        # non-blank line carries no hash stays prose.
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n"
-            "asserted against the curated deck's provenance."), [])
-
-    def test_split_lookahead_never_crosses_region_end(self):
-        # A candidate on the region's last line must not complete against
-        # a hash sitting after cite:end — the lookahead is region-bounded.
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.END,
-            "`provenance.deck.content_hash`\n"
-            + self.END + "\n`sha256:" + self.INPUT_HASH + "`"), [])
-
-    def test_split_candidate_as_final_line_does_not_crash(self):
-        # An unterminated region whose final line is a candidate: only the
-        # unterminated error fires — the lookahead never runs past EOF.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.END,
-            "`provenance.deck.content_hash` is")
-        self.assertEqual(len(errors), 1, errors)
-        self.assertIn("unterminated cite region", errors[0])
-
-    def test_historical_escape_on_split_hash_yields_two_errors(self):
-        # cite:historical on the reflowed hash line: the escape excuses
-        # hashes absent from the source, and this one (the input hash) is
-        # present, so escape-but-matches fires on the hash line AND the
-        # split-pin error fires on the name line — the escape does not
-        # re-canonise the split pin (consistent with #146).
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n`sha256:"
-            + self.INPUT_HASH + "`" + self.ESCAPE)
-        self.assertEqual(len(errors), 2, errors)
-        self.assertTrue(any("split across lines" in e for e in errors),
-                        errors)
-        self.assertTrue(any("matches the source" in e for e in errors),
-                        errors)
-
-    def test_split_candidate_blank_line_breaks_lookahead(self):
-        # #151 row 1: a blank line between the name line and the hash
-        # completed the old non-blank lookahead. A reflow never inserts a
-        # paragraph break, so the lookahead is the immediately-next line
-        # only — the blank line ends it and this stays quiet. (The bare
-        # hash is the input hash, present in the source, so bare
-        # set-membership passes; only the split pin can fire.)
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n\n`sha256:"
-            + self.INPUT_HASH + "`"), [])
-
-    def test_split_candidate_list_item_passes(self):
-        # #151 row 2: the more plausible shape — a spec doc's two-item
-        # list, not a reflow. A candidate line that itself begins a list
-        # item or table cell never starts the lookahead.
-        self.assertEqual(self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "- `provenance.deck.content_hash`\n"
-            "- the input stream is `sha256:"
-            + self.INPUT_HASH + "`"), [])
-
-    def test_split_immediately_next_line_still_fires(self):
-        # #151: the narrowed lookahead keeps its one true positive — a
-        # hash on the immediately-next line still completes the candidate,
-        # exactly one error, naming the fix.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "`provenance.deck.content_hash` is\n`sha256:"
-            + self.INPUT_HASH + "`")
-        self.assertEqual(len(errors), 1, errors)
-        self.assertIn("split across lines", errors[0])
-
-    def test_version_number_lead_is_not_a_list_marker(self):
-        # #151: the disqualification's trailing whitespace is
-        # load-bearing — the real spec's `0.9.1 on \`layout/gds/…\``
-        # version prose (the line above the deck pin) starts with a
-        # digit-dot but is not an ordered-list marker, so a candidate led
-        # by that shape must still complete the lookahead.
-        errors = self.check_after_replacement(
-            "spec/klt-rule-coverage.md", self.DECK_PIN,
-            "0.9.1 records the deck `provenance.deck.content_hash` "
-            "is\n`sha256:" + self.INPUT_HASH + "`")
-        self.assertEqual(len(errors), 1, errors)
-        self.assertIn("split across lines", errors[0])
