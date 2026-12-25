@@ -20,7 +20,7 @@
   "options": {
     "combine_devices": false,
     "combine_devices_per_circuit": null,
-    "combine_devices_max_attempts": 5,
+    "combine_devices_max_attempts": 25,
     "flatten_layout": false,
     "flatten_reference": true,
     "netgen_setup": null,
@@ -30,6 +30,7 @@
     "anchor_top_level_pins": null,
     "strict_top_level_pin_count": false,
     "compare_mos_flavour": true,
+    "ignore_mos_bulk": false,
     "supply_nets": [
       "GND",
       "VCC",
@@ -38,7 +39,8 @@
       "VPWR",
       "VSS"
     ],
-    "finfet_bulk": null
+    "finfet_bulk": null,
+    "normalize_stacks": false
   },
   "hints_applied": null,
   "constant_nets_applied": null,
@@ -52,6 +54,8 @@
     "expected_nets": null,
     "unchecked_expected_pins": [],
     "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
     "findings": [],
     "finding_count": 0
   },
@@ -60,10 +64,127 @@
     "reason": null,
     "device_classes": [],
     "device_count": 0,
+    "inspected_count": 106,
     "findings": [],
     "finding_count": 0
   },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
   "device_parameter_coverage": [
+    {
+      "class": "nfet",
+      "device_kind": "mos",
+      "layout_devices": 21,
+      "reference_devices": 21,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "nfet__hvi",
+      "device_kind": "mos",
+      "layout_devices": 31,
+      "reference_devices": 31,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "pfet",
+      "device_kind": "mos",
+      "layout_devices": 21,
+      "reference_devices": 21,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "pfet__hvi",
+      "device_kind": "mos",
+      "layout_devices": 33,
+      "reference_devices": 33,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
     {
       "class": "res_high_po",
       "device_kind": "resistor",
@@ -94,6 +215,7 @@
       ]
     }
   ],
+  "mismatches_omitted": false,
   "mismatch_count": 4,
   "error_count": 0,
   "category_counts": {
@@ -120,6 +242,43 @@
       "matched": 19
     }
   },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [
+      "NG",
+      "NG_C",
+      "PDP",
+      "PD_C",
+      "PG",
+      "PG_C",
+      "PUN",
+      "PUN_C",
+      "RXG"
+    ],
+    "layout_only_pins_count": 9,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [
+    {
+      "layer": 76,
+      "datatype": 20,
+      "shapes": 1
+    },
+    {
+      "layer": 95,
+      "datatype": 20,
+      "shapes": 54
+    },
+    {
+      "layer": 235,
+      "datatype": 4,
+      "shapes": 1
+    }
+  ],
+  "warnings": [],
   "device_classes": [
     "nfet",
     "pfet",
@@ -138,28 +297,35 @@
   ],
   "environment": {
     "engine": "klayout",
-    "engine_version": "0.30.13",
+    "engine_version": "0.30.14",
     "netgen_binary": null,
     "layout_sha256": "94ca0a60ce03193fd0628ecdd2153399f03b55ce925dff2227d9290362eecaef",
     "reference_sha256": "93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac",
+    "reference_netlist_closure": [
+      {
+        "path": "design/netlists/sky130_ioring_gpio.spice",
+        "scope": "repo",
+        "sha256": "93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac"
+      }
+    ],
     "extracted_netlist": null
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": {
       "name": "sky130",
-      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
       "released": true
     },
     "input": {
       "content_hash": "sha256:94ca0a60ce03193fd0628ecdd2153399f03b55ce925dff2227d9290362eecaef",
       "role": "layout"
     },
-    "klayout_version_mismatch": true
+    "klayout_version_mismatch": false
   },
   "mismatches": [
     {
@@ -249,217 +415,991 @@
   "net_correspondence": [
     {
       "layout": "\\$3",
+      "layout_id": 1,
+      "layout_structural_id": "$7.s,$8.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 26.615,
+          "bottom": 65.945,
+          "right": 26.785,
+          "top": 66.115
+        }
+      },
       "reference": "1_4_N1",
+      "reference_id": 23,
+      "reference_structural_id": "1.4.NA.s,1.4.NB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$21",
+      "layout_id": 19,
+      "layout_structural_id": "$27.d,$28.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 35.565,
+          "bottom": 80.635,
+          "right": 35.735,
+          "top": 80.805
+        }
+      },
       "reference": "1_5_P1",
+      "reference_id": 24,
+      "reference_structural_id": "1.5.PA.d,1.5.PB.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$4",
+      "layout_id": 2,
+      "layout_structural_id": "$10.d,$9.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 41.515,
+          "bottom": 66.025,
+          "right": 41.685,
+          "top": 66.195
+        }
+      },
       "reference": "1_6_N1",
+      "reference_id": 25,
+      "reference_structural_id": "1.6.NA.s,1.6.NB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$5",
+      "layout_id": 3,
+      "layout_structural_id": "$10.s,$11.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 44.815,
+          "bottom": 66.025,
+          "right": 44.985,
+          "top": 66.195
+        }
+      },
       "reference": "1_6_N2",
+      "reference_id": 26,
+      "reference_structural_id": "1.6.NB.s,1.6.NC.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$6",
+      "layout_id": 4,
+      "layout_structural_id": "$12.s,$13.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 53.115,
+          "bottom": 66.025,
+          "right": 53.285,
+          "top": 66.195
+        }
+      },
       "reference": "1_7_N1",
+      "reference_id": 27,
+      "reference_structural_id": "1.7.NA.s,1.7.NB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$7",
+      "layout_id": 5,
+      "layout_structural_id": "$13.s,$14.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 56.415,
+          "bottom": 66.025,
+          "right": 56.585,
+          "top": 66.195
+        }
+      },
       "reference": "1_7_N2",
+      "reference_id": 28,
+      "reference_structural_id": "1.7.NB.s,1.7.NC.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$9",
+      "layout_id": 7,
+      "layout_structural_id": "$1.d,$11.g,$14.g,$22.d,$28.g,$31.g,$34.g,$5.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 38.55,
+          "bottom": 65.72,
+          "right": 38.7,
+          "top": 66.92
+        }
+      },
       "reference": "1_OEB",
+      "reference_id": 19,
+      "reference_structural_id": "1.1.N.d,1.1.P.d,1.5.NB.g,1.5.PB.g,1.6.NC.g,1.6.PC.g,1.7.NC.g,1.7.PC.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$13",
+      "layout_id": 11,
+      "layout_structural_id": "$10.g,$24.d,$3.d,$30.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 45.15,
+          "bottom": 65.72,
+          "right": 45.3,
+          "top": 67.77
+        }
+      },
       "reference": "1_PDB",
+      "reference_id": 21,
+      "reference_structural_id": "1.3.N.d,1.3.P.d,1.6.NB.g,1.6.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$19",
+      "layout_id": 17,
+      "layout_structural_id": "$12.d,$32.d,$33.d,$34.d,$35.g,$6.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 63.35,
+          "bottom": 65.72,
+          "right": 63.5,
+          "top": 66.92
+        }
+      },
       "reference": "1_PDN",
+      "reference_id": 22,
+      "reference_structural_id": "1.7.NA.d,1.7.PA.d,1.7.PB.d,1.7.PC.d,1.8.N.g,1.8.P.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$11",
+      "layout_id": 9,
+      "layout_structural_id": "$13.g,$2.d,$23.d,$33.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 56.75,
+          "bottom": 65.72,
+          "right": 56.9,
+          "top": 67.77
+        }
+      },
       "reference": "1_PUB",
+      "reference_id": 20,
+      "reference_structural_id": "1.2.N.d,1.2.P.d,1.7.NB.g,1.7.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$42",
+      "layout_id": 40,
+      "layout_structural_id": "$19.s,$20.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 58.115,
+          "bottom": 172.925,
+          "right": 58.285,
+          "top": 173.095
+        }
+      },
       "reference": "5_1_N1",
+      "reference_id": 42,
+      "reference_structural_id": "5.1.NA.s,5.1.NB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$43",
+      "layout_id": 41,
+      "layout_structural_id": "$139.s,$140.d,$141.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 38.215,
+          "bottom": 172.925,
+          "right": 38.385,
+          "top": 173.095
+        }
+      },
       "reference": "5_N1",
+      "reference_id": 39,
+      "reference_structural_id": "5.N1.s,5.N2.d,5.N3.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$36",
+      "layout_id": 34,
+      "layout_structural_id": "$170.s,$172.d,$173.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 40.465,
+          "bottom": 161.715,
+          "right": 40.635,
+          "top": 161.885
+        }
+      },
       "reference": "5_P1",
+      "reference_id": 37,
+      "reference_structural_id": "5.P1.d,5.P2.s,5.P3.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$38",
+      "layout_id": 36,
+      "layout_structural_id": "$142.d,$171.d,$19.g,$39.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 58.45,
+          "bottom": 172.1,
+          "right": 59.7,
+          "top": 172.45
+        }
+      },
       "reference": "5_RXL",
+      "reference_id": 40,
+      "reference_structural_id": "5.1.NA.g,5.1.PA.g,5.N4.d,5.P4.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$39",
+      "layout_id": 37,
+      "layout_structural_id": "$19.d,$21.g,$39.d,$40.d,$41.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 65.05,
+          "bottom": 172.45,
+          "right": 66.3,
+          "top": 172.8
+        }
+      },
       "reference": "5_RXN",
+      "reference_id": 41,
+      "reference_structural_id": "5.1.NA.d,5.1.PA.d,5.1.PB.d,5.2.N.g,5.2.P.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$37",
+      "layout_id": 35,
+      "layout_structural_id": "$139.d,$141.g,$142.g,$170.g,$171.g,$173.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 45.85,
+          "bottom": 172.6,
+          "right": 47.45,
+          "top": 174.0
+        }
+      },
       "reference": "5_SCHN",
+      "reference_id": 38,
+      "reference_structural_id": "5.N1.d,5.N3.g,5.N4.g,5.P2.d,5.P3.g,5.P4.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "A",
+      "layout_id": 12,
+      "layout_structural_id": "$25.g,$27.g,$4.g,$7.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 26.95,
+          "bottom": 65.72,
+          "right": 27.1,
+          "top": 67.27
+        }
+      },
       "reference": "A",
+      "reference_id": 0,
+      "reference_structural_id": "1.4.NA.g,1.4.PA.g,1.5.NA.g,1.5.PA.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "IE",
+      "layout_id": 32,
+      "layout_structural_id": "$20.g,$40.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 61.75,
+          "bottom": 172.1,
+          "right": 63.0,
+          "top": 172.45
+        }
+      },
       "reference": "IE",
+      "reference_id": 2,
+      "reference_structural_id": "5.1.NB.g,5.1.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "\\$25",
+      "layout_id": 23,
+      "layout_structural_id": "$115.g,$116.g,$15.d,$36.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 21.7,
+          "bottom": 104.36,
+          "right": 24.3,
+          "top": 107.26
+        }
+      },
       "reference": "L1_INB",
+      "reference_id": 29,
+      "reference_structural_id": "L1.1.N.d,L1.1.P.d,L1.NB_M0.g,L1.NB_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$28",
+      "layout_id": 26,
+      "layout_structural_id": "$113.d,$114.s,$144.d,$145.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 20.7,
+          "bottom": 97.26,
+          "right": 22.3,
+          "top": 98.66
+        }
+      },
       "reference": "L1_OUTB",
+      "reference_id": 30,
+      "reference_structural_id": "L1.NA_M0.d,L1.NA_M1.d,L1.PA.d,L1.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$26",
+      "layout_id": 24,
+      "layout_structural_id": "$119.g,$120.g,$16.d,$37.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 43.2,
+          "bottom": 104.36,
+          "right": 45.8,
+          "top": 107.26
+        }
+      },
       "reference": "L2_INB",
+      "reference_id": 31,
+      "reference_structural_id": "L2.1.N.d,L2.1.P.d,L2.NB_M0.g,L2.NB_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$29",
+      "layout_id": 27,
+      "layout_structural_id": "$117.d,$118.s,$146.d,$147.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 42.2,
+          "bottom": 97.26,
+          "right": 43.8,
+          "top": 98.66
+        }
+      },
       "reference": "L2_OUTB",
+      "reference_id": 32,
+      "reference_structural_id": "L2.NA_M0.d,L2.NA_M1.d,L2.PA.d,L2.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$27",
+      "layout_id": 25,
+      "layout_structural_id": "$123.g,$124.g,$17.d,$38.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 64.7,
+          "bottom": 104.36,
+          "right": 67.3,
+          "top": 107.26
+        }
+      },
       "reference": "L3_INB",
+      "reference_id": 33,
+      "reference_structural_id": "L3.1.N.d,L3.1.P.d,L3.NB_M0.g,L3.NB_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$30",
+      "layout_id": 28,
+      "layout_structural_id": "$121.d,$122.s,$148.d,$149.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 63.7,
+          "bottom": 97.26,
+          "right": 65.3,
+          "top": 98.66
+        }
+      },
       "reference": "L3_OUTB",
+      "reference_id": 34,
+      "reference_structural_id": "L3.NA_M0.d,L3.NA_M1.d,L3.PA.d,L3.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$41",
+      "layout_id": 39,
+      "layout_structural_id": "$137.g,$138.g,$18.d,$42.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 21.7,
+          "bottom": 171.1,
+          "right": 24.3,
+          "top": 174.0
+        }
+      },
       "reference": "L4_INB",
+      "reference_id": 35,
+      "reference_structural_id": "L4.1.N.d,L4.1.P.d,L4.NB_M0.g,L4.NB_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$40",
+      "layout_id": 38,
+      "layout_structural_id": "$135.d,$136.s,$174.d,$175.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 20.7,
+          "bottom": 164.0,
+          "right": 22.3,
+          "top": 165.4
+        }
+      },
       "reference": "L4_OUTB",
+      "reference_id": 36,
+      "reference_structural_id": "L4.NA_M0.d,L4.NA_M1.d,L4.PA.d,L4.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "NG",
+      "layout_id": 22,
+      "layout_structural_id": "$119.d,$120.s,$125.g,$126.g,$127.g,$128.g,$129.g,$130.g,$131.g,$132.g,$133.g,$134.g,$146.g,$147.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 16.85,
+          "bottom": 121.4,
+          "right": 17.35,
+          "top": 126.95
+        }
+      },
       "reference": "NG",
+      "reference_id": 15,
+      "reference_structural_id": "2.N_M0.g,2.N_M1.g,2.N_M2.g,2.N_M3.g,2.N_M4.g,2.N_M5.g,2.N_M6.g,2.N_M7.g,2.N_M8.g,2.N_M9.g,L2.NB_M0.d,L2.NB_M1.d,L2.PA.g,L2.PB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "NG_C",
+      "layout_id": 14,
+      "layout_structural_id": "$117.g,$118.g,$16.g,$28.d,$37.g,$4.d,$5.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 38.55,
+          "bottom": 104.36,
+          "right": 41.15,
+          "top": 107.26
+        }
+      },
       "reference": "NG_C",
+      "reference_id": 11,
+      "reference_structural_id": "1.5.NA.d,1.5.NB.d,1.5.PB.d,L2.1.N.g,L2.1.P.g,L2.NA_M0.g,L2.NA_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "OE",
+      "layout_id": 6,
+      "layout_structural_id": "$1.g,$22.g,$26.g,$8.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 17.05,
+          "bottom": 65.72,
+          "right": 17.2,
+          "top": 66.92
+        }
+      },
       "reference": "OE",
+      "reference_id": 1,
+      "reference_structural_id": "1.1.N.g,1.1.P.g,1.4.NB.g,1.4.PB.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PAD",
+      "layout_id": 30,
+      "layout_structural_id": "$108.c,$109.a,$111.b,$112.d,$125.d,$126.s,$127.d,$128.s,$129.d,$130.s,$131.d,$132.s,$133.d,$134.s,$143.d,$150.d,$151.s,$152.d,$153.s,$154.d,$155.s,$156.d,$157.s,$158.d,$159.s,$160.d,$161.s,$162.d,$163.s,$164.d,$165.s,$166.d,$167.s,$168.d,$169.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 67.65,
+          "bottom": 121.28,
+          "right": 68.65,
+          "top": 122.69
+        }
+      },
       "reference": "PAD",
+      "reference_id": 6,
+      "reference_structural_id": "2.N_M0.d,2.N_M1.d,2.N_M2.d,2.N_M3.d,2.N_M4.d,2.N_M5.d,2.N_M6.d,2.N_M7.d,2.N_M8.d,2.N_M9.d,2.P_M0.d,2.P_M1.d,2.P_M10.d,2.P_M11.d,2.P_M12.d,2.P_M13.d,2.P_M14.d,2.P_M15.d,2.P_M16.d,2.P_M17.d,2.P_M18.d,2.P_M19.d,2.P_M2.d,2.P_M3.d,2.P_M4.d,2.P_M5.d,2.P_M6.d,2.P_M7.d,2.P_M8.d,2.P_M9.d,3.PD.d,3.PU.d,4.N.c,4.P.a,4.S.b",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PD",
+      "layout_id": 10,
+      "layout_structural_id": "$12.g,$24.g,$3.g,$32.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 23.65,
+          "bottom": 65.72,
+          "right": 23.8,
+          "top": 66.92
+        }
+      },
       "reference": "PD",
+      "reference_id": 4,
+      "reference_structural_id": "1.3.N.g,1.3.P.g,1.7.NA.g,1.7.PA.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PDP",
+      "layout_id": 18,
+      "layout_structural_id": "$112.g,$137.d,$138.s,$174.g,$175.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 17.05,
+          "bottom": 164.0,
+          "right": 18.65,
+          "top": 165.4
+        }
+      },
       "reference": "PDP",
+      "reference_id": 17,
+      "reference_structural_id": "3.PD.g,L4.NB_M0.d,L4.NB_M1.d,L4.PA.g,L4.PB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PD_C",
+      "layout_id": 15,
+      "layout_structural_id": "$135.g,$136.g,$18.g,$35.d,$42.g,$6.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 17.05,
+          "bottom": 171.1,
+          "right": 19.65,
+          "top": 174.0
+        }
+      },
       "reference": "PD_C",
+      "reference_id": 13,
+      "reference_structural_id": "1.8.N.d,1.8.P.d,L4.1.N.g,L4.1.P.g,L4.NA_M0.g,L4.NA_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PG",
+      "layout_id": 31,
+      "layout_structural_id": "$115.d,$116.s,$144.g,$145.d,$150.g,$151.g,$152.g,$153.g,$154.g,$155.g,$156.g,$157.g,$158.g,$159.g,$160.g,$161.g,$162.g,$163.g,$164.g,$165.g,$166.g,$167.g,$168.g,$169.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 16.85,
+          "bottom": 136.5,
+          "right": 21.85,
+          "top": 136.85
+        }
+      },
       "reference": "PG",
+      "reference_id": 14,
+      "reference_structural_id": "2.P_M0.g,2.P_M1.g,2.P_M10.g,2.P_M11.g,2.P_M12.g,2.P_M13.g,2.P_M14.g,2.P_M15.g,2.P_M16.g,2.P_M17.g,2.P_M18.g,2.P_M19.g,2.P_M2.g,2.P_M3.g,2.P_M4.g,2.P_M5.g,2.P_M6.g,2.P_M7.g,2.P_M8.g,2.P_M9.g,L1.NB_M0.d,L1.NB_M1.d,L1.PA.g,L1.PB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PG_C",
+      "layout_id": 13,
+      "layout_structural_id": "$113.g,$114.g,$15.g,$25.d,$26.d,$36.g,$7.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 17.05,
+          "bottom": 104.36,
+          "right": 19.65,
+          "top": 107.26
+        }
+      },
       "reference": "PG_C",
+      "reference_id": 10,
+      "reference_structural_id": "1.4.NA.d,1.4.PA.d,1.4.PB.d,L1.1.N.g,L1.1.P.g,L1.NA_M0.g,L1.NA_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PU",
+      "layout_id": 8,
+      "layout_structural_id": "$2.g,$23.g,$29.g,$9.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 20.35,
+          "bottom": 65.72,
+          "right": 20.5,
+          "top": 66.92
+        }
+      },
       "reference": "PU",
+      "reference_id": 3,
+      "reference_structural_id": "1.2.N.g,1.2.P.g,1.6.NA.g,1.6.PA.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PUN",
+      "layout_id": 20,
+      "layout_structural_id": "$123.d,$124.s,$143.g,$148.g,$149.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 60.05,
+          "bottom": 97.26,
+          "right": 61.65,
+          "top": 98.66
+        }
+      },
       "reference": "PUN",
+      "reference_id": 16,
+      "reference_structural_id": "3.PU.g,L3.NB_M0.d,L3.NB_M1.d,L3.PA.g,L3.PB.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "PUN_C",
+      "layout_id": 16,
+      "layout_structural_id": "$121.g,$122.g,$17.g,$29.d,$30.d,$31.d,$38.g,$9.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 60.05,
+          "bottom": 104.36,
+          "right": 62.65,
+          "top": 107.26
+        }
+      },
       "reference": "PUN_C",
+      "reference_id": 12,
+      "reference_structural_id": "1.6.NA.d,1.6.PA.d,1.6.PB.d,1.6.PC.d,L3.1.N.g,L3.1.P.g,L3.NA_M0.g,L3.NA_M1.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "RXG",
+      "layout_id": 29,
+      "layout_structural_id": "$107.c,$110.a,$111.a,$139.g,$140.g,$172.g,$173.g",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 38.55,
+          "bottom": 172.1,
+          "right": 40.15,
+          "top": 174.0
+        }
+      },
       "reference": "RXG",
+      "reference_id": 18,
+      "reference_structural_id": "4.LN.c,4.LP.a,4.S.a,5.N1.g,5.N2.g,5.P1.g,5.P2.g",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDD",
+      "layout_id": 21,
+      "layout_structural_id": "$171.b,$171.s,$22.b,$22.s,$23.b,$23.s,$24.b,$24.s,$25.b,$25.s,$26.b,$26.s,$27.b,$27.s,$28.b,$29.b,$29.s,$30.b,$30.s,$31.b,$31.s,$32.b,$32.s,$33.b,$33.s,$34.b,$34.s,$35.b,$35.s,$36.b,$36.s,$37.b,$37.s,$38.b,$38.s,$39.b,$39.s,$40.b,$40.s,$41.b,$41.s,$42.b,$42.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 14.565,
+          "bottom": 82.215,
+          "right": 14.735,
+          "top": 82.385
+        }
+      },
       "reference": "VDD",
+      "reference_id": 8,
+      "reference_structural_id": "1.1.P.b,1.1.P.s,1.2.P.b,1.2.P.s,1.3.P.b,1.3.P.s,1.4.PA.b,1.4.PA.s,1.4.PB.b,1.4.PB.s,1.5.PA.b,1.5.PA.s,1.5.PB.b,1.6.PA.b,1.6.PA.s,1.6.PB.b,1.6.PB.s,1.6.PC.b,1.6.PC.s,1.7.PA.b,1.7.PA.s,1.7.PB.b,1.7.PB.s,1.7.PC.b,1.7.PC.s,1.8.P.b,1.8.P.s,5.1.PA.b,5.1.PA.s,5.1.PB.b,5.1.PB.s,5.2.P.b,5.2.P.s,5.P4.b,5.P4.s,L1.1.P.b,L1.1.P.s,L2.1.P.b,L2.1.P.s,L3.1.P.b,L3.1.P.s,L4.1.P.b,L4.1.P.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDDIO",
+      "layout_id": 0,
+      "layout_structural_id": "$109.c,$110.c,$141.d,$143.b,$143.s,$144.b,$144.s,$145.b,$145.s,$146.b,$146.s,$147.b,$147.s,$148.b,$148.s,$149.b,$149.s,$150.b,$150.s,$151.b,$151.d,$152.b,$152.s,$153.b,$153.d,$154.b,$154.s,$155.b,$155.d,$156.b,$156.s,$157.b,$157.d,$158.b,$158.s,$159.b,$159.d,$160.b,$160.s,$161.b,$161.d,$162.b,$162.s,$163.b,$163.d,$164.b,$164.s,$165.b,$165.d,$166.b,$166.s,$167.b,$167.d,$168.b,$168.s,$169.b,$169.d,$170.b,$172.b,$172.s,$173.b,$174.b,$174.s,$175.b,$175.s",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 0.415,
+          "bottom": 35.915,
+          "right": 0.585,
+          "top": 36.085
+        }
+      },
       "reference": "VDDIO",
+      "reference_id": 7,
+      "reference_structural_id": "2.P_M0.b,2.P_M0.s,2.P_M1.b,2.P_M1.s,2.P_M10.b,2.P_M10.s,2.P_M11.b,2.P_M11.s,2.P_M12.b,2.P_M12.s,2.P_M13.b,2.P_M13.s,2.P_M14.b,2.P_M14.s,2.P_M15.b,2.P_M15.s,2.P_M16.b,2.P_M16.s,2.P_M17.b,2.P_M17.s,2.P_M18.b,2.P_M18.s,2.P_M19.b,2.P_M19.s,2.P_M2.b,2.P_M2.s,2.P_M3.b,2.P_M3.s,2.P_M4.b,2.P_M4.s,2.P_M5.b,2.P_M5.s,2.P_M6.b,2.P_M6.s,2.P_M7.b,2.P_M7.s,2.P_M8.b,2.P_M8.s,2.P_M9.b,2.P_M9.s,3.PU.b,3.PU.s,4.LP.c,4.P.c,5.N3.d,5.P1.b,5.P1.s,5.P2.b,5.P3.b,L1.PA.b,L1.PA.s,L1.PB.b,L1.PB.s,L2.PA.b,L2.PA.s,L2.PB.b,L2.PB.s,L3.PA.b,L3.PA.s,L3.PB.b,L3.PB.s,L4.PA.b,L4.PA.s,L4.PB.b,L4.PB.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VSS",
+      "layout_id": 42,
+      "layout_structural_id": "$1.b,$1.s,$10.b,$107.a,$108.a,$11.b,$11.s,$111.w,$112.b,$112.s,$113.b,$113.s,$114.b,$114.d,$115.b,$115.s,$116.b,$116.d,$117.b,$117.s,$118.b,$118.d,$119.b,$119.s,$12.b,$120.b,$120.d,$121.b,$121.s,$122.b,$122.d,$123.b,$123.s,$124.b,$124.d,$125.b,$125.s,$126.b,$126.d,$127.b,$127.s,$128.b,$128.d,$129.b,$129.s,$13.b,$130.b,$130.d,$131.b,$131.s,$132.b,$132.d,$133.b,$133.s,$134.b,$134.d,$135.b,$135.s,$136.b,$136.d,$137.b,$137.s,$138.b,$138.d,$139.b,$14.b,$14.s,$140.b,$140.s,$141.b,$142.b,$142.s,$15.b,$15.s,$16.b,$16.s,$17.b,$17.s,$170.d,$18.b,$18.s,$19.b,$2.b,$2.s,$20.b,$20.s,$21.b,$21.s,$3.b,$3.s,$4.b,$4.s,$5.b,$5.s,$6.b,$6.s,$7.b,$8.b,$8.s,$9.b",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 0.415,
+          "bottom": 14.915,
+          "right": 0.585,
+          "top": 15.085
+        }
+      },
       "reference": "VSS",
+      "reference_id": 9,
+      "reference_structural_id": "1.1.N.b,1.1.N.s,1.2.N.b,1.2.N.s,1.3.N.b,1.3.N.s,1.4.NA.b,1.4.NB.b,1.4.NB.s,1.5.NA.b,1.5.NA.s,1.5.NB.b,1.5.NB.s,1.6.NA.b,1.6.NB.b,1.6.NC.b,1.6.NC.s,1.7.NA.b,1.7.NB.b,1.7.NC.b,1.7.NC.s,1.8.N.b,1.8.N.s,2.N_M0.b,2.N_M0.s,2.N_M1.b,2.N_M1.s,2.N_M2.b,2.N_M2.s,2.N_M3.b,2.N_M3.s,2.N_M4.b,2.N_M4.s,2.N_M5.b,2.N_M5.s,2.N_M6.b,2.N_M6.s,2.N_M7.b,2.N_M7.s,2.N_M8.b,2.N_M8.s,2.N_M9.b,2.N_M9.s,3.PD.b,3.PD.s,4.LN.a,4.N.a,4.S.w,5.1.NA.b,5.1.NB.b,5.1.NB.s,5.2.N.b,5.2.N.s,5.N1.b,5.N2.b,5.N2.s,5.N3.b,5.N4.b,5.N4.s,5.P3.d,L1.1.N.b,L1.1.N.s,L1.NA_M0.b,L1.NA_M0.s,L1.NA_M1.b,L1.NA_M1.s,L1.NB_M0.b,L1.NB_M0.s,L1.NB_M1.b,L1.NB_M1.s,L2.1.N.b,L2.1.N.s,L2.NA_M0.b,L2.NA_M0.s,L2.NA_M1.b,L2.NA_M1.s,L2.NB_M0.b,L2.NB_M0.s,L2.NB_M1.b,L2.NB_M1.s,L3.1.N.b,L3.1.N.s,L3.NA_M0.b,L3.NA_M0.s,L3.NA_M1.b,L3.NA_M1.s,L3.NB_M0.b,L3.NB_M0.s,L3.NB_M1.b,L3.NB_M1.s,L4.1.N.b,L4.1.N.s,L4.NA_M0.b,L4.NA_M0.s,L4.NA_M1.b,L4.NA_M1.s,L4.NB_M0.b,L4.NB_M0.s,L4.NB_M1.b,L4.NB_M1.s",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "Y",
+      "layout_id": 33,
+      "layout_structural_id": "$21.d,$41.d",
+      "layout_circuit": "sky130_ioring_gpio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_gpio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 65.365,
+          "bottom": 173.27,
+          "right": 65.535,
+          "top": 173.44
+        }
+      },
       "reference": "Y",
+      "reference_id": 5,
+      "reference_structural_id": "5.2.N.d,5.2.P.d",
+      "reference_circuit": "SKY130_IORING_GPIO",
+      "reference_anchor": null,
       "pin": true
     }
   ]

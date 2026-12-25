@@ -10,11 +10,13 @@ as <cell>.json.
 For the pinned command, see "Regenerate the LVS reports (item 4)" in signoff/README.md.
 
 Exit 0 only if every report was written, every status is `match` and every
-`body_verification.status` is `verified`. A `mismatch` report is still written
-(it is the evidence) but makes the script exit 4. A report that compares
-`match` but whose `body_verification.status` is not `verified` — or that lacks
-the block — makes it exit 6: bodies that do not resolve to a named net, the
-regression class behind #95. When `klt lvs` refuses a request (no report
+body check is acceptable (`_body_ok`): `verified` with a nonzero
+`inspected_count`, or `unchecked` on a stream with zero devices on both sides,
+where there is nothing to inspect. A `mismatch` report is still written (it is
+the evidence) but makes the script exit 4. A `match` report with any other body
+result — bodies that do not resolve to a named net (the regression class behind
+#95), a `verified` or `unchecked` over devices that were not inspected, or no
+block at all — makes it exit 6. When `klt lvs` refuses a request (no report
 exists) the refusal is printed, no file is written, the remaining streams
 still run and the script exits 5. Exit precedence: 5 > 4 > 6. No hints,
 tolerances or ignored devices are passed: nothing is forced.
@@ -43,6 +45,16 @@ STREAMS = ["ring", "gpio", "vddio", "vdd", "vss", "corner",
 def _subckts(path):
     with open(path) as f:
         return sum(1 for line in f if line.lstrip().lower().startswith(".subckt"))
+
+
+def _body_ok(rep):
+    """Whether a report's body check is acceptable for what the stream holds."""
+    body = rep.get("body_verification") or {}
+    if body.get("status") == "verified":
+        return bool(body.get("inspected_count"))
+    devices = (rep.get("counts") or {}).get("devices") or {}
+    return (body.get("status") == "unchecked" and body.get("inspected_count") == 0
+            and devices.get("layout") == 0 and devices.get("reference") == 0)
 
 
 def main():
@@ -80,11 +92,12 @@ def main():
         with open(out, "w") as f:
             f.write(p.stdout)
         rep = json.loads(p.stdout)
-        body = rep.get("body_verification", {}).get("status")
-        print(f"{out}: rc={p.returncode} status={rep['status']} body_verification={body}")
+        bv = rep.get("body_verification", {})
+        print(f"{out}: rc={p.returncode} status={rep['status']} body_verification={bv.get('status')} "
+              f"inspected_count={bv.get('inspected_count')}")
         if rep["status"] != "match":
             bad += 1
-        elif body != "verified":
+        elif not _body_ok(rep):
             unverified += 1
     sys.exit(5 if refused else 4 if bad else 6 if unverified else 0)
 

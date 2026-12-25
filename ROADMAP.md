@@ -11,20 +11,22 @@ toward is all 11 items of the klayout-tools T1 checklist graded `met` in
 [`signoff/signoff-record.json`](signoff/signoff-record.json); the next rung is
 a ratified spec, which the four unmet items are ordered behind.
 
-Status as of 2026-12-21, `main` @ `9f40317`. Tracker read 2026-12-21.
+Status as of 2026-12-21, `main` @ `9f40317`; the record and its item table were
+updated 2026-12-25 for the klt 0.10.10 pin (#358). Tracker read 2026-12-21.
 The verdict of record is [`signoff/signoff-record.json`](signoff/signoff-record.json);
 this file explains it and orders the work, and never overrides it.
 
 ## Where it stands
 
-The committed record, graded by klt 0.9.1, reads **7 of 11 T1 items met**, the
-same count as at the last pin (2026-11-15):
+The committed record, graded by klt 0.10.10, reads **6 of 11 T1 items met**.
+Item 3 moved from `met` to `unmet` with the pin: the newer deck reports the rule
+families it cannot run on the ring's drawn layers.
 
 | Item | Status | Evidence |
 |---|---|---|
 | 1 Design sources | met | xschem sources and derived netlists under `design/`, `signoff/evidence/item1.json` (#30) |
 | 2 Layout | met | generated streams in `layout/gds/`, byte-reproducible in CI, `signoff/evidence/layout-attestation.json` (#31) |
-| 3 DRC clean | met | `signoff/evidence/drc/ring.json`, clean against the curated `sky130` deck only (#32) |
+| 3 DRC clean | unmet, `partial_coverage` | `signoff/evidence/drc/ring.json`: no violations, `clean_partial` (`capm` and `hvi` families unmodeled in the curated `sky130` deck) (#358) |
 | 4 LVS clean | met | `signoff/evidence/lvs/ring.json`, flat `match` (#33, #44); report contents are CI-gated and re-derived (#112) |
 | 5 Corner verification vs a ratified spec | unmet, `no_evidence` | spec is not ratified (#2) |
 | 6 Monte Carlo for statistical rows | unmet, `no_evidence` | waits on #2 |
@@ -38,7 +40,7 @@ Items 5 to 8 are `no_evidence` in the record; the "waits on #2" reasons are
 this file's ordering, not the record's grading. What "met" does and does not
 cover is stated in [`signoff/README.md`](signoff/README.md). In short:
 
-- DRC is clean on the deck's modeled rules. Latch-up distance, guard-ring
+- DRC has no violations of the deck's modeled rules, and is `clean_partial`. Latch-up distance, guard-ring
   construction and ESD rules are **not checked by any klt sky130 deck**, and
   the thick-oxide marker width / spacing rules exist only in the PDK's native
   KLayout deck. That deck has been run on the ring, `gpio`, `vddio` and `vdd`:
@@ -46,15 +48,11 @@ cover is stated in [`signoff/README.md`](signoff/README.md). In short:
   ([`signoff/README.md`](signoff/README.md), "Regenerate the native-deck DRC
   reports"; [`spec/klt-rule-coverage.md`](spec/klt-rule-coverage.md)).
 - LVS is a flat comparison. The GPIO resistor's geometry is not compared and
-  its `R` is a placeholder. With klt 0.9.1 the `vddio` body check reads
-  `verified` even though it inspected no thick-oxide MOS bodies. The fix for
-  klayout-tools#5749 checks flavoured MOS classes and reports an empty
-  inspection as `unchecked`.
-  [klayout-tools PR #5979](https://github.com/2AMLogic/klayout-tools/pull/5979)
-- Report regeneration already pins KLayout to 0.30.13 alongside klt 0.9.1.
-  The upstream engine mismatch warning now prints the command to pin the
-  engine (klayout-tools#5601). [Local regeneration commands](signoff/README.md) ·
-  [klayout-tools PR #6109](https://github.com/2AMLogic/klayout-tools/pull/6109)
+  its `R` is a placeholder. The body check now inspects the thick-oxide MOS
+  bodies too (klayout-tools#5749): `vddio` reads `verified` over 440 bodies, and
+  the zero-device streams read `unchecked`.
+- Report regeneration pins klt 0.10.10 and KLayout 0.30.14
+  ([local regeneration commands](signoff/README.md)).
 - The spec ([`spec/io-ring.md`](spec/io-ring.md), 58 rows, five decision
   records in [`spec/decisions/`](spec/decisions/)) is **proposed, not
   ratified**. Nine gates G1 to G9 remain the list of record in
@@ -79,7 +77,7 @@ Landed since the last pin, all as probes or fixes, none moving the count:
   fixed diode binding (klayout-tools#9882) on December 13.
   [klayout-tools PR #9885](https://github.com/2AMLogic/klayout-tools/pull/9885)
 - **Tap n-well enclosure** at the abutment edges of the corner and edge cells
-  (#270, #273), a rule the pinned deck does not carry.
+  (#270, #273), a rule the deck of that date did not carry (it does since the 0.10.10 pin).
 - **Decision record 0005**, simulation-record integrity (operator ruling
   recorded on #100), plus the README corrections (#90, #92, #93) and the T1
   tracker's closure (#3).
@@ -132,10 +130,9 @@ the two steps below.
 
 ## Later
 
-- **Regenerate the ten DRC reports when the klt pin moves** past
-  klayout-tools#9037, so `tap.enclosed.nwell.1` is committed evidence and not
-  an out-of-band measurement ([`signoff/README.md`](signoff/README.md)). A pin
-  bump regenerates the record in the same PR.
+- **Item 3 under a partial deck.** It returns to `met` only when the curated
+  deck runs the `capm` and `hvi` families, or the cited evidence covers them.
+  Neither an older pin nor a filtered report is an option.
 - **Clamp trigger constant and sizing** (G5, G6): 1 us against the foundry
   clamp's documented 2 us, now with measured transition brackets.
 - **5.5 V pad tolerance** (SUP.1 stretch, G3, #298). A topology is proposed in

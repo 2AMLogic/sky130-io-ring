@@ -172,7 +172,7 @@ current-density, electromigration or snapback check was made.
   annulus. The deck does not check ring construction, so that is the
   generator's own self-check plus the tap-distance result, not a deck result.
   Nothing here is an ESD rating.
-- LVS of this cell is `match` with klt 0.9.1: the four diode cards resolve
+- LVS of this cell is `match` with klt 0.10.10: the four diode cards resolve
   (2AMLogic/klayout-tools#4319), so all devices, pins and nets compare. Not
   compared: the resistor `L`/`W`/`A`/`P`, and its `R` is a placeholder
   (`signoff/README.md`). ERC on the ring is clean (`signoff/README.md`). The

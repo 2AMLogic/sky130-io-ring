@@ -71,7 +71,7 @@ klt ring-check --help ; klt tap-distance --help; klt erc --help
 | ESD (implant / marker / device rules) | No rule | No rule | none | **Not checked.** Both decks omit the published `hvntm.7` enclosure check (review section 11.4). SIGN.5 reads "not checked". | #3802 (closed as disclosure); #10385 |
 | Protection diodes in LVS | (Original survey; superseded, see re-inspection above.) No diode class: classes are nfet, pfet, pnp, two MiM caps and eight resistor kinds | n/a | `klt extract` / `klt lvs` use the curated classes | **Not extracted.** A protection network would be missing from the extracted netlist | [klayout-tools#3803](https://github.com/2AMLogic/klayout-tools/issues/3803) |
 | Ring continuity (rail through every abutment, no floating well) | n/a | n/a | `klt erc` is an antenna / connectivity-ratio check; `klt components` reports connected components but takes no expected nets and returns no pass / fail | **Not checked directly.** SIGN.4's interim method composes `klt components` and `klt tap-distance` | [klayout-tools#3804](https://github.com/2AMLogic/klayout-tools/issues/3804) |
-| N-well enclosure of a tap (difftap.10) | Not in the 0.9.1 deck the committed reports pin; `tap.enclosed.nwell.1` is in later builds (2AMLogic/klayout-tools#9037) | Not inspected | none | **Not checked by the pinned deck.** All nine standalone cells (the eight edge cells and the corner) are drawn to pass the later rule and were measured on it once (2026-12-06, below); the committed reports stay silent until the klt pin is bumped | #9037 |
+| N-well enclosure of a tap (difftap.10) | `tap.enclosed.nwell.1` (in the pinned 0.10.10 deck) | Not inspected | none | **Checked.** All ten committed curated-deck reports list it and report no violation; removing one cell's n-well end cap makes it fire (`signoff/README.md`) | #9037 (closed) |
 
 The same two gaps exist for the `gf180mcu` deck and are already tracked
 upstream (#3792, #3793); the sky130 reports are separate issues because the
@@ -326,8 +326,9 @@ was not read here.
 
 ### What this means for SIGN.1
 
-- The committed `status: clean` stands against the 117 rules the pinned deck
-  checks, and SIGN.1's "not checked" list grows by the classes above: contact
+- The report committed at that date (klt 0.9.1, `status: clean`) stood against
+  the 117 rules that deck checked (the current report is `clean_partial`; see
+  "Reconciliation"), and SIGN.1's "not checked" list grows by the classes above: contact
   enclosure on two adjacent edges (`li.5`, `licon.7`, `m1.5`), the 90°
   edge-orientation rule on diff and tap (the deck tests corner angles only,
   and at the 45° limit), `hvnwell.8`, `capm.8`, and the precision-resistor
@@ -397,7 +398,7 @@ licons became 0, 0 and 0 on a stream with the same 100 788 licons (86 140 on
 nets or removed. Per cell, `gpio` 192 and 132 → 0, `vddio` 11 → 0, `vdd` 12 →
 0. The runset on the after-fix stream reports no item at all (`feol`, `beol`
 and `offgrid` on): `li.5` 150 → 0 and `m1.5` 384 → 0, nothing new. The
-pinned deck stays clean, ERC stays clean and the ten LVS reports still compare
+klt 0.9.1 deck pinned at that date stayed clean, ERC stayed clean and the ten LVS reports still compared
 `match` with unchanged device counts (`signoff/README.md`).
 
 The drawing changed in four places. The li1 over a source or drain column
@@ -476,9 +477,9 @@ host. Under that procedure the two `x.2` messages count 53 and 93 on both
 streams (the record above has 21 and 21 with its own) and `licon.1b + 2 * li.5`
 went 82 to 80; `licon.1c` 64, `rpm.7 + rpm.3` 170, `capm.8 - via2.4` 76 and
 100 and `poly.9` 4 kept their counts. In the hierarchical listing every other
-message kept its recorded count: 56, 68, 56, 101, 2, 78, 40 and 52. The pinned
-deck stays clean (117 rules, `nwell.enclosed.hvi.1` among them), the ten LVS
-reports `match` with unchanged device counts and the ERC clean
+message kept its recorded count: 56, 68, 56, 101, 2, 78, 40 and 52. The klt 0.9.1
+deck pinned at that date stayed clean (117 rules, `nwell.enclosed.hvi.1` among
+them), the ten LVS reports `match` with unchanged device counts and the ERC clean
 (`signoff/README.md`).
 
 **The ESD marker was not added.** The ESD block's VDDIO well carries no `hvi`
@@ -523,27 +524,28 @@ another is a finding (`layout/tests/test_ring.py` seeds each defect). These
 Magic runs are one-off readings as above, not committed evidence; the class
 stays on SIGN.1's "not checked" list until the pinned deck checks it.
 
-## Reconciliation with the committed DRC report (regenerated 2026-11-14)
+## Reconciliation with the committed DRC report (regenerated 2026-12-25)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
-0.9.1 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
+0.10.10 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
 `provenance.input.content_hash` is `sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129`,
 the item-2 layout hash). Deck `sky130`,
-`provenance.deck.content_hash` is `sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`,
+`provenance.deck.content_hash` is `sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->
 2026-10-27 predecessor of this report used).
-`status: clean`, `violation_count: 0`. The drawing includes the GPIO's
+`status: clean_partial`, `violation_count: 0`: every rule that ran passed, and
+`coverage.skipped` records two unmodeled families the stream's markers call for,
+`capm` (10 rules) and `hvi` (30 rules). It is not a `clean` verdict, and T1 item
+3 reads `unmet` / `partial_coverage`. The drawing includes the GPIO's
 transistors, diodes and resistor and the supply clamps in `vddio` / `vdd`
-(`layout/README.md`), so the checked rules exercise real device geometry; the
-pre-clamp predecessor (2026-10-27, `klt` 0.8.0) had skipped 57 rules on
-placeholder drawing.
+(`layout/README.md`), so the checked rules exercise real device geometry.
 
 Quoted from the report's `coverage` block:
 
-- `rules_checked` (117) include `nwell.enclosed.hvi.1` — the one thick-oxide
-  rule the curated deck models — and, with the whole report `status: clean`,
-  it passed. `poly.*`, `npc.*`, `capm*` and `rpm.*` are checked too: the
+- `rules_checked` (118) include `nwell.enclosed.hvi.1` — the one thick-oxide
+  rule the curated deck models — and `tap.enclosed.nwell.1`; with
+  `violation_count: 0`, both passed. `poly.*`, `npc.*`, `capm*` and `rpm.*` are checked too: the
   clamp's shapes exercise them.
 - `rules_skipped` (36, all `no_applicable_geometry`): 36 rule ids — the
   `hvntm` / `hvtp` / `hvtr` / `vhvi` / `uhvi` `.angle.1` and `.ongrid.1`
@@ -551,11 +553,11 @@ Quoted from the report's `coverage` block:
   `.angle.1` / `.ongrid.1` pairs for marker layers absent from the stream
   (`dnwell`, `lvtn`, `mf`, `ncm`, `nsm`, `pwbm`, `pwde`, `pwell_rs`, `tunm`,
   `vpp`).
-- `layers_in_stream_without_rules` (7): `66/13`, `69/5`, `70/5`, `71/5`,
-  `72/5`, `81/23`, `235/4` (the resistor marker, the diode marker, the label
+- `layers_in_stream_without_rules` (6): `69/5`, `70/5`, `71/5`,
+  `72/5`, `81/23`, `235/4` (the diode marker, the label
   purposes and the placement boundary each edge cell draws, `prBoundary`).
 - `deck_scope` (23): `cap2m capm ct difftap li licon m1 m2 m3 m4 m5 npc nsdm nwell poly psdm rpm urpm via via2 via3 via4 x`.
-- `unmodeled_rules` (54) include `hvi.1`, `hvi.2a`, `hvntm.1/2`, `hvtp.1/2`, `hvtr.1/2`, `pad.2`, `rdl.1/2`.
+- `unmodeled_rules` (348) include `hvi.1`, `hvi.2a`, `hvntm.1/2`, `hvtp.1/2`, `hvtr.1/2`, `pad.2`, `rdl.1/2`.
 - `voltage_domain_warnings` (1): the deck reads the `hvi` marker only for MOS
   device recognition / model binding and for `nwell.enclosed.hvi.1`; no other
   rule reads `hvi`, so every rule applies its general-case threshold to
@@ -565,9 +567,9 @@ Quoted from the report's `coverage` block:
 
 Against the classes above:
 
-| Class | Effect of the clean report |
+| Class | Effect of the report |
 |---|---|
-| Thick-oxide / high-voltage layers | **Partly checked.** `nwell.enclosed.hvi.1` ran clean; `hvi.1`, `hvi.2a`, `hvntm.*`, `hvtp.*`, `hvtr.*` are unmodeled, and the marker width / spacing rules exist only in the native engine; its separate reports (`signoff/evidence/drc-native/`, no items, `coverage_unknown`, not `clean`) are not part of this curated-deck result. The report's `voltage_domain_warnings` says no rule but `nwell.enclosed.hvi.1` reads `hvi`, so the dimensional rules that ran over the 5 V devices applied the general-case (1.8 V) thresholds — `diff.width.1` checks `difftap.1`'s 0.15 µm where the DRM's medium-voltage column, `difftap.14` (0.29 µm), is not transcribed in this deck. The deck's one `diff.width.1` row therefore does **not** match the 5 V device rule. |
+| Thick-oxide / high-voltage layers | **Partly checked.** `nwell.enclosed.hvi.1` ran with no violation; `hvi.1`, `hvi.2a`, `hvntm.*`, `hvtp.*`, `hvtr.*` are unmodeled, and the marker width / spacing rules exist only in the native engine; its separate reports (`signoff/evidence/drc-native/`, no items, `coverage_unknown`, not `clean`) are not part of this curated-deck result. The report's `voltage_domain_warnings` says no rule but `nwell.enclosed.hvi.1` reads `hvi`, so the dimensional rules that ran over the 5 V devices applied the general-case (1.8 V) thresholds — `diff.width.1` checks `difftap.1`'s 0.15 µm where the DRM's medium-voltage column, `difftap.14` (0.29 µm), is not transcribed in this deck. The deck's one `diff.width.1` row therefore does **not** match the 5 V device rule. |
 | Latch-up distance | **Still not checked by the deck.** No rule in the deck. SIGN.3 screens distance to drawn taps. Their electrical eligibility remains unchecked. |
 | Guard ring | **Not checked for construction.** Only the metal / diffusion rules in `deck_scope` apply. SIGN.3 checks closure on tap intersected with the corresponding implant. |
 | ESD | **Still not checked.** |
@@ -578,29 +580,22 @@ The per-cell reports are standalone checks of each stream, except
 context, klayout-tools#4253). Checked alone it reported one `met5.width.1`
 (the 12 µm-wide rail is 1 µm long); judged among identical neighbours, as it is
 placed, it is clean. Placed in the ring it was already clean. No waiver and no
-spec change; the tiled report comes from a klt build on `main` after 0.8.0, see
-`signoff/README.md`.
+spec change (`signoff/README.md`). `vss`, `corner` and the four fillers read
+`clean`; `gpio`, `vddio` and `vdd` read `clean_partial`, like the ring.
 
 `tap.enclosed.nwell.1` (sky130 `difftap.10`: 0.18 µm of n-well around an n+
-tap) is absent from the pinned 0.9.1 deck, so no committed report reads it. On
-a later curated deck that lists it (2AMLogic/klayout-tools#9037), every
-standalone cell stream — the eight edge cells and the corner — had two
-findings, at the exposed abutment ends of its n+ guard strip, while the ring,
-whose strip is a closed annulus, had none. Each edge cell and the corner now
-extend their n-well 0.18 µm past both abutment edges (`layout/README.md`).
-Measured out-of-band on builds that carry #9037 (2026-12-06): klt
-`0.10.1.dev578+g1b04133c6d22` (deck `released: false`) reported zero
-`tap.enclosed.nwell.1` findings on the eight untiled edge streams and on the
-ring, and klayout-tools commit `ae519b7923a1` reported zero findings across
-the full curated sky130 deck (with `tap.enclosed.nwell.1` in
-`coverage.rules_checked`) on the standalone corner and zero findings on the
-ring. Those are one-off measurements outside the committed evidence; the
-regenerated reports replace them when the klt pin is bumped.
+tap) is in the pinned deck and in `coverage.rules_checked` of all ten reports,
+with no violation. Each edge cell and the corner extend their n-well 0.18 µm
+past both abutment edges for it (`layout/README.md`): without the caps each
+standalone cell stream had two findings, at the exposed ends of its n+ guard
+strip (measured 2026-12-06 on a pre-release build carrying
+2AMLogic/klayout-tools#9037). The committed negative control is in
+`signoff/README.md`.
 
 
 ## Latch-up verification method (G4, 2026-12-22)
 
-The proposed SIGN.3 procedure. Measured with klt `0.9.1` (the signoff pin, run
+The proposed SIGN.3 procedure. Measured with klt `0.9.1` (the signoff pin of that date, run
 as `uvx --from klayout-tools==0.9.1 klt`), klayout `0.30.13` for the scratch
 copies and Magic 8.3 revision 683. Every run was read-only and one-off; none
 of the outputs is committed evidence. The sources behind the 6 µm limit are in

@@ -594,8 +594,10 @@ class LvsReports(unittest.TestCase):
             "status": "match",
             "mismatch_count": 0,
             "counts": {"devices": dict(exp["devices"])},
-            "body_verification": {"status": "verified", "device_classes": [],
+            "body_verification": {"status": lr.BODY_STATUS[exp["body_inspection"]],
+                                  "device_classes": [],
                                   "device_count": exp["body_device_count"],
+                                  "inspected_count": exp["body_inspected_count"],
                                   "finding_count": 0},
         })
 
@@ -657,11 +659,35 @@ class LvsReports(unittest.TestCase):
         errors = lr.check_report(self.mutated(seed), "r", self.expect())
         self.assertTrue(any("body_verification.device_count" in e for e in errors))
 
-    def test_zero_device_count_is_not_a_coverage_floor(self):
-        # device_count counts unresolved bodies, not inspected ones (klt#5749):
-        # the vacuous and empty-inspection streams carry 0 and must pass
-        for name in ("sky130_ioring_vss.json", "sky130_ioring_vddio.json"):
-            self.assertEqual(lr.check_report(self.good(name), "r", self.expect(name)), [])
+    def test_vacuous_stream_reads_unchecked(self):
+        name = "sky130_ioring_vss.json"
+        self.assertEqual(lr.check_report(self.good(name), "r", self.expect(name)), [])
+
+    def test_verified_with_nothing_inspected_rejected(self):
+        # the klt 0.9.1 vddio shape (klt#5749), on every stream
+        def seed(r):
+            r["body_verification"].update(status="verified", inspected_count=0)
+        for name in lr.EXPECTATIONS:
+            errors = lr.check_report(self.mutated(seed, name), "r", self.expect(name))
+            self.assertTrue(any("inspected nothing" in e for e in errors), name)
+
+    def test_unchecked_on_stream_with_devices_rejected(self):
+        def seed(r):
+            r["body_verification"].update(status="unchecked", inspected_count=0)
+        errors = lr.check_report(self.mutated(seed), "r", self.expect())
+        self.assertTrue(any("body_verification.status" in e for e in errors))
+
+    def test_inspected_count_drift_rejected(self):
+        def seed(r):
+            r["body_verification"]["inspected_count"] -= 1
+        errors = lr.check_report(self.mutated(seed), "r", self.expect())
+        self.assertTrue(any("body_verification.inspected_count" in e for e in errors))
+
+    def test_missing_inspected_count_rejected(self):
+        errors = lr.check_report(
+            self.mutated(lambda r: r["body_verification"].pop("inspected_count")),
+            "r", self.expect())
+        self.assertTrue(any("lacks inspected_count" in e for e in errors))
 
     def test_unknown_report_rejected(self):
         errors = lr.check_report(self.good(), "r", None)

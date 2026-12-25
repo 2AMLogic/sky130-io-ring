@@ -27,7 +27,7 @@ class ProseCitations(unittest.TestCase):
         "sim/gpio-extract-probe/record/record.json",
     )
     BEGIN = ("<!-- cite:begin source=signoff/evidence/drc/ring.json "
-             "requires=rules_skipped,deck_scope -->")
+             "requires=rules_checked,rules_skipped,deck_scope -->")
     SPEC_BEGIN = ("<!-- cite:begin source=signoff/evidence/drc/ring.json "
                   "requires=rules_checked,rules_skipped,"
                   "layers_in_stream_without_rules,deck_scope,"
@@ -38,8 +38,8 @@ class ProseCitations(unittest.TestCase):
     # Pinned fixture literals, copied from the real documents: the seed
     # assertion only catches drift in the copied tree because these values
     # are spelled out here, never read back from it.
-    DECK_HASH = ("029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a"
-                 "88194a83532d60bf7c")
+    DECK_HASH = ("293a797ec83ffe99843aefb706a2af00"
+                 "6bb4a99ebb918687cc7f4ada0c7fa257")
     INPUT_HASH = ("78104c3b7734c0df31b465e56e3379"
                   "14c885cc0328be99c67563f25848e3d129")
     DECK_PIN = ("`provenance.deck.content_hash` is `sha256:"
@@ -52,16 +52,16 @@ class ProseCitations(unittest.TestCase):
         ("signoff/README.md",
          "`deck_scope` is 23", "`deck_scope` is 22"),
         ("spec/klt-rule-coverage.md",
-         "`rules_checked` (117)", "`rules_checked` (116)"),
+         "`rules_checked` (118)", "`rules_checked` (117)"),
         ("spec/klt-rule-coverage.md",
          "`rules_skipped` (36,", "`rules_skipped` (35,"),
         ("spec/klt-rule-coverage.md",
-         "`layers_in_stream_without_rules` (7)",
-         "`layers_in_stream_without_rules` (6)"),
+         "`layers_in_stream_without_rules` (6)",
+         "`layers_in_stream_without_rules` (5)"),
         ("spec/klt-rule-coverage.md",
          "`deck_scope` (23)", "`deck_scope` (22)"),
         ("spec/klt-rule-coverage.md",
-         "`unmodeled_rules` (54)", "`unmodeled_rules` (53)"),
+         "`unmodeled_rules` (348)", "`unmodeled_rules` (347)"),
         ("spec/klt-rule-coverage.md",
          "`voltage_domain_warnings` (1)", "`voltage_domain_warnings` (0)"),
         (GPIO_README,
@@ -100,14 +100,14 @@ class ProseCitations(unittest.TestCase):
         # 2026-10-22 deck — must fail and name signoff/README.md.
         errors = self.check_after_replacement(
             "signoff/README.md",
-            "sha256:029ef177...0bf7c", "sha256:ba0f9788...942e6")
+            "sha256:293a797e...fa257", "sha256:ba0f9788...942e6")
         self.assertTrue(any("signoff/README.md" in e and "ba0f9788" in e
                             for e in errors), errors)
 
     def test_unknown_ascii_abbreviation_rejected(self):
         errors = self.check_after_replacement(
             "signoff/README.md",
-            "sha256:029ef177...0bf7c", "sha256:deadbeef...12345")
+            "sha256:293a797e...fa257", "sha256:deadbeef...12345")
         self.assertTrue(any("deadbeef...12345" in e for e in errors), errors)
 
     def test_stale_unicode_hash_rejected_without_escape(self):
@@ -143,7 +143,7 @@ class ProseCitations(unittest.TestCase):
         # silently grow to cover current citations.
         errors = self.check_after_replacement(
             "spec/klt-rule-coverage.md",
-            "0bf7c`,", "0bf7c`," + self.ESCAPE)
+            "fa257`,", "fa257`," + self.ESCAPE)
         self.assertTrue(any("matches the source" in e for e in errors), errors)
 
     def test_escape_hash_forms(self):
@@ -173,8 +173,8 @@ class ProseCitations(unittest.TestCase):
         # `field` is `66/13`, ... cites contents, not this source's count —
         # documented out of the asserted grammar, so it must not fire.
         self.assertEqual(self.check_after_replacement(
-            "signoff/README.md", "`66/13`, `69/5`",
-            "`99/13`, `69/5`"), [])
+            "signoff/README.md", "`69/5`, `70/5`",
+            "`99/13`, `70/5`"), [])
 
     def test_marker_mention_inside_inline_code_is_not_a_region(self):
         # Prose that documents the marker syntax inside backticks does not
@@ -221,8 +221,8 @@ class ProseCitations(unittest.TestCase):
     def test_nested_begin_hard_error(self):
         errors = self.check_after_replacement(
             "spec/klt-rule-coverage.md",
-            "`status: clean`, `violation_count: 0`.",
-            self.BEGIN + " `status: clean`, `violation_count: 0`.")
+            "`status: clean_partial`, `violation_count: 0`:",
+            self.BEGIN + " `status: clean_partial`, `violation_count: 0`:")
         self.assertTrue(any("nested cite:begin" in e for e in errors), errors)
 
     def test_omitted_required_count_citation_rejected(self):
@@ -300,8 +300,8 @@ class ProseCitations(unittest.TestCase):
         self.assertIn("`dotted.path` is `sha256:...`", errors[0])
 
     def test_bare_current_hash_rejected(self):
-        for token in ("sha256:" + self.DECK_HASH, "sha256:029ef177...0bf7c",
-                      "029ef177…"):
+        for token in ("sha256:" + self.DECK_HASH, "sha256:293a797e...fa257",
+                      "293a797e…"):
             with self.subTest(token=token):
                 self.assert_unpinned(f"the deck is `{token}`")
 

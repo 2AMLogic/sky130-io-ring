@@ -319,7 +319,7 @@
         "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
         "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
         "via": "artifact-broker",
-        "synced": "2026-11-23T06:50:51Z"
+        "synced": "2026-11-23T06:48:26Z"
       },
       "store_layout": "manager_family"
     },
@@ -338,7 +338,7 @@
       "role": "layout"
     },
     "klayout_version_mismatch": true,
-    "klayout_module_version": "0.30.13",
+    "klayout_module_version": "0.30.14",
     "klayout_binary_source": "flag"
   },
   "portable_paths": true

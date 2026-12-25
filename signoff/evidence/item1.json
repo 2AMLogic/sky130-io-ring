@@ -847,11 +847,14 @@
         "passed": true,
         "local_only": true
       }
-    ]
+    ],
+    "description": "Item 1 (design sources) for the sky130 I/O ring: xschem schematics and symbols, plus the SPICE netlists klt netlist derives from them. Built against the proposed (unratified) spec; not ESD-rated."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {

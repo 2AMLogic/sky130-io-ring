@@ -17,7 +17,7 @@
         "role": "hygiene",
         "path": ".github/workflows/ci.yml",
         "passed": true,
-        "content_hash": "sha256:68bba7d230da267cc08ba667329145f7f605fb1b047fda5d6bfe1e635db9627a"
+        "content_hash": "sha256:b812eabe5c84772e2f05f2111acb77525df98dbda726bf24b5b928ea1db2d827"
       },
       {
         "check": "present",
@@ -31,7 +31,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:b95e2799a48db0936ffbd4b922f65f76ba71cb569ba6d9205107e47e54862520"
+        "content_hash": "sha256:4bdd03ac493b8563ab3526ec9c2cd68fb33bbe30d6a060168168b235ce864fca"
       },
       {
         "check": "command",
@@ -115,8 +115,10 @@
     ]
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
