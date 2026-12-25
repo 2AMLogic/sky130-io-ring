@@ -11,7 +11,7 @@ This exploratory `kind: probe` record covers one cell, one signal path, and one 
 ```sh
 python3 -I sim/lib/test_pex_bind.py                # PDK-free binder/audit/mismatch self-test
 bash sim/gpio-extract-probe/run.sh /tmp/x          # ~30 s; default OUTDIR sim/gpio-extract-probe/record
-diff -ru sim/gpio-extract-probe/record /tmp/x      # empty unless tool versions differ
+diff -ru sim/gpio-extract-probe/record-pd2nw-11v0 /tmp/x  # empty unless tool versions differ
 ```
 
 `run.sh` refuses an existing output directory (records are append-only). The PDK-independent binding, pin-map validation, parasitic/body-tie audit, deck-slicing, and delta helpers live in [`sim/lib/pex_bind.py`](../lib/pex_bind.py).
@@ -108,7 +108,7 @@ could not find a valid modelname
 
 With pinned `klayout-tools==0.9.1`, `klt extract --deck sky130 --pdk sky130A` binds the MOSFETs and `res_high_po` to PDK subcircuits in um units. It emits the four sky130 junction diodes as bare `D` cards with unqualified model names (`diode_pw2nd_05v5` / `diode_pd2nw_05v5`) and SI `A=...P P=...U` parameters. The `sky130_fd_pr__diode_*` subcircuits take area and perimeter in um^2 and um, as measured in [diode-unit-probe](../diode-unit-probe/README.md).
 
-To complete the exploratory paired simulation without altering any tool pin, `run.sh` applies `pex_bind.py bind-diodes`, which cross-checks each of the 4 diode cards against `extract.json` (`area_um2`, `perimeter_um`, class) and rewrites only those 4 lines to `X$... sky130_fd_pr__diode_{pw2nd,pd2nw}_05v5 area=... perim=...` (`record/netlists/gpio_extracted_bound.spice`). The extracted ESD resistor (`X$111 ... sky130_fd_pr__res_high_po l=1 w=1.41`, vs schematic `sky130_fd_pr__res_high_po_1p41 L=1.0`) is left unmodified.
+To complete the exploratory paired simulation without altering any tool pin, `run.sh` applies `pex_bind.py bind-diodes`, which cross-checks each of the 4 diode cards against `extract.json` (`area_um2`, `perimeter_um`, class) and rewrites only those 4 lines to `X$... sky130_fd_pr__diode_{pw2nd,pd2nw}_05v5 area=... perim=...` (`record/netlists/gpio_extracted_bound.spice`). The extracted ESD resistor (`X$111 ... sky130_fd_pr__res_high_po l=1 w=1.41`, vs schematic `sky130_fd_pr__res_high_po_1p41 L=1.0`) is left unmodified. In the paired records under "#340" below the pd2nw class is `diode_pd2nw_11v0`; `run.sh` reads it from the schematic.
 
 ## Measured paired comparison (`tt`, 27 °C, VDDIO 3.30 V, VDD 1.80 V)
 
@@ -127,6 +127,63 @@ Observations (no pass/fail verdicts):
 
 - **Device-only agreement**: removing parasitics (`extracted_device_only`) matches the schematic within `-0.04%` (rise) and `-0.22%` (fall), confirming pin binding, body ties, and device-model equivalence.
 - **Parasitic delay increase**: full lumped-RC parasitics add `+0.437 ns` (+21.1%) on rise and `+0.988 ns` (+23.4%) on fall, pushing `a_fall_to_pad_fall_s` to `5.20 ns` even at `tt / 27 °C` (the proposed GE.7 target is `<= 5 ns` at `ss / 125 °C`). Both parasitic C on internal logic/level-shifter nodes (`PG`, `NG`, `PG_C`, `NG_C`) and the lumped-star series R on `VDDIO`/`VSS`/`PAD` contribute.
+
+## Paired records for the pad diode model (#340, 2026-12-25)
+
+Since #340 the pad diodes `XDP` and `XDLP` are netlisted as
+`sky130_fd_pr__diode_pd2nw_11v0`: their n-well is enclosed by `hvi`, and the
+deck extracts that construction as the 11 V device. `record/` above was made
+on an earlier stream (`e694e6e9…`, before the contact-enclosure and HV n-well
+fixes), so it is no baseline for that change. Two records made the same day on
+one host, by this `run.sh` at the same pins, are:
+
+| Record | Stream and schematic | p+ diode class |
+|---|---|---|
+| `record-pd2nw-05v5/` | `main` at `0b1b4df` | `diode_pd2nw_05v5` |
+| `record-pd2nw-11v0/` | this tree | `diode_pd2nw_11v0` |
+
+`run.sh` no longer spells the pd2nw class into its control. It reads `XDP`'s
+model from the schematic, so the raw-extract needle and the record's summary
+name the class the deck leaves unbound. Run against `main`'s tree, the edited
+script reproduces `record-pd2nw-05v5/` byte for byte (checked 2026-12-25), so
+the script change is not a variable between the two records.
+
+<!-- cite:begin source=sim/gpio-extract-probe/record-pd2nw-11v0/record.json -->
+| Artifact | SHA-256 in `record-pd2nw-11v0/record.json` | Check |
+|---|---|---|
+| `layout/gds/sky130_ioring_gpio.gds` | `provenance.standalone_gds_sha256` is `sha256:091011fcefd251c5e1b08069500b1b40df3486b1bd9c3d3d17b1ddb6a5ea32e0` | Matches `signoff/evidence/lvs/sky130_ioring_gpio.json` (`status: match`, `body_verification: verified`) |
+| `layout/gds/sky130_ioring_ring.gds` | `provenance.ring_gds_sha256` is `sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca` | Matches the standalone cell geometry and text |
+| `design/netlists/sky130_ioring_gpio.spice` | `provenance.schematic_source_sha256` is `sha256:83b19922815ff24f968ef2511041aa46e90d122347b46115ca43d74535853c2a` | Matches LVS `reference_sha256` |
+| Extracted netlist | `provenance.extracted_netlist_sha256` is `sha256:98a50e9e0f7119d449ac0b18d40c3e75869775e803f4c0799f5d821f3ee2c8f1` | Byte-identical from the standalone and ring GDS streams |
+
+The audit accounted for all extracted devices (`body_ties.total_devices` is
+111), and the parasitic counts are those of `record-pd2nw-05v5/`:
+`parasitics.r_count` is 435, `parasitics.c_count` is 43 and `parasitics.cc_count`
+is 252.
+
+<!-- cite:end -->
+
+The binder binds `$109` and `$110` to `sky130_fd_pr__diode_pd2nw_11v0` at
+200 um² / 60 um and 10 um² / 14 um, the two `pw2nd` diodes as before, and the
+raw-extract control exits 1 on `can't find model 'diode_pd2nw_11v0'`: at the
+pinned klt 0.9.1 the gap of klayout-tools#9882 reproduces under the new class.
+
+| Measurement (schematic; extracted, `vsubs = 0`) | 5.5 V card | 11 V card | Largest move |
+|---|---|---|---|
+| `a_rise_to_pad_rise_s` (GE.7) | 2.07186; 2.51002 ns | 2.07259; 2.51074 ns | +0.035 % |
+| `a_fall_to_pad_fall_s` (GE.7) | 4.21478; 5.20506 ns | 4.21560; 5.20597 ns | +0.019 % |
+| `tr_20_80_s` (GE.3 / GE.4) | 1.63985; 1.84563 ns | 1.64094; 1.84684 ns | +0.067 % |
+| `tf_80_20_s` (GE.3 / GE.4) | 2.25205; 2.65859 ns | 2.25265; 2.65935 ns | +0.029 % |
+| `slew_rise_V_per_ns` (GE.3 / GE.4) | 1.20742; 1.07280 V/ns | 1.20662; 1.07210 V/ns | −0.066 % |
+| `slew_fall_V_per_ns` (GE.3 / GE.4) | 0.87920; 0.744755 V/ns | 0.878965; 0.744543 V/ns | −0.028 % |
+
+The device-only leg (rise 2.07104 → 2.07177 ns, fall 4.20544 → 4.20626 ns) and
+the `vsubs` 1 TΩ leg (2.50641 → 2.50713 ns, 5.21569 → 5.21659 ns) move by the
+same amounts, so the parasitic delta is unchanged: extracted minus schematic
+is +0.438 ns on the rise and +0.990 ns on the fall in both records. Nothing on
+this path moves by more than 0.07 %. On this bench the pad diodes are
+reverse-biased junctions, so only their capacitance is in the circuit, and
+`XDP`'s rises from 0.098 to 0.105 pF against a 10 pF load.
 
 ## What this probe does not show
 

@@ -149,7 +149,8 @@ class Good(unittest.TestCase):
         self.assertEqual(gen_erc_spec.refreshed(spec, wells, cores), spec)
 
     def test_wells_of_thick_oxide_groups_are_under_hvi(self):
-        """Every VDDIO group well but the ESD diodes' holds thick-oxide devices, so hvi encloses it."""
+        """Every VDDIO group well is enclosed by hvi: the thick-oxide groups', and the ESD diodes'
+        since XDP and XDLP are diode_pd2nw_11v0, whose anode sits under the marker (nwell.11)."""
         p, layout, cells, *_ = build()
         hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
         marked, bare = {}, {}
@@ -157,16 +158,30 @@ class Good(unittest.TestCase):
             if body != "VDDIO":
                 continue
             (marked if (db.Region(b) & hvi).count() else bare)[name] = b
-        self.assertEqual(sorted(bare), ["sky130_ioring_gpio_esd"])
-        self.assertEqual(sorted(marked), ["sky130_ioring_gpio_drv", "sky130_ioring_gpio_ls",
-                                          "sky130_ioring_gpio_pulls", "sky130_ioring_gpio_rcv"])
+        self.assertEqual(bare, {})
+        self.assertEqual(sorted(marked), ["sky130_ioring_gpio_drv", "sky130_ioring_gpio_esd",
+                                          "sky130_ioring_gpio_ls", "sky130_ioring_gpio_pulls",
+                                          "sky130_ioring_gpio_rcv"])
         for b in marked.values():
             self.assertTrue((db.Region(b) - hvi).is_empty(), "a marked well is not enclosed by hvi")
 
+    def test_esd_well_is_marked_and_keeps_the_hv_gap(self):
+        """The ESD diodes' well is under hvi and sits GAP_HV_WELL from the driver's, as hvnwell.8 asks
+        of a marked well; both are on VDDIO, and Magic reads no nets, so neither does the check."""
+        p, layout, cells, *_ = build()
+        hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
+        w = {name: b for name, body, b in wells_in(layout, cells["gpio"])
+             if name in ("sky130_ioring_gpio_esd", "sky130_ioring_gpio_drv") and body == "VDDIO"}
+        esd, drv = w["sky130_ioring_gpio_esd"], w["sky130_ioring_gpio_drv"]
+        for b in (esd, drv):
+            self.assertTrue((db.Region(b) - hvi).is_empty(), "a marked well is not enclosed by hvi")
+        gap = min(abs(esd.left - drv.right), abs(drv.left - esd.right))
+        self.assertEqual(round(gap * g.DBU, 3), sb.GAP_HV_WELL)
+
     def test_hvi_over_vdd_wells_is_the_receiver_pfet_only(self):
         """Of the VDD wells only the receiver's thick-oxide XMP4 well (pfet_g5v0d10v5, body VDD)
-        lies under hvi, and it is enclosed; the ESD diodes' well carries none, because a
-        diode_pd2nw_05v5 anode under hvi extracts as diode_pd2nw_11v0 (pinned deck)."""
+        lies under hvi, and it is enclosed. The ESD diodes' VDDIO well lies under it too, by its
+        own flavour (diode_pd2nw_11v0), so hvi no longer separates the VDDIO wells from the VDD ones."""
         p, layout, cells, *_ = build()
         hvi = db.Region(cells["gpio"].begin_shapes_rec(layout.layer(*T.LAYERS["hvi"]))).merged()
         under = [(name, b) for name, body, b in wells_in(layout, cells["gpio"])
@@ -175,7 +190,7 @@ class Good(unittest.TestCase):
         self.assertTrue((db.Region(under[0][1]) - hvi).is_empty(), "XMP4's well is not enclosed by hvi")
         esd = [b for name, body, b in wells_in(layout, cells["gpio"]) if name == "sky130_ioring_gpio_esd"]
         self.assertEqual(len(esd), 1)
-        self.assertTrue((db.Region(esd[0]) & hvi).is_empty())
+        self.assertTrue((db.Region(esd[0]) - hvi).is_empty(), "the ESD diodes' well is not enclosed by hvi")
 
     def test_met1_keeps_its_spacing(self):
         """m1.2 (0.14 um): no two met1 figures in a cell are closer than the rule once
@@ -403,7 +418,8 @@ class Defects(unittest.TestCase):
     def test_hv_well_too_close_to_another_well(self):
         """hvnwell.8: an n-well under hvi closer than 2.0 um to another well is named, on
         another net (the level shifter's VDD well against its VDDIO well) or the same net
-        (the ESD diodes' well against the driver's, the pair Magic reports without nets)."""
+        (the ESD diodes' well against the driver's, both marked and both on VDDIO: the pair
+        Magic reports without nets)."""
         def near_vddio(p, layout, *_):
             return edit_boxes(layout, "sky130_ioring_gpio_ls", "nwell",
                               lambda b: b.width() == g.U(4.5),
@@ -594,6 +610,13 @@ class Devices(unittest.TestCase):
     def test_thick_device_without_hvi(self):
         def drop(p, layout, *_):
             return erase(layout, "sky130_ioring_gpio_rcv", "hvi", lambda b: False)
+        self.assert_flags(drop)
+
+    def test_esd_diode_without_hvi(self):
+        """The 11 V pd2nw diode's anode sits under hvi or the deck extracts the 5.5 V device against
+        an 11 V reference: the diode census reads the flavour from the marker, as the MOS one does."""
+        def drop(p, layout, *_):
+            return erase(layout, "sky130_ioring_gpio_esd", "hvi", lambda b: False)
         self.assert_flags(drop)
 
     def test_missing_diode_marker(self):

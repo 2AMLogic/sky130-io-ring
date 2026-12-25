@@ -14,7 +14,10 @@ nothing about ESD rating (ESD.10).
 > saturation current is 4.30 mA (XDP) and **0.550 A** (XDN), which is why the
 > drop at 1.33 A lands at 0.20 V and 0.05 V rather than near the ~0.7 V a
 > silicon junction gives. Sizing the diodes is out of scope here (decision
-> 0004); reporting these numbers without that sentence is not.
+> 0004); reporting these numbers without that sentence is not. The tables
+> under "Results" and "ESD.7" are that early record. The cell as netlisted
+> today (`area=200 perim=60` since #116, p+ diodes `diode_pd2nw_11v0` since
+> #340) is in "Re-recorded at the placeholder areas" below.
 
 ```sh
 bash sim/diode-probe/run.sh /tmp/x          # ~40 s; default OUTDIR sim/diode-probe/record
@@ -25,6 +28,77 @@ diff -r sim/diode-probe/record /tmp/x       # empty unless tool versions differ
 one after another in a single ngspice process (the sky130 library is loaded
 once); there is no corner or Monte Carlo set here (`spec/review-2026-10.md`
 section 7 item 3 holds those).
+
+## Re-recorded at the placeholder areas (2026-12-25, #340)
+
+Everything under "Results" and "ESD.7" below is `record/`, made when the
+netlist carried `area=2e14 perim=6e7`. Two later changes make it no statement
+about the drawn cell: #116 put the placeholders at `area=200 perim=60` (pad
+pair) and `area=10 perim=14` (local pair), and #340 re-netlisted `XDP` and
+`XDLP` as `sky130_fd_pr__diode_pd2nw_11v0`. Two paired records isolate the
+second change. One host, one ngspice, this `run.sh`:
+
+| Record | Netlist | p+ card |
+|---|---|---|
+| `record-pd2nw-05v5/` | `main` at `0b1b4df` (`design/netlists/sky130_ioring_gpio_esd.spice` of that commit) | `diode_pd2nw_05v5` |
+| `record-pd2nw-11v0/` | this tree | `diode_pd2nw_11v0` |
+
+```sh
+git show 0b1b4df:design/netlists/sky130_ioring_gpio_esd.spice > design/netlists/sky130_ioring_gpio_esd.spice
+bash sim/diode-probe/run.sh /tmp/a        # reproduces record-pd2nw-05v5/ (on a scratch copy)
+git checkout design/netlists
+bash sim/diode-probe/run.sh /tmp/b        # reproduces record-pd2nw-11v0/
+```
+
+`XDN` and `XDLN` are the same `diode_pw2nd_05v5` card in both, and their
+figures are bit-identical. Gun self-tests are unchanged.
+
+**The forward drop at the ESD.2 peak is outside model validity on both
+cards.** Pad-positive, VDDIO 3.3 V, forced current; 5.5 V card → 11 V card:
+
+| I forced | v(PAD) | XDP forward drop | XDP current |
+|---|---|---|---|
+| 0.3 A | 5.246 → 5.330 V | 1.946 → 2.030 V | 0.298 A |
+| 1.0 A | 7.377 → 7.461 V | 4.077 → 4.161 V | 0.994 A |
+| **1.33333 A (2 kV)** | **8.381 → 8.466 V** | **5.081 → 5.166 V** | 1.326 A |
+
+At the peak `XDP` carries 1.326 A of the 1.333 A (`i_kcl_err_A` below 9e-6 A on
+every point) and drops 5.166 V: `outside_model_validity` against the 5.0 V
+range of ESD.7. The pad stands 8.47 V above VSS, so `XDN` is at 8.47 V reverse
+and outside as well, carrying 9 pA. The sweep first leaves the range at 0.3 A
+(the pad passes 5.0 V above VSS, `XDN`'s limit); `XDP` itself passes 5.0 V
+between 1.0 A and the peak. Most of the drop is `rs`: 600 Ω·um² over 200 um² is
+3 Ω, and 1.33 A through it is 3.98 V of the 5.17 V. **This excursion is a
+property of the placeholder area (gate G1). It is reported here, not tuned
+away.** It arrives with #116, not with the card: the 5.5 V column shows it
+too. The card change moves the drop by +0.084 V, which is
+`n·Vt·ln(5.25e-14 / 4.54e-15)`, the two cards' `isat` at this area.
+
+**Supply sensitivity at the peak.** `XDP`'s drop does not move with the rail
+(5.166 V at 2.97, 3.30, 3.63 and 5.0 V); `XDN`'s reverse bias follows it (8.14,
+8.47, 8.80 and 10.17 V). Both diodes read `outside_model_validity` at every
+rail. In `record/` the same sweep was within range at every SUP.1 voltage.
+
+**HBM pulse.** The natural pad-positive runs now develop a real forward drop,
+because the pad node holds 0.26 pF, not the 0.35 F of `record/`:
+
+| run | 5.5 V card → 11 V card | note |
+|---|---|---|
+| `pa`, natural operating point | excursion 6.82 → 6.91 V; drop at the current peak 5.055 → 5.139 V | outside validity on both cards |
+| `pb`, fired at 500 ns | excursion 6.82 → 6.91 V | agrees with `pa` to 6e-5: invariant in the fire time |
+| `pc`, with the 1 Gohm pad bleed | excursion 8.36 → 8.44 V | **no longer agrees with `pa`**: the bleed moves the quiescent point by about 1.5 V, which the 0.35 F of `record/` hid |
+| largest voltage on `XDN` | 8.37 → 8.45 V reverse | outside validity |
+| pad-negative (`na`, `nb`, `nc`) | excursion 8.97 → 8.96 V; drop at the peak 7.40 V; `XDP` at 10.72 V reverse | the `pw2nd` diode conducts; moved by at most 0.2 % |
+
+So the statement under "Results" that the pulse figure is invariant across
+starting states holds for the fire time only. The forced-state diagnostics
+(`pd`, `pe`, `nd`, `ne`) are not results and behave as in `record/`.
+
+**What moved with the card, and what did not.** `XDN`, `XDLN`, the gun
+self-tests: nothing. `XDP` and `XDLP`: every voltage and current, by the change
+in `isat` above. `XDP`'s zero-bias capacitance is 0.098 → 0.105 pF. What this
+record does not change: no area is resized, no verdict is a pass on ESD.3, and
+there is still no current validity range on record for either card.
 
 ## What is simulated
 

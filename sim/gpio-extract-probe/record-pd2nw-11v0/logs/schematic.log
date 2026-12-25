@@ -1,0 +1,77 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * gpio-extract-probe (schematic): tt, 27 c, nominal rails
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Warning: sky130_fd_pr__diode_pw2nd_05v5: IKR too small - model effect disabled!
+Warning: sky130_fd_pr__diode_pd2nw_11v0: IKR too small - model effect disabled!
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vddio                                      3.3
+vdd                                        1.8
+xo.a                                         0
+xo.oe                                      1.8
+xo.ie                                      1.8
+xo.pu                                        0
+xo.pd                                        0
+p_o                                3.03571e-09
+xo.xd.x1.x1.oeb                    3.27649e-07
+xo.xd.x1.x1.pub                            1.8
+xo.xd.x1.x1.pdb                            1.8
+xo.xd.x1.pg_c                              1.8
+xo.xd.x1.x1.x4.n1                  1.57239e-10
+xo.xd.x1.x1.x5.p1                          1.8
+xo.xd.x1.ng_c                              1.8
+xo.xd.x1.pun_c                             1.8
+xo.xd.x1.x1.x6.n1                    0.0214841
+xo.xd.x1.x1.x6.n2                    0.0214841
+xo.xd.x1.x1.pdn                            1.8
+xo.xd.x1.x1.x7.n1                    0.0214805
+xo.xd.x1.x1.x7.n2                    0.0214805
+xo.xd.x1.pd_c                      3.27649e-07
+xo.xd.x1.xl1.inb                   3.27649e-07
+xo.xd.x1.xl1.outb                  3.18524e-09
+xo.xd.x1.pg                                3.3
+xo.xd.x1.xl2.inb                   3.27649e-07
+xo.xd.x1.xl2.outb                  3.18524e-09
+xo.xd.x1.ng                                3.3
+xo.xd.x1.xl3.inb                   3.27649e-07
+xo.xd.x1.xl3.outb                  3.18524e-09
+xo.xd.x1.pun                               3.3
+xo.xd.x1.xl4.inb                           1.8
+xo.xd.x1.xl4.outb                          3.3
+xo.xd.x1.pdp                       3.18524e-09
+xo.xd.x1.rxg                       4.78779e-09
+xo.xd.x1.x4.xrs.ra                 3.79492e-09
+xo.xd.x1.x5.p1                             3.3
+xo.xd.x1.x5.schn                           3.3
+xo.xd.x1.x5.n1                         2.59115
+xo.xd.x1.x5.rxl                    7.27011e-09
+xo.xd.x1.x5.rxn                            1.8
+xo.xd.x1.x5.x1.n1                  1.57239e-10
+y_o                                3.27649e-07
+v.xo.vpd#branch                              0
+v.xo.vpu#branch                              0
+v.xo.vie#branch                              0
+v.xo.voe#branch                              0
+v.xo.va#branch                               0
+vdd#branch                        -1.93849e-09
+vddio#branch                      -1.77178e-10
+
+
+No. of Data Rows : 3020
+tr_s                =  1.64094e-09 targ=  8.04746e-09 trig=  6.40652e-09
+tf_s                =  2.25265e-09 targ=  3.03709e-08 trig=  2.81182e-08
+RESULT edge_rate_10pF row=GE.3,GE.4 tr_20_80_s=1.64094E-09 tf_80_20_s=2.25265E-09 slew_rise_V_per_ns=1.20662 slew_fall_V_per_ns=0.878965 stimulus_edge_s=1e-10 proposed_target=GE.3_le_3ns_corner_ss_125C_VDDIO_2p97V_and_GE.4_ge_0p8ns_corner_ff_m40C_VDDIO_3p63V
+dout_r              =  2.07259e-09 targ=  7.12259e-09 trig=  5.05000e-09
+dout_f              =  4.21560e-09 targ=  2.93656e-08 trig=  2.51500e-08
+RESULT delay_output_path_10pF row=GE.7 a_rise_to_pad_rise_s=2.07259E-09 a_fall_to_pad_fall_s=4.2156E-09 a_threshold_V=0.9 pad_threshold_V=1.65 proposed_target=le_5ns_into_10pF_corner_ss_125C_VDDIO_2p97V_VDD_1p62V
+ngspice-47 done

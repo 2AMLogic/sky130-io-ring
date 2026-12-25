@@ -271,8 +271,8 @@ def build_block(ctx, sname, inline=True, assign=None, x_left=0.7, spines=None, l
             u = dev.mos(kind, thick, d.params["W"], d.params["L"], int(d.params["m"]), d.nets)
             (n_units if kind == "n" else p_units).append(u)
         elif d.model in dev.DIODE_MODELS:
-            kind = dev.DIODE_MODELS[d.model]
-            u = dev.diode(kind, d.params["area"], d.params["perim"], d.nets, d.name)
+            kind, thick = dev.DIODE_MODELS[d.model]
+            u = dev.diode(kind, d.params["area"], d.params["perim"], d.nets, d.name, thick)
             (n_units if kind == "n" else p_units).append(u)
         elif d.model == dev.RES_MODEL:
             n_units.append(dev.res_high_po(d.params["L"], d.nets))

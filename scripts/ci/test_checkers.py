@@ -473,6 +473,32 @@ class DiodeUnitProbeCards(unittest.TestCase):
         rec["runs"] = {"m": {"results": self.results}}
         self.assertEqual(ef.check_record(json.dumps(rec), self.FRESH), [])
 
+    def test_the_card_under_test_is_named_on_every_pd_instance(self):
+        # issue #340: the second argument selects the pd2nw card. Every Dpd instance and
+        # the card line must name that card, or a record would measure one and describe another.
+        stem = "sky130_fd_pr__diode_pd2nw_11v0"
+        with tempfile.TemporaryDirectory() as t:
+            mdir = Path(t)
+            for _, stem0, cj, cjsw, _, _ in self.MODELS:
+                name = stem if "pd2nw" in stem0 else stem0
+                (mdir / f"{name}.model.spice").write_text(
+                    f".model {name} d\n"
+                    f"+ cj = '{cj}*1e-12*sky130_fd_pr__pfet_g5v0d10v5__ajunction_mult'\n"
+                    f"+ cjsw = '{cjsw}*1e-6*sky130_fd_pr__pfet_g5v0d10v5__pjunction_mult'\n"
+                    + self.REST)
+            deck = subprocess.run(
+                ["bash", "-c", self.runner_functions()
+                 + '\npd_model="$1"; mdir="$2"; emit 27\n', "bash", stem, str(mdir)],
+                capture_output=True, text=True, check=True).stdout
+        pd = [ln for ln in deck.splitlines() if re.match(r"^Dpd\d+ ", ln)]
+        self.assertEqual(len(pd), 8, deck)
+        self.assertTrue(all(f" 0 {stem} area=" in ln for ln in pd), pd)
+        card, _ = sr.parse_log("\n".join(ln[len('echo "'):-1] for ln in deck.splitlines()
+                                         if ln.startswith('echo "RESULT cards_')))
+        self.assertEqual(card["cards_pd2nw"]["model"], stem)
+        self.assertTrue(all("pd2nw_05v5" not in ln for ln in deck.splitlines()
+                            if ln.startswith(("Dpd", "echo \"RESULT cards_pd2nw"))), deck)
+
     def test_one_card_figure_per_capacitance_parameter_named_for_its_domain(self):
         for m, _, _, _, cj, cjsw in self.MODELS:
             card = self.results[f"cards_{m}"]

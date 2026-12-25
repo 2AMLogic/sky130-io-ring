@@ -1,0 +1,2522 @@
+{
+  "all_converged": true,
+  "corner": "tt",
+  "kind": "probe",
+  "note": "Single-corner probe, not item-5 evidence; no corner or temperature set, no failure current, no ESD rating. The diode areas in design/netlists/sky130_ioring_gpio_esd.spice are explicit placeholders (gate G1, decision 0004), so every voltage here is the drop of a placeholder at a placeholder area. The diode models carry a stated |V| 0 to 5.0 V validity range and NO current validity range at all: current_validity=no_current_validity_range_on_record sits on every diode line, and a within_esd7_model_range voltage verdict is not a pass on ESD.3.",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "pdk_variant": "sky130A",
+  "probe": "G1/ESD.3 single-corner pad-diode forward-drop probe at the ESD.2 current",
+  "runs": {
+    "probe": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/probe.log",
+      "results": {
+        "dcop_sn_i0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.0,
+          "i_kcl_A": 1.1402e-16,
+          "i_kcl_err_A": 1.1402e-16,
+          "vddio_V": 3.3,
+          "vpad_V": 1.54881,
+          "vrxg_V": 1.54881
+        },
+        "dcop_sn_i0.3": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.3,
+          "i_kcl_A": -0.3,
+          "i_kcl_err_A": -2.83863e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.37111,
+          "vrxg_V": -1.10309
+        },
+        "dcop_sn_i0.38": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.38,
+          "i_kcl_A": -0.38,
+          "i_kcl_err_A": -1.63828e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.76806,
+          "vrxg_V": -1.1781
+        },
+        "dcop_sn_i0.38_XDLN": {
+          "cd_F": 2.94684e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00328716,
+          "vabs_V": 1.1781,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.1781
+        },
+        "dcop_sn_i0.38_XDLP": {
+          "cd_F": 4.39821e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.4854e-12,
+          "vabs_V": 4.4781,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.4781
+        },
+        "dcop_sn_i0.38_XDN": {
+          "cd_F": 6.096e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.376713,
+          "vabs_V": 2.76806,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.76806
+        },
+        "dcop_sn_i0.38_XDP": {
+          "cd_F": 6.9082e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.1018e-12,
+          "vabs_V": 6.06806,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.06806
+        },
+        "dcop_sn_i0.38_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.58997,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.39": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.39,
+          "i_kcl_A": -0.39,
+          "i_kcl_err_A": -1.79045e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.81758,
+          "vrxg_V": -1.18706
+        },
+        "dcop_sn_i0.395": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.395,
+          "i_kcl_A": -0.395,
+          "i_kcl_err_A": -1.87032e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.84233,
+          "vrxg_V": -1.19149
+        },
+        "dcop_sn_i0.395_XDLN": {
+          "cd_F": 2.94956e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00341107,
+          "vabs_V": 1.19149,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.19149
+        },
+        "dcop_sn_i0.395_XDLP": {
+          "cd_F": 4.39435e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.4988e-12,
+          "vabs_V": 4.49149,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.49149
+        },
+        "dcop_sn_i0.395_XDN": {
+          "cd_F": 6.10169e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.391589,
+          "vabs_V": 2.84233,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.84233
+        },
+        "dcop_sn_i0.395_XDP": {
+          "cd_F": 6.88216e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.17606e-12,
+          "vabs_V": 6.14233,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.14233
+        },
+        "dcop_sn_i0.395_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.65084,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.39_XDLN": {
+          "cd_F": 2.94867e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00337,
+          "vabs_V": 1.18706,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.18706
+        },
+        "dcop_sn_i0.39_XDLP": {
+          "cd_F": 4.39563e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.49436e-12,
+          "vabs_V": 4.48706,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.48706
+        },
+        "dcop_sn_i0.39_XDN": {
+          "cd_F": 6.09982e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.38663,
+          "vabs_V": 2.81758,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.81758
+        },
+        "dcop_sn_i0.39_XDP": {
+          "cd_F": 6.8908e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.15131e-12,
+          "vabs_V": 6.11758,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.11758
+        },
+        "dcop_sn_i0.39_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.63052,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.3_XDLN": {
+          "cd_F": 2.92969e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00260218,
+          "vabs_V": 1.10309,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.10309
+        },
+        "dcop_sn_i0.3_XDLP": {
+          "cd_F": 4.42006e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.41039e-12,
+          "vabs_V": 4.40309,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.40309
+        },
+        "dcop_sn_i0.3_XDN": {
+          "cd_F": 6.06129e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.297398,
+          "vabs_V": 2.37111,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.37111
+        },
+        "dcop_sn_i0.3_XDP": {
+          "cd_F": 7.05425e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.70485e-12,
+          "vabs_V": 5.67111,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.67111
+        },
+        "dcop_sn_i0.3_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.26803,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.4": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.4,
+          "i_kcl_A": -0.4,
+          "i_kcl_err_A": -1.95252e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.86707,
+          "vrxg_V": -1.19589
+        },
+        "dcop_sn_i0.42": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.42,
+          "i_kcl_A": -0.42,
+          "i_kcl_err_A": -2.30558e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -2.96602,
+          "vrxg_V": -1.21316
+        },
+        "dcop_sn_i0.42_XDLN": {
+          "cd_F": 2.95377e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00361238,
+          "vabs_V": 1.21316,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.21316
+        },
+        "dcop_sn_i0.42_XDLP": {
+          "cd_F": 4.38814e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.52046e-12,
+          "vabs_V": 4.51316,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.51316
+        },
+        "dcop_sn_i0.42_XDN": {
+          "cd_F": 6.1107e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.416388,
+          "vabs_V": 2.96602,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.96602
+        },
+        "dcop_sn_i0.42_XDP": {
+          "cd_F": 6.83962e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.29975e-12,
+          "vabs_V": 6.26602,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.26602
+        },
+        "dcop_sn_i0.42_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.75286,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.4_XDLN": {
+          "cd_F": 2.95043e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00345189,
+          "vabs_V": 1.19589,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.19589
+        },
+        "dcop_sn_i0.4_XDLP": {
+          "cd_F": 4.39309e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.5032e-12,
+          "vabs_V": 4.49589,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.49589
+        },
+        "dcop_sn_i0.4_XDN": {
+          "cd_F": 6.10353e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.396548,
+          "vabs_V": 2.86707,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.86707
+        },
+        "dcop_sn_i0.4_XDP": {
+          "cd_F": 6.87357e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.20081e-12,
+          "vabs_V": 6.16707,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.16707
+        },
+        "dcop_sn_i0.4_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.67118,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0.5": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.5,
+          "i_kcl_A": -0.5,
+          "i_kcl_err_A": -3.99489e-09,
+          "vddio_V": 3.3,
+          "vpad_V": -3.36126,
+          "vrxg_V": -1.27837
+        },
+        "dcop_sn_i0.5_XDLN": {
+          "cd_F": 2.96524e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00422387,
+          "vabs_V": 1.27837,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.27837
+        },
+        "dcop_sn_i0.5_XDLP": {
+          "cd_F": 4.36966e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.58568e-12,
+          "vabs_V": 4.57837,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.57837
+        },
+        "dcop_sn_i0.5_XDN": {
+          "cd_F": 6.13632e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.495776,
+          "vabs_V": 3.36126,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 3.36126
+        },
+        "dcop_sn_i0.5_XDP": {
+          "cd_F": 6.71027e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.69499e-12,
+          "vabs_V": 6.66126,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.66126
+        },
+        "dcop_sn_i0.5_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 2.08288,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i0_XDLN": {
+          "cd_F": 8.6288e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.57417e-12,
+          "vabs_V": 1.54881,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.54881
+        },
+        "dcop_sn_i0_XDLP": {
+          "cd_F": 5.6747e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.75849e-12,
+          "vabs_V": 1.75119,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.75119
+        },
+        "dcop_sn_i0_XDN": {
+          "cd_F": 1.6451e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.96936e-12,
+          "vabs_V": 1.54881,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.54881
+        },
+        "dcop_sn_i0_XDP": {
+          "cd_F": 9.83308e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.78492e-12,
+          "vabs_V": 1.75119,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.75119
+        },
+        "dcop_sn_i0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 9.78611e-11,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i1.0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -1.0,
+          "i_kcl_A": -1.0,
+          "i_kcl_err_A": -2.99457e-06,
+          "vddio_V": 3.3,
+          "vpad_V": -5.81682,
+          "vrxg_V": -1.70388
+        },
+        "dcop_sn_i1.0_XDLN": {
+          "cd_F": 3.01509e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00832987,
+          "vabs_V": 1.70388,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.70388
+        },
+        "dcop_sn_i1.0_XDLP": {
+          "cd_F": 4.25614e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.01119e-12,
+          "vabs_V": 5.00388,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.00388
+        },
+        "dcop_sn_i1.0_XDN": {
+          "cd_F": 6.23812e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.991673,
+          "vabs_V": 5.81682,
+          "validity": "outside_model_validity",
+          "vfwd_V": 5.81682
+        },
+        "dcop_sn_i1.0_XDP": {
+          "cd_F": 6.0747e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -9.15055e-12,
+          "vabs_V": 9.11682,
+          "validity": "outside_model_validity",
+          "vfwd_V": -9.11682
+        },
+        "dcop_sn_i1.0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 4.11294,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i1.33333": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -1.33333,
+          "i_kcl_A": -1.33334,
+          "i_kcl_err_A": -6.15088e-06,
+          "vddio_V": 3.3,
+          "vpad_V": -7.44805,
+          "vrxg_V": -1.98092
+        },
+        "dcop_sn_i1.33333_XDLN": {
+          "cd_F": 3.03592e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0110633,
+          "vabs_V": 1.98092,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.98092
+        },
+        "dcop_sn_i1.33333_XDLP": {
+          "cd_F": 4.18819e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.28823e-12,
+          "vabs_V": 5.28092,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.28092
+        },
+        "dcop_sn_i1.33333_XDN": {
+          "cd_F": 6.28038e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32227,
+          "vabs_V": 7.44805,
+          "validity": "outside_model_validity",
+          "vfwd_V": 7.44805
+        },
+        "dcop_sn_i1.33333_XDP": {
+          "cd_F": 5.76064e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.07818e-11,
+          "vabs_V": 10.7481,
+          "validity": "outside_model_validity",
+          "vfwd_V": -10.7481
+        },
+        "dcop_sn_i1.33333_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.46713,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i1.33333e-1": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.133333,
+          "i_kcl_A": -0.133333,
+          "i_kcl_err_A": -5.05764e-11,
+          "vddio_V": 3.3,
+          "vpad_V": -1.53351,
+          "vrxg_V": -0.93584
+        },
+        "dcop_sn_i1.33333e-1_XDLN": {
+          "cd_F": 2.87102e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00116987,
+          "vabs_V": 0.93584,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.93584
+        },
+        "dcop_sn_i1.33333e-1_XDLP": {
+          "cd_F": 4.47038e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.24315e-12,
+          "vabs_V": 4.23584,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.23584
+        },
+        "dcop_sn_i1.33333e-1_XDN": {
+          "cd_F": 5.94224e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.132163,
+          "vabs_V": 1.53351,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.53351
+        },
+        "dcop_sn_i1.33333e-1_XDP": {
+          "cd_F": 7.40721e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.86724e-12,
+          "vabs_V": 4.83351,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.83351
+        },
+        "dcop_sn_i1.33333e-1_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.597667,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i1.33333e-2": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.0133333,
+          "i_kcl_A": -0.0133333,
+          "i_kcl_err_A": -7.34454e-11,
+          "vddio_V": 3.3,
+          "vpad_V": -0.872583,
+          "vrxg_V": -0.776591
+        },
+        "dcop_sn_i1.33333e-2_XDLN": {
+          "cd_F": 2.73431e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.000181579,
+          "vabs_V": 0.776591,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.776591
+        },
+        "dcop_sn_i1.33333e-2_XDLP": {
+          "cd_F": 4.52048e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.0839e-12,
+          "vabs_V": 4.07659,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.07659
+        },
+        "dcop_sn_i1.33333e-2_XDN": {
+          "cd_F": 5.60359e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0131517,
+          "vabs_V": 0.872583,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.872583
+        },
+        "dcop_sn_i1.33333e-2_XDP": {
+          "cd_F": 7.7412e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.20632e-12,
+          "vabs_V": 4.17258,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.17258
+        },
+        "dcop_sn_i1.33333e-2_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.095992,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i1.33333e-3": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.00133333,
+          "i_kcl_A": -0.00133333,
+          "i_kcl_err_A": -1.90423e-12,
+          "vddio_V": 3.3,
+          "vpad_V": -0.736785,
+          "vrxg_V": -0.714296
+        },
+        "dcop_sn_i1.33333e-3_XDLN": {
+          "cd_F": 2.62757e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 4.2397e-05,
+          "vabs_V": 0.714296,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.714296
+        },
+        "dcop_sn_i1.33333e-3_XDLP": {
+          "cd_F": 4.54069e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.0216e-12,
+          "vabs_V": 4.0143,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.0143
+        },
+        "dcop_sn_i1.33333e-3_XDN": {
+          "cd_F": 5.26298e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00129093,
+          "vabs_V": 0.736785,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.736785
+        },
+        "dcop_sn_i1.33333e-3_XDP": {
+          "cd_F": 7.81748e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.07052e-12,
+          "vabs_V": 4.03678,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.03678
+        },
+        "dcop_sn_i1.33333e-3_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.0224884,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sn_i6.66667e-1": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -0.666667,
+          "i_kcl_A": -0.666674,
+          "i_kcl_err_A": -6.97846e-06,
+          "vddio_V": 3.3,
+          "vpad_V": -4.18167,
+          "vrxg_V": -1.42222
+        },
+        "dcop_sn_i6.66667e-1_XDLN": {
+          "cd_F": 2.98595e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00560099,
+          "vabs_V": 1.42222,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.42222
+        },
+        "dcop_sn_i6.66667e-1_XDLP": {
+          "cd_F": 4.32994e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.72953e-12,
+          "vabs_V": 4.72222,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.72222
+        },
+        "dcop_sn_i6.66667e-1_XDN": {
+          "cd_F": 6.17857e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.661073,
+          "vabs_V": 4.18167,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 4.18167
+        },
+        "dcop_sn_i6.66667e-1_XDP": {
+          "cd_F": 6.46949e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -7.5154e-12,
+          "vabs_V": 7.48167,
+          "validity": "outside_model_validity",
+          "vfwd_V": -7.48167
+        },
+        "dcop_sn_i6.66667e-1_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 2.75944,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.0,
+          "i_kcl_A": 1.1402e-16,
+          "i_kcl_err_A": 1.1402e-16,
+          "vddio_V": 3.3,
+          "vpad_V": 1.54881,
+          "vrxg_V": 1.54881
+        },
+        "dcop_sp_i0.3": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.3,
+          "i_kcl_A": 0.3,
+          "i_kcl_err_A": 2.02183e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.2456,
+          "vrxg_V": 4.335
+        },
+        "dcop_sp_i0.38": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.38,
+          "i_kcl_A": 0.380001,
+          "i_kcl_err_A": 8.96074e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.49256,
+          "vrxg_V": 4.37036
+        },
+        "dcop_sp_i0.38_XDLN": {
+          "cd_F": 6.20553e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.39572e-12,
+          "vabs_V": 4.37036,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.37036
+        },
+        "dcop_sp_i0.38_XDLP": {
+          "cd_F": 1.78103e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00228576,
+          "vabs_V": 1.07036,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.07036
+        },
+        "dcop_sp_i0.38_XDN": {
+          "cd_F": 1.0651e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.91312e-12,
+          "vabs_V": 5.49256,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.49256
+        },
+        "dcop_sp_i0.38_XDP": {
+          "cd_F": 3.43014e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.377715,
+          "vabs_V": 2.19256,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.19256
+        },
+        "dcop_sp_i0.38_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.1222,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.39": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.39,
+          "i_kcl_A": 0.390001,
+          "i_kcl_err_A": 9.32303e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.52331,
+          "vrxg_V": 4.37469
+        },
+        "dcop_sp_i0.395": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.395,
+          "i_kcl_A": 0.395001,
+          "i_kcl_err_A": 9.49199e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.53867,
+          "vrxg_V": 4.37684
+        },
+        "dcop_sp_i0.395_XDLN": {
+          "cd_F": 6.20235e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.4022e-12,
+          "vabs_V": 4.37684,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.37684
+        },
+        "dcop_sp_i0.395_XDLP": {
+          "cd_F": 1.7825e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00237206,
+          "vabs_V": 1.07684,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.07684
+        },
+        "dcop_sp_i0.395_XDN": {
+          "cd_F": 1.06172e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.95922e-12,
+          "vabs_V": 5.53867,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.53867
+        },
+        "dcop_sp_i0.395_XDP": {
+          "cd_F": 3.43291e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.392629,
+          "vabs_V": 2.23867,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.23867
+        },
+        "dcop_sp_i0.395_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.16182,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.39_XDLN": {
+          "cd_F": 6.2034e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.40005e-12,
+          "vabs_V": 4.37469,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.37469
+        },
+        "dcop_sp_i0.39_XDLP": {
+          "cd_F": 1.78202e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00234329,
+          "vabs_V": 1.07469,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.07469
+        },
+        "dcop_sp_i0.39_XDN": {
+          "cd_F": 1.06284e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.94386e-12,
+          "vabs_V": 5.52331,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.52331
+        },
+        "dcop_sp_i0.39_XDP": {
+          "cd_F": 3.432e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.387658,
+          "vabs_V": 2.22331,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.22331
+        },
+        "dcop_sp_i0.39_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.14862,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.3_XDLN": {
+          "cd_F": 6.22299e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.36036e-12,
+          "vabs_V": 4.335,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.335
+        },
+        "dcop_sp_i0.3_XDLP": {
+          "cd_F": 1.77217e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00182732,
+          "vabs_V": 1.035,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.035
+        },
+        "dcop_sp_i0.3_XDN": {
+          "cd_F": 1.08386e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.66615e-12,
+          "vabs_V": 5.2456,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.2456
+        },
+        "dcop_sp_i0.3_XDP": {
+          "cd_F": 3.4132e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.298173,
+          "vabs_V": 1.9456,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.9456
+        },
+        "dcop_sp_i0.3_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.910593,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.4": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.4,
+          "i_kcl_A": 0.400001,
+          "i_kcl_err_A": 9.65123e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.55403,
+          "vrxg_V": 4.37899
+        },
+        "dcop_sp_i0.42": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.42,
+          "i_kcl_A": 0.420001,
+          "i_kcl_err_A": 1.01615e-06,
+          "vddio_V": 3.3,
+          "vpad_V": 5.6154,
+          "vrxg_V": 4.38754
+        },
+        "dcop_sp_i0.42_XDLN": {
+          "cd_F": 6.19711e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.4129e-12,
+          "vabs_V": 4.38754,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.38754
+        },
+        "dcop_sp_i0.42_XDLP": {
+          "cd_F": 1.78483e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00251587,
+          "vabs_V": 1.08754,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.08754
+        },
+        "dcop_sp_i0.42_XDN": {
+          "cd_F": 1.05617e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.03596e-12,
+          "vabs_V": 5.6154,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.6154
+        },
+        "dcop_sp_i0.42_XDP": {
+          "cd_F": 3.43731e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.417485,
+          "vabs_V": 2.3154,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.3154
+        },
+        "dcop_sp_i0.42_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.22786,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.4_XDLN": {
+          "cd_F": 6.20129e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.40435e-12,
+          "vabs_V": 4.37899,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.37899
+        },
+        "dcop_sp_i0.4_XDLP": {
+          "cd_F": 1.78298e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00240083,
+          "vabs_V": 1.07899,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.07899
+        },
+        "dcop_sp_i0.4_XDN": {
+          "cd_F": 1.0606e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.97458e-12,
+          "vabs_V": 5.55403,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.55403
+        },
+        "dcop_sp_i0.4_XDP": {
+          "cd_F": 3.43381e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.3976,
+          "vabs_V": 2.25403,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.25403
+        },
+        "dcop_sp_i0.4_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.17503,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0.5": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.5,
+          "i_kcl_A": 0.500001,
+          "i_kcl_err_A": 7.73593e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 5.86018,
+          "vrxg_V": 4.42081
+        },
+        "dcop_sp_i0.5_XDLN": {
+          "cd_F": 6.18092e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.44617e-12,
+          "vabs_V": 4.42081,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.42081
+        },
+        "dcop_sp_i0.5_XDLP": {
+          "cd_F": 1.79143e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00297219,
+          "vabs_V": 1.12081,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.12081
+        },
+        "dcop_sp_i0.5_XDN": {
+          "cd_F": 1.03908e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.28074e-12,
+          "vabs_V": 5.86018,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.86018
+        },
+        "dcop_sp_i0.5_XDP": {
+          "cd_F": 3.4498e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.497029,
+          "vabs_V": 2.56018,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 2.56018
+        },
+        "dcop_sp_i0.5_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.43937,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i0_XDLN": {
+          "cd_F": 8.6288e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.57417e-12,
+          "vabs_V": 1.54881,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.54881
+        },
+        "dcop_sp_i0_XDLP": {
+          "cd_F": 5.6747e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.75849e-12,
+          "vabs_V": 1.75119,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.75119
+        },
+        "dcop_sp_i0_XDN": {
+          "cd_F": 1.6451e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.96936e-12,
+          "vabs_V": 1.54881,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.54881
+        },
+        "dcop_sp_i0_XDP": {
+          "cd_F": 9.83308e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.78492e-12,
+          "vabs_V": 1.75119,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -1.75119
+        },
+        "dcop_sp_i0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 9.78611e-11,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i1.0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 1.0,
+          "i_kcl_A": 1.0,
+          "i_kcl_err_A": 1.58947e-06,
+          "vddio_V": 3.3,
+          "vpad_V": 7.37668,
+          "vrxg_V": 4.60246
+        },
+        "dcop_sp_i1.0_XDLN": {
+          "cd_F": 6.0951e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.62782e-12,
+          "vabs_V": 4.60246,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.60246
+        },
+        "dcop_sp_i1.0_XDLP": {
+          "cd_F": 1.8167e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0056255,
+          "vabs_V": 1.30246,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.30246
+        },
+        "dcop_sp_i1.0_XDN": {
+          "cd_F": 9.50479e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -7.79723e-12,
+          "vabs_V": 7.37668,
+          "validity": "outside_model_validity",
+          "vfwd_V": -7.37668
+        },
+        "dcop_sp_i1.0_XDP": {
+          "cd_F": 3.49948e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.994376,
+          "vabs_V": 4.07668,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 4.07668
+        },
+        "dcop_sp_i1.0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 2.77421,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i1.33333": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 1.33333,
+          "i_kcl_A": 1.33333,
+          "i_kcl_err_A": 2.92907e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 8.38143,
+          "vrxg_V": 4.71988
+        },
+        "dcop_sp_i1.33333_XDLN": {
+          "cd_F": 6.04184e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.74524e-12,
+          "vabs_V": 4.71988,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.71988
+        },
+        "dcop_sp_i1.33333_XDLP": {
+          "cd_F": 1.82765e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00741863,
+          "vabs_V": 1.41988,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.41988
+        },
+        "dcop_sp_i1.33333_XDN": {
+          "cd_F": 9.03942e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -8.80198e-12,
+          "vabs_V": 8.38143,
+          "validity": "outside_model_validity",
+          "vfwd_V": -8.38143
+        },
+        "dcop_sp_i1.33333_XDP": {
+          "cd_F": 3.52009e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32591,
+          "vabs_V": 5.08143,
+          "validity": "outside_model_validity",
+          "vfwd_V": 5.08143
+        },
+        "dcop_sp_i1.33333_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.66155,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i1.33333e-1": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.133333,
+          "i_kcl_A": 0.133333,
+          "i_kcl_err_A": 1.20288e-10,
+          "vddio_V": 3.3,
+          "vpad_V": 4.71976,
+          "vrxg_V": 4.25453
+        },
+        "dcop_sp_i1.33333e-1_XDLN": {
+          "cd_F": 6.26338e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.27989e-12,
+          "vabs_V": 4.25453,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.25453
+        },
+        "dcop_sp_i1.33333e-1_XDLP": {
+          "cd_F": 1.74418e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00090126,
+          "vabs_V": 0.954532,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.954532
+        },
+        "dcop_sp_i1.33333e-1_XDN": {
+          "cd_F": 1.12779e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.14031e-12,
+          "vabs_V": 4.71976,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.71976
+        },
+        "dcop_sp_i1.33333e-1_XDP": {
+          "cd_F": 3.35507e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.132432,
+          "vabs_V": 1.41976,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.41976
+        },
+        "dcop_sp_i1.33333e-1_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.465226,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i1.33333e-2": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.0133333,
+          "i_kcl_A": 0.0133333,
+          "i_kcl_err_A": 1.93151e-10,
+          "vddio_V": 3.3,
+          "vpad_V": 4.28027,
+          "vrxg_V": 4.16398
+        },
+        "dcop_sp_i1.33333e-2_XDLN": {
+          "cd_F": 6.30998e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.18934e-12,
+          "vabs_V": 4.16398,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.16398
+        },
+        "dcop_sp_i1.33333e-2_XDLP": {
+          "cd_F": 1.68837e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.000220197,
+          "vabs_V": 0.863979,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.863979
+        },
+        "dcop_sp_i1.33333e-2_XDN": {
+          "cd_F": 1.16948e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.70082e-12,
+          "vabs_V": 4.28027,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.28027
+        },
+        "dcop_sp_i1.33333e-2_XDP": {
+          "cd_F": 3.18942e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0131131,
+          "vabs_V": 0.980267,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.980267
+        },
+        "dcop_sp_i1.33333e-2_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.116288,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i1.33333e-3": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.00133333,
+          "i_kcl_A": 0.00133333,
+          "i_kcl_err_A": 1.91023e-14,
+          "vddio_V": 3.3,
+          "vpad_V": 4.16192,
+          "vrxg_V": 4.1197
+        },
+        "dcop_sp_i1.33333e-3_XDLN": {
+          "cd_F": 6.33322e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.14505e-12,
+          "vabs_V": 4.1197,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.1197
+        },
+        "dcop_sp_i1.33333e-3_XDLP": {
+          "cd_F": 1.64811e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 7.96617e-05,
+          "vabs_V": 0.819698,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.819698
+        },
+        "dcop_sp_i1.33333e-3_XDN": {
+          "cd_F": 1.18162e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.58247e-12,
+          "vabs_V": 4.16192,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.16192
+        },
+        "dcop_sp_i1.33333e-3_XDP": {
+          "cd_F": 3.02127e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00125367,
+          "vabs_V": 0.861917,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 0.861917
+        },
+        "dcop_sp_i1.33333e-3_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 0.0422192,
+          "validity": "no_validity_range_on_record"
+        },
+        "dcop_sp_i6.66667e-1": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 0.666667,
+          "i_kcl_A": 0.666667,
+          "i_kcl_err_A": 1.05143e-07,
+          "vddio_V": 3.3,
+          "vpad_V": 6.36767,
+          "vrxg_V": 4.48317
+        },
+        "dcop_sp_i6.66667e-1_XDLN": {
+          "cd_F": 6.15097e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.50853e-12,
+          "vabs_V": 4.48317,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.48317
+        },
+        "dcop_sp_i6.66667e-1_XDLP": {
+          "cd_F": 1.80176e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0038576,
+          "vabs_V": 1.18317,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.18317
+        },
+        "dcop_sp_i6.66667e-1_XDN": {
+          "cd_F": 1.00641e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.78823e-12,
+          "vabs_V": 6.36767,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.36767
+        },
+        "dcop_sp_i6.66667e-1_XDP": {
+          "cd_F": 3.47042e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.66281,
+          "vabs_V": 3.06767,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 3.06767
+        },
+        "dcop_sp_i6.66667e-1_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 1.8845,
+          "validity": "no_validity_range_on_record"
+        },
+        "model_limits_XDLN": {
+          "area_inst": 10.0,
+          "bv_V": 11.7,
+          "current_validity": "no_current_validity_range_on_record",
+          "esd7_abs_v_limit_V": 5.0,
+          "i_esd2_pk_A": 1.33333,
+          "ik_density_A_per_m2": 1300.0,
+          "ik_times_area_A": 13000.0,
+          "isat_A": 3.59e-14,
+          "js_A_per_m2": 2.75e-15,
+          "jsw_A_per_m": 6e-16,
+          "model": "sky130_fd_pr__diode_pw2nd_05v5",
+          "n": 1.2928,
+          "perim_inst": 14.0,
+          "rs_ohm_per_area": 981.0
+        },
+        "model_limits_XDLP": {
+          "area_inst": 10.0,
+          "bv_V": 12.69,
+          "current_validity": "no_current_validity_range_on_record",
+          "esd7_abs_v_limit_V": 5.0,
+          "i_esd2_pk_A": 1.33333,
+          "ik_density_A_per_m2": 47600.0,
+          "ik_times_area_A": 476000.0,
+          "isat_A": 1.14708e-14,
+          "js_A_per_m2": 2.1483e-17,
+          "jsw_A_per_m": 8.04e-16,
+          "model": "sky130_fd_pr__diode_pd2nw_05v5",
+          "n": 1.3632,
+          "perim_inst": 14.0,
+          "rs_ohm_per_area": 600.0
+        },
+        "model_limits_XDN": {
+          "area_inst": 200.0,
+          "bv_V": 11.7,
+          "current_validity": "no_current_validity_range_on_record",
+          "esd7_abs_v_limit_V": 5.0,
+          "i_esd2_pk_A": 1.33333,
+          "ik_density_A_per_m2": 1300.0,
+          "ik_times_area_A": 260000.0,
+          "isat_A": 5.86e-13,
+          "js_A_per_m2": 2.75e-15,
+          "jsw_A_per_m": 6e-16,
+          "model": "sky130_fd_pr__diode_pw2nd_05v5",
+          "n": 1.2928,
+          "perim_inst": 60.0,
+          "rs_ohm_per_area": 981.0
+        },
+        "model_limits_XDP": {
+          "area_inst": 200.0,
+          "bv_V": 12.69,
+          "current_validity": "no_current_validity_range_on_record",
+          "esd7_abs_v_limit_V": 5.0,
+          "i_esd2_pk_A": 1.33333,
+          "ik_density_A_per_m2": 47600.0,
+          "ik_times_area_A": 9520000.0,
+          "isat_A": 5.25366e-14,
+          "js_A_per_m2": 2.1483e-17,
+          "jsw_A_per_m": 8.04e-16,
+          "model": "sky130_fd_pr__diode_pd2nw_05v5",
+          "n": 1.3632,
+          "perim_inst": 60.0,
+          "rs_ohm_per_area": 600.0
+        },
+        "pulse_na": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32693,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 7.3979,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 8.96697,
+          "vpad_max_V": 1.54882,
+          "vpad_min_V": -7.41816
+        },
+        "pulse_na_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0109303,
+          "id_max_A": 0.0110133,
+          "id_min_A": -1.57418e-12,
+          "vabs_max_V": 1.97648,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96797,
+          "vfwd_max_V": 1.97648,
+          "vrev_max_V": 1.54882
+        },
+        "pulse_na_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -4.17405e-05,
+          "id_max_A": 6.34636e-06,
+          "id_min_A": -0.00104362,
+          "vabs_max_V": 5.27648,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -5.27648,
+          "vfwd_max_V": -1.75118,
+          "vrev_max_V": 5.27648
+        },
+        "pulse_na_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31203,
+          "id_max_A": 1.31621,
+          "id_min_A": -1.97023e-12,
+          "vabs_max_V": 7.41816,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.3979,
+          "vfwd_max_V": 7.41816,
+          "vrev_max_V": 1.54882
+        },
+        "pulse_na_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00385594,
+          "id_max_A": 0.000377459,
+          "id_min_A": -0.0299156,
+          "vabs_max_V": 10.7182,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.7182,
+          "vfwd_max_V": -1.75118,
+          "vrev_max_V": 10.7182
+        },
+        "pulse_na_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.44168,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_nb": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32693,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point_fired_at_500ns",
+          "t_fire_s": "500n",
+          "t_ipk_s": 5.001e-07,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 7.39871,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 8.96631,
+          "vpad_max_V": 1.54881,
+          "vpad_min_V": -7.4175
+        },
+        "pulse_nb_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0109218,
+          "id_max_A": 0.0110124,
+          "id_min_A": -1.57418e-12,
+          "vabs_max_V": 1.97639,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96726,
+          "vfwd_max_V": 1.97639,
+          "vrev_max_V": 1.54881
+        },
+        "pulse_nb_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -5.41246e-05,
+          "id_max_A": 6.64363e-06,
+          "id_min_A": -0.00111172,
+          "vabs_max_V": 5.27639,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -5.27639,
+          "vfwd_max_V": -1.75119,
+          "vrev_max_V": 5.27639
+        },
+        "pulse_nb_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31339,
+          "id_max_A": 1.31608,
+          "id_min_A": -1.96972e-12,
+          "vabs_max_V": 7.4175,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.39871,
+          "vfwd_max_V": 7.4175,
+          "vrev_max_V": 1.54881
+        },
+        "pulse_nb_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00340742,
+          "id_max_A": 0.00027829,
+          "id_min_A": -0.0283264,
+          "vabs_max_V": 10.7175,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.7175,
+          "vfwd_max_V": -1.75119,
+          "vrev_max_V": 10.7175
+        },
+        "pulse_nb_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.44112,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_nc": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32795,
+          "pad_bleed_1Gohm": 1.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point_plus_1Gohm_pad_bleed",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 7.40304,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 7.42968,
+          "vpad_max_V": 0.00653573,
+          "vpad_min_V": -7.42314
+        },
+        "pulse_nc_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0109369,
+          "id_max_A": 0.0110219,
+          "id_min_A": -1.10385e-14,
+          "vabs_max_V": 1.97734,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96871,
+          "vfwd_max_V": 1.97734,
+          "vrev_max_V": 0.00653573
+        },
+        "pulse_nc_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -4.51345e-05,
+          "id_max_A": 6.59672e-06,
+          "id_min_A": -0.000408322,
+          "vabs_max_V": 5.27734,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -5.27734,
+          "vfwd_max_V": -3.29346,
+          "vrev_max_V": 5.27734
+        },
+        "pulse_nc_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31312,
+          "id_max_A": 1.31722,
+          "id_min_A": -8.12196e-14,
+          "vabs_max_V": 7.42314,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.40304,
+          "vfwd_max_V": 7.42314,
+          "vrev_max_V": 0.00653573
+        },
+        "pulse_nc_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00379252,
+          "id_max_A": 0.000373329,
+          "id_min_A": -0.0161419,
+          "vabs_max_V": 10.7231,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.7231,
+          "vfwd_max_V": -3.29346,
+          "vrev_max_V": 10.7231
+        },
+        "pulse_nc_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.4458,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_nd": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": 5.0,
+          "ipulse_pk_A": 1.3248,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "forced_ic_diagnostic_not_a_result",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 7.38707,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 12.4078,
+          "vpad_max_V": 5.0,
+          "vpad_min_V": -7.40782
+        },
+        "pulse_nd_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0109363,
+          "id_max_A": 0.0109953,
+          "id_min_A": -3.52834e-05,
+          "vabs_max_V": 5.0,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96623,
+          "vfwd_max_V": 1.97469,
+          "vrev_max_V": 5.0
+        },
+        "pulse_nd_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -2.41317e-05,
+          "id_max_A": 0.0118136,
+          "id_min_A": -0.00250324,
+          "vabs_max_V": 5.27469,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -5.27469,
+          "vfwd_max_V": 1.7,
+          "vrev_max_V": 5.27469
+        },
+        "pulse_nd_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.30973,
+          "id_max_A": 1.31412,
+          "id_min_A": -2.63721e-05,
+          "vabs_max_V": 7.40782,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.38707,
+          "vfwd_max_V": 7.40782,
+          "vrev_max_V": 5.0
+        },
+        "pulse_nd_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00410061,
+          "id_max_A": 0.219886,
+          "id_min_A": -0.0540977,
+          "vabs_max_V": 10.7078,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.7078,
+          "vfwd_max_V": 1.7,
+          "vrev_max_V": 10.7078
+        },
+        "pulse_nd_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.43313,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_ne": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": -0.05,
+          "ipulse_pk_A": 1.32799,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "forced_ic_diagnostic_not_a_result",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 7.40321,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 7.37333,
+          "vpad_max_V": -0.05,
+          "vpad_min_V": -7.42333
+        },
+        "pulse_ne_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.010938,
+          "id_max_A": 0.0110222,
+          "id_min_A": -1.87315e-12,
+          "vabs_max_V": 1.97737,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96882,
+          "vfwd_max_V": 1.97737,
+          "vrev_max_V": -0.05
+        },
+        "pulse_ne_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -4.67563e-05,
+          "id_max_A": 6.61584e-06,
+          "id_min_A": -0.000414182,
+          "vabs_max_V": 5.27737,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -5.27737,
+          "vfwd_max_V": -3.35,
+          "vrev_max_V": 5.27737
+        },
+        "pulse_ne_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31315,
+          "id_max_A": 1.31726,
+          "id_min_A": -4.17192e-12,
+          "vabs_max_V": 7.42333,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.40321,
+          "vfwd_max_V": 7.42333,
+          "vrev_max_V": -0.05
+        },
+        "pulse_ne_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00379929,
+          "id_max_A": 0.000373791,
+          "id_min_A": -0.0154426,
+          "vabs_max_V": 10.7233,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.7233,
+          "vfwd_max_V": -3.35,
+          "vrev_max_V": 10.7233
+        },
+        "pulse_ne_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.44596,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_pa": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32835,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 5.05539,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 6.81868,
+          "vpad_max_V": 8.3675,
+          "vpad_min_V": 1.54882
+        },
+        "pulse_pa_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -2.72697e-05,
+          "id_max_A": 1.51973e-05,
+          "id_min_A": -0.0016427,
+          "vabs_max_V": 4.71851,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": -4.71851,
+          "vfwd_max_V": -1.54882,
+          "vrev_max_V": 4.71851
+        },
+        "pulse_pa_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0073429,
+          "id_max_A": 0.00739715,
+          "id_min_A": -1.7585e-12,
+          "vabs_max_V": 1.75118,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41487,
+          "vfwd_max_V": 1.41851,
+          "vrev_max_V": 1.75118
+        },
+        "pulse_pa_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00363898,
+          "id_max_A": 0.000436161,
+          "id_min_A": -0.050553,
+          "vabs_max_V": 8.3675,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -8.3675,
+          "vfwd_max_V": -1.54882,
+          "vrev_max_V": 8.3675
+        },
+        "pulse_pa_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31729,
+          "id_max_A": 1.32131,
+          "id_min_A": -1.78537e-12,
+          "vabs_max_V": 5.0675,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.05539,
+          "vfwd_max_V": 5.0675,
+          "vrev_max_V": 1.75118
+        },
+        "pulse_pa_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.64899,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_pb": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32835,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point_fired_at_500ns",
+          "t_fire_s": "500n",
+          "t_ipk_s": 5.001e-07,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 5.05531,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 6.8183,
+          "vpad_max_V": 8.36712,
+          "vpad_min_V": 1.54882
+        },
+        "pulse_pb_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -3.09735e-05,
+          "id_max_A": 2.04266e-05,
+          "id_min_A": -0.00173749,
+          "vabs_max_V": 4.71849,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": -4.71849,
+          "vfwd_max_V": -1.54882,
+          "vrev_max_V": 4.71849
+        },
+        "pulse_pb_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.00733495,
+          "id_max_A": 0.00739692,
+          "id_min_A": -1.75851e-12,
+          "vabs_max_V": 1.75118,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41463,
+          "vfwd_max_V": 1.41849,
+          "vrev_max_V": 1.75118
+        },
+        "pulse_pb_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00314591,
+          "id_max_A": 0.000499834,
+          "id_min_A": -0.0462004,
+          "vabs_max_V": 8.36712,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -8.36712,
+          "vfwd_max_V": -1.54882,
+          "vrev_max_V": 8.36712
+        },
+        "pulse_pb_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31962,
+          "id_max_A": 1.32119,
+          "id_min_A": -1.78537e-12,
+          "vabs_max_V": 5.06712,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.05531,
+          "vfwd_max_V": 5.06712,
+          "vrev_max_V": 1.75118
+        },
+        "pulse_pb_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.64863,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_pc": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32733,
+          "pad_bleed_1Gohm": 1.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "natural_operating_point_plus_1Gohm_pad_bleed",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 5.05211,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 8.35784,
+          "vpad_max_V": 8.36438,
+          "vpad_min_V": 0.00653573
+        },
+        "pulse_pc_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -2.14322e-05,
+          "id_max_A": 1.60496e-05,
+          "id_min_A": -0.00276438,
+          "vabs_max_V": 4.71815,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": -4.71815,
+          "vfwd_max_V": -0.00653573,
+          "vrev_max_V": 4.71815
+        },
+        "pulse_pc_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.00734163,
+          "id_max_A": 0.00739137,
+          "id_min_A": -3.30077e-12,
+          "vabs_max_V": 3.29346,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41423,
+          "vfwd_max_V": 1.41815,
+          "vrev_max_V": 3.29346
+        },
+        "pulse_pc_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00340479,
+          "id_max_A": 0.0004216,
+          "id_min_A": -0.0734658,
+          "vabs_max_V": 8.36438,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -8.36438,
+          "vfwd_max_V": -0.00653573,
+          "vrev_max_V": 8.36438
+        },
+        "pulse_pc_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.3166,
+          "id_max_A": 1.32028,
+          "id_min_A": -3.3272e-12,
+          "vabs_max_V": 5.06438,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.05211,
+          "vfwd_max_V": 5.06438,
+          "vrev_max_V": 3.29346
+        },
+        "pulse_pc_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.64622,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_pd": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": 5.0,
+          "ipulse_pk_A": 1.33048,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "forced_ic_diagnostic_not_a_result",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 5.06183,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 4.37824,
+          "vpad_max_V": 8.37391,
+          "vpad_min_V": 3.99567
+        },
+        "pulse_pd_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -2.93281e-05,
+          "id_max_A": 0.00329747,
+          "id_min_A": -0.000124331,
+          "vabs_max_V": 5.0,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": -4.71926,
+          "vfwd_max_V": -3.9943,
+          "vrev_max_V": 5.0
+        },
+        "pulse_pd_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.00735407,
+          "id_max_A": 0.0118136,
+          "id_min_A": -3.48418e-06,
+          "vabs_max_V": 1.7,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41568,
+          "vfwd_max_V": 1.7,
+          "vrev_max_V": -0.694299
+        },
+        "pulse_pd_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00363097,
+          "id_max_A": 0.0697262,
+          "id_min_A": -0.00967301,
+          "vabs_max_V": 8.37391,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -8.37391,
+          "vfwd_max_V": -3.99567,
+          "vrev_max_V": 8.37391
+        },
+        "pulse_pd_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31943,
+          "id_max_A": 1.32343,
+          "id_min_A": 1.24604e-05,
+          "vabs_max_V": 5.07391,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.06183,
+          "vfwd_max_V": 5.07391,
+          "vrev_max_V": -0.695674
+        },
+        "pulse_pd_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.65465,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_pe": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": -0.05,
+          "ipulse_pk_A": 1.32729,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio",
+          "state": "forced_ic_diagnostic_not_a_result",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 3.3,
+          "vfwd_cond_at_ipk_V": 5.05196,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 8.41426,
+          "vpad_max_V": 8.36426,
+          "vpad_min_V": -0.05
+        },
+        "pulse_pe_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -1.92768e-05,
+          "id_max_A": 1.69181e-05,
+          "id_min_A": -0.00282109,
+          "vabs_max_V": 4.71814,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": -4.71814,
+          "vfwd_max_V": 0.05,
+          "vrev_max_V": 4.71814
+        },
+        "pulse_pe_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.00734305,
+          "id_max_A": 0.00739106,
+          "id_min_A": -3.37082e-12,
+          "vabs_max_V": 3.35,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41415,
+          "vfwd_max_V": 1.41814,
+          "vrev_max_V": 3.35
+        },
+        "pulse_pe_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.0033759,
+          "id_max_A": 0.00042004,
+          "id_min_A": -0.0742693,
+          "vabs_max_V": 8.36426,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -8.36426,
+          "vfwd_max_V": 0.05,
+          "vrev_max_V": 8.36426
+        },
+        "pulse_pe_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31661,
+          "id_max_A": 1.32024,
+          "id_min_A": -3.38373e-12,
+          "vabs_max_V": 5.06426,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.05196,
+          "vfwd_max_V": 5.06426,
+          "vrev_max_V": 3.35
+        },
+        "pulse_pe_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.64612,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_qn": {
+          "c_F": "100p",
+          "conducting": "XDN",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32636,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio5",
+          "state": "natural_operating_point",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 5.0,
+          "vfwd_cond_at_ipk_V": 7.39596,
+          "vhbm_V": -2000.0,
+          "vpad_excursion_V": 9.81405,
+          "vpad_max_V": 2.39882,
+          "vpad_min_V": -7.41523
+        },
+        "pulse_qn_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.0109192,
+          "id_max_A": 0.0110087,
+          "id_min_A": -2.42418e-12,
+          "vabs_max_V": 2.39882,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.96776,
+          "vfwd_max_V": 1.97599,
+          "vrev_max_V": 2.39882
+        },
+        "pulse_qn_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -5.40121e-05,
+          "id_max_A": 6.66961e-06,
+          "id_min_A": -0.00120222,
+          "vabs_max_V": 6.97599,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -6.97599,
+          "vfwd_max_V": -2.60118,
+          "vrev_max_V": 6.97599
+        },
+        "pulse_qn_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31164,
+          "id_max_A": 1.31562,
+          "id_min_A": -2.81946e-12,
+          "vabs_max_V": 7.41523,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 7.39596,
+          "vfwd_max_V": 7.41523,
+          "vrev_max_V": 2.39882
+        },
+        "pulse_qn_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00369959,
+          "id_max_A": 0.00034336,
+          "id_min_A": -0.03171,
+          "vabs_max_V": 12.4152,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -12.4152,
+          "vfwd_max_V": -2.60118,
+          "vrev_max_V": 12.4152
+        },
+        "pulse_qn_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.43924,
+          "validity": "no_validity_range_on_record"
+        },
+        "pulse_qp": {
+          "c_F": "100p",
+          "conducting": "XDP",
+          "decay_tau_s": 1.5e-07,
+          "fwd_sign": "positive",
+          "i_esd2_pk_A": 1.33333,
+          "ic_pad_rxg_V": "none",
+          "ipulse_pk_A": 1.32779,
+          "pad_bleed_1Gohm": 0.0,
+          "pulse_forward_drop": "developed",
+          "r_ohm": 1500.0,
+          "rail": "vddio5",
+          "state": "natural_operating_point",
+          "t_fire_s": "50n",
+          "t_ipk_s": 5.01e-08,
+          "vddio_V": 5.0,
+          "vfwd_cond_at_ipk_V": 5.05465,
+          "vhbm_V": 2000.0,
+          "vpad_excursion_V": 7.66689,
+          "vpad_max_V": 10.0657,
+          "vpad_min_V": 2.39882
+        },
+        "pulse_qp_XDLN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -3.53339e-05,
+          "id_max_A": 2.07413e-05,
+          "id_min_A": -0.00187509,
+          "vabs_max_V": 6.4183,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -6.4183,
+          "vfwd_max_V": -2.39882,
+          "vrev_max_V": 6.4183
+        },
+        "pulse_qp_XDLP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 0.00733665,
+          "id_max_A": 0.00739422,
+          "id_min_A": -2.60851e-12,
+          "vabs_max_V": 2.60118,
+          "validity": "within_esd7_model_range",
+          "vfwd_at_ipk_V": 1.41521,
+          "vfwd_max_V": 1.4183,
+          "vrev_max_V": 2.60118
+        },
+        "pulse_qp_XDN": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": -0.00357635,
+          "id_max_A": 0.000407498,
+          "id_min_A": -0.0544627,
+          "vabs_max_V": 10.0657,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": -10.0657,
+          "vfwd_max_V": -2.39882,
+          "vrev_max_V": 10.0657
+        },
+        "pulse_qp_XDP": {
+          "current_validity": "no_current_validity_range_on_record",
+          "id_at_ipk_A": 1.31682,
+          "id_max_A": 1.32072,
+          "id_min_A": -2.63507e-12,
+          "vabs_max_V": 5.06571,
+          "validity": "outside_model_validity",
+          "vfwd_at_ipk_V": 5.05465,
+          "vfwd_max_V": 5.06571,
+          "vrev_max_V": 2.60118
+        },
+        "pulse_qp_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.64741,
+          "validity": "no_validity_range_on_record"
+        },
+        "selftest_gun_1uF": {
+          "c_load_F": 1e-06,
+          "q_delivered_C": 1.9998e-07,
+          "q_expected_C": 2e-07,
+          "v_load_final_V": 0.19998
+        },
+        "selftest_gun_short": {
+          "c_F": "100p",
+          "decay_tau_s": 1.5e-07,
+          "i_at_1tau_A": 0.490342,
+          "i_at_1tau_over_ipk": 0.367879,
+          "i_expected_A": 1.33333,
+          "ipulse_pk_A": 1.33289,
+          "one_over_e": 0.367879,
+          "r_ohm": 1500.0,
+          "vhbm_V": 2000.0
+        },
+        "supply_sn_vddio2.97": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -1.33333,
+          "i_kcl_A": -1.33333,
+          "i_kcl_err_A": -7.02634e-08,
+          "vddio_V": 2.97,
+          "vpad_V": -7.44805,
+          "vrxg_V": -1.98091
+        },
+        "supply_sn_vddio2.97_XDLN": {
+          "cd_F": 3.03588e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0110573,
+          "vabs_V": 1.98091,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.98091
+        },
+        "supply_sn_vddio2.97_XDLP": {
+          "cd_F": 4.26964e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.95822e-12,
+          "vabs_V": 4.95091,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.95091
+        },
+        "supply_sn_vddio2.97_XDN": {
+          "cd_F": 6.28038e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32227,
+          "vabs_V": 7.44805,
+          "validity": "outside_model_validity",
+          "vfwd_V": 7.44805
+        },
+        "supply_sn_vddio2.97_XDP": {
+          "cd_F": 5.8191e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.04518e-11,
+          "vabs_V": 10.4181,
+          "validity": "outside_model_validity",
+          "vfwd_V": -10.4181
+        },
+        "supply_sn_vddio2.97_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.46714,
+          "validity": "no_validity_range_on_record"
+        },
+        "supply_sn_vddio3.63": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -1.33333,
+          "i_kcl_A": -1.33334,
+          "i_kcl_err_A": -5.84299e-06,
+          "vddio_V": 3.63,
+          "vpad_V": -7.44805,
+          "vrxg_V": -1.98092
+        },
+        "supply_sn_vddio3.63_XDLN": {
+          "cd_F": 3.03591e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.011063,
+          "vabs_V": 1.98092,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.98092
+        },
+        "supply_sn_vddio3.63_XDLP": {
+          "cd_F": 4.11257e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.61823e-12,
+          "vabs_V": 5.61092,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.61092
+        },
+        "supply_sn_vddio3.63_XDN": {
+          "cd_F": 6.28038e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32227,
+          "vabs_V": 7.44805,
+          "validity": "outside_model_validity",
+          "vfwd_V": 7.44805
+        },
+        "supply_sn_vddio3.63_XDP": {
+          "cd_F": 5.7044e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.11118e-11,
+          "vabs_V": 11.0781,
+          "validity": "outside_model_validity",
+          "vfwd_V": -11.0781
+        },
+        "supply_sn_vddio3.63_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.46713,
+          "validity": "no_validity_range_on_record"
+        },
+        "supply_sn_vddio5.0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": -1.33333,
+          "i_kcl_A": -1.33333,
+          "i_kcl_err_A": -2.60469e-06,
+          "vddio_V": 5.0,
+          "vpad_V": -7.44795,
+          "vrxg_V": -1.9809
+        },
+        "supply_sn_vddio5.0_XDLN": {
+          "cd_F": 3.03589e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.0110596,
+          "vabs_V": 1.9809,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.9809
+        },
+        "supply_sn_vddio5.0_XDLP": {
+          "cd_F": 3.84758e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.98821e-12,
+          "vabs_V": 6.9809,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.9809
+        },
+        "supply_sn_vddio5.0_XDN": {
+          "cd_F": 6.28038e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32225,
+          "vabs_V": 7.44795,
+          "validity": "outside_model_validity",
+          "vfwd_V": 7.44795
+        },
+        "supply_sn_vddio5.0_XDP": {
+          "cd_F": 5.49185e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -2.01764e-05,
+          "vabs_V": 12.448,
+          "validity": "outside_model_validity",
+          "vfwd_V": -12.448
+        },
+        "supply_sn_vddio5.0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 5.46705,
+          "validity": "no_validity_range_on_record"
+        },
+        "supply_sp_vddio2.97": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 1.33333,
+          "i_kcl_A": 1.33333,
+          "i_kcl_err_A": 4.3504e-07,
+          "vddio_V": 2.97,
+          "vpad_V": 8.05143,
+          "vrxg_V": 4.38988
+        },
+        "supply_sp_vddio2.97_XDLN": {
+          "cd_F": 6.19596e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -4.41524e-12,
+          "vabs_V": 4.38988,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": -4.38988
+        },
+        "supply_sp_vddio2.97_XDLP": {
+          "cd_F": 1.82765e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00741877,
+          "vabs_V": 1.41988,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.41988
+        },
+        "supply_sp_vddio2.97_XDN": {
+          "cd_F": 9.18378e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -8.47198e-12,
+          "vabs_V": 8.05143,
+          "validity": "outside_model_validity",
+          "vfwd_V": -8.05143
+        },
+        "supply_sp_vddio2.97_XDP": {
+          "cd_F": 3.52009e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32591,
+          "vabs_V": 5.08143,
+          "validity": "outside_model_validity",
+          "vfwd_V": 5.08143
+        },
+        "supply_sp_vddio2.97_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.66155,
+          "validity": "no_validity_range_on_record"
+        },
+        "supply_sp_vddio3.63": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 1.33333,
+          "i_kcl_A": 1.33333,
+          "i_kcl_err_A": 3.30078e-06,
+          "vddio_V": 3.63,
+          "vpad_V": 8.71143,
+          "vrxg_V": 5.04989
+        },
+        "supply_sp_vddio3.63_XDLN": {
+          "cd_F": 5.90059e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -5.07525e-12,
+          "vabs_V": 5.04989,
+          "validity": "outside_model_validity",
+          "vfwd_V": -5.04989
+        },
+        "supply_sp_vddio3.63_XDLP": {
+          "cd_F": 1.82767e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00742162,
+          "vabs_V": 1.41989,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.41989
+        },
+        "supply_sp_vddio3.63_XDN": {
+          "cd_F": 8.90241e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -9.13198e-12,
+          "vabs_V": 8.71143,
+          "validity": "outside_model_validity",
+          "vfwd_V": -8.71143
+        },
+        "supply_sp_vddio3.63_XDP": {
+          "cd_F": 3.52009e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32591,
+          "vabs_V": 5.08143,
+          "validity": "outside_model_validity",
+          "vfwd_V": 5.08143
+        },
+        "supply_sp_vddio3.63_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.66153,
+          "validity": "no_validity_range_on_record"
+        },
+        "supply_sp_vddio5.0": {
+          "i_esd2_pk_A": 1.33333,
+          "i_forced_A": 1.33333,
+          "i_kcl_A": 1.33333,
+          "i_kcl_err_A": 3.91602e-07,
+          "vddio_V": 5.0,
+          "vpad_V": 10.0814,
+          "vrxg_V": 6.41988
+        },
+        "supply_sp_vddio5.0_XDLN": {
+          "cd_F": 5.41903e-15,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -6.44524e-12,
+          "vabs_V": 6.41988,
+          "validity": "outside_model_validity",
+          "vfwd_V": -6.41988
+        },
+        "supply_sp_vddio5.0_XDLP": {
+          "cd_F": 1.82765e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 0.00741873,
+          "vabs_V": 1.41988,
+          "validity": "within_esd7_model_range",
+          "vfwd_V": 1.41988
+        },
+        "supply_sp_vddio5.0_XDN": {
+          "cd_F": 8.39981e-14,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": -1.0502e-11,
+          "vabs_V": 10.0814,
+          "validity": "outside_model_validity",
+          "vfwd_V": -10.0814
+        },
+        "supply_sp_vddio5.0_XDP": {
+          "cd_F": 3.52009e-13,
+          "current_validity": "no_current_validity_range_on_record",
+          "id_A": 1.32591,
+          "vabs_V": 5.08143,
+          "validity": "outside_model_validity",
+          "vfwd_V": 5.08143
+        },
+        "supply_sp_vddio5.0_XRS": {
+          "current_validity": "no_current_validity_range_on_record",
+          "vabs_V": 3.66155,
+          "validity": "no_validity_range_on_record"
+        }
+      }
+    }
+  },
+  "temp_c": 27,
+  "tools": {
+    "ciel": "absent",
+    "ngspice": "47",
+    "xschem": "3.4.7"
+  },
+  "vddio_nominal_V": 3.3
+}

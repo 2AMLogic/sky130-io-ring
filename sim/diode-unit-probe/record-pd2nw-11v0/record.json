@@ -1,0 +1,713 @@
+{
+  "all_converged": true,
+  "conclusion": "Instance area is um^2 and perim is um for sky130_fd_pr__diode_pd2nw_11v0, the card the GPIO pad diodes are netlisted as since their n-well went under hvi (issue #340). The 11 V card carries the same pre-scaling as the 5.5 V card (cj *1e-12, cjsw *1e-6, ik /1e-12; js, jsw and rs raw) and the measured per-unit coefficients land on it. Capacitance path at 27 C, the simulator nominal temperature: cj_eff / card is 1.0050 and cjsw_eff / card is 1.0090, exactly the tt ajunction_mult and pjunction_mult of the pfet_g5v0d10v5 family this card references (1.0050e+0, 1.0090e+0); at 30 C 1.0079 and 1.0091. Current path at the cards tref = 30: js_eff / card 1.0000 and jsw_eff / card 1.0000; at 27 C 0.6924 and 0.6058, the temperature artifact (xti = 10.0 on this card, 5.2 on the 5.5 V one). The forced-current anchors at 1.33333 A fit V = n*Vt*ln(I/isat + 1) + I*rs/area with isat = js*area + jsw*perim to 4e-4 percent at 30 C over areas 2500, 25000 and 2e14 um^2. Under the refuted C3 reading every coefficient would be 1e12 times off. What differs from the 5.5 V card is the physics, not the unit: jsw is 4.02e-18 against 8.04e-16, so at the design placeholder XDP (area=200 perim=60) isat is 4.54e-15 A against 5.25e-14 A.",
+  "corner": "tt",
+  "kind": "probe",
+  "note": "Settles a unit convention, which is corner- and temperature-independent; tt / 27 C is the repo convention and the .temp 30 companion deck (the cards own tref) only closes the residual measured/card ratio of the current path as a temperature artifact. GMIN is left at the ngspice default 1e-12 S: the primary current-path point is 0.6 V forward, well above the floor, and the recorded 0.2 / 0.3 / 0.4 V rows are the measured demonstration of why a low-bias operating point cannot settle this. The perim= / pj= alias is asserted from the devices own readback, not assumed. No device is resized and no ESD rating is stated anywhere; the a=2e14 / p=6e7 anchors record what the design netlists placeholder MEANS, not a sizing proposal (G1, decision 0004). Nothing under sim/diode-probe/ was touched (append-only).",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "pdk_variant": "sky130A",
+  "probe": "diode instance area/perim unit-convention probe (sky130_fd_pr__diode_pd2nw_11v0, sky130_fd_pr__diode_pw2nd_05v5), issue #107",
+  "runs": {
+    "main_tt27": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/probe_tt27.log",
+      "results": {
+        "anchor_nw10_a2e14": {
+          "area": 200000000000000.0,
+          "i_forced_A": 1.33333,
+          "perim": 60000000.0,
+          "vdrop_V": 0.0492293
+        },
+        "anchor_nw8_a2500": {
+          "area": 2500.0,
+          "i_forced_A": 1.33333,
+          "perim": 200.0,
+          "vdrop_V": 1.40268
+        },
+        "anchor_nw9_a25000": {
+          "area": 25000.0,
+          "i_forced_A": 1.33333,
+          "perim": 2000.0,
+          "vdrop_V": 0.854796
+        },
+        "anchor_pd10_a2e14": {
+          "area": 200000000000000.0,
+          "i_forced_A": 1.33333,
+          "perim": 60000000.0,
+          "vdrop_V": 0.215345
+        },
+        "anchor_pd8_a2500": {
+          "area": 2500.0,
+          "i_forced_A": 1.33333,
+          "perim": 200.0,
+          "vdrop_V": 1.42
+        },
+        "anchor_pd9_a25000": {
+          "area": 25000.0,
+          "i_forced_A": 1.33333,
+          "perim": 2000.0,
+          "vdrop_V": 1.05081
+        },
+        "cap_nw10_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 0.26795
+        },
+        "cap_nw1_vr0": {
+          "cd_F": 1.37648e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw1_vr3p3": {
+          "cd_F": 6.68088e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw2_vr0": {
+          "cd_F": 1.34342e-14,
+          "vbias_V": 0.0
+        },
+        "cap_nw2_vr3p3": {
+          "cd_F": 6.35111e-15,
+          "vbias_V": -3.3
+        },
+        "cap_nw3_vr0": {
+          "cd_F": 1.7071e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw3_vr3p3": {
+          "cd_F": 9.97856e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw4_vr0": {
+          "cd_F": 1.37648e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw4_vr3p3": {
+          "cd_F": 6.68088e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw6_vr0": {
+          "cd_F": 3.35672e-12,
+          "vbias_V": 0.0
+        },
+        "cap_nw6_vr3p3": {
+          "cd_F": 1.58595e-12,
+          "vbias_V": -3.3
+        },
+        "cap_nw8_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 3.35672e-12
+        },
+        "cap_nw9_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 3.35672e-11
+        },
+        "cap_pd10_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 0.155869
+        },
+        "cap_pd1_vr0": {
+          "cd_F": 8.78953e-16,
+          "vbias_V": 0.0
+        },
+        "cap_pd1_vr3p3": {
+          "cd_F": 4.93394e-16,
+          "vbias_V": -3.3
+        },
+        "cap_pd2_vr0": {
+          "cd_F": 7.89308e-15,
+          "vbias_V": 0.0
+        },
+        "cap_pd2_vr3p3": {
+          "cd_F": 4.30846e-15,
+          "vbias_V": -3.3
+        },
+        "cap_pd3_vr0": {
+          "cd_F": 1.7754e-15,
+          "vbias_V": 0.0
+        },
+        "cap_pd3_vr3p3": {
+          "cd_F": 1.11887e-15,
+          "vbias_V": -3.3
+        },
+        "cap_pd4_vr0": {
+          "cd_F": 8.78953e-16,
+          "vbias_V": 0.0
+        },
+        "cap_pd4_vr3p3": {
+          "cd_F": 4.93394e-16,
+          "vbias_V": -3.3
+        },
+        "cap_pd6_vr0": {
+          "cd_F": 1.96829e-12,
+          "vbias_V": 0.0
+        },
+        "cap_pd6_vr3p3": {
+          "cd_F": 1.07364e-12,
+          "vbias_V": -3.3
+        },
+        "cap_pd8_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 1.96829e-12
+        },
+        "cap_pd9_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 1.96829e-11
+        },
+        "cards_pd2nw": {
+          "area_model_default": 1000000000000.0,
+          "cj_prescaled_F_per_um2": 7.7547e-16,
+          "cjsw_prescaled_F_per_um": 9.8717e-17,
+          "ik": 47600.0,
+          "js": 2.1483e-17,
+          "jsw": 4.02e-18,
+          "mj": 0.33956,
+          "mjsw": 0.24676,
+          "model": "sky130_fd_pr__diode_pd2nw_11v0",
+          "n": 1.3632,
+          "pb": 0.6587,
+          "php": 1.0,
+          "rs": 600.0,
+          "tref": 30.0,
+          "units_comment": "pre-conversion_source_units_cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm"
+        },
+        "cards_pw2nd": {
+          "area_model_default": 1000000000000.0,
+          "cj_prescaled_F_per_um2": 1.3459e-15,
+          "cjsw_prescaled_F_per_um": 3.6001e-17,
+          "ik": 1300.0,
+          "js": 2.75e-15,
+          "jsw": 6e-16,
+          "mj": 0.44,
+          "mjsw": 0.0009,
+          "model": "sky130_fd_pr__diode_pw2nd_05v5",
+          "n": 1.2928,
+          "pb": 0.729,
+          "php": 0.2,
+          "rs": 981.0,
+          "tref": 30.0,
+          "units_comment": "pre-conversion_source_units_cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm"
+        },
+        "fwd_nw1_v0p2": {
+          "id_A": 1.13921e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw1_v0p3": {
+          "id_A": 1.90329e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw1_v0p4": {
+          "id_A": 3.73179e-10,
+          "vbias_V": 0.4
+        },
+        "fwd_nw1_v0p6": {
+          "id_A": 1.46954e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw2_v0p2": {
+          "id_A": 8.19321e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw2_v0p3": {
+          "id_A": 1.59727e-10,
+          "vbias_V": 0.3
+        },
+        "fwd_nw2_v0p4": {
+          "id_A": 3.17296e-09,
+          "vbias_V": 0.4
+        },
+        "fwd_nw2_v0p6": {
+          "id_A": 1.25146e-06,
+          "vbias_V": 0.6
+        },
+        "fwd_nw3_v0p2": {
+          "id_A": 2.5381e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw3_v0p3": {
+          "id_A": 4.69341e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw3_v0p4": {
+          "id_A": 9.28391e-10,
+          "vbias_V": 0.4
+        },
+        "fwd_nw3_v0p6": {
+          "id_A": 3.63516e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw4_v0p2": {
+          "id_A": 1.13921e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw4_v0p3": {
+          "id_A": 1.90329e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw4_v0p4": {
+          "id_A": 3.73179e-10,
+          "vbias_V": 0.4
+        },
+        "fwd_nw4_v0p6": {
+          "id_A": 1.46954e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw6_v0p2": {
+          "id_A": 1.99073e-09,
+          "vbias_V": 0.2
+        },
+        "fwd_nw6_v0p3": {
+          "id_A": 3.97022e-08,
+          "vbias_V": 0.3
+        },
+        "fwd_nw6_v0p4": {
+          "id_A": 7.90057e-07,
+          "vbias_V": 0.4
+        },
+        "fwd_nw6_v0p6": {
+          "id_A": 0.000311652,
+          "vbias_V": 0.6
+        },
+        "fwd_pd1_v0p2": {
+          "id_A": 2.05015e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd1_v0p3": {
+          "id_A": 3.85776e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd1_v0p4": {
+          "id_A": 1.86275e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd1_v0p6": {
+          "id_A": 4.25828e-10,
+          "vbias_V": 0.6
+        },
+        "fwd_pd2_v0p2": {
+          "id_A": 2.43795e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd2_v0p3": {
+          "id_A": 1.04914e-12,
+          "vbias_V": 0.3
+        },
+        "fwd_pd2_v0p4": {
+          "id_A": 1.31753e-11,
+          "vbias_V": 0.4
+        },
+        "fwd_pd2_v0p6": {
+          "id_A": 3.71443e-09,
+          "vbias_V": 0.6
+        },
+        "fwd_pd3_v0p2": {
+          "id_A": 2.11364e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd3_v0p3": {
+          "id_A": 4.94391e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd3_v0p4": {
+          "id_A": 3.71499e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd3_v0p6": {
+          "id_A": 9.64274e-10,
+          "vbias_V": 0.6
+        },
+        "fwd_pd4_v0p2": {
+          "id_A": 2.05015e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd4_v0p3": {
+          "id_A": 3.85776e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd4_v0p4": {
+          "id_A": 1.86275e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd4_v0p6": {
+          "id_A": 4.25828e-10,
+          "vbias_V": 0.6
+        },
+        "fwd_pd6_v0p2": {
+          "id_A": 1.11136e-11,
+          "vbias_V": 0.2
+        },
+        "fwd_pd6_v0p3": {
+          "id_A": 1.86982e-10,
+          "vbias_V": 0.3
+        },
+        "fwd_pd6_v0p4": {
+          "id_A": 3.18393e-09,
+          "vbias_V": 0.4
+        },
+        "fwd_pd6_v0p6": {
+          "id_A": 9.25466e-07,
+          "vbias_V": 0.6
+        },
+        "perim_alias": {
+          "nw1_perim": 1.0,
+          "nw4_perim": 1.0,
+          "pd1_perim": 1.0,
+          "pd4_perim": 1.0
+        }
+      }
+    },
+    "tref30_check": {
+      "converged": true,
+      "errors": [],
+      "log": "logs/probe_tref30.log",
+      "results": {
+        "anchor_nw10_a2e14": {
+          "area": 200000000000000.0,
+          "i_forced_A": 1.33333,
+          "perim": 60000000.0,
+          "vdrop_V": 0.0415697
+        },
+        "anchor_nw8_a2500": {
+          "area": 2500.0,
+          "i_forced_A": 1.33333,
+          "perim": 200.0,
+          "vdrop_V": 1.40041
+        },
+        "anchor_nw9_a25000": {
+          "area": 25000.0,
+          "i_forced_A": 1.33333,
+          "perim": 2000.0,
+          "vdrop_V": 0.85175
+        },
+        "anchor_pd10_a2e14": {
+          "area": 200000000000000.0,
+          "i_forced_A": 1.33333,
+          "perim": 60000000.0,
+          "vdrop_V": 0.204439
+        },
+        "anchor_pd8_a2500": {
+          "area": 2500.0,
+          "i_forced_A": 1.33333,
+          "perim": 200.0,
+          "vdrop_V": 1.41783
+        },
+        "anchor_pd9_a25000": {
+          "area": 25000.0,
+          "i_forced_A": 1.33333,
+          "perim": 2000.0,
+          "vdrop_V": 1.04783
+        },
+        "cap_nw10_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 0.268586
+        },
+        "cap_nw1_vr0": {
+          "cd_F": 1.37967e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw1_vr3p3": {
+          "cd_F": 6.68433e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw2_vr0": {
+          "cd_F": 1.34661e-14,
+          "vbias_V": 0.0
+        },
+        "cap_nw2_vr3p3": {
+          "cd_F": 6.35456e-15,
+          "vbias_V": -3.3
+        },
+        "cap_nw3_vr0": {
+          "cd_F": 1.7103e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw3_vr3p3": {
+          "cd_F": 9.98212e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw4_vr0": {
+          "cd_F": 1.37967e-15,
+          "vbias_V": 0.0
+        },
+        "cap_nw4_vr3p3": {
+          "cd_F": 6.68433e-16,
+          "vbias_V": -3.3
+        },
+        "cap_nw6_vr0": {
+          "cd_F": 3.36468e-12,
+          "vbias_V": 0.0
+        },
+        "cap_nw6_vr3p3": {
+          "cd_F": 1.58681e-12,
+          "vbias_V": -3.3
+        },
+        "cap_nw8_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 3.36468e-12
+        },
+        "cap_nw9_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 3.36468e-11
+        },
+        "cap_pd10_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 0.156318
+        },
+        "cap_pd1_vr0": {
+          "cd_F": 8.81206e-16,
+          "vbias_V": 0.0
+        },
+        "cap_pd1_vr3p3": {
+          "cd_F": 4.93702e-16,
+          "vbias_V": -3.3
+        },
+        "cap_pd2_vr0": {
+          "cd_F": 7.91553e-15,
+          "vbias_V": 0.0
+        },
+        "cap_pd2_vr3p3": {
+          "cd_F": 4.31149e-15,
+          "vbias_V": -3.3
+        },
+        "cap_pd3_vr0": {
+          "cd_F": 1.77774e-15,
+          "vbias_V": 0.0
+        },
+        "cap_pd3_vr3p3": {
+          "cd_F": 1.11923e-15,
+          "vbias_V": -3.3
+        },
+        "cap_pd4_vr0": {
+          "cd_F": 8.81206e-16,
+          "vbias_V": 0.0
+        },
+        "cap_pd4_vr3p3": {
+          "cd_F": 4.93702e-16,
+          "vbias_V": -3.3
+        },
+        "cap_pd6_vr0": {
+          "cd_F": 1.9739e-12,
+          "vbias_V": 0.0
+        },
+        "cap_pd6_vr3p3": {
+          "cd_F": 1.0744e-12,
+          "vbias_V": -3.3
+        },
+        "cap_pd8_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 1.9739e-12
+        },
+        "cap_pd9_vr0": {
+          "bias_source": "0A_current_source",
+          "cd_F": 1.9739e-11
+        },
+        "cards_pd2nw": {
+          "area_model_default": 1000000000000.0,
+          "cj_prescaled_F_per_um2": 7.7547e-16,
+          "cjsw_prescaled_F_per_um": 9.8717e-17,
+          "ik": 47600.0,
+          "js": 2.1483e-17,
+          "jsw": 4.02e-18,
+          "mj": 0.33956,
+          "mjsw": 0.24676,
+          "model": "sky130_fd_pr__diode_pd2nw_11v0",
+          "n": 1.3632,
+          "pb": 0.6587,
+          "php": 1.0,
+          "rs": 600.0,
+          "tref": 30.0,
+          "units_comment": "pre-conversion_source_units_cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm"
+        },
+        "cards_pw2nd": {
+          "area_model_default": 1000000000000.0,
+          "cj_prescaled_F_per_um2": 1.3459e-15,
+          "cjsw_prescaled_F_per_um": 3.6001e-17,
+          "ik": 1300.0,
+          "js": 2.75e-15,
+          "jsw": 6e-16,
+          "mj": 0.44,
+          "mjsw": 0.0009,
+          "model": "sky130_fd_pr__diode_pw2nd_05v5",
+          "n": 1.2928,
+          "pb": 0.729,
+          "php": 0.2,
+          "rs": 981.0,
+          "tref": 30.0,
+          "units_comment": "pre-conversion_source_units_cj_farad_per_meter^2_cjsw_farad_per_meter_js_amper_per_meter^2_rs_ohm"
+        },
+        "fwd_nw1_v0p2": {
+          "id_A": 1.44673e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw1_v0p3": {
+          "id_A": 2.44447e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw1_v0p4": {
+          "id_A": 4.66865e-10,
+          "vbias_V": 0.4
+        },
+        "fwd_nw1_v0p6": {
+          "id_A": 1.73194e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw2_v0p2": {
+          "id_A": 1.06576e-11,
+          "vbias_V": 0.2
+        },
+        "fwd_nw2_v0p3": {
+          "id_A": 2.02827e-10,
+          "vbias_V": 0.3
+        },
+        "fwd_nw2_v0p4": {
+          "id_A": 3.91314e-09,
+          "vbias_V": 0.4
+        },
+        "fwd_nw2_v0p6": {
+          "id_A": 1.45393e-06,
+          "vbias_V": 0.6
+        },
+        "fwd_nw3_v0p2": {
+          "id_A": 3.45637e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw3_v0p3": {
+          "id_A": 6.33644e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw3_v0p4": {
+          "id_A": 1.21875e-09,
+          "vbias_V": 0.4
+        },
+        "fwd_nw3_v0p6": {
+          "id_A": 4.48767e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw4_v0p2": {
+          "id_A": 1.44673e-12,
+          "vbias_V": 0.2
+        },
+        "fwd_nw4_v0p3": {
+          "id_A": 2.44447e-11,
+          "vbias_V": 0.3
+        },
+        "fwd_nw4_v0p4": {
+          "id_A": 4.66865e-10,
+          "vbias_V": 0.4
+        },
+        "fwd_nw4_v0p6": {
+          "id_A": 1.73194e-07,
+          "vbias_V": 0.6
+        },
+        "fwd_nw6_v0p2": {
+          "id_A": 2.60344e-09,
+          "vbias_V": 0.2
+        },
+        "fwd_nw6_v0p3": {
+          "id_A": 5.04158e-08,
+          "vbias_V": 0.3
+        },
+        "fwd_nw6_v0p4": {
+          "id_A": 9.74008e-07,
+          "vbias_V": 0.4
+        },
+        "fwd_nw6_v0p6": {
+          "id_A": 0.000361936,
+          "vbias_V": 0.6
+        },
+        "fwd_pd1_v0p2": {
+          "id_A": 2.06984e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd1_v0p3": {
+          "id_A": 4.16172e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd1_v0p4": {
+          "id_A": 2.32631e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd1_v0p6": {
+          "id_A": 5.30019e-10,
+          "vbias_V": 0.6
+        },
+        "fwd_pd2_v0p2": {
+          "id_A": 2.59929e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd2_v0p3": {
+          "id_A": 1.29691e-12,
+          "vbias_V": 0.3
+        },
+        "fwd_pd2_v0p4": {
+          "id_A": 1.69304e-11,
+          "vbias_V": 0.4
+        },
+        "fwd_pd2_v0p6": {
+          "id_A": 4.54374e-09,
+          "vbias_V": 0.6
+        },
+        "fwd_pd3_v0p2": {
+          "id_A": 2.16891e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd3_v0p3": {
+          "id_A": 5.80981e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd3_v0p4": {
+          "id_A": 5.05909e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd3_v0p6": {
+          "id_A": 1.28107e-09,
+          "vbias_V": 0.6
+        },
+        "fwd_pd4_v0p2": {
+          "id_A": 2.06984e-13,
+          "vbias_V": 0.2
+        },
+        "fwd_pd4_v0p3": {
+          "id_A": 4.16172e-13,
+          "vbias_V": 0.3
+        },
+        "fwd_pd4_v0p4": {
+          "id_A": 2.32631e-12,
+          "vbias_V": 0.4
+        },
+        "fwd_pd4_v0p6": {
+          "id_A": 5.30019e-10,
+          "vbias_V": 0.6
+        },
+        "fwd_pd6_v0p2": {
+          "id_A": 1.51271e-11,
+          "vbias_V": 0.2
+        },
+        "fwd_pd6_v0p3": {
+          "id_A": 2.48613e-10,
+          "vbias_V": 0.3
+        },
+        "fwd_pd6_v0p4": {
+          "id_A": 4.11781e-09,
+          "vbias_V": 0.4
+        },
+        "fwd_pd6_v0p6": {
+          "id_A": 1.13161e-06,
+          "vbias_V": 0.6
+        },
+        "perim_alias": {
+          "nw1_perim": 1.0,
+          "nw4_perim": 1.0,
+          "pd1_perim": 1.0,
+          "pd4_perim": 1.0
+        }
+      }
+    }
+  },
+  "temp_c": 27,
+  "temp_c_tref_check": 30,
+  "tools": {
+    "ciel": "absent",
+    "ngspice": "47",
+    "xschem": "not-probed"
+  }
+}

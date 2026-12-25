@@ -25,6 +25,7 @@ LIMITS = {
     PR + "pfet_g5v0d10v5": (("vds", -11.0, 0.0), ("vgs", -5.5, 0.0), ("vbs", 0.0, 5.5)),
     PR + "diode_pd2nw_05v5": DIODE,
     PR + "diode_pw2nd_05v5": DIODE,
+    PR + "diode_pd2nw_11v0": DIODE,     # decision 0004 gives the 11 V variants the same range
     PR + "model__parasitic__diode_ps2nw": DIODE,
 }
 # in these cells, but not a 5 V MOS or a diode: no range adopted in this repo

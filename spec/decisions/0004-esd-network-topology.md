@@ -614,6 +614,65 @@ question (item 10) with gate G5 (#300). The envelope stays a provisional
 requirement for the demonstration ring, and this record stays proposed
 until ratified.
 
+## ESD diode flavour, 2026-12-25
+
+Issue #340, the second layout increment under #311. **Status: proposed. The
+direction is the review note of 2026-12-25 on #340, auto-selected under
+`--yolo` at 60 % confidence; it is not an operator ruling, and re-adding
+`loom:operator` to #340 reverses it.** Ratified by: _unrecorded_.
+
+**Decision.** XDP and XDLP are `sky130_fd_pr__diode_pd2nw_11v0`, and the ESD
+block's VDDIO well is enclosed by `hvi`, as the foundry high-voltage pad is
+built (`sky130_ef_io__esd_pdiode_11v0_*`; comparison only, decision 0001). XDN
+and XDLN stay `diode_pw2nd_05v5`. Connectivity, `area` and `perim` are
+unchanged, and so is the topology under "Decision".
+
+**Why.** `nwell.11` asks that an n-well on an HV net be enclosed by `hvi`. In
+the pinned extraction deck the flavour is where the anode sits: under its
+anode `diode_pd2nw_05v5` excludes `hvi.drawing (75/20)` and `diode_pd2nw_11v0`
+requires it. So a marked well cannot hold the 5.5 V device (pinned `klt lvs`:
+"layout: diode_pd2nw_11v0, reference: DIODE_PD2NW_05V5"), and a frame left
+clear around the diodes fails Magic `diff/tap.21` and `diff/tap.18,20`
+([`spec/klt-rule-coverage.md`](../klt-rule-coverage.md), "After the fix
+(#340, 2026-12-24)" and "The ESD marker"). The 2026-12-24 increment left the
+well unmarked for that reason; the note chose the other construction.
+
+**What the two cards share, and what they do not** (installed tt cards,
+open_pdks `f6eeac7d`). The same: `js` 2.1483e-17, `n` 1.3632, `rs` 600, `ik`,
+`pb` 0.6587, `bv` 12.69, `ibv`, `eg` 1.05, `tref` 30. Different: `cj`
+0.00074079 against 0.00077547, and the corner-multiplier family it refers to
+(`pfet_01v8` against `pfet_g5v0d10v5`); `cjsw` 9.88e-11 against 9.8717e-11;
+`mj`, `mjsw`; `php` 0.7418 against 1; the four junction temperature
+coefficients; `jsw` 8.04e-16 against 4.02e-18; `xti` 5.2 against 10.0. The
+sidewall saturation current is 200 times smaller. At the design placeholder
+XDP (`area=200 perim=60`) `isat` is 4.54e-15 A against 5.25e-14 A.
+
+**Limits.** No row of `io-ring.md` changes and none is relaxed. ESD.7's
+junction range, |V_d0 − V_d1| up to 5.0 V, is stated for the 11 V variants in
+"Validity ranges, confirmed against the page" and was adopted for them by the
+ruling under "Adopted limit, 2026-12-22";
+`sim/pad-tolerance-probe/emit_checks.py` judges them with it. The fitted `bv`
+that the ESD.7 rationale quotes for `diode_pd2nw_05v5`, 12.69 V, is the 11 V
+card's too. **Not on record for the 11 V variant:** the e-test reverse-breakdown
+rows of the per-device table above. They are paired with the 5.5 V diodes by
+junction type only, and no source read maps them to a model.
+
+**Evidence.** Each probe README says what moved and how it was isolated. All
+records are `kind: probe` at tt, 27 C, and none is item-5 evidence.
+
+| Record | States |
+|---|---|
+| `sim/diode-unit-probe/record-pd2nw-11v0/` | The instance unit is um² / um for the 11 V card as measured for the 5.5 V card: at `tref` 30 C `js_eff` and `jsw_eff` equal the card's raw figures (× 1.0000 each), and at 27 C `cj_eff` / `cjsw_eff` equal its pre-scaled figures times the tt junction multipliers of the `pfet_g5v0d10v5` family (× 1.0050, × 1.0090). The forced-current anchors fit the per-instance-unit formula to 4e-4 % at 30 C |
+| `sim/diode-probe/record-pd2nw-05v5/`, `record-pd2nw-11v0/` | At the placeholder areas and the ESD.2 peak, pad-positive, XDP's forward drop is **5.081 V with the 5.5 V card and 5.166 V with the 11 V card: outside the 5.0 V range on both**, and the pad rises to 8.47 V, so XDN stands at 8.47 V reverse, also outside. Under the HBM pulse the conducting drop at the current peak is 5.055 against 5.139 V |
+| `sim/pad-tolerance-probe/record-pd2nw-11v0/` | PAD to 5.5 V: no verdict token differs from `record/`. The receiver gate rests at 4.483 V against 4.372 V, so `XDLN` sees 4.483 V reverse against 4.372 V (range 5.0 V) and `XMN1`, `XMN2` VGS 4.483 V against 4.372 V (range 5.5 V). The pad drives 1.027 A into VDDIO against 1.055 A |
+| `sim/gpio-probe/record-pd2nw-11v0/`, `sim/gpio-extract-probe/record-pd2nw-11v0/`, `sim/receiver-offstate-probe/record-pd2nw-11v0/` | Function rows, levels and both pull resistances are bit-identical to the earlier records; delays and edge rates move by at most 0.32 % (schematic) and 0.07 % (post-layout); the `XMP3` offset stays solver residue |
+
+**What this does not do.** It sizes nothing: the areas are the placeholders
+they were, and gate G1 stays open. The excursion in the diode-probe row is
+the drop of `rs` over 200 um², 3 Ω, at 1.33 A: a property of that area, the
+same on either card, reported here and not tuned away. Nothing here is an ESD
+rating (ESD.10) or closes a gate.
+
 ## PDK-independent part
 
 The topology classes (diode pair, secondary resistor and local clamp, RC

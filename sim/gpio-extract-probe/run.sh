@@ -32,6 +32,10 @@ path_nets="A,OE,PG_C,NG_C,PG,NG,PAD,VDD,VDDIO,VSS"
 gpio_gds="${repo}/layout/gds/sky130_ioring_gpio.gds"
 ring_gds="${repo}/layout/gds/sky130_ioring_ring.gds"
 gpio_sch="${repo}/design/netlists/sky130_ioring_gpio.spice"
+# The pd2nw class as netlisted (XDP's model). The raw-extract control below names the
+# model the deck leaves unbound, and that is the one the schematic names: the pad diodes
+# are diode_pd2nw_11v0 since their well went under hvi (issue #340), 05v5 before.
+pd2nw_class="$(awk '$1=="XDP"{print $4}' "${gpio_sch}" | sed 's/^sky130_fd_pr__//')"
 lvs_rep="${repo}/signoff/evidence/lvs/sky130_ioring_gpio.json"
 deck="${repo}/sim/lib/gpio_measurements.sp"
 pex_bind="${repo}/sim/lib/pex_bind.py"
@@ -180,7 +184,7 @@ if [ "${raw_rc}" -eq 0 ]; then
 fi
 # The tool gap counts only if ngspice failed on the unbound extracted diode
 # models, not on a missing deck or any other error.
-for needle in "can't find model 'diode_pw2nd_05v5'" "can't find model 'diode_pd2nw_05v5'" "could not find a valid modelname"; do
+for needle in "can't find model 'diode_pw2nd_05v5'" "can't find model '${pd2nw_class}'" "could not find a valid modelname"; do
   grep -qiF "${needle}" "${out}/logs/raw_unmodified_extract.log" || {
     echo "run.sh: raw_unmodified_extract failed (rc=${raw_rc}) without the expected diagnostic: ${needle}" >&2
     exit 1
@@ -228,7 +232,7 @@ meta="$(python3 -I - \
   "${work}/audit.json" "${work}/bind_sch.json" "${work}/bind_ext.json" \
   "${neg_rc}" "${work}/neg_pinmap.err" "${swapped_call_args}" \
   "${raw_rc}" "${out}/logs/raw_unmodified_extract.log" "${work}/diode_bind.json" \
-  "${work}/delta_pex.json" "${work}/delta_devonly.json" "${work}/delta_vsubs.json" <<'PY'
+  "${work}/delta_pex.json" "${work}/delta_devonly.json" "${work}/delta_vsubs.json" "${pd2nw_class}" <<'PY'
 import json, sys
 from pathlib import Path
 
@@ -239,7 +243,7 @@ from pathlib import Path
     audit_p, bind_sch_p, bind_ext_p,
     neg_rc_s, neg_err_p, swapped_s,
     raw_rc_s, raw_log_p, diode_bind_p,
-    d_pex_p, d_dev_p, d_vsubs_p,
+    d_pex_p, d_dev_p, d_vsubs_p, pd2nw_cls,
 ) = sys.argv[1:]
 
 cell = json.load(open(cell_p))
@@ -328,7 +332,7 @@ meta = {
     },
     "raw_extract_reproducer": {
         "upstream_issue": "https://github.com/2AMLogic/klayout-tools/issues/9882",
-        "summary": "Pinned klt extract --deck sky130 --pdk sky130A writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / diode_pd2nw_05v5) and SI m^2/m parameters (A=...P P=...U). ngspice rejects the unmodified netlist before analysis.",
+        "summary": f"Pinned klt extract --deck sky130 --pdk sky130A writes the 4 ESD junction diodes as unbound D cards with unqualified model names (diode_pw2nd_05v5 / {pd2nw_cls}) and SI m^2/m parameters (A=...P P=...U). ngspice rejects the unmodified netlist before analysis.",
         "exit_code": int(raw_rc_s),
         "log": "logs/raw_unmodified_extract.log",
         "netlist": "netlists/raw_unmodified_extract.sp",

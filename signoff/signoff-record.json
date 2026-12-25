@@ -37,13 +37,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:6a07964d628538daefbca03be902b35f0388af6f80eefc96d08bfd5747a6c2c5",
+        "content_hash": "sha256:af79277778fed6b031d45eb5b3f31ccf4b4270c47f4de320fd1b830abcea222b",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:6a07964d628538daefbca03be902b35f0388af6f80eefc96d08bfd5747a6c2c5",
+          "content_hash": "sha256:af79277778fed6b031d45eb5b3f31ccf4b4270c47f4de320fd1b830abcea222b",
           "input_verified": true,
           "members": [
             {
@@ -123,7 +123,7 @@
                 "path": "design/netlists/sky130_ioring_gpio.spice",
                 "scope": "repo"
               },
-              "content_hash": "sha256:93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac",
+              "content_hash": "sha256:83b19922815ff24f968ef2511041aa46e90d122347b46115ca43d74535853c2a",
               "status": "verified"
             },
             {
@@ -139,7 +139,7 @@
                 "path": "design/netlists/sky130_ioring_gpio_esd.spice",
                 "scope": "repo"
               },
-              "content_hash": "sha256:953e268ab9047d835b563333416f105349f82afc71edb14b7f4253e572d5464f",
+              "content_hash": "sha256:4de43a35741400a65513b700596861290cef6f1f7d852d36376279d929f9e903",
               "status": "verified"
             },
             {
@@ -211,7 +211,7 @@
                 "path": "design/netlists/sky130_ioring_ring.spice",
                 "scope": "repo"
               },
-              "content_hash": "sha256:81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
+              "content_hash": "sha256:8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1",
               "status": "verified"
             },
             {
@@ -395,7 +395,7 @@
                 "path": "design/xschem/sky130_ioring_gpio_esd.sch",
                 "scope": "repo"
               },
-              "content_hash": "sha256:58ba9665a0d9296a67ab59a4d076f6d87eba11c0594036dd21a8888f48742631",
+              "content_hash": "sha256:f72d9a74e8a23d67c9c407c9e7473b930b05f7f4a2cc10930d57273a646a7aa7",
               "status": "verified"
             },
             {
@@ -634,7 +634,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+        "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -643,13 +643,13 @@
             "path": "layout/gds/sky130_ioring_ring.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+          "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
           "input_verified": true,
           "summary": "closed I/O ring stream generated from the proposed spec (status proposed - pending human ratification; reviewed 2026-10-22 (see spec/review-2026-10.md), nothing ratified, spec_version 0.1.0); generator self-checks passed (CELL.2/3/5/7/8/9, LU.1). Not DRC- or LVS-checked.",
           "source": "layout/gen_ring.py",
           "regeneration": {
             "generator": "python3 layout/gen_ring.py --out layout/gds",
-            "regenerated_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+            "regenerated_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
             "executed_by_klt": false
           }
         }
@@ -672,7 +672,7 @@
           "command": null,
           "kind": "drc",
           "check_status": "clean_partial",
-          "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+          "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
           "input_verified": true,
           "exit_status": 0,
           "coverage": {
@@ -798,7 +798,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+        "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -810,8 +810,8 @@
         "reference_drift": {
           "state": "current",
           "reference": "design/netlists/sky130_ioring_ring.spice",
-          "cited_reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
-          "current_reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290"
+          "cited_reference_sha256": "8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1",
+          "current_reference_sha256": "8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1"
         }
       }
     },
@@ -964,7 +964,7 @@
         "command": null,
         "kind": "erc",
         "check_status": "not_checked",
-        "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+        "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -979,7 +979,7 @@
             "command": null,
             "kind": "erc",
             "check_status": "not_checked",
-            "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+            "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -994,7 +994,7 @@
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:78104c3b7734c0df31b465e56e337914c885cc0328be99c67563f25848e3d129",
+            "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -1006,8 +1006,8 @@
             "reference_drift": {
               "state": "current",
               "reference": "design/netlists/sky130_ioring_ring.spice",
-              "cited_reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290",
-              "current_reference_sha256": "81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290"
+              "cited_reference_sha256": "8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1",
+              "current_reference_sha256": "8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1"
             }
           }
         ],

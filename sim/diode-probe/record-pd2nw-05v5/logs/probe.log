@@ -1,0 +1,668 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * diode-probe: esd.3 pad diode forward drop at the esd.2 current
+
+RESULT model_limits_XDP model=sky130_fd_pr__diode_pd2nw_05v5 area_inst=200 perim_inst=60 js_A_per_m2=2.1483e-17 jsw_A_per_m=8.04e-16 isat_A=5.25366e-14 ik_density_A_per_m2=47600 ik_times_area_A=9.52e+06 n=1.3632 rs_ohm_per_area=600 bv_V=12.69 i_esd2_pk_A=1.33333 esd7_abs_v_limit_V=5.0 current_validity=no_current_validity_range_on_record
+RESULT model_limits_XDN model=sky130_fd_pr__diode_pw2nd_05v5 area_inst=200 perim_inst=60 js_A_per_m2=2.75e-15 jsw_A_per_m=6e-16 isat_A=5.86e-13 ik_density_A_per_m2=1300 ik_times_area_A=260000 n=1.2928 rs_ohm_per_area=981 bv_V=11.7 i_esd2_pk_A=1.33333 esd7_abs_v_limit_V=5.0 current_validity=no_current_validity_range_on_record
+RESULT model_limits_XDLP model=sky130_fd_pr__diode_pd2nw_05v5 area_inst=10 perim_inst=14 js_A_per_m2=2.1483e-17 jsw_A_per_m=8.04e-16 isat_A=1.14708e-14 ik_density_A_per_m2=47600 ik_times_area_A=476000 n=1.3632 rs_ohm_per_area=600 bv_V=12.69 i_esd2_pk_A=1.33333 esd7_abs_v_limit_V=5.0 current_validity=no_current_validity_range_on_record
+RESULT model_limits_XDLN model=sky130_fd_pr__diode_pw2nd_05v5 area_inst=10 perim_inst=14 js_A_per_m2=2.75e-15 jsw_A_per_m=6e-16 isat_A=3.59e-14 ik_density_A_per_m2=1300 ik_times_area_A=13000 n=1.2928 rs_ohm_per_area=981 bv_V=11.7 i_esd2_pk_A=1.33333 esd7_abs_v_limit_V=5.0 current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Warning: sky130_fd_pr__diode_pw2nd_05v5: IKR too small - model effect disabled!
+Warning: sky130_fd_pr__diode_pd2nw_05v5: IKR too small - model effect disabled!
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vddio                                      3.3
+vddio5                                       5
+pad_sp                                 1.54881
+rxg_sp                                 1.54881
+xsp.xrs.ra                             1.54881
+pad_sn                                 1.54881
+rxg_sn                                 1.54881
+xsn.xrs.ra                             1.54881
+g_pa                                         0
+h_pa                                   1.54882
+pad_pa                                 1.54882
+rxg_pa                                 1.54882
+xpa.xrs.ra                             1.54882
+g_pb                                         0
+h_pb                                   1.54882
+pad_pb                                 1.54882
+rxg_pb                                 1.54882
+xpb.xrs.ra                             1.54882
+g_pc                                         0
+h_pc                                0.00653573
+pad_pc                              0.00653573
+rxg_pc                              0.00653573
+xpc.xrs.ra                          0.00653573
+g_pd                                         0
+h_pd                                         5
+pad_pd                                       5
+rxg_pd                                       5
+xpd.xrs.ra                                   5
+g_pe                                         0
+h_pe                                     -0.05
+pad_pe                                   -0.05
+rxg_pe                                   -0.05
+xpe.xrs.ra                               -0.05
+g_na                                         0
+h_na                                   1.54882
+pad_na                                 1.54882
+rxg_na                                 1.54882
+xna.xrs.ra                             1.54882
+g_nb                                         0
+h_nb                                   1.54881
+pad_nb                                 1.54881
+rxg_nb                                 1.54881
+xnb.xrs.ra                             1.54881
+g_nc                                         0
+h_nc                                0.00653573
+pad_nc                              0.00653573
+rxg_nc                              0.00653573
+xnc.xrs.ra                          0.00653573
+g_nd                                         0
+h_nd                                         5
+pad_nd                                       5
+rxg_nd                                       5
+xnd.xrs.ra                                   5
+g_ne                                         0
+h_ne                                     -0.05
+pad_ne                                   -0.05
+rxg_ne                                   -0.05
+xne.xrs.ra                               -0.05
+g_qp                                         0
+h_qp                                   2.39882
+pad_qp                                 2.39882
+rxg_qp                                 2.39882
+xqp.xrs.ra                             2.39882
+g_qn                                         0
+h_qn                                   2.39882
+pad_qn                                 2.39882
+rxg_qn                                 2.39882
+xqn.xrs.ra                             2.39882
+g_gr                                         0
+h_gr                                         0
+m_gr                                         0
+g_gc                                         0
+h_gc                                         0
+c_gc                                         0
+vg_gc#branch                                 0
+vm_gr#branch                                 0
+vg_gr#branch                                 0
+vg_qn#branch                                 0
+vg_qp#branch                                 0
+vg_ne#branch                                 0
+vg_nd#branch                                 0
+vg_nc#branch                                 0
+vg_nb#branch                                 0
+vg_na#branch                                 0
+vg_pe#branch                                 0
+vg_pd#branch                                 0
+vg_pc#branch                                 0
+vg_pb#branch                                 0
+vg_pa#branch                                 0
+vddio5#branch                     -1.04868e-11
+vddio#branch                            0.4634
+
+
+No. of Data Rows : 20056
+igr_tau             =  4.90342e-01
+RESULT selftest_gun_short vhbm_V=2000 c_F=100p r_ohm=1500 i_expected_A=1.33333 ipulse_pk_A=1.33289 i_at_1tau_A=0.490342 i_at_1tau_over_ipk=0.367879 one_over_e=0.367879 decay_tau_s=1.5e-7
+RESULT selftest_gun_1uF c_load_F=1e-6 v_load_final_V=0.19998 q_delivered_C=1.9998E-07 q_expected_C=2e-7
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0 i_forced_A=0 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=1.54881 vrxg_V=1.54881 i_kcl_A=1.1402E-16 i_kcl_err_A=1.1402E-16
+RESULT dcop_sp_i0_XDP vfwd_V=-1.75119 id_A=-1.78492E-12 cd_F=9.83308E-14 vabs_V=1.75119 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0_XDN vfwd_V=-1.54881 id_A=-1.96936E-12 cd_F=1.6451E-13 vabs_V=1.54881 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0_XDLP vfwd_V=-1.75119 id_A=-1.75849E-12 cd_F=5.6747E-15 vabs_V=1.75119 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0_XDLN vfwd_V=-1.54881 id_A=-1.57417E-12 cd_F=8.6288E-15 vabs_V=1.54881 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0_XRS vabs_V=9.78611E-11 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i1.33333e-3 i_forced_A=1.33333e-3 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=4.16192 vrxg_V=4.1197 i_kcl_A=0.00133333 i_kcl_err_A=1.91023E-14
+RESULT dcop_sp_i1.33333e-3_XDP vfwd_V=0.861917 id_A=0.00125367 cd_F=3.02127E-13 vabs_V=0.861917 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-3_XDN vfwd_V=-4.16192 id_A=-4.58247E-12 cd_F=1.18162E-13 vabs_V=4.16192 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-3_XDLP vfwd_V=0.819698 id_A=7.96617E-05 cd_F=1.64811E-14 vabs_V=0.819698 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-3_XDLN vfwd_V=-4.1197 id_A=-4.14505E-12 cd_F=6.33322E-15 vabs_V=4.1197 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-3_XRS vabs_V=0.0422192 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i1.33333e-2 i_forced_A=1.33333e-2 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=4.28027 vrxg_V=4.16398 i_kcl_A=0.0133333 i_kcl_err_A=1.93151E-10
+RESULT dcop_sp_i1.33333e-2_XDP vfwd_V=0.980267 id_A=0.0131131 cd_F=3.18942E-13 vabs_V=0.980267 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-2_XDN vfwd_V=-4.28027 id_A=-4.70082E-12 cd_F=1.16948E-13 vabs_V=4.28027 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-2_XDLP vfwd_V=0.863979 id_A=0.000220197 cd_F=1.68837E-14 vabs_V=0.863979 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-2_XDLN vfwd_V=-4.16398 id_A=-4.18934E-12 cd_F=6.30998E-15 vabs_V=4.16398 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-2_XRS vabs_V=0.116288 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i1.33333e-1 i_forced_A=1.33333e-1 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=4.71976 vrxg_V=4.25453 i_kcl_A=0.133333 i_kcl_err_A=1.20288E-10
+RESULT dcop_sp_i1.33333e-1_XDP vfwd_V=1.41976 id_A=0.132432 cd_F=3.35507E-13 vabs_V=1.41976 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-1_XDN vfwd_V=-4.71976 id_A=-5.14031E-12 cd_F=1.12779E-13 vabs_V=4.71976 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-1_XDLP vfwd_V=0.954532 id_A=0.00090126 cd_F=1.74418E-14 vabs_V=0.954532 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-1_XDLN vfwd_V=-4.25453 id_A=-4.27989E-12 cd_F=6.26338E-15 vabs_V=4.25453 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333e-1_XRS vabs_V=0.465226 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.3 i_forced_A=0.3 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.2456 vrxg_V=4.335 i_kcl_A=0.3 i_kcl_err_A=2.02183E-07
+RESULT dcop_sp_i0.3_XDP vfwd_V=1.9456 id_A=0.298173 cd_F=3.4132E-13 vabs_V=1.9456 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.3_XDN vfwd_V=-5.2456 id_A=-5.66615E-12 cd_F=1.08386E-13 vabs_V=5.2456 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.3_XDLP vfwd_V=1.035 id_A=0.00182732 cd_F=1.77217E-14 vabs_V=1.035 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.3_XDLN vfwd_V=-4.335 id_A=-4.36036E-12 cd_F=6.22299E-15 vabs_V=4.335 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.3_XRS vabs_V=0.910593 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.38 i_forced_A=0.38 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.49256 vrxg_V=4.37036 i_kcl_A=0.380001 i_kcl_err_A=8.96074E-07
+RESULT dcop_sp_i0.38_XDP vfwd_V=2.19256 id_A=0.377715 cd_F=3.43014E-13 vabs_V=2.19256 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.38_XDN vfwd_V=-5.49256 id_A=-5.91312E-12 cd_F=1.0651E-13 vabs_V=5.49256 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.38_XDLP vfwd_V=1.07036 id_A=0.00228576 cd_F=1.78103E-14 vabs_V=1.07036 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.38_XDLN vfwd_V=-4.37036 id_A=-4.39572E-12 cd_F=6.20553E-15 vabs_V=4.37036 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.38_XRS vabs_V=1.1222 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.39 i_forced_A=0.39 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.52331 vrxg_V=4.37469 i_kcl_A=0.390001 i_kcl_err_A=9.32303E-07
+RESULT dcop_sp_i0.39_XDP vfwd_V=2.22331 id_A=0.387658 cd_F=3.432E-13 vabs_V=2.22331 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.39_XDN vfwd_V=-5.52331 id_A=-5.94386E-12 cd_F=1.06284E-13 vabs_V=5.52331 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.39_XDLP vfwd_V=1.07469 id_A=0.00234329 cd_F=1.78202E-14 vabs_V=1.07469 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.39_XDLN vfwd_V=-4.37469 id_A=-4.40005E-12 cd_F=6.2034E-15 vabs_V=4.37469 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.39_XRS vabs_V=1.14862 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.395 i_forced_A=0.395 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.53867 vrxg_V=4.37684 i_kcl_A=0.395001 i_kcl_err_A=9.49199E-07
+RESULT dcop_sp_i0.395_XDP vfwd_V=2.23867 id_A=0.392629 cd_F=3.43291E-13 vabs_V=2.23867 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.395_XDN vfwd_V=-5.53867 id_A=-5.95922E-12 cd_F=1.06172E-13 vabs_V=5.53867 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.395_XDLP vfwd_V=1.07684 id_A=0.00237206 cd_F=1.7825E-14 vabs_V=1.07684 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.395_XDLN vfwd_V=-4.37684 id_A=-4.4022E-12 cd_F=6.20235E-15 vabs_V=4.37684 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.395_XRS vabs_V=1.16182 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.4 i_forced_A=0.4 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.55403 vrxg_V=4.37899 i_kcl_A=0.400001 i_kcl_err_A=9.65123E-07
+RESULT dcop_sp_i0.4_XDP vfwd_V=2.25403 id_A=0.3976 cd_F=3.43381E-13 vabs_V=2.25403 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.4_XDN vfwd_V=-5.55403 id_A=-5.97458E-12 cd_F=1.0606E-13 vabs_V=5.55403 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.4_XDLP vfwd_V=1.07899 id_A=0.00240083 cd_F=1.78298E-14 vabs_V=1.07899 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.4_XDLN vfwd_V=-4.37899 id_A=-4.40435E-12 cd_F=6.20129E-15 vabs_V=4.37899 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.4_XRS vabs_V=1.17503 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.42 i_forced_A=0.42 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.6154 vrxg_V=4.38754 i_kcl_A=0.420001 i_kcl_err_A=1.01615E-06
+RESULT dcop_sp_i0.42_XDP vfwd_V=2.3154 id_A=0.417485 cd_F=3.43731E-13 vabs_V=2.3154 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.42_XDN vfwd_V=-5.6154 id_A=-6.03596E-12 cd_F=1.05617E-13 vabs_V=5.6154 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.42_XDLP vfwd_V=1.08754 id_A=0.00251587 cd_F=1.78483E-14 vabs_V=1.08754 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.42_XDLN vfwd_V=-4.38754 id_A=-4.4129E-12 cd_F=6.19711E-15 vabs_V=4.38754 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.42_XRS vabs_V=1.22786 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i0.5 i_forced_A=0.5 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=5.86018 vrxg_V=4.42081 i_kcl_A=0.500001 i_kcl_err_A=7.73593E-07
+RESULT dcop_sp_i0.5_XDP vfwd_V=2.56018 id_A=0.497029 cd_F=3.4498E-13 vabs_V=2.56018 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.5_XDN vfwd_V=-5.86018 id_A=-6.28074E-12 cd_F=1.03908E-13 vabs_V=5.86018 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.5_XDLP vfwd_V=1.12081 id_A=0.00297219 cd_F=1.79143E-14 vabs_V=1.12081 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.5_XDLN vfwd_V=-4.42081 id_A=-4.44617E-12 cd_F=6.18092E-15 vabs_V=4.42081 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i0.5_XRS vabs_V=1.43937 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i6.66667e-1 i_forced_A=6.66667e-1 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=6.36767 vrxg_V=4.48317 i_kcl_A=0.666667 i_kcl_err_A=1.05143E-07
+RESULT dcop_sp_i6.66667e-1_XDP vfwd_V=3.06767 id_A=0.66281 cd_F=3.47042E-13 vabs_V=3.06767 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i6.66667e-1_XDN vfwd_V=-6.36767 id_A=-6.78823E-12 cd_F=1.00641E-13 vabs_V=6.36767 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i6.66667e-1_XDLP vfwd_V=1.18317 id_A=0.0038576 cd_F=1.80176E-14 vabs_V=1.18317 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i6.66667e-1_XDLN vfwd_V=-4.48317 id_A=-4.50853E-12 cd_F=6.15097E-15 vabs_V=4.48317 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i6.66667e-1_XRS vabs_V=1.8845 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i1.0 i_forced_A=1.0 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=7.37668 vrxg_V=4.60246 i_kcl_A=1 i_kcl_err_A=1.58947E-06
+RESULT dcop_sp_i1.0_XDP vfwd_V=4.07668 id_A=0.994376 cd_F=3.49948E-13 vabs_V=4.07668 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.0_XDN vfwd_V=-7.37668 id_A=-7.79723E-12 cd_F=9.50479E-14 vabs_V=7.37668 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.0_XDLP vfwd_V=1.30246 id_A=0.0056255 cd_F=1.8167E-14 vabs_V=1.30246 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.0_XDLN vfwd_V=-4.60246 id_A=-4.62782E-12 cd_F=6.0951E-15 vabs_V=4.60246 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.0_XRS vabs_V=2.77421 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sp_i1.33333 i_forced_A=1.33333 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=8.38143 vrxg_V=4.71988 i_kcl_A=1.33333 i_kcl_err_A=2.92907E-07
+RESULT dcop_sp_i1.33333_XDP vfwd_V=5.08143 id_A=1.32591 cd_F=3.52009E-13 vabs_V=5.08143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333_XDN vfwd_V=-8.38143 id_A=-8.80198E-12 cd_F=9.03942E-14 vabs_V=8.38143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333_XDLP vfwd_V=1.41988 id_A=0.00741863 cd_F=1.82765E-14 vabs_V=1.41988 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333_XDLN vfwd_V=-4.71988 id_A=-4.74524E-12 cd_F=6.04184E-15 vabs_V=4.71988 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sp_i1.33333_XRS vabs_V=3.66155 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0 i_forced_A=-0 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=1.54881 vrxg_V=1.54881 i_kcl_A=1.1402E-16 i_kcl_err_A=1.1402E-16
+RESULT dcop_sn_i0_XDP vfwd_V=-1.75119 id_A=-1.78492E-12 cd_F=9.83308E-14 vabs_V=1.75119 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0_XDN vfwd_V=-1.54881 id_A=-1.96936E-12 cd_F=1.6451E-13 vabs_V=1.54881 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0_XDLP vfwd_V=-1.75119 id_A=-1.75849E-12 cd_F=5.6747E-15 vabs_V=1.75119 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0_XDLN vfwd_V=-1.54881 id_A=-1.57417E-12 cd_F=8.6288E-15 vabs_V=1.54881 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0_XRS vabs_V=9.78611E-11 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i1.33333e-3 i_forced_A=-1.33333e-3 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-0.736785 vrxg_V=-0.714296 i_kcl_A=-0.00133333 i_kcl_err_A=-1.90423E-12
+RESULT dcop_sn_i1.33333e-3_XDP vfwd_V=-4.03678 id_A=-4.07052E-12 cd_F=7.81748E-14 vabs_V=4.03678 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-3_XDN vfwd_V=0.736785 id_A=0.00129093 cd_F=5.26298E-13 vabs_V=0.736785 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-3_XDLP vfwd_V=-4.0143 id_A=-4.0216E-12 cd_F=4.54069E-15 vabs_V=4.0143 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-3_XDLN vfwd_V=0.714296 id_A=4.2397E-05 cd_F=2.62757E-14 vabs_V=0.714296 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-3_XRS vabs_V=0.0224884 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i1.33333e-2 i_forced_A=-1.33333e-2 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-0.872583 vrxg_V=-0.776591 i_kcl_A=-0.0133333 i_kcl_err_A=-7.34454E-11
+RESULT dcop_sn_i1.33333e-2_XDP vfwd_V=-4.17258 id_A=-4.20632E-12 cd_F=7.7412E-14 vabs_V=4.17258 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-2_XDN vfwd_V=0.872583 id_A=0.0131517 cd_F=5.60359E-13 vabs_V=0.872583 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-2_XDLP vfwd_V=-4.07659 id_A=-4.0839E-12 cd_F=4.52048E-15 vabs_V=4.07659 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-2_XDLN vfwd_V=0.776591 id_A=0.000181579 cd_F=2.73431E-14 vabs_V=0.776591 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-2_XRS vabs_V=0.095992 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i1.33333e-1 i_forced_A=-1.33333e-1 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-1.53351 vrxg_V=-0.93584 i_kcl_A=-0.133333 i_kcl_err_A=-5.05764E-11
+RESULT dcop_sn_i1.33333e-1_XDP vfwd_V=-4.83351 id_A=-4.86724E-12 cd_F=7.40721E-14 vabs_V=4.83351 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-1_XDN vfwd_V=1.53351 id_A=0.132163 cd_F=5.94224E-13 vabs_V=1.53351 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-1_XDLP vfwd_V=-4.23584 id_A=-4.24315E-12 cd_F=4.47038E-15 vabs_V=4.23584 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-1_XDLN vfwd_V=0.93584 id_A=0.00116987 cd_F=2.87102E-14 vabs_V=0.93584 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333e-1_XRS vabs_V=0.597667 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.3 i_forced_A=-0.3 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.37111 vrxg_V=-1.10309 i_kcl_A=-0.3 i_kcl_err_A=-2.83863E-09
+RESULT dcop_sn_i0.3_XDP vfwd_V=-5.67111 id_A=-5.70485E-12 cd_F=7.05425E-14 vabs_V=5.67111 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.3_XDN vfwd_V=2.37111 id_A=0.297398 cd_F=6.06129E-13 vabs_V=2.37111 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.3_XDLP vfwd_V=-4.40309 id_A=-4.41039E-12 cd_F=4.42006E-15 vabs_V=4.40309 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.3_XDLN vfwd_V=1.10309 id_A=0.00260218 cd_F=2.92969E-14 vabs_V=1.10309 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.3_XRS vabs_V=1.26803 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.38 i_forced_A=-0.38 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.76806 vrxg_V=-1.1781 i_kcl_A=-0.38 i_kcl_err_A=-1.63828E-09
+RESULT dcop_sn_i0.38_XDP vfwd_V=-6.06806 id_A=-6.1018E-12 cd_F=6.9082E-14 vabs_V=6.06806 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.38_XDN vfwd_V=2.76806 id_A=0.376713 cd_F=6.096E-13 vabs_V=2.76806 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.38_XDLP vfwd_V=-4.4781 id_A=-4.4854E-12 cd_F=4.39821E-15 vabs_V=4.4781 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.38_XDLN vfwd_V=1.1781 id_A=0.00328716 cd_F=2.94684E-14 vabs_V=1.1781 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.38_XRS vabs_V=1.58997 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.39 i_forced_A=-0.39 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.81758 vrxg_V=-1.18706 i_kcl_A=-0.39 i_kcl_err_A=-1.79045E-09
+RESULT dcop_sn_i0.39_XDP vfwd_V=-6.11758 id_A=-6.15131E-12 cd_F=6.8908E-14 vabs_V=6.11758 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.39_XDN vfwd_V=2.81758 id_A=0.38663 cd_F=6.09982E-13 vabs_V=2.81758 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.39_XDLP vfwd_V=-4.48706 id_A=-4.49436E-12 cd_F=4.39563E-15 vabs_V=4.48706 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.39_XDLN vfwd_V=1.18706 id_A=0.00337 cd_F=2.94867E-14 vabs_V=1.18706 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.39_XRS vabs_V=1.63052 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.395 i_forced_A=-0.395 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.84233 vrxg_V=-1.19149 i_kcl_A=-0.395 i_kcl_err_A=-1.87032E-09
+RESULT dcop_sn_i0.395_XDP vfwd_V=-6.14233 id_A=-6.17606E-12 cd_F=6.88216E-14 vabs_V=6.14233 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.395_XDN vfwd_V=2.84233 id_A=0.391589 cd_F=6.10169E-13 vabs_V=2.84233 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.395_XDLP vfwd_V=-4.49149 id_A=-4.4988E-12 cd_F=4.39435E-15 vabs_V=4.49149 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.395_XDLN vfwd_V=1.19149 id_A=0.00341107 cd_F=2.94956E-14 vabs_V=1.19149 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.395_XRS vabs_V=1.65084 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.4 i_forced_A=-0.4 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.86707 vrxg_V=-1.19589 i_kcl_A=-0.4 i_kcl_err_A=-1.95252E-09
+RESULT dcop_sn_i0.4_XDP vfwd_V=-6.16707 id_A=-6.20081E-12 cd_F=6.87357E-14 vabs_V=6.16707 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.4_XDN vfwd_V=2.86707 id_A=0.396548 cd_F=6.10353E-13 vabs_V=2.86707 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.4_XDLP vfwd_V=-4.49589 id_A=-4.5032E-12 cd_F=4.39309E-15 vabs_V=4.49589 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.4_XDLN vfwd_V=1.19589 id_A=0.00345189 cd_F=2.95043E-14 vabs_V=1.19589 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.4_XRS vabs_V=1.67118 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.42 i_forced_A=-0.42 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-2.96602 vrxg_V=-1.21316 i_kcl_A=-0.42 i_kcl_err_A=-2.30558E-09
+RESULT dcop_sn_i0.42_XDP vfwd_V=-6.26602 id_A=-6.29975E-12 cd_F=6.83962E-14 vabs_V=6.26602 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.42_XDN vfwd_V=2.96602 id_A=0.416388 cd_F=6.1107E-13 vabs_V=2.96602 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.42_XDLP vfwd_V=-4.51316 id_A=-4.52046E-12 cd_F=4.38814E-15 vabs_V=4.51316 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.42_XDLN vfwd_V=1.21316 id_A=0.00361238 cd_F=2.95377E-14 vabs_V=1.21316 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.42_XRS vabs_V=1.75286 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i0.5 i_forced_A=-0.5 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-3.36126 vrxg_V=-1.27837 i_kcl_A=-0.5 i_kcl_err_A=-3.99489E-09
+RESULT dcop_sn_i0.5_XDP vfwd_V=-6.66126 id_A=-6.69499E-12 cd_F=6.71027E-14 vabs_V=6.66126 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.5_XDN vfwd_V=3.36126 id_A=0.495776 cd_F=6.13632E-13 vabs_V=3.36126 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.5_XDLP vfwd_V=-4.57837 id_A=-4.58568E-12 cd_F=4.36966E-15 vabs_V=4.57837 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.5_XDLN vfwd_V=1.27837 id_A=0.00422387 cd_F=2.96524E-14 vabs_V=1.27837 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i0.5_XRS vabs_V=2.08288 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i6.66667e-1 i_forced_A=-6.66667e-1 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-4.18167 vrxg_V=-1.42222 i_kcl_A=-0.666674 i_kcl_err_A=-6.97846E-06
+RESULT dcop_sn_i6.66667e-1_XDP vfwd_V=-7.48167 id_A=-7.5154E-12 cd_F=6.46949E-14 vabs_V=7.48167 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i6.66667e-1_XDN vfwd_V=4.18167 id_A=0.661073 cd_F=6.17857E-13 vabs_V=4.18167 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i6.66667e-1_XDLP vfwd_V=-4.72222 id_A=-4.72953E-12 cd_F=4.32994E-15 vabs_V=4.72222 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i6.66667e-1_XDLN vfwd_V=1.42222 id_A=0.00560099 cd_F=2.98595E-14 vabs_V=1.42222 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i6.66667e-1_XRS vabs_V=2.75944 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i1.0 i_forced_A=-1.0 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-5.81682 vrxg_V=-1.70388 i_kcl_A=-1 i_kcl_err_A=-2.99457E-06
+RESULT dcop_sn_i1.0_XDP vfwd_V=-9.11682 id_A=-9.15055E-12 cd_F=6.0747E-14 vabs_V=9.11682 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.0_XDN vfwd_V=5.81682 id_A=0.991673 cd_F=6.23812E-13 vabs_V=5.81682 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.0_XDLP vfwd_V=-5.00388 id_A=-5.01119E-12 cd_F=4.25614E-15 vabs_V=5.00388 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.0_XDLN vfwd_V=1.70388 id_A=0.00832987 cd_F=3.01509E-14 vabs_V=1.70388 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.0_XRS vabs_V=4.11294 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT dcop_sn_i1.33333 i_forced_A=-1.33333 i_esd2_pk_A=1.33333 vddio_V=3.3 vpad_V=-7.44805 vrxg_V=-1.98092 i_kcl_A=-1.33334 i_kcl_err_A=-6.15088E-06
+RESULT dcop_sn_i1.33333_XDP vfwd_V=-10.7481 id_A=-1.07818E-11 cd_F=5.76064E-14 vabs_V=10.7481 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333_XDN vfwd_V=7.44805 id_A=1.32227 cd_F=6.28038E-13 vabs_V=7.44805 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333_XDLP vfwd_V=-5.28092 id_A=-5.28823E-12 cd_F=4.18819E-15 vabs_V=5.28092 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333_XDLN vfwd_V=1.98092 id_A=0.0110633 cd_F=3.03592E-14 vabs_V=1.98092 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT dcop_sn_i1.33333_XRS vabs_V=5.46713 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sp_vddio2.97 i_forced_A=1.33333 i_esd2_pk_A=1.33333 vddio_V=2.97 vpad_V=8.05143 vrxg_V=4.38988 i_kcl_A=1.33333 i_kcl_err_A=4.3504E-07
+RESULT supply_sp_vddio2.97_XDP vfwd_V=5.08143 id_A=1.32591 cd_F=3.52009E-13 vabs_V=5.08143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio2.97_XDN vfwd_V=-8.05143 id_A=-8.47198E-12 cd_F=9.18378E-14 vabs_V=8.05143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio2.97_XDLP vfwd_V=1.41988 id_A=0.00741877 cd_F=1.82765E-14 vabs_V=1.41988 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio2.97_XDLN vfwd_V=-4.38988 id_A=-4.41524E-12 cd_F=6.19596E-15 vabs_V=4.38988 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio2.97_XRS vabs_V=3.66155 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sn_vddio2.97 i_forced_A=-1.33333 i_esd2_pk_A=1.33333 vddio_V=2.97 vpad_V=-7.44805 vrxg_V=-1.98091 i_kcl_A=-1.33333 i_kcl_err_A=-7.02634E-08
+RESULT supply_sn_vddio2.97_XDP vfwd_V=-10.4181 id_A=-1.04518E-11 cd_F=5.8191E-14 vabs_V=10.4181 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio2.97_XDN vfwd_V=7.44805 id_A=1.32227 cd_F=6.28038E-13 vabs_V=7.44805 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio2.97_XDLP vfwd_V=-4.95091 id_A=-4.95822E-12 cd_F=4.26964E-15 vabs_V=4.95091 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio2.97_XDLN vfwd_V=1.98091 id_A=0.0110573 cd_F=3.03588E-14 vabs_V=1.98091 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio2.97_XRS vabs_V=5.46714 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sp_vddio3.63 i_forced_A=1.33333 i_esd2_pk_A=1.33333 vddio_V=3.63 vpad_V=8.71143 vrxg_V=5.04989 i_kcl_A=1.33333 i_kcl_err_A=3.30078E-06
+RESULT supply_sp_vddio3.63_XDP vfwd_V=5.08143 id_A=1.32591 cd_F=3.52009E-13 vabs_V=5.08143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio3.63_XDN vfwd_V=-8.71143 id_A=-9.13198E-12 cd_F=8.90241E-14 vabs_V=8.71143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio3.63_XDLP vfwd_V=1.41989 id_A=0.00742162 cd_F=1.82767E-14 vabs_V=1.41989 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio3.63_XDLN vfwd_V=-5.04989 id_A=-5.07525E-12 cd_F=5.90059E-15 vabs_V=5.04989 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio3.63_XRS vabs_V=3.66153 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sn_vddio3.63 i_forced_A=-1.33333 i_esd2_pk_A=1.33333 vddio_V=3.63 vpad_V=-7.44805 vrxg_V=-1.98092 i_kcl_A=-1.33334 i_kcl_err_A=-5.84299E-06
+RESULT supply_sn_vddio3.63_XDP vfwd_V=-11.0781 id_A=-1.11118E-11 cd_F=5.7044E-14 vabs_V=11.0781 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio3.63_XDN vfwd_V=7.44805 id_A=1.32227 cd_F=6.28038E-13 vabs_V=7.44805 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio3.63_XDLP vfwd_V=-5.61092 id_A=-5.61823E-12 cd_F=4.11257E-15 vabs_V=5.61092 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio3.63_XDLN vfwd_V=1.98092 id_A=0.011063 cd_F=3.03591E-14 vabs_V=1.98092 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio3.63_XRS vabs_V=5.46713 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sp_vddio5.0 i_forced_A=1.33333 i_esd2_pk_A=1.33333 vddio_V=5.0 vpad_V=10.0814 vrxg_V=6.41988 i_kcl_A=1.33333 i_kcl_err_A=3.91602E-07
+RESULT supply_sp_vddio5.0_XDP vfwd_V=5.08143 id_A=1.32591 cd_F=3.52009E-13 vabs_V=5.08143 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio5.0_XDN vfwd_V=-10.0814 id_A=-1.0502E-11 cd_F=8.39981E-14 vabs_V=10.0814 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio5.0_XDLP vfwd_V=1.41988 id_A=0.00741873 cd_F=1.82765E-14 vabs_V=1.41988 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio5.0_XDLN vfwd_V=-6.41988 id_A=-6.44524E-12 cd_F=5.41903E-15 vabs_V=6.41988 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sp_vddio5.0_XRS vabs_V=3.66155 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT supply_sn_vddio5.0 i_forced_A=-1.33333 i_esd2_pk_A=1.33333 vddio_V=5.0 vpad_V=-7.44795 vrxg_V=-1.9809 i_kcl_A=-1.33333 i_kcl_err_A=-2.60469E-06
+RESULT supply_sn_vddio5.0_XDP vfwd_V=-12.448 id_A=-2.01764E-05 cd_F=5.49185E-14 vabs_V=12.448 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio5.0_XDN vfwd_V=7.44795 id_A=1.32225 cd_F=6.28038E-13 vabs_V=7.44795 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio5.0_XDLP vfwd_V=-6.9809 id_A=-6.98821E-12 cd_F=3.84758E-15 vabs_V=6.9809 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio5.0_XDLN vfwd_V=1.9809 id_A=0.0110596 cd_F=3.03589E-14 vabs_V=1.9809 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT supply_sn_vddio5.0_XRS vabs_V=5.46705 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vddio                                      3.3
+vddio5                                       5
+pad_sp                                 1.54881
+rxg_sp                                 1.54881
+xsp.xrs.ra                             1.54881
+pad_sn                                 1.54881
+rxg_sn                                 1.54881
+xsn.xrs.ra                             1.54881
+g_pa                                         0
+h_pa                                   1.54882
+pad_pa                                 1.54882
+rxg_pa                                 1.54882
+xpa.xrs.ra                             1.54882
+g_pb                                         0
+h_pb                                   1.54882
+pad_pb                                 1.54882
+rxg_pb                                 1.54882
+xpb.xrs.ra                             1.54882
+g_pc                                         0
+h_pc                                0.00653573
+pad_pc                              0.00653573
+rxg_pc                              0.00653573
+xpc.xrs.ra                          0.00653573
+g_pd                                         0
+h_pd                                         5
+pad_pd                                       5
+rxg_pd                                       5
+xpd.xrs.ra                                   5
+g_pe                                         0
+h_pe                                     -0.05
+pad_pe                                   -0.05
+rxg_pe                                   -0.05
+xpe.xrs.ra                               -0.05
+g_na                                         0
+h_na                                   1.54882
+pad_na                                 1.54882
+rxg_na                                 1.54882
+xna.xrs.ra                             1.54882
+g_nb                                         0
+h_nb                                   1.54881
+pad_nb                                 1.54881
+rxg_nb                                 1.54881
+xnb.xrs.ra                             1.54881
+g_nc                                         0
+h_nc                                0.00653573
+pad_nc                              0.00653573
+rxg_nc                              0.00653573
+xnc.xrs.ra                          0.00653573
+g_nd                                         0
+h_nd                                         5
+pad_nd                                       5
+rxg_nd                                       5
+xnd.xrs.ra                                   5
+g_ne                                         0
+h_ne                                     -0.05
+pad_ne                                   -0.05
+rxg_ne                                   -0.05
+xne.xrs.ra                               -0.05
+g_qp                                         0
+h_qp                                   2.39882
+pad_qp                                 2.39882
+rxg_qp                                 2.39882
+xqp.xrs.ra                             2.39882
+g_qn                                         0
+h_qn                                   2.39882
+pad_qn                                 2.39882
+rxg_qn                                 2.39882
+xqn.xrs.ra                             2.39882
+g_gr                                         0
+h_gr                                         0
+m_gr                                         0
+g_gc                                         0
+h_gc                                         0
+c_gc                                         0
+vg_gc#branch                                 0
+vm_gr#branch                                 0
+vg_gr#branch                                 0
+vg_qn#branch                                 0
+vg_qp#branch                                 0
+vg_ne#branch                                 0
+vg_nd#branch                                 0
+vg_nc#branch                                 0
+vg_nb#branch                                 0
+vg_na#branch                                 0
+vg_pe#branch                                 0
+vg_pd#branch                                 0
+vg_pc#branch                                 0
+vg_pb#branch                                 0
+vg_pa#branch                                 0
+vddio5#branch                     -1.04868e-11
+vddio#branch                            0.4634
+
+
+No. of Data Rows : 20056
+RESULT pulse_pa vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=natural_operating_point ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32835 t_ipk_s=5.01E-08 vpad_min_V=1.54882 vpad_max_V=8.3675 vpad_excursion_V=6.81868 conducting=XDP vfwd_cond_at_ipk_V=5.05539 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_pa_XDP vfwd_at_ipk_V=5.05539 id_at_ipk_A=1.31729 vfwd_max_V=5.0675 vrev_max_V=1.75118 vabs_max_V=5.0675 id_min_A=-1.78537E-12 id_max_A=1.32131 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pa_XDN vfwd_at_ipk_V=-8.3675 id_at_ipk_A=-0.00363898 vfwd_max_V=-1.54882 vrev_max_V=8.3675 vabs_max_V=8.3675 id_min_A=-0.050553 id_max_A=0.000436161 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pa_XDLP vfwd_at_ipk_V=1.41487 id_at_ipk_A=0.0073429 vfwd_max_V=1.41851 vrev_max_V=1.75118 vabs_max_V=1.75118 id_min_A=-1.7585E-12 id_max_A=0.00739715 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pa_XDLN vfwd_at_ipk_V=-4.71851 id_at_ipk_A=-2.72697E-05 vfwd_max_V=-1.54882 vrev_max_V=4.71851 vabs_max_V=4.71851 id_min_A=-0.0016427 id_max_A=1.51973E-05 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pa_XRS vabs_V=3.64899 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_pb vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=500n rail=vddio vddio_V=3.3 state=natural_operating_point_fired_at_500ns ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32835 t_ipk_s=5.001E-07 vpad_min_V=1.54882 vpad_max_V=8.36712 vpad_excursion_V=6.8183 conducting=XDP vfwd_cond_at_ipk_V=5.05531 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_pb_XDP vfwd_at_ipk_V=5.05531 id_at_ipk_A=1.31962 vfwd_max_V=5.06712 vrev_max_V=1.75118 vabs_max_V=5.06712 id_min_A=-1.78537E-12 id_max_A=1.32119 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pb_XDN vfwd_at_ipk_V=-8.36712 id_at_ipk_A=-0.00314591 vfwd_max_V=-1.54882 vrev_max_V=8.36712 vabs_max_V=8.36712 id_min_A=-0.0462004 id_max_A=0.000499834 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pb_XDLP vfwd_at_ipk_V=1.41463 id_at_ipk_A=0.00733495 vfwd_max_V=1.41849 vrev_max_V=1.75118 vabs_max_V=1.75118 id_min_A=-1.75851E-12 id_max_A=0.00739692 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pb_XDLN vfwd_at_ipk_V=-4.71849 id_at_ipk_A=-3.09735E-05 vfwd_max_V=-1.54882 vrev_max_V=4.71849 vabs_max_V=4.71849 id_min_A=-0.00173749 id_max_A=2.04266E-05 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pb_XRS vabs_V=3.64863 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_pc vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=natural_operating_point_plus_1Gohm_pad_bleed ic_pad_rxg_V=none pad_bleed_1Gohm=1 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32733 t_ipk_s=5.01E-08 vpad_min_V=0.00653573 vpad_max_V=8.36438 vpad_excursion_V=8.35784 conducting=XDP vfwd_cond_at_ipk_V=5.05211 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_pc_XDP vfwd_at_ipk_V=5.05211 id_at_ipk_A=1.3166 vfwd_max_V=5.06438 vrev_max_V=3.29346 vabs_max_V=5.06438 id_min_A=-3.3272E-12 id_max_A=1.32028 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pc_XDN vfwd_at_ipk_V=-8.36438 id_at_ipk_A=-0.00340479 vfwd_max_V=-0.00653573 vrev_max_V=8.36438 vabs_max_V=8.36438 id_min_A=-0.0734658 id_max_A=0.0004216 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pc_XDLP vfwd_at_ipk_V=1.41423 id_at_ipk_A=0.00734163 vfwd_max_V=1.41815 vrev_max_V=3.29346 vabs_max_V=3.29346 id_min_A=-3.30077E-12 id_max_A=0.00739137 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pc_XDLN vfwd_at_ipk_V=-4.71815 id_at_ipk_A=-2.14322E-05 vfwd_max_V=-0.00653573 vrev_max_V=4.71815 vabs_max_V=4.71815 id_min_A=-0.00276438 id_max_A=1.60496E-05 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pc_XRS vabs_V=3.64622 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_pd vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=forced_ic_diagnostic_not_a_result ic_pad_rxg_V=5 pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.33048 t_ipk_s=5.01E-08 vpad_min_V=3.99567 vpad_max_V=8.37391 vpad_excursion_V=4.37824 conducting=XDP vfwd_cond_at_ipk_V=5.06183 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_pd_XDP vfwd_at_ipk_V=5.06183 id_at_ipk_A=1.31943 vfwd_max_V=5.07391 vrev_max_V=-0.695674 vabs_max_V=5.07391 id_min_A=1.24604E-05 id_max_A=1.32343 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pd_XDN vfwd_at_ipk_V=-8.37391 id_at_ipk_A=-0.00363097 vfwd_max_V=-3.99567 vrev_max_V=8.37391 vabs_max_V=8.37391 id_min_A=-0.00967301 id_max_A=0.0697262 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pd_XDLP vfwd_at_ipk_V=1.41568 id_at_ipk_A=0.00735407 vfwd_max_V=1.7 vrev_max_V=-0.694299 vabs_max_V=1.7 id_min_A=-3.48418E-06 id_max_A=0.0118136 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pd_XDLN vfwd_at_ipk_V=-4.71926 id_at_ipk_A=-2.93281E-05 vfwd_max_V=-3.9943 vrev_max_V=5 vabs_max_V=5 id_min_A=-0.000124331 id_max_A=0.00329747 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pd_XRS vabs_V=3.65465 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_pe vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=forced_ic_diagnostic_not_a_result ic_pad_rxg_V=-0.05 pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32729 t_ipk_s=5.01E-08 vpad_min_V=-0.05 vpad_max_V=8.36426 vpad_excursion_V=8.41426 conducting=XDP vfwd_cond_at_ipk_V=5.05196 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_pe_XDP vfwd_at_ipk_V=5.05196 id_at_ipk_A=1.31661 vfwd_max_V=5.06426 vrev_max_V=3.35 vabs_max_V=5.06426 id_min_A=-3.38373E-12 id_max_A=1.32024 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pe_XDN vfwd_at_ipk_V=-8.36426 id_at_ipk_A=-0.0033759 vfwd_max_V=0.05 vrev_max_V=8.36426 vabs_max_V=8.36426 id_min_A=-0.0742693 id_max_A=0.00042004 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_pe_XDLP vfwd_at_ipk_V=1.41415 id_at_ipk_A=0.00734305 vfwd_max_V=1.41814 vrev_max_V=3.35 vabs_max_V=3.35 id_min_A=-3.37082E-12 id_max_A=0.00739106 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pe_XDLN vfwd_at_ipk_V=-4.71814 id_at_ipk_A=-1.92768E-05 vfwd_max_V=0.05 vrev_max_V=4.71814 vabs_max_V=4.71814 id_min_A=-0.00282109 id_max_A=1.69181E-05 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_pe_XRS vabs_V=3.64612 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_na vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=natural_operating_point ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32693 t_ipk_s=5.01E-08 vpad_min_V=-7.41816 vpad_max_V=1.54882 vpad_excursion_V=8.96697 conducting=XDN vfwd_cond_at_ipk_V=7.3979 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_na_XDP vfwd_at_ipk_V=-10.7182 id_at_ipk_A=-0.00385594 vfwd_max_V=-1.75118 vrev_max_V=10.7182 vabs_max_V=10.7182 id_min_A=-0.0299156 id_max_A=0.000377459 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_na_XDN vfwd_at_ipk_V=7.3979 id_at_ipk_A=1.31203 vfwd_max_V=7.41816 vrev_max_V=1.54882 vabs_max_V=7.41816 id_min_A=-1.97023E-12 id_max_A=1.31621 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_na_XDLP vfwd_at_ipk_V=-5.27648 id_at_ipk_A=-4.17405E-05 vfwd_max_V=-1.75118 vrev_max_V=5.27648 vabs_max_V=5.27648 id_min_A=-0.00104362 id_max_A=6.34636E-06 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_na_XDLN vfwd_at_ipk_V=1.96797 id_at_ipk_A=0.0109303 vfwd_max_V=1.97648 vrev_max_V=1.54882 vabs_max_V=1.97648 id_min_A=-1.57418E-12 id_max_A=0.0110133 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_na_XRS vabs_V=5.44168 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_nb vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=500n rail=vddio vddio_V=3.3 state=natural_operating_point_fired_at_500ns ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32693 t_ipk_s=5.001E-07 vpad_min_V=-7.4175 vpad_max_V=1.54881 vpad_excursion_V=8.96631 conducting=XDN vfwd_cond_at_ipk_V=7.39871 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_nb_XDP vfwd_at_ipk_V=-10.7175 id_at_ipk_A=-0.00340742 vfwd_max_V=-1.75119 vrev_max_V=10.7175 vabs_max_V=10.7175 id_min_A=-0.0283264 id_max_A=0.00027829 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nb_XDN vfwd_at_ipk_V=7.39871 id_at_ipk_A=1.31339 vfwd_max_V=7.4175 vrev_max_V=1.54881 vabs_max_V=7.4175 id_min_A=-1.96972E-12 id_max_A=1.31608 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nb_XDLP vfwd_at_ipk_V=-5.27639 id_at_ipk_A=-5.41246E-05 vfwd_max_V=-1.75119 vrev_max_V=5.27639 vabs_max_V=5.27639 id_min_A=-0.00111172 id_max_A=6.64363E-06 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nb_XDLN vfwd_at_ipk_V=1.96726 id_at_ipk_A=0.0109218 vfwd_max_V=1.97639 vrev_max_V=1.54881 vabs_max_V=1.97639 id_min_A=-1.57418E-12 id_max_A=0.0110124 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_nb_XRS vabs_V=5.44112 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_nc vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=natural_operating_point_plus_1Gohm_pad_bleed ic_pad_rxg_V=none pad_bleed_1Gohm=1 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32795 t_ipk_s=5.01E-08 vpad_min_V=-7.42314 vpad_max_V=0.00653573 vpad_excursion_V=7.42968 conducting=XDN vfwd_cond_at_ipk_V=7.40304 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_nc_XDP vfwd_at_ipk_V=-10.7231 id_at_ipk_A=-0.00379252 vfwd_max_V=-3.29346 vrev_max_V=10.7231 vabs_max_V=10.7231 id_min_A=-0.0161419 id_max_A=0.000373329 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nc_XDN vfwd_at_ipk_V=7.40304 id_at_ipk_A=1.31312 vfwd_max_V=7.42314 vrev_max_V=0.00653573 vabs_max_V=7.42314 id_min_A=-8.12196E-14 id_max_A=1.31722 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nc_XDLP vfwd_at_ipk_V=-5.27734 id_at_ipk_A=-4.51345E-05 vfwd_max_V=-3.29346 vrev_max_V=5.27734 vabs_max_V=5.27734 id_min_A=-0.000408322 id_max_A=6.59672E-06 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nc_XDLN vfwd_at_ipk_V=1.96871 id_at_ipk_A=0.0109369 vfwd_max_V=1.97734 vrev_max_V=0.00653573 vabs_max_V=1.97734 id_min_A=-1.10385E-14 id_max_A=0.0110219 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_nc_XRS vabs_V=5.4458 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_nd vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=forced_ic_diagnostic_not_a_result ic_pad_rxg_V=5 pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.3248 t_ipk_s=5.01E-08 vpad_min_V=-7.40782 vpad_max_V=5 vpad_excursion_V=12.4078 conducting=XDN vfwd_cond_at_ipk_V=7.38707 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_nd_XDP vfwd_at_ipk_V=-10.7078 id_at_ipk_A=-0.00410061 vfwd_max_V=1.7 vrev_max_V=10.7078 vabs_max_V=10.7078 id_min_A=-0.0540977 id_max_A=0.219886 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nd_XDN vfwd_at_ipk_V=7.38707 id_at_ipk_A=1.30973 vfwd_max_V=7.40782 vrev_max_V=5 vabs_max_V=7.40782 id_min_A=-2.63721E-05 id_max_A=1.31412 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nd_XDLP vfwd_at_ipk_V=-5.27469 id_at_ipk_A=-2.41317E-05 vfwd_max_V=1.7 vrev_max_V=5.27469 vabs_max_V=5.27469 id_min_A=-0.00250324 id_max_A=0.0118136 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_nd_XDLN vfwd_at_ipk_V=1.96623 id_at_ipk_A=0.0109363 vfwd_max_V=1.97469 vrev_max_V=5 vabs_max_V=5 id_min_A=-3.52834E-05 id_max_A=0.0109953 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_nd_XRS vabs_V=5.43313 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_ne vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio vddio_V=3.3 state=forced_ic_diagnostic_not_a_result ic_pad_rxg_V=-0.05 pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32799 t_ipk_s=5.01E-08 vpad_min_V=-7.42333 vpad_max_V=-0.05 vpad_excursion_V=7.37333 conducting=XDN vfwd_cond_at_ipk_V=7.40321 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_ne_XDP vfwd_at_ipk_V=-10.7233 id_at_ipk_A=-0.00379929 vfwd_max_V=-3.35 vrev_max_V=10.7233 vabs_max_V=10.7233 id_min_A=-0.0154426 id_max_A=0.000373791 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_ne_XDN vfwd_at_ipk_V=7.40321 id_at_ipk_A=1.31315 vfwd_max_V=7.42333 vrev_max_V=-0.05 vabs_max_V=7.42333 id_min_A=-4.17192E-12 id_max_A=1.31726 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_ne_XDLP vfwd_at_ipk_V=-5.27737 id_at_ipk_A=-4.67563E-05 vfwd_max_V=-3.35 vrev_max_V=5.27737 vabs_max_V=5.27737 id_min_A=-0.000414182 id_max_A=6.61584E-06 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_ne_XDLN vfwd_at_ipk_V=1.96882 id_at_ipk_A=0.010938 vfwd_max_V=1.97737 vrev_max_V=-0.05 vabs_max_V=1.97737 id_min_A=-1.87315E-12 id_max_A=0.0110222 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_ne_XRS vabs_V=5.44596 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_qp vhbm_V=2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio5 vddio_V=5.0 state=natural_operating_point ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32779 t_ipk_s=5.01E-08 vpad_min_V=2.39882 vpad_max_V=10.0657 vpad_excursion_V=7.66689 conducting=XDP vfwd_cond_at_ipk_V=5.05465 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_qp_XDP vfwd_at_ipk_V=5.05465 id_at_ipk_A=1.31682 vfwd_max_V=5.06571 vrev_max_V=2.60118 vabs_max_V=5.06571 id_min_A=-2.63507E-12 id_max_A=1.32072 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qp_XDN vfwd_at_ipk_V=-10.0657 id_at_ipk_A=-0.00357635 vfwd_max_V=-2.39882 vrev_max_V=10.0657 vabs_max_V=10.0657 id_min_A=-0.0544627 id_max_A=0.000407498 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qp_XDLP vfwd_at_ipk_V=1.41521 id_at_ipk_A=0.00733665 vfwd_max_V=1.4183 vrev_max_V=2.60118 vabs_max_V=2.60118 id_min_A=-2.60851E-12 id_max_A=0.00739422 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_qp_XDLN vfwd_at_ipk_V=-6.4183 id_at_ipk_A=-3.53339E-05 vfwd_max_V=-2.39882 vrev_max_V=6.4183 vabs_max_V=6.4183 id_min_A=-0.00187509 id_max_A=2.07413E-05 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qp_XRS vabs_V=3.64741 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+RESULT pulse_qn vhbm_V=-2000 c_F=100p r_ohm=1500 decay_tau_s=1.5e-7 t_fire_s=50n rail=vddio5 vddio_V=5.0 state=natural_operating_point ic_pad_rxg_V=none pad_bleed_1Gohm=0 i_esd2_pk_A=1.33333 ipulse_pk_A=1.32636 t_ipk_s=5.01E-08 vpad_min_V=-7.41523 vpad_max_V=2.39882 vpad_excursion_V=9.81405 conducting=XDN vfwd_cond_at_ipk_V=7.39596 fwd_sign=positive pulse_forward_drop=developed
+RESULT pulse_qn_XDP vfwd_at_ipk_V=-12.4152 id_at_ipk_A=-0.00369959 vfwd_max_V=-2.60118 vrev_max_V=12.4152 vabs_max_V=12.4152 id_min_A=-0.03171 id_max_A=0.00034336 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qn_XDN vfwd_at_ipk_V=7.39596 id_at_ipk_A=1.31164 vfwd_max_V=7.41523 vrev_max_V=2.39882 vabs_max_V=7.41523 id_min_A=-2.81946E-12 id_max_A=1.31562 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qn_XDLP vfwd_at_ipk_V=-6.97599 id_at_ipk_A=-5.40121E-05 vfwd_max_V=-2.60118 vrev_max_V=6.97599 vabs_max_V=6.97599 id_min_A=-0.00120222 id_max_A=6.66961E-06 validity=outside_model_validity current_validity=no_current_validity_range_on_record
+RESULT pulse_qn_XDLN vfwd_at_ipk_V=1.96776 id_at_ipk_A=0.0109192 vfwd_max_V=1.97599 vrev_max_V=2.39882 vabs_max_V=2.39882 id_min_A=-2.42418E-12 id_max_A=0.0110087 validity=within_esd7_model_range current_validity=no_current_validity_range_on_record
+RESULT pulse_qn_XRS vabs_V=5.43924 validity=no_validity_range_on_record current_validity=no_current_validity_range_on_record
+ngspice-47 done

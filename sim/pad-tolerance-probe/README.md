@@ -15,7 +15,7 @@ gate G1, at this one corner. It does not mean 5.5 V tolerant.**
 
 ```sh
 bash sim/pad-tolerance-probe/run.sh /tmp/x        # ~15 s; default OUTDIR .../record
-diff -r sim/pad-tolerance-probe/record /tmp/x     # empty unless tool versions differ
+diff -r sim/pad-tolerance-probe/record-pd2nw-11v0 /tmp/x  # empty unless tool versions differ
 ```
 
 ## What is checked
@@ -31,7 +31,9 @@ error. The ranges are those of
 - each diode: magnitude up to 5.0 V. This includes the n-well to substrate
   junctions of the candidate's three separate wells
   (`model__parasitic__diode_ps2nw`). The foundry page gives that model the same
-  range; decision 0004's table does not name it.
+  range; decision 0004's table does not name it. The drawn cell's
+  `diode_pd2nw_11v0` (since #340) is judged the same way: decision 0004 states
+  the 5.0 V range for the 11 V variants.
 
 An offset below 1 µV at an endpoint counts as zero. The largest the candidate
 shows is 1.3 nV. The 1.8 V devices and the series resistor are not judged.
@@ -75,6 +77,39 @@ The smallest margins of the candidate at PAD = 5.5 V:
 
 Always-off gates and grounded sources sit on the zero end of a range by design,
 and are not listed.
+
+## Re-recorded with the 11 V pad diodes (2026-12-25, #340)
+
+`record-pd2nw-11v0/` is the same deck after `XDP` and `XDLP` of the drawn cell
+were re-netlisted as `sky130_fd_pr__diode_pd2nw_11v0` (#340).
+`main` at `0b1b4df` reproduces `record/` byte for byte on the host that made
+it (checked 2026-12-25), so `record/` is its baseline. The candidate netlist
+is not changed: it has no layout, and the direction on #340 names the drawn
+`XDP` and `XDLP` only, so its diodes stay `diode_pd2nw_05v5`.
+
+**No verdict differs.** Device for device, the table above reads the same in
+both records: outside at PAD = 5.5 V `XMP`, `XMPU`, `XDN`, `XMP1`, `XMP2`; at
+3.3 V `XMP2`; `XDP`, `XDLP` and `XDLN` within range at every point and over
+both halves of the sweep. What moved is where the receiver gate rests at
+PAD = 5.5 V:
+
+| Drawn cell at PAD = 5.5 V | `record/` | `record-pd2nw-11v0/` | Range |
+|---|---|---|---|
+| `RXG` | 4.372 V | 4.483 V | |
+| `XDLP`, forward | 1.072 V | 1.183 V | 5.0 V |
+| `XDLN`, reverse | 4.372 V | 4.483 V | 5.0 V |
+| `XMN1`, `XMN2`, VGS | 4.372 V | 4.483 V | 5.5 V |
+| `XMP1`, VGS | +1.072 V | +1.183 V | 0 to −5.5 V, outside before and after |
+| `XMP2`, VGS | +3.453 V | +3.564 V | 0 to −5.5 V, outside before and after |
+| Pad current into the cell | 1.055 A | 1.027 A | |
+
+The local diode's saturation current is 42 times smaller on the 11 V card
+(`jsw` 200 times smaller), so for the same current it needs about 0.13 V more
+forward bias (`n·Vt·ln` of the ratio); `RXG` follows, and every receiver
+figure referenced to it. The narrowest margin of the drawn cell shrinks from
+0.63 V to 0.52 V (`XDLN` against 5.0 V). That smaller margin is reported as
+found; nothing was resized. The candidate half of the deck moved only at
+solver-noise level (largest 0.06 %, on figures of 2e-7 V).
 
 ## What this does not show
 

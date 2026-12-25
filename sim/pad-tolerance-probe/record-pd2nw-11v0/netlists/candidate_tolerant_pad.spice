@@ -1,0 +1,57 @@
+* Candidate 5.5 V pad for gate G3 (decision 0002, "Gate G3"). A PROBE NETLIST:
+* it is not in design/, has no schematic and no layout, and every size below is
+* a placeholder, not a proposal. Needs the subcircuits of
+* design/netlists/sky130_ioring_gpio.spice (logic, level shifter, 1.8 V gates).
+*
+* The rule it follows: nothing but NMOS drains, a series resistor and a diode
+* string touches PAD, so no single PMOS or n-well follows PAD to 5.5 V.
+* Same pins as sky130_ioring_gpio. The pad pulls low only (open drain): with no
+* pull-up PMOS on PAD it cannot drive high, and A = 1 leaves it high-Z.
+.subckt tolerant_pad_candidate A OE IE PU PD Y PAD VDDIO VDD VSS
+* ---- control: the drawn logic and level shifters. PG_C has no load here.
+X1 A OE PU PD PG_C NG_C PUN_C PD_C VDD VSS sky130_ioring_gpio_logic
+XL2 NG_C NG VDD VDDIO VSS sky130_ioring_gpio_ls
+XL3 PUN_C PUN VDD VDDIO VSS sky130_ioring_gpio_ls
+XL4 PD_C PDP VDD VDDIO VSS sky130_ioring_gpio_ls
+* ---- pull-low driver and pull-down: the drawn devices, unchanged
+XMN PAD NG VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 mult=10 m=10
+XMPD PAD PDP VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=4 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 mult=1 m=1
+* ---- pull-up: the drawn PMOS, behind an NMOS whose gate is VDDIO
+XMPU PUX PUN VDDIO VDDIO sky130_fd_pr__pfet_g5v0d10v5 L=4 W=2.5 nf=1 ad=0.725 as=0.725 pd=5.58 ps=5.58 mult=1 m=1
+XMNPU PAD VDDIO PUX VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 mult=1 m=1
+* ---- ESD, pad to VDDIO: four diodes in series, each the drawn placeholder area.
+* W1 to W3 are their own n-wells; DW1 to DW3 are those wells' junctions to the
+* substrate. The fourth n-well is VDDIO, as in the drawn cell.
+XDP1 PAD W1 sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60
+XDP2 W1 W2 sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60
+XDP3 W2 W3 sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60
+XDP4 W3 VDDIO sky130_fd_pr__diode_pd2nw_05v5 area=200 perim=60
+DW1 VSS W1 sky130_fd_pr__model__parasitic__diode_ps2nw area=300 pj=80
+DW2 VSS W2 sky130_fd_pr__model__parasitic__diode_ps2nw area=300 pj=80
+DW3 VSS W3 sky130_fd_pr__model__parasitic__diode_ps2nw area=300 pj=80
+* ---- ESD, VSS to pad: the drain junction of an always-off NMOS, 200 um^2 in
+* all (the area of the drawn XDN). Credited for forward conduction only.
+XMNE PAD VSS VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=5 as=1.45 pd=12 ps=10.58 mult=40 m=40
+* ---- secondary stage: series R, then an NMOS that holds RXG below VDDIO, then
+* the drawn local diode pair
+XRS RXP PAD VSS sky130_fd_pr__res_high_po_1p41 L=1.0 mult=1 m=1
+XMNI RXP VDDIO RXG VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 mult=1 m=1
+XDLP RXG VDDIO sky130_fd_pr__diode_pd2nw_05v5 area=10 perim=14
+XDLN VSS RXG sky130_fd_pr__diode_pw2nd_05v5 area=10 perim=14
+* ---- receiver: two inverters with a weak feedback pair for hysteresis. Every
+* 5 V device has its source on a rail, unlike the drawn Schmitt stage.
+XMP1 N1 RXG VDDIO VDDIO sky130_fd_pr__pfet_g5v0d10v5 L=1 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 mult=1 m=1
+XMN1 N1 RXG VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=1 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 mult=1 m=1
+XMP2 N2 N1 VDDIO VDDIO sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 mult=1 m=1
+XMN2 N2 N1 VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 mult=1 m=1
+XMPK N1 N2 VDDIO VDDIO sky130_fd_pr__pfet_g5v0d10v5 L=4 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 mult=1 m=1
+XMNK N1 N2 VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=8 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 mult=1 m=1
+* ---- 3.3 V to 1.8 V: 5 V NMOS inputs, cross-coupled 1.8 V PMOS, then the drawn
+* input-enable gates
+XMN5 RXL N1 VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 mult=1 m=1
+XMN6 RXLB N2 VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 mult=1 m=1
+XMP5 RXL RXLB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 mult=1 m=1
+XMP6 RXLB RXL VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 mult=1 m=1
+X5 RXL IE RXN VDD VSS sky130_ioring_nand2
+X6 RXN Y VDD VSS sky130_ioring_inv
+.ends

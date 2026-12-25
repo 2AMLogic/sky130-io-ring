@@ -61,6 +61,17 @@ range.
 Swapping source and drain does not clear the two pad PMOS: their well would
 then sit 2.2 V below the source.
 
+Re-measured 2026-12-25 with `XDP` and `XDLP` as `diode_pd2nw_11v0`, the flavour
+the pad diodes carry since their well went under `hvi` (#340;
+[`record-pd2nw-11v0`](../../sim/pad-tolerance-probe/record-pd2nw-11v0/record.json),
+[decision 0004](0004-esd-network-topology.md#esd-diode-flavour-2026-12-25)).
+The Result column is unchanged, device for device. Four voltages moved, all
+because the local diode holds the receiver gate at 4.48 V instead of 4.37 V:
+`XMP1` VGS **+1.18 V**, `XMP2` VGS **+3.56 V**, `XMN1` / `XMN2` VGS 4.48 V
+against a 5.5 V range, and `XDLN` at 4.48 V reverse against 5.0 V. The pad
+drives 1.03 A into VDDIO. The candidate in the same record is unchanged to
+solver noise (largest 0.06 %, on figures of 2e-7 V).
+
 ### Already outside at a normal pad
 
 These come from the Schmitt receiver (GF.7) and the VDDIO to VDD step, not from

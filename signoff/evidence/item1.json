@@ -157,7 +157,7 @@
         "role": "source",
         "path": "design/xschem/sky130_ioring_gpio_esd.sch",
         "passed": true,
-        "content_hash": "sha256:58ba9665a0d9296a67ab59a4d076f6d87eba11c0594036dd21a8888f48742631"
+        "content_hash": "sha256:f72d9a74e8a23d67c9c407c9e7473b930b05f7f4a2cc10930d57273a646a7aa7"
       },
       {
         "check": "present",
@@ -395,7 +395,7 @@
         "role": "derived",
         "path": "design/netlists/sky130_ioring_gpio.spice",
         "passed": true,
-        "content_hash": "sha256:93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac"
+        "content_hash": "sha256:83b19922815ff24f968ef2511041aa46e90d122347b46115ca43d74535853c2a"
       },
       {
         "check": "present",
@@ -409,7 +409,7 @@
         "role": "derived",
         "path": "design/netlists/sky130_ioring_gpio_esd.spice",
         "passed": true,
-        "content_hash": "sha256:953e268ab9047d835b563333416f105349f82afc71edb14b7f4253e572d5464f"
+        "content_hash": "sha256:4de43a35741400a65513b700596861290cef6f1f7d852d36376279d929f9e903"
       },
       {
         "check": "present",
@@ -472,7 +472,7 @@
         "role": "derived",
         "path": "design/netlists/sky130_ioring_ring.spice",
         "passed": true,
-        "content_hash": "sha256:81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290"
+        "content_hash": "sha256:8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1"
       },
       {
         "check": "present",
@@ -927,7 +927,7 @@
             "path": "design/netlists/sky130_ioring_gpio.spice",
             "scope": "repo"
           },
-          "content_hash": "sha256:93e923e362f984e26b4bc9996b49b6036f054baaab3afbfe2a177064475eebac"
+          "content_hash": "sha256:83b19922815ff24f968ef2511041aa46e90d122347b46115ca43d74535853c2a"
         },
         {
           "path": {
@@ -941,7 +941,7 @@
             "path": "design/netlists/sky130_ioring_gpio_esd.spice",
             "scope": "repo"
           },
-          "content_hash": "sha256:953e268ab9047d835b563333416f105349f82afc71edb14b7f4253e572d5464f"
+          "content_hash": "sha256:4de43a35741400a65513b700596861290cef6f1f7d852d36376279d929f9e903"
         },
         {
           "path": {
@@ -1004,7 +1004,7 @@
             "path": "design/netlists/sky130_ioring_ring.spice",
             "scope": "repo"
           },
-          "content_hash": "sha256:81b513b57a139d1125dc15282631db6fb41aca7c36e898f73f859724671a2290"
+          "content_hash": "sha256:8f2e61f30473fa087e87a8be004e4b85f010f89a422e1bc7db45c9964e5bfeb1"
         },
         {
           "path": {
@@ -1165,7 +1165,7 @@
             "path": "design/xschem/sky130_ioring_gpio_esd.sch",
             "scope": "repo"
           },
-          "content_hash": "sha256:58ba9665a0d9296a67ab59a4d076f6d87eba11c0594036dd21a8888f48742631"
+          "content_hash": "sha256:f72d9a74e8a23d67c9c407c9e7473b930b05f7f4a2cc10930d57273a646a7aa7"
         },
         {
           "path": {
@@ -1350,7 +1350,7 @@
           "content_hash": "sha256:a5282884b0579fb67612e6dbcaa95338b8cb72a60334af6bb91a8fa17e87656f"
         }
       ],
-      "content_hash": "sha256:6a07964d628538daefbca03be902b35f0388af6f80eefc96d08bfd5747a6c2c5"
+      "content_hash": "sha256:af79277778fed6b031d45eb5b3f31ccf4b4270c47f4de320fd1b830abcea222b"
     }
   }
 }

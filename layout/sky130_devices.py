@@ -29,7 +29,12 @@ MOS_MODELS = {
     "sky130_fd_pr__nfet_01v8": ("n", False), "sky130_fd_pr__pfet_01v8": ("p", False),
     "sky130_fd_pr__nfet_g5v0d10v5": ("n", True), "sky130_fd_pr__pfet_g5v0d10v5": ("p", True),
 }
-DIODE_MODELS = {"sky130_fd_pr__diode_pd2nw_05v5": "p", "sky130_fd_pr__diode_pw2nd_05v5": "n"}
+# model -> (kind, anode under hvi). The flavour is where the deck puts the anode: in the
+# pinned extraction diode_pd2nw_05v5 excludes hvi.drawing (75/20) and diode_pd2nw_11v0
+# requires it, so a pd2nw well on an HV net is marked (nwell.11) and its diodes are the
+# 11 V device (issue #340, spec/klt-rule-coverage.md).
+DIODE_MODELS = {"sky130_fd_pr__diode_pd2nw_05v5": ("p", False), "sky130_fd_pr__diode_pw2nd_05v5": ("n", False),
+                "sky130_fd_pr__diode_pd2nw_11v0": ("p", True)}
 RES_MODEL = "sky130_fd_pr__res_high_po_1p41"
 DEVICE_MODELS = set(MOS_MODELS) | set(DIODE_MODELS) | {RES_MODEL}
 
@@ -164,7 +169,7 @@ def _grid(lo, hi, pitch):
     return [first + i * pitch for i in range(n)]
 
 
-def diode(kind, area, perim, nets, name=""):
+def diode(kind, area, perim, nets, name="", thick=False):
     """Junction diode of the given area / perimeter in instance units um^2 and um.
 
     The instance unit was settled by measurement (#107): `sim/diode-unit-probe/`
@@ -176,6 +181,8 @@ def diode(kind, area, perim, nets, name=""):
     is the well, tied by the group's n-taps. kind 'n': n+ diff in the substrate
     (pw2nd), nets = (anode, cathode); the anode is the substrate, tied by p-taps.
     The marker layer covers the diff, as the deck's diode devices require.
+    thick: the anode sits under hvi (the 11 V pd2nw device); the group then draws
+    its well under hvi, and the deck extracts the diode as the model netlisted.
     """
     a_um2, p_um = area, perim
     half = p_um / 2
@@ -205,7 +212,7 @@ def diode(kind, area, perim, nets, name=""):
         p.cbox("li1", cx, ypad, PAD)
 
     return Unit(kind, dw + 2 * x0, ypad + PAD / 2, [(port_net, cx, ypad)],
-                (x0, y0, x0 + dw, y0 + dh), draw, body=body)
+                (x0, y0, x0 + dw, y0 + dh), draw, body=body, thick=thick)
 
 
 def res_high_po(length, nets):
