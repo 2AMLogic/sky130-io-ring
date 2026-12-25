@@ -11,6 +11,12 @@ triage role. Newest first.
 
 ### 2026-12-25
 
+- **PR #364**: feat(signoff): move the klt pin to 0.10.10 and regenerate the evidence (#358)
+- **PR #362**: ci: require a role pin for every hash in cite regions
+- **PR #361**: Commit native-deck DRC reports and bind them to their streams
+- **Issue #358** (closed): Move the klt signoff pin past 0.9.1 and regenerate the DRC, LVS and ERC evidence
+- **Issue #351** (closed): Require role pins for every hash in cite regions and drop the near-miss and split-pin heuristics
+- **Issue #359** (closed): Commit native KLayout-deck DRC reports for the ring and its device cells
 - **Issue #301** (closed): G6: Set clamp trigger requirements using transient evidence
 
 ### 2026-12-24
