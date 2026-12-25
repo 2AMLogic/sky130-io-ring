@@ -4,6 +4,7 @@
     "path": "layout/gds/sky130_ioring_ring.gds",
     "scope": "repo"
   },
+  "top": "sky130_ioring_ring",
   "spec": "signoff/erc-supply-spec.json",
   "pdk": null,
   "findings_only": true,
@@ -59,13 +60,15 @@
     "skipped": [
       {
         "id": "antenna:[]",
-        "reason": "findings_only"
+        "reason": "findings_only",
+        "count": 1548
       }
     ],
     "inapplicable": [
       {
         "id": "antenna:[\"gate_reference_level\"]",
-        "reason": "gate_reference_level"
+        "reason": "gate_reference_level",
+        "count": 258
       }
     ],
     "unknown": [],
@@ -86,20 +89,19 @@
       "erc.missing_tie:[\"ptap_vss\"]",
       "erc.net_connectivity:[\"VDD\"]",
       "erc.net_connectivity:[\"VDDIO\"]",
-      "erc.net_connectivity:[\"VSS\"]"
+      "erc.net_connectivity:[\"VSS\"]",
+      "erc.supply_short",
+      "erc.supply_short.substrate"
     ],
     "skipped": [],
-    "inapplicable": [
-      {
-        "id": "erc.supply_short",
-        "reason": "substrate_continuity_not_modelled"
-      }
-    ],
+    "inapplicable": [],
     "unknown": [],
     "nothing_checked": false,
     "nothing_checked_reasons": [],
     "missing_tie_checked": true,
-    "checked_by_assertion": [],
+    "checked_by_assertion": [
+      "erc.supply_short.substrate"
+    ],
     "checked_by_well_assertion": [
       "erc.missing_tie:[\"ntap_vdd\"]",
       "erc.missing_tie:[\"ntap_vddio\"]",
@@ -118,14 +120,24 @@
       "95/20",
       "235/4"
     ],
-    "well_assertion_coverage": []
+    "well_assertion_coverage": [],
+    "well_selection_coverage": [
+      {
+        "well_layer": "64/20",
+        "drawn_area_um2": 86755.992,
+        "uncovered_area_um2": 0.0,
+        "uncovered_shape_count": 0,
+        "uncovered_fraction": 0.0
+      }
+    ],
+    "tap_class_coverage": []
   },
   "ties_disclosure": null,
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -133,7 +145,7 @@
       "role": "layout"
     },
     "spec": {
-      "content_hash": "sha256:9f5f7ef8745ede23e809c3262e6c48114030924930a37db61834d91095701e08"
+      "content_hash": "sha256:295c4e79fe7a4cf808593efe6c2e0bd12babb3dc3ec05e8b15e4e6c6b7f18dfb"
     },
     "devices": [
       {
@@ -165,7 +177,920 @@
         "label_layer": "72/5",
         "label_text_count": 48
       }
-    ]
+    ],
+    "substrate_bodies": [
+      {
+        "kind": "substrate",
+        "id": "vsubs",
+        "ties": [
+          "ptap_vss"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "124800,527260,146250,545900",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "129500,374260,147950,385900",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "132850,272250,146120,298500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "132850,592250,146120,618500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "136530,238050,153980,270250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "136530,558050,153980,590250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,238550,163250,251850",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,254250,163250,259100",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,261100,164250,275450",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,558550,163250,571850",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,574250,163250,579100",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "160480,581100,164250,595450",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "162980,281000,165750,285500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "162980,287500,165250,298200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "162980,601000,165750,605500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "162980,607500,165250,618200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "208500,132850,234750,146120",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "208800,162980,219500,165250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "208800,79970,261800,83740",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "208800,96240,219500,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "221500,162980,226000,165750",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "221500,96240,226000,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "230300,96240,241000,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "231550,160480,245900,164250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "232450,740560,243200,751330",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "236750,136530,268950,153980",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "238000,727990,242500,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "238050,673020,270250,690470",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "238550,663750,251850,666520",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "24000,24000,803000,803000",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "243000,96240,247500,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "244500,728490,255200,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "245200,743260,298200,747030",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "247900,160480,252750,163250",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "251800,96240,262500,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "254250,663750,259100,666520",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "255150,160480,268450,163250",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "259500,727990,264000,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "261100,662750,275450,666520",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "263800,75670,274550,86440",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "264500,96240,269000,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "266000,728490,276700,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "272250,680880,298500,694150",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "281000,661250,285500,664020",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "281000,727990,285500,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "281100,124800,299740,146250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "287500,661750,298200,664020",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "287500,728490,298200,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "374260,679050,385900,697500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "441100,129500,452740,147950",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "527260,680750,545900,702200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "528500,132850,554750,146120",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "528800,162980,539500,165250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "528800,79970,581800,83740",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "528800,96240,539500,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "541500,162980,546000,165750",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "541500,96240,546000,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "550300,96240,561000,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "551550,160480,565900,164250",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "552450,740560,563200,751330",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "556750,136530,588950,153980",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "558000,727990,562500,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "558050,673020,590250,690470",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "558550,663750,571850,666520",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "563000,96240,567500,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "564500,728490,575200,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "565200,743260,618200,747030",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "567900,160480,572750,163250",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "571800,96240,582500,98510",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "574250,663750,579100,666520",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "575150,160480,588450,163250",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "579500,727990,584000,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "581100,662750,595450,666520",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "583800,75670,594550,86440",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "584500,96240,589000,99010",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "586000,728490,596700,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "592250,680880,618500,694150",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "601000,661250,605500,664020",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "601000,727990,605500,730760",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "607500,661750,618200,664020",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "607500,728490,618200,730760",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "661250,221500,664020,226000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "661250,541500,664020,546000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "661750,208800,664020,219500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "661750,528800,664020,539500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "662750,231550,666520,245900",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "662750,551550,666520,565900",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "663750,247900,666520,252750",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "663750,255150,666520,268450",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "663750,567900,666520,572750",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "663750,575150,666520,588450",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "673020,236750,690470,268950",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "673020,556750,690470,588950",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "679050,441100,697500,452740",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "680750,281100,702200,299740",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "680880,208500,694150,234750",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "680880,528500,694150,554750",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,221500,730760,226000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,243000,730760,247500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,264500,730760,269000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,541500,730760,546000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,563000,730760,567500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "727990,584500,730760,589000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,208800,730760,219500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,230300,730760,241000",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,251800,730760,262500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,528800,730760,539500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,550300,730760,561000",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "728490,571800,730760,582500",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "740560,263800,751330,274550",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "740560,583800,751330,594550",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "743260,208800,747030,261800",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "743260,528800,747030,581800",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "75670,232450,86440,243200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "75670,552450,86440,563200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "79970,245200,83740,298200",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "79970,565200,83740,618200",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,238000,99010,242500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,244500,98510,255200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,259500,99010,264000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,266000,98510,276700",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,281000,99010,285500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,287500,98510,298200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,558000,99010,562500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,564500,98510,575200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,579500,99010,584000",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,586000,98510,596700",
+        "ties": [
+          "ntap_vddio"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,601000,99010,605500",
+        "ties": [
+          "ntap_vdd"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "96240,607500,98510,618200",
+        "ties": [
+          "ntap_vddio"
+        ]
+      }
+    ],
+    "common_native_substrate": true
   },
   "compact": {
     "gate_count": 258,

@@ -20,7 +20,7 @@
   "options": {
     "combine_devices": false,
     "combine_devices_per_circuit": null,
-    "combine_devices_max_attempts": 5,
+    "combine_devices_max_attempts": 25,
     "flatten_layout": false,
     "flatten_reference": false,
     "netgen_setup": null,
@@ -30,6 +30,7 @@
     "anchor_top_level_pins": null,
     "strict_top_level_pin_count": false,
     "compare_mos_flavour": true,
+    "ignore_mos_bulk": false,
     "supply_nets": [
       "GND",
       "VCC",
@@ -38,7 +39,8 @@
       "VPWR",
       "VSS"
     ],
-    "finfet_bulk": null
+    "finfet_bulk": null,
+    "normalize_stacks": false
   },
   "hints_applied": null,
   "constant_nets_applied": null,
@@ -52,18 +54,26 @@
     "expected_nets": null,
     "unchecked_expected_pins": [],
     "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
     "findings": [],
     "finding_count": 0
   },
   "body_verification": {
-    "status": "verified",
-    "reason": null,
+    "status": "unchecked",
+    "reason": "no MOS device was eligible for the body check: the layout's top circuit extracted no 'nfet' or 'pfet' device, under either the deck's generic class names or their compare_mos_flavour-suffixed variants (e.g. 'nfet__<flavour>'), so there was no body terminal to inspect and this run verified nothing about the device bodies",
     "device_classes": [],
     "device_count": 0,
+    "inspected_count": 0,
     "findings": [],
     "finding_count": 0
   },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
   "device_parameter_coverage": [],
+  "mismatches_omitted": false,
   "mismatch_count": 3,
   "error_count": 0,
   "category_counts": {
@@ -87,6 +97,28 @@
       "matched": 3
     }
   },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [],
+    "layout_only_pins_count": 0,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [
+    {
+      "layer": 76,
+      "datatype": 20,
+      "shapes": 1
+    },
+    {
+      "layer": 235,
+      "datatype": 4,
+      "shapes": 1
+    }
+  ],
+  "warnings": [],
   "device_classes": [
     "nfet",
     "pfet",
@@ -105,28 +137,35 @@
   ],
   "environment": {
     "engine": "klayout",
-    "engine_version": "0.30.13",
+    "engine_version": "0.30.14",
     "netgen_binary": null,
     "layout_sha256": "9b0ef3b04f1cf123223d01a9f7192a8e2e8aff9c158b10d9bca1c8eee3343ec5",
     "reference_sha256": "462cba6e6625b82b2db6e1d327a2e9be3e78c38ec42496e588a14fef277359ec",
+    "reference_netlist_closure": [
+      {
+        "path": "design/netlists/sky130_ioring_vss.spice",
+        "scope": "repo",
+        "sha256": "462cba6e6625b82b2db6e1d327a2e9be3e78c38ec42496e588a14fef277359ec"
+      }
+    ],
     "extracted_netlist": null
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": {
       "name": "sky130",
-      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
       "released": true
     },
     "input": {
       "content_hash": "sha256:9b0ef3b04f1cf123223d01a9f7192a8e2e8aff9c158b10d9bca1c8eee3343ec5",
       "role": "layout"
     },
-    "klayout_version_mismatch": true
+    "klayout_version_mismatch": false
   },
   "mismatches": [
     {
@@ -184,17 +223,71 @@
   "net_correspondence": [
     {
       "layout": "VDD",
+      "layout_id": 1,
+      "layout_structural_id": null,
+      "layout_circuit": "sky130_ioring_vss",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vss",
+        "layer": 70,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 0.0,
+          "bottom": 50.0,
+          "right": 80.0,
+          "top": 62.0
+        }
+      },
       "reference": "VDD",
+      "reference_id": 1,
+      "reference_structural_id": null,
+      "reference_circuit": "SKY130_IORING_VSS",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDDIO",
+      "layout_id": 0,
+      "layout_structural_id": null,
+      "layout_circuit": "sky130_ioring_vss",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vss",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 0.415,
+          "bottom": 35.915,
+          "right": 0.585,
+          "top": 36.085
+        }
+      },
       "reference": "VDDIO",
+      "reference_id": 0,
+      "reference_structural_id": null,
+      "reference_circuit": "SKY130_IORING_VSS",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VSS",
+      "layout_id": 2,
+      "layout_structural_id": null,
+      "layout_circuit": "sky130_ioring_vss",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vss",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 0.415,
+          "bottom": 14.915,
+          "right": 0.585,
+          "top": 15.085
+        }
+      },
       "reference": "VSS",
+      "reference_id": 2,
+      "reference_structural_id": null,
+      "reference_circuit": "SKY130_IORING_VSS",
+      "reference_anchor": null,
       "pin": true
     }
   ]

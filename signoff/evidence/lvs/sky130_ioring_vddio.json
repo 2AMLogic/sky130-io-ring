@@ -20,7 +20,7 @@
   "options": {
     "combine_devices": false,
     "combine_devices_per_circuit": null,
-    "combine_devices_max_attempts": 5,
+    "combine_devices_max_attempts": 25,
     "flatten_layout": false,
     "flatten_reference": true,
     "netgen_setup": null,
@@ -30,6 +30,7 @@
     "anchor_top_level_pins": null,
     "strict_top_level_pin_count": false,
     "compare_mos_flavour": true,
+    "ignore_mos_bulk": false,
     "supply_nets": [
       "GND",
       "VCC",
@@ -38,7 +39,8 @@
       "VPWR",
       "VSS"
     ],
-    "finfet_bulk": null
+    "finfet_bulk": null,
+    "normalize_stacks": false
   },
   "hints_applied": null,
   "constant_nets_applied": null,
@@ -52,6 +54,8 @@
     "expected_nets": null,
     "unchecked_expected_pins": [],
     "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
     "findings": [],
     "finding_count": 0
   },
@@ -60,10 +64,71 @@
     "reason": null,
     "device_classes": [],
     "device_count": 0,
+    "inspected_count": 440,
     "findings": [],
     "finding_count": 0
   },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
   "device_parameter_coverage": [
+    {
+      "class": "nfet__hvi",
+      "device_kind": "mos",
+      "layout_devices": 415,
+      "reference_devices": 415,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "pfet__hvi",
+      "device_kind": "mos",
+      "layout_devices": 25,
+      "reference_devices": 25,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
     {
       "class": "res_xhigh_po",
       "device_kind": "resistor",
@@ -115,6 +180,7 @@
       ]
     }
   ],
+  "mismatches_omitted": false,
   "mismatch_count": 8,
   "error_count": 0,
   "category_counts": {
@@ -141,6 +207,33 @@
       "matched": 3
     }
   },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [],
+    "layout_only_pins_count": 0,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [
+    {
+      "layer": 76,
+      "datatype": 20,
+      "shapes": 1
+    },
+    {
+      "layer": 95,
+      "datatype": 20,
+      "shapes": 13
+    },
+    {
+      "layer": 235,
+      "datatype": 4,
+      "shapes": 1
+    }
+  ],
+  "warnings": [],
   "device_classes": [
     "nfet",
     "pfet",
@@ -159,28 +252,35 @@
   ],
   "environment": {
     "engine": "klayout",
-    "engine_version": "0.30.13",
+    "engine_version": "0.30.14",
     "netgen_binary": null,
     "layout_sha256": "00ddb4ff44b61ecb97e2ce748cc6d9a32e29e68751907e44094517e9af08b989",
     "reference_sha256": "7ec3e3b311562048ccd0ca9c645ae81344919c7fe530fa375fa37f5d76ed12a9",
+    "reference_netlist_closure": [
+      {
+        "path": "design/netlists/sky130_ioring_vddio.spice",
+        "scope": "repo",
+        "sha256": "7ec3e3b311562048ccd0ca9c645ae81344919c7fe530fa375fa37f5d76ed12a9"
+      }
+    ],
     "extracted_netlist": null
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": {
       "name": "sky130",
-      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
       "released": true
     },
     "input": {
       "content_hash": "sha256:00ddb4ff44b61ecb97e2ce748cc6d9a32e29e68751907e44094517e9af08b989",
       "role": "layout"
     },
-    "klayout_version_mismatch": true
+    "klayout_version_mismatch": false
   },
   "mismatches": [
     {
@@ -355,42 +455,186 @@
   "net_correspondence": [
     {
       "layout": "\\$6",
+      "layout_id": 3,
+      "layout_structural_id": "$845.g,$846.g,$847.g,$848.g,$859.d,$880.g,$881.g,$882.g,$883.g,$884.d",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 6.2,
+          "bottom": 114.92,
+          "right": 10.7,
+          "top": 115.42
+        }
+      },
       "reference": "1_G1",
+      "reference_id": 5,
+      "reference_structural_id": "1.N1.d,1.N2_M0.g,1.N2_M1.g,1.N2_M2.g,1.N2_M3.g,1.P1.d,1.P2_M0.g,1.P2_M1.g,1.P2_M2.g,1.P2_M3.g",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$5",
+      "layout_id": 2,
+      "layout_structural_id": "$845.d,$846.s,$847.d,$848.s,$849.g,$850.g,$851.g,$852.g,$853.g,$854.g,$855.g,$856.g,$857.g,$858.g,$860.g,$861.g,$862.g,$863.g,$864.g,$865.g,$866.g,$867.g,$868.g,$869.g,$870.g,$871.g,$872.g,$873.g,$874.g,$875.g,$876.g,$877.g,$878.g,$879.g,$880.d,$881.s,$882.d,$883.s",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 6.2,
+          "bottom": 106.87,
+          "right": 15.74,
+          "top": 107.37
+        }
+      },
       "reference": "1_G2",
+      "reference_id": 6,
+      "reference_structural_id": "1.N2_M0.d,1.N2_M1.d,1.N2_M2.d,1.N2_M3.d,1.N3_M0.g,1.N3_M1.g,1.N3_M2.g,1.N3_M3.g,1.N3_M4.g,1.N3_M5.g,1.N3_M6.g,1.N3_M7.g,1.N3_M8.g,1.N3_M9.g,1.P2_M0.d,1.P2_M1.d,1.P2_M2.d,1.P2_M3.d,1.P3_M0.g,1.P3_M1.g,1.P3_M10.g,1.P3_M11.g,1.P3_M12.g,1.P3_M13.g,1.P3_M14.g,1.P3_M15.g,1.P3_M16.g,1.P3_M17.g,1.P3_M18.g,1.P3_M19.g,1.P3_M2.g,1.P3_M3.g,1.P3_M4.g,1.P3_M5.g,1.P3_M6.g,1.P3_M7.g,1.P3_M8.g,1.P3_M9.g",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$4",
+      "layout_id": 1,
+      "layout_structural_id": "$445.g,$446.g,$447.g,$448.g,$449.g,$450.g,$451.g,$452.g,$453.g,$454.g,$455.g,$456.g,$457.g,$458.g,$459.g,$460.g,$461.g,$462.g,$463.g,$464.g,$465.g,$466.g,$467.g,$468.g,$469.g,$470.g,$471.g,$472.g,$473.g,$474.g,$475.g,$476.g,$477.g,$478.g,$479.g,$480.g,$481.g,$482.g,$483.g,$484.g,$485.g,$486.g,$487.g,$488.g,$489.g,$490.g,$491.g,$492.g,$493.g,$494.g,$495.g,$496.g,$497.g,$498.g,$499.g,$500.g,$501.g,$502.g,$503.g,$504.g,$505.g,$506.g,$507.g,$508.g,$509.g,$510.g,$511.g,$512.g,$513.g,$514.g,$515.g,$516.g,$517.g,$518.g,$519.g,$520.g,$521.g,$522.g,$523.g,$524.g,$525.g,$526.g,$527.g,$528.g,$529.g,$530.g,$531.g,$532.g,$533.g,$534.g,$535.g,$536.g,$537.g,$538.g,$539.g,$540.g,$541.g,$542.g,$543.g,$544.g,$545.g,$546.g,$547.g,$548.g,$549.g,$550.g,$551.g,$552.g,$553.g,$554.g,$555.g,$556.g,$557.g,$558.g,$559.g,$560.g,$561.g,$562.g,$563.g,$564.g,$565.g,$566.g,$567.g,$568.g,$569.g,$570.g,$571.g,$572.g,$573.g,$574.g,$575.g,$576.g,$577.g,$578.g,$579.g,$580.g,$581.g,$582.g,$583.g,$584.g,$585.g,$586.g,$587.g,$588.g,$589.g,$590.g,$591.g,$592.g,$593.g,$594.g,$595.g,$596.g,$597.g,$598.g,$599.g,$600.g,$601.g,$602.g,$603.g,$604.g,$605.g,$606.g,$607.g,$608.g,$609.g,$610.g,$611.g,$612.g,$613.g,$614.g,$615.g,$616.g,$617.g,$618.g,$619.g,$620.g,$621.g,$622.g,$623.g,$624.g,$625.g,$626.g,$627.g,$628.g,$629.g,$630.g,$631.g,$632.g,$633.g,$634.g,$635.g,$636.g,$637.g,$638.g,$639.g,$640.g,$641.g,$642.g,$643.g,$644.g,$645.g,$646.g,$647.g,$648.g,$649.g,$650.g,$651.g,$652.g,$653.g,$654.g,$655.g,$656.g,$657.g,$658.g,$659.g,$660.g,$661.g,$662.g,$663.g,$664.g,$665.g,$666.g,$667.g,$668.g,$669.g,$670.g,$671.g,$672.g,$673.g,$674.g,$675.g,$676.g,$677.g,$678.g,$679.g,$680.g,$681.g,$682.g,$683.g,$684.g,$685.g,$686.g,$687.g,$688.g,$689.g,$690.g,$691.g,$692.g,$693.g,$694.g,$695.g,$696.g,$697.g,$698.g,$699.g,$700.g,$701.g,$702.g,$703.g,$704.g,$705.g,$706.g,$707.g,$708.g,$709.g,$710.g,$711.g,$712.g,$713.g,$714.g,$715.g,$716.g,$717.g,$718.g,$719.g,$720.g,$721.g,$722.g,$723.g,$724.g,$725.g,$726.g,$727.g,$728.g,$729.g,$730.g,$731.g,$732.g,$733.g,$734.g,$735.g,$736.g,$737.g,$738.g,$739.g,$740.g,$741.g,$742.g,$743.g,$744.g,$745.g,$746.g,$747.g,$748.g,$749.g,$750.g,$751.g,$752.g,$753.g,$754.g,$755.g,$756.g,$757.g,$758.g,$759.g,$760.g,$761.g,$762.g,$763.g,$764.g,$765.g,$766.g,$767.g,$768.g,$769.g,$770.g,$771.g,$772.g,$773.g,$774.g,$775.g,$776.g,$777.g,$778.g,$779.g,$780.g,$781.g,$782.g,$783.g,$784.g,$785.g,$786.g,$787.g,$788.g,$789.g,$790.g,$791.g,$792.g,$793.g,$794.g,$795.g,$796.g,$797.g,$798.g,$799.g,$800.g,$801.g,$802.g,$803.g,$804.g,$805.g,$806.g,$807.g,$808.g,$809.g,$810.g,$811.g,$812.g,$813.g,$814.g,$815.g,$816.g,$817.g,$818.g,$819.g,$820.g,$821.g,$822.g,$823.g,$824.g,$825.g,$826.g,$827.g,$828.g,$829.g,$830.g,$831.g,$832.g,$833.g,$834.g,$835.g,$836.g,$837.g,$838.g,$839.g,$840.g,$841.g,$842.g,$843.g,$844.g,$849.d,$850.s,$851.d,$852.s,$853.d,$854.s,$855.d,$856.s,$857.d,$858.s,$860.d,$861.s,$862.d,$863.s,$864.d,$865.s,$866.d,$867.s,$868.d,$869.s,$870.d,$871.s,$872.d,$873.s,$874.d,$875.s,$876.d,$877.s,$878.d,$879.s",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 6.2,
+          "bottom": 66.62,
+          "right": 23.3,
+          "top": 67.12
+        }
+      },
       "reference": "1_GATE",
+      "reference_id": 7,
+      "reference_structural_id": "1.CL_M0.g,1.CL_M1.g,1.CL_M10.g,1.CL_M100.g,1.CL_M101.g,1.CL_M102.g,1.CL_M103.g,1.CL_M104.g,1.CL_M105.g,1.CL_M106.g,1.CL_M107.g,1.CL_M108.g,1.CL_M109.g,1.CL_M11.g,1.CL_M110.g,1.CL_M111.g,1.CL_M112.g,1.CL_M113.g,1.CL_M114.g,1.CL_M115.g,1.CL_M116.g,1.CL_M117.g,1.CL_M118.g,1.CL_M119.g,1.CL_M12.g,1.CL_M120.g,1.CL_M121.g,1.CL_M122.g,1.CL_M123.g,1.CL_M124.g,1.CL_M125.g,1.CL_M126.g,1.CL_M127.g,1.CL_M128.g,1.CL_M129.g,1.CL_M13.g,1.CL_M130.g,1.CL_M131.g,1.CL_M132.g,1.CL_M133.g,1.CL_M134.g,1.CL_M135.g,1.CL_M136.g,1.CL_M137.g,1.CL_M138.g,1.CL_M139.g,1.CL_M14.g,1.CL_M140.g,1.CL_M141.g,1.CL_M142.g,1.CL_M143.g,1.CL_M144.g,1.CL_M145.g,1.CL_M146.g,1.CL_M147.g,1.CL_M148.g,1.CL_M149.g,1.CL_M15.g,1.CL_M150.g,1.CL_M151.g,1.CL_M152.g,1.CL_M153.g,1.CL_M154.g,1.CL_M155.g,1.CL_M156.g,1.CL_M157.g,1.CL_M158.g,1.CL_M159.g,1.CL_M16.g,1.CL_M160.g,1.CL_M161.g,1.CL_M162.g,1.CL_M163.g,1.CL_M164.g,1.CL_M165.g,1.CL_M166.g,1.CL_M167.g,1.CL_M168.g,1.CL_M169.g,1.CL_M17.g,1.CL_M170.g,1.CL_M171.g,1.CL_M172.g,1.CL_M173.g,1.CL_M174.g,1.CL_M175.g,1.CL_M176.g,1.CL_M177.g,1.CL_M178.g,1.CL_M179.g,1.CL_M18.g,1.CL_M180.g,1.CL_M181.g,1.CL_M182.g,1.CL_M183.g,1.CL_M184.g,1.CL_M185.g,1.CL_M186.g,1.CL_M187.g,1.CL_M188.g,1.CL_M189.g,1.CL_M19.g,1.CL_M190.g,1.CL_M191.g,1.CL_M192.g,1.CL_M193.g,1.CL_M194.g,1.CL_M195.g,1.CL_M196.g,1.CL_M197.g,1.CL_M198.g,1.CL_M199.g,1.CL_M2.g,1.CL_M20.g,1.CL_M200.g,1.CL_M201.g,1.CL_M202.g,1.CL_M203.g,1.CL_M204.g,1.CL_M205.g,1.CL_M206.g,1.CL_M207.g,1.CL_M208.g,1.CL_M209.g,1.CL_M21.g,1.CL_M210.g,1.CL_M211.g,1.CL_M212.g,1.CL_M213.g,1.CL_M214.g,1.CL_M215.g,1.CL_M216.g,1.CL_M217.g,1.CL_M218.g,1.CL_M219.g,1.CL_M22.g,1.CL_M220.g,1.CL_M221.g,1.CL_M222.g,1.CL_M223.g,1.CL_M224.g,1.CL_M225.g,1.CL_M226.g,1.CL_M227.g,1.CL_M228.g,1.CL_M229.g,1.CL_M23.g,1.CL_M230.g,1.CL_M231.g,1.CL_M232.g,1.CL_M233.g,1.CL_M234.g,1.CL_M235.g,1.CL_M236.g,1.CL_M237.g,1.CL_M238.g,1.CL_M239.g,1.CL_M24.g,1.CL_M240.g,1.CL_M241.g,1.CL_M242.g,1.CL_M243.g,1.CL_M244.g,1.CL_M245.g,1.CL_M246.g,1.CL_M247.g,1.CL_M248.g,1.CL_M249.g,1.CL_M25.g,1.CL_M250.g,1.CL_M251.g,1.CL_M252.g,1.CL_M253.g,1.CL_M254.g,1.CL_M255.g,1.CL_M256.g,1.CL_M257.g,1.CL_M258.g,1.CL_M259.g,1.CL_M26.g,1.CL_M260.g,1.CL_M261.g,1.CL_M262.g,1.CL_M263.g,1.CL_M264.g,1.CL_M265.g,1.CL_M266.g,1.CL_M267.g,1.CL_M268.g,1.CL_M269.g,1.CL_M27.g,1.CL_M270.g,1.CL_M271.g,1.CL_M272.g,1.CL_M273.g,1.CL_M274.g,1.CL_M275.g,1.CL_M276.g,1.CL_M277.g,1.CL_M278.g,1.CL_M279.g,1.CL_M28.g,1.CL_M280.g,1.CL_M281.g,1.CL_M282.g,1.CL_M283.g,1.CL_M284.g,1.CL_M285.g,1.CL_M286.g,1.CL_M287.g,1.CL_M288.g,1.CL_M289.g,1.CL_M29.g,1.CL_M290.g,1.CL_M291.g,1.CL_M292.g,1.CL_M293.g,1.CL_M294.g,1.CL_M295.g,1.CL_M296.g,1.CL_M297.g,1.CL_M298.g,1.CL_M299.g,1.CL_M3.g,1.CL_M30.g,1.CL_M300.g,1.CL_M301.g,1.CL_M302.g,1.CL_M303.g,1.CL_M304.g,1.CL_M305.g,1.CL_M306.g,1.CL_M307.g,1.CL_M308.g,1.CL_M309.g,1.CL_M31.g,1.CL_M310.g,1.CL_M311.g,1.CL_M312.g,1.CL_M313.g,1.CL_M314.g,1.CL_M315.g,1.CL_M316.g,1.CL_M317.g,1.CL_M318.g,1.CL_M319.g,1.CL_M32.g,1.CL_M320.g,1.CL_M321.g,1.CL_M322.g,1.CL_M323.g,1.CL_M324.g,1.CL_M325.g,1.CL_M326.g,1.CL_M327.g,1.CL_M328.g,1.CL_M329.g,1.CL_M33.g,1.CL_M330.g,1.CL_M331.g,1.CL_M332.g,1.CL_M333.g,1.CL_M334.g,1.CL_M335.g,1.CL_M336.g,1.CL_M337.g,1.CL_M338.g,1.CL_M339.g,1.CL_M34.g,1.CL_M340.g,1.CL_M341.g,1.CL_M342.g,1.CL_M343.g,1.CL_M344.g,1.CL_M345.g,1.CL_M346.g,1.CL_M347.g,1.CL_M348.g,1.CL_M349.g,1.CL_M35.g,1.CL_M350.g,1.CL_M351.g,1.CL_M352.g,1.CL_M353.g,1.CL_M354.g,1.CL_M355.g,1.CL_M356.g,1.CL_M357.g,1.CL_M358.g,1.CL_M359.g,1.CL_M36.g,1.CL_M360.g,1.CL_M361.g,1.CL_M362.g,1.CL_M363.g,1.CL_M364.g,1.CL_M365.g,1.CL_M366.g,1.CL_M367.g,1.CL_M368.g,1.CL_M369.g,1.CL_M37.g,1.CL_M370.g,1.CL_M371.g,1.CL_M372.g,1.CL_M373.g,1.CL_M374.g,1.CL_M375.g,1.CL_M376.g,1.CL_M377.g,1.CL_M378.g,1.CL_M379.g,1.CL_M38.g,1.CL_M380.g,1.CL_M381.g,1.CL_M382.g,1.CL_M383.g,1.CL_M384.g,1.CL_M385.g,1.CL_M386.g,1.CL_M387.g,1.CL_M388.g,1.CL_M389.g,1.CL_M39.g,1.CL_M390.g,1.CL_M391.g,1.CL_M392.g,1.CL_M393.g,1.CL_M394.g,1.CL_M395.g,1.CL_M396.g,1.CL_M397.g,1.CL_M398.g,1.CL_M399.g,1.CL_M4.g,1.CL_M40.g,1.CL_M41.g,1.CL_M42.g,1.CL_M43.g,1.CL_M44.g,1.CL_M45.g,1.CL_M46.g,1.CL_M47.g,1.CL_M48.g,1.CL_M49.g,1.CL_M5.g,1.CL_M50.g,1.CL_M51.g,1.CL_M52.g,1.CL_M53.g,1.CL_M54.g,1.CL_M55.g,1.CL_M56.g,1.CL_M57.g,1.CL_M58.g,1.CL_M59.g,1.CL_M6.g,1.CL_M60.g,1.CL_M61.g,1.CL_M62.g,1.CL_M63.g,1.CL_M64.g,1.CL_M65.g,1.CL_M66.g,1.CL_M67.g,1.CL_M68.g,1.CL_M69.g,1.CL_M7.g,1.CL_M70.g,1.CL_M71.g,1.CL_M72.g,1.CL_M73.g,1.CL_M74.g,1.CL_M75.g,1.CL_M76.g,1.CL_M77.g,1.CL_M78.g,1.CL_M79.g,1.CL_M8.g,1.CL_M80.g,1.CL_M81.g,1.CL_M82.g,1.CL_M83.g,1.CL_M84.g,1.CL_M85.g,1.CL_M86.g,1.CL_M87.g,1.CL_M88.g,1.CL_M89.g,1.CL_M9.g,1.CL_M90.g,1.CL_M91.g,1.CL_M92.g,1.CL_M93.g,1.CL_M94.g,1.CL_M95.g,1.CL_M96.g,1.CL_M97.g,1.CL_M98.g,1.CL_M99.g,1.N3_M0.d,1.N3_M1.d,1.N3_M2.d,1.N3_M3.d,1.N3_M4.d,1.N3_M5.d,1.N3_M6.d,1.N3_M7.d,1.N3_M8.d,1.N3_M9.d,1.P3_M0.d,1.P3_M1.d,1.P3_M10.d,1.P3_M11.d,1.P3_M12.d,1.P3_M13.d,1.P3_M14.d,1.P3_M15.d,1.P3_M16.d,1.P3_M17.d,1.P3_M18.d,1.P3_M19.d,1.P3_M2.d,1.P3_M3.d,1.P3_M4.d,1.P3_M5.d,1.P3_M6.d,1.P3_M7.d,1.P3_M8.d,1.P3_M9.d",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$7",
+      "layout_id": 4,
+      "layout_structural_id": "$441.a,$442.a,$444.b,$859.g,$884.g",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 6.2,
+          "bottom": 119.97,
+          "right": 8.18,
+          "top": 121.8
+        }
+      },
       "reference": "1_T",
+      "reference_id": 4,
+      "reference_structural_id": "1.1_M0.a,1.1_M1.a,1.2.a,1.N1.g,1.P1.g",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$8",
+      "layout_id": 5,
+      "layout_structural_id": "$443.b,$444.a",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 51.4,
+          "bottom": 148.05,
+          "right": 52.8,
+          "top": 151.94
+        }
+      },
       "reference": "1_T1",
+      "reference_id": 3,
+      "reference_structural_id": "1.1.a,1.2.b",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "VDD",
+      "layout_id": 7,
+      "layout_structural_id": null,
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 70,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 0.0,
+          "bottom": 50.0,
+          "right": 80.0,
+          "top": 62.0
+        }
+      },
       "reference": "VDD",
+      "reference_id": 1,
+      "reference_structural_id": null,
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDDIO",
+      "layout_id": 0,
+      "layout_structural_id": "$443.a,$445.d,$446.s,$447.d,$448.s,$449.d,$450.s,$451.d,$452.s,$453.d,$454.s,$455.d,$456.s,$457.d,$458.s,$459.d,$460.s,$461.d,$462.s,$463.d,$464.s,$465.d,$466.s,$467.d,$468.s,$469.d,$470.s,$471.d,$472.s,$473.d,$474.s,$475.d,$476.s,$477.d,$478.s,$479.d,$480.s,$481.d,$482.s,$483.d,$484.s,$485.d,$486.s,$487.d,$488.s,$489.d,$490.s,$491.d,$492.s,$493.d,$494.s,$495.d,$496.s,$497.d,$498.s,$499.d,$500.s,$501.d,$502.s,$503.d,$504.s,$505.d,$506.s,$507.d,$508.s,$509.d,$510.s,$511.d,$512.s,$513.d,$514.s,$515.d,$516.s,$517.d,$518.s,$519.d,$520.s,$521.d,$522.s,$523.d,$524.s,$525.d,$526.s,$527.d,$528.s,$529.d,$530.s,$531.d,$532.s,$533.d,$534.s,$535.d,$536.s,$537.d,$538.s,$539.d,$540.s,$541.d,$542.s,$543.d,$544.s,$545.d,$546.s,$547.d,$548.s,$549.d,$550.s,$551.d,$552.s,$553.d,$554.s,$555.d,$556.s,$557.d,$558.s,$559.d,$560.s,$561.d,$562.s,$563.d,$564.s,$565.d,$566.s,$567.d,$568.s,$569.d,$570.s,$571.d,$572.s,$573.d,$574.s,$575.d,$576.s,$577.d,$578.s,$579.d,$580.s,$581.d,$582.s,$583.d,$584.s,$585.d,$586.s,$587.d,$588.s,$589.d,$590.s,$591.d,$592.s,$593.d,$594.s,$595.d,$596.s,$597.d,$598.s,$599.d,$600.s,$601.d,$602.s,$603.d,$604.s,$605.d,$606.s,$607.d,$608.s,$609.d,$610.s,$611.d,$612.s,$613.d,$614.s,$615.d,$616.s,$617.d,$618.s,$619.d,$620.s,$621.d,$622.s,$623.d,$624.s,$625.d,$626.s,$627.d,$628.s,$629.d,$630.s,$631.d,$632.s,$633.d,$634.s,$635.d,$636.s,$637.d,$638.s,$639.d,$640.s,$641.d,$642.s,$643.d,$644.s,$645.d,$646.s,$647.d,$648.s,$649.d,$650.s,$651.d,$652.s,$653.d,$654.s,$655.d,$656.s,$657.d,$658.s,$659.d,$660.s,$661.d,$662.s,$663.d,$664.s,$665.d,$666.s,$667.d,$668.s,$669.d,$670.s,$671.d,$672.s,$673.d,$674.s,$675.d,$676.s,$677.d,$678.s,$679.d,$680.s,$681.d,$682.s,$683.d,$684.s,$685.d,$686.s,$687.d,$688.s,$689.d,$690.s,$691.d,$692.s,$693.d,$694.s,$695.d,$696.s,$697.d,$698.s,$699.d,$700.s,$701.d,$702.s,$703.d,$704.s,$705.d,$706.s,$707.d,$708.s,$709.d,$710.s,$711.d,$712.s,$713.d,$714.s,$715.d,$716.s,$717.d,$718.s,$719.d,$720.s,$721.d,$722.s,$723.d,$724.s,$725.d,$726.s,$727.d,$728.s,$729.d,$730.s,$731.d,$732.s,$733.d,$734.s,$735.d,$736.s,$737.d,$738.s,$739.d,$740.s,$741.d,$742.s,$743.d,$744.s,$745.d,$746.s,$747.d,$748.s,$749.d,$750.s,$751.d,$752.s,$753.d,$754.s,$755.d,$756.s,$757.d,$758.s,$759.d,$760.s,$761.d,$762.s,$763.d,$764.s,$765.d,$766.s,$767.d,$768.s,$769.d,$770.s,$771.d,$772.s,$773.d,$774.s,$775.d,$776.s,$777.d,$778.s,$779.d,$780.s,$781.d,$782.s,$783.d,$784.s,$785.d,$786.s,$787.d,$788.s,$789.d,$790.s,$791.d,$792.s,$793.d,$794.s,$795.d,$796.s,$797.d,$798.s,$799.d,$800.s,$801.d,$802.s,$803.d,$804.s,$805.d,$806.s,$807.d,$808.s,$809.d,$810.s,$811.d,$812.s,$813.d,$814.s,$815.d,$816.s,$817.d,$818.s,$819.d,$820.s,$821.d,$822.s,$823.d,$824.s,$825.d,$826.s,$827.d,$828.s,$829.d,$830.s,$831.d,$832.s,$833.d,$834.s,$835.d,$836.s,$837.d,$838.s,$839.d,$840.s,$841.d,$842.s,$843.d,$844.s,$860.b,$860.s,$861.b,$861.d,$862.b,$862.s,$863.b,$863.d,$864.b,$864.s,$865.b,$865.d,$866.b,$866.s,$867.b,$867.d,$868.b,$868.s,$869.b,$869.d,$870.b,$870.s,$871.b,$871.d,$872.b,$872.s,$873.b,$873.d,$874.b,$874.s,$875.b,$875.d,$876.b,$876.s,$877.b,$877.d,$878.b,$878.s,$879.b,$879.d,$880.b,$880.s,$881.b,$881.d,$882.b,$882.s,$883.b,$883.d,$884.b,$884.s",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 20,
+        "bbox_um": {
+          "left": 7.0,
+          "bottom": 148.05,
+          "right": 8.4,
+          "top": 148.74
+        }
+      },
       "reference": "VDDIO",
+      "reference_id": 0,
+      "reference_structural_id": "1.1.b,1.CL_M0.d,1.CL_M1.d,1.CL_M10.d,1.CL_M100.d,1.CL_M101.d,1.CL_M102.d,1.CL_M103.d,1.CL_M104.d,1.CL_M105.d,1.CL_M106.d,1.CL_M107.d,1.CL_M108.d,1.CL_M109.d,1.CL_M11.d,1.CL_M110.d,1.CL_M111.d,1.CL_M112.d,1.CL_M113.d,1.CL_M114.d,1.CL_M115.d,1.CL_M116.d,1.CL_M117.d,1.CL_M118.d,1.CL_M119.d,1.CL_M12.d,1.CL_M120.d,1.CL_M121.d,1.CL_M122.d,1.CL_M123.d,1.CL_M124.d,1.CL_M125.d,1.CL_M126.d,1.CL_M127.d,1.CL_M128.d,1.CL_M129.d,1.CL_M13.d,1.CL_M130.d,1.CL_M131.d,1.CL_M132.d,1.CL_M133.d,1.CL_M134.d,1.CL_M135.d,1.CL_M136.d,1.CL_M137.d,1.CL_M138.d,1.CL_M139.d,1.CL_M14.d,1.CL_M140.d,1.CL_M141.d,1.CL_M142.d,1.CL_M143.d,1.CL_M144.d,1.CL_M145.d,1.CL_M146.d,1.CL_M147.d,1.CL_M148.d,1.CL_M149.d,1.CL_M15.d,1.CL_M150.d,1.CL_M151.d,1.CL_M152.d,1.CL_M153.d,1.CL_M154.d,1.CL_M155.d,1.CL_M156.d,1.CL_M157.d,1.CL_M158.d,1.CL_M159.d,1.CL_M16.d,1.CL_M160.d,1.CL_M161.d,1.CL_M162.d,1.CL_M163.d,1.CL_M164.d,1.CL_M165.d,1.CL_M166.d,1.CL_M167.d,1.CL_M168.d,1.CL_M169.d,1.CL_M17.d,1.CL_M170.d,1.CL_M171.d,1.CL_M172.d,1.CL_M173.d,1.CL_M174.d,1.CL_M175.d,1.CL_M176.d,1.CL_M177.d,1.CL_M178.d,1.CL_M179.d,1.CL_M18.d,1.CL_M180.d,1.CL_M181.d,1.CL_M182.d,1.CL_M183.d,1.CL_M184.d,1.CL_M185.d,1.CL_M186.d,1.CL_M187.d,1.CL_M188.d,1.CL_M189.d,1.CL_M19.d,1.CL_M190.d,1.CL_M191.d,1.CL_M192.d,1.CL_M193.d,1.CL_M194.d,1.CL_M195.d,1.CL_M196.d,1.CL_M197.d,1.CL_M198.d,1.CL_M199.d,1.CL_M2.d,1.CL_M20.d,1.CL_M200.d,1.CL_M201.d,1.CL_M202.d,1.CL_M203.d,1.CL_M204.d,1.CL_M205.d,1.CL_M206.d,1.CL_M207.d,1.CL_M208.d,1.CL_M209.d,1.CL_M21.d,1.CL_M210.d,1.CL_M211.d,1.CL_M212.d,1.CL_M213.d,1.CL_M214.d,1.CL_M215.d,1.CL_M216.d,1.CL_M217.d,1.CL_M218.d,1.CL_M219.d,1.CL_M22.d,1.CL_M220.d,1.CL_M221.d,1.CL_M222.d,1.CL_M223.d,1.CL_M224.d,1.CL_M225.d,1.CL_M226.d,1.CL_M227.d,1.CL_M228.d,1.CL_M229.d,1.CL_M23.d,1.CL_M230.d,1.CL_M231.d,1.CL_M232.d,1.CL_M233.d,1.CL_M234.d,1.CL_M235.d,1.CL_M236.d,1.CL_M237.d,1.CL_M238.d,1.CL_M239.d,1.CL_M24.d,1.CL_M240.d,1.CL_M241.d,1.CL_M242.d,1.CL_M243.d,1.CL_M244.d,1.CL_M245.d,1.CL_M246.d,1.CL_M247.d,1.CL_M248.d,1.CL_M249.d,1.CL_M25.d,1.CL_M250.d,1.CL_M251.d,1.CL_M252.d,1.CL_M253.d,1.CL_M254.d,1.CL_M255.d,1.CL_M256.d,1.CL_M257.d,1.CL_M258.d,1.CL_M259.d,1.CL_M26.d,1.CL_M260.d,1.CL_M261.d,1.CL_M262.d,1.CL_M263.d,1.CL_M264.d,1.CL_M265.d,1.CL_M266.d,1.CL_M267.d,1.CL_M268.d,1.CL_M269.d,1.CL_M27.d,1.CL_M270.d,1.CL_M271.d,1.CL_M272.d,1.CL_M273.d,1.CL_M274.d,1.CL_M275.d,1.CL_M276.d,1.CL_M277.d,1.CL_M278.d,1.CL_M279.d,1.CL_M28.d,1.CL_M280.d,1.CL_M281.d,1.CL_M282.d,1.CL_M283.d,1.CL_M284.d,1.CL_M285.d,1.CL_M286.d,1.CL_M287.d,1.CL_M288.d,1.CL_M289.d,1.CL_M29.d,1.CL_M290.d,1.CL_M291.d,1.CL_M292.d,1.CL_M293.d,1.CL_M294.d,1.CL_M295.d,1.CL_M296.d,1.CL_M297.d,1.CL_M298.d,1.CL_M299.d,1.CL_M3.d,1.CL_M30.d,1.CL_M300.d,1.CL_M301.d,1.CL_M302.d,1.CL_M303.d,1.CL_M304.d,1.CL_M305.d,1.CL_M306.d,1.CL_M307.d,1.CL_M308.d,1.CL_M309.d,1.CL_M31.d,1.CL_M310.d,1.CL_M311.d,1.CL_M312.d,1.CL_M313.d,1.CL_M314.d,1.CL_M315.d,1.CL_M316.d,1.CL_M317.d,1.CL_M318.d,1.CL_M319.d,1.CL_M32.d,1.CL_M320.d,1.CL_M321.d,1.CL_M322.d,1.CL_M323.d,1.CL_M324.d,1.CL_M325.d,1.CL_M326.d,1.CL_M327.d,1.CL_M328.d,1.CL_M329.d,1.CL_M33.d,1.CL_M330.d,1.CL_M331.d,1.CL_M332.d,1.CL_M333.d,1.CL_M334.d,1.CL_M335.d,1.CL_M336.d,1.CL_M337.d,1.CL_M338.d,1.CL_M339.d,1.CL_M34.d,1.CL_M340.d,1.CL_M341.d,1.CL_M342.d,1.CL_M343.d,1.CL_M344.d,1.CL_M345.d,1.CL_M346.d,1.CL_M347.d,1.CL_M348.d,1.CL_M349.d,1.CL_M35.d,1.CL_M350.d,1.CL_M351.d,1.CL_M352.d,1.CL_M353.d,1.CL_M354.d,1.CL_M355.d,1.CL_M356.d,1.CL_M357.d,1.CL_M358.d,1.CL_M359.d,1.CL_M36.d,1.CL_M360.d,1.CL_M361.d,1.CL_M362.d,1.CL_M363.d,1.CL_M364.d,1.CL_M365.d,1.CL_M366.d,1.CL_M367.d,1.CL_M368.d,1.CL_M369.d,1.CL_M37.d,1.CL_M370.d,1.CL_M371.d,1.CL_M372.d,1.CL_M373.d,1.CL_M374.d,1.CL_M375.d,1.CL_M376.d,1.CL_M377.d,1.CL_M378.d,1.CL_M379.d,1.CL_M38.d,1.CL_M380.d,1.CL_M381.d,1.CL_M382.d,1.CL_M383.d,1.CL_M384.d,1.CL_M385.d,1.CL_M386.d,1.CL_M387.d,1.CL_M388.d,1.CL_M389.d,1.CL_M39.d,1.CL_M390.d,1.CL_M391.d,1.CL_M392.d,1.CL_M393.d,1.CL_M394.d,1.CL_M395.d,1.CL_M396.d,1.CL_M397.d,1.CL_M398.d,1.CL_M399.d,1.CL_M4.d,1.CL_M40.d,1.CL_M41.d,1.CL_M42.d,1.CL_M43.d,1.CL_M44.d,1.CL_M45.d,1.CL_M46.d,1.CL_M47.d,1.CL_M48.d,1.CL_M49.d,1.CL_M5.d,1.CL_M50.d,1.CL_M51.d,1.CL_M52.d,1.CL_M53.d,1.CL_M54.d,1.CL_M55.d,1.CL_M56.d,1.CL_M57.d,1.CL_M58.d,1.CL_M59.d,1.CL_M6.d,1.CL_M60.d,1.CL_M61.d,1.CL_M62.d,1.CL_M63.d,1.CL_M64.d,1.CL_M65.d,1.CL_M66.d,1.CL_M67.d,1.CL_M68.d,1.CL_M69.d,1.CL_M7.d,1.CL_M70.d,1.CL_M71.d,1.CL_M72.d,1.CL_M73.d,1.CL_M74.d,1.CL_M75.d,1.CL_M76.d,1.CL_M77.d,1.CL_M78.d,1.CL_M79.d,1.CL_M8.d,1.CL_M80.d,1.CL_M81.d,1.CL_M82.d,1.CL_M83.d,1.CL_M84.d,1.CL_M85.d,1.CL_M86.d,1.CL_M87.d,1.CL_M88.d,1.CL_M89.d,1.CL_M9.d,1.CL_M90.d,1.CL_M91.d,1.CL_M92.d,1.CL_M93.d,1.CL_M94.d,1.CL_M95.d,1.CL_M96.d,1.CL_M97.d,1.CL_M98.d,1.CL_M99.d,1.P1.b,1.P1.s,1.P2_M0.b,1.P2_M0.s,1.P2_M1.b,1.P2_M1.s,1.P2_M2.b,1.P2_M2.s,1.P2_M3.b,1.P2_M3.s,1.P3_M0.b,1.P3_M0.s,1.P3_M1.b,1.P3_M1.s,1.P3_M10.b,1.P3_M10.s,1.P3_M11.b,1.P3_M11.s,1.P3_M12.b,1.P3_M12.s,1.P3_M13.b,1.P3_M13.s,1.P3_M14.b,1.P3_M14.s,1.P3_M15.b,1.P3_M15.s,1.P3_M16.b,1.P3_M16.s,1.P3_M17.b,1.P3_M17.s,1.P3_M18.b,1.P3_M18.s,1.P3_M19.b,1.P3_M19.s,1.P3_M2.b,1.P3_M2.s,1.P3_M3.b,1.P3_M3.s,1.P3_M4.b,1.P3_M4.s,1.P3_M5.b,1.P3_M5.s,1.P3_M6.b,1.P3_M6.s,1.P3_M7.b,1.P3_M7.s,1.P3_M8.b,1.P3_M8.s,1.P3_M9.b,1.P3_M9.s",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VSS",
+      "layout_id": 6,
+      "layout_structural_id": "$441.b,$442.b,$443.w,$444.w,$445.b,$445.s,$446.b,$446.d,$447.b,$447.s,$448.b,$448.d,$449.b,$449.s,$450.b,$450.d,$451.b,$451.s,$452.b,$452.d,$453.b,$453.s,$454.b,$454.d,$455.b,$455.s,$456.b,$456.d,$457.b,$457.s,$458.b,$458.d,$459.b,$459.s,$460.b,$460.d,$461.b,$461.s,$462.b,$462.d,$463.b,$463.s,$464.b,$464.d,$465.b,$465.s,$466.b,$466.d,$467.b,$467.s,$468.b,$468.d,$469.b,$469.s,$470.b,$470.d,$471.b,$471.s,$472.b,$472.d,$473.b,$473.s,$474.b,$474.d,$475.b,$475.s,$476.b,$476.d,$477.b,$477.s,$478.b,$478.d,$479.b,$479.s,$480.b,$480.d,$481.b,$481.s,$482.b,$482.d,$483.b,$483.s,$484.b,$484.d,$485.b,$485.s,$486.b,$486.d,$487.b,$487.s,$488.b,$488.d,$489.b,$489.s,$490.b,$490.d,$491.b,$491.s,$492.b,$492.d,$493.b,$493.s,$494.b,$494.d,$495.b,$495.s,$496.b,$496.d,$497.b,$497.s,$498.b,$498.d,$499.b,$499.s,$500.b,$500.d,$501.b,$501.s,$502.b,$502.d,$503.b,$503.s,$504.b,$504.d,$505.b,$505.s,$506.b,$506.d,$507.b,$507.s,$508.b,$508.d,$509.b,$509.s,$510.b,$510.d,$511.b,$511.s,$512.b,$512.d,$513.b,$513.s,$514.b,$514.d,$515.b,$515.s,$516.b,$516.d,$517.b,$517.s,$518.b,$518.d,$519.b,$519.s,$520.b,$520.d,$521.b,$521.s,$522.b,$522.d,$523.b,$523.s,$524.b,$524.d,$525.b,$525.s,$526.b,$526.d,$527.b,$527.s,$528.b,$528.d,$529.b,$529.s,$530.b,$530.d,$531.b,$531.s,$532.b,$532.d,$533.b,$533.s,$534.b,$534.d,$535.b,$535.s,$536.b,$536.d,$537.b,$537.s,$538.b,$538.d,$539.b,$539.s,$540.b,$540.d,$541.b,$541.s,$542.b,$542.d,$543.b,$543.s,$544.b,$544.d,$545.b,$545.s,$546.b,$546.d,$547.b,$547.s,$548.b,$548.d,$549.b,$549.s,$550.b,$550.d,$551.b,$551.s,$552.b,$552.d,$553.b,$553.s,$554.b,$554.d,$555.b,$555.s,$556.b,$556.d,$557.b,$557.s,$558.b,$558.d,$559.b,$559.s,$560.b,$560.d,$561.b,$561.s,$562.b,$562.d,$563.b,$563.s,$564.b,$564.d,$565.b,$565.s,$566.b,$566.d,$567.b,$567.s,$568.b,$568.d,$569.b,$569.s,$570.b,$570.d,$571.b,$571.s,$572.b,$572.d,$573.b,$573.s,$574.b,$574.d,$575.b,$575.s,$576.b,$576.d,$577.b,$577.s,$578.b,$578.d,$579.b,$579.s,$580.b,$580.d,$581.b,$581.s,$582.b,$582.d,$583.b,$583.s,$584.b,$584.d,$585.b,$585.s,$586.b,$586.d,$587.b,$587.s,$588.b,$588.d,$589.b,$589.s,$590.b,$590.d,$591.b,$591.s,$592.b,$592.d,$593.b,$593.s,$594.b,$594.d,$595.b,$595.s,$596.b,$596.d,$597.b,$597.s,$598.b,$598.d,$599.b,$599.s,$600.b,$600.d,$601.b,$601.s,$602.b,$602.d,$603.b,$603.s,$604.b,$604.d,$605.b,$605.s,$606.b,$606.d,$607.b,$607.s,$608.b,$608.d,$609.b,$609.s,$610.b,$610.d,$611.b,$611.s,$612.b,$612.d,$613.b,$613.s,$614.b,$614.d,$615.b,$615.s,$616.b,$616.d,$617.b,$617.s,$618.b,$618.d,$619.b,$619.s,$620.b,$620.d,$621.b,$621.s,$622.b,$622.d,$623.b,$623.s,$624.b,$624.d,$625.b,$625.s,$626.b,$626.d,$627.b,$627.s,$628.b,$628.d,$629.b,$629.s,$630.b,$630.d,$631.b,$631.s,$632.b,$632.d,$633.b,$633.s,$634.b,$634.d,$635.b,$635.s,$636.b,$636.d,$637.b,$637.s,$638.b,$638.d,$639.b,$639.s,$640.b,$640.d,$641.b,$641.s,$642.b,$642.d,$643.b,$643.s,$644.b,$644.d,$645.b,$645.s,$646.b,$646.d,$647.b,$647.s,$648.b,$648.d,$649.b,$649.s,$650.b,$650.d,$651.b,$651.s,$652.b,$652.d,$653.b,$653.s,$654.b,$654.d,$655.b,$655.s,$656.b,$656.d,$657.b,$657.s,$658.b,$658.d,$659.b,$659.s,$660.b,$660.d,$661.b,$661.s,$662.b,$662.d,$663.b,$663.s,$664.b,$664.d,$665.b,$665.s,$666.b,$666.d,$667.b,$667.s,$668.b,$668.d,$669.b,$669.s,$670.b,$670.d,$671.b,$671.s,$672.b,$672.d,$673.b,$673.s,$674.b,$674.d,$675.b,$675.s,$676.b,$676.d,$677.b,$677.s,$678.b,$678.d,$679.b,$679.s,$680.b,$680.d,$681.b,$681.s,$682.b,$682.d,$683.b,$683.s,$684.b,$684.d,$685.b,$685.s,$686.b,$686.d,$687.b,$687.s,$688.b,$688.d,$689.b,$689.s,$690.b,$690.d,$691.b,$691.s,$692.b,$692.d,$693.b,$693.s,$694.b,$694.d,$695.b,$695.s,$696.b,$696.d,$697.b,$697.s,$698.b,$698.d,$699.b,$699.s,$700.b,$700.d,$701.b,$701.s,$702.b,$702.d,$703.b,$703.s,$704.b,$704.d,$705.b,$705.s,$706.b,$706.d,$707.b,$707.s,$708.b,$708.d,$709.b,$709.s,$710.b,$710.d,$711.b,$711.s,$712.b,$712.d,$713.b,$713.s,$714.b,$714.d,$715.b,$715.s,$716.b,$716.d,$717.b,$717.s,$718.b,$718.d,$719.b,$719.s,$720.b,$720.d,$721.b,$721.s,$722.b,$722.d,$723.b,$723.s,$724.b,$724.d,$725.b,$725.s,$726.b,$726.d,$727.b,$727.s,$728.b,$728.d,$729.b,$729.s,$730.b,$730.d,$731.b,$731.s,$732.b,$732.d,$733.b,$733.s,$734.b,$734.d,$735.b,$735.s,$736.b,$736.d,$737.b,$737.s,$738.b,$738.d,$739.b,$739.s,$740.b,$740.d,$741.b,$741.s,$742.b,$742.d,$743.b,$743.s,$744.b,$744.d,$745.b,$745.s,$746.b,$746.d,$747.b,$747.s,$748.b,$748.d,$749.b,$749.s,$750.b,$750.d,$751.b,$751.s,$752.b,$752.d,$753.b,$753.s,$754.b,$754.d,$755.b,$755.s,$756.b,$756.d,$757.b,$757.s,$758.b,$758.d,$759.b,$759.s,$760.b,$760.d,$761.b,$761.s,$762.b,$762.d,$763.b,$763.s,$764.b,$764.d,$765.b,$765.s,$766.b,$766.d,$767.b,$767.s,$768.b,$768.d,$769.b,$769.s,$770.b,$770.d,$771.b,$771.s,$772.b,$772.d,$773.b,$773.s,$774.b,$774.d,$775.b,$775.s,$776.b,$776.d,$777.b,$777.s,$778.b,$778.d,$779.b,$779.s,$780.b,$780.d,$781.b,$781.s,$782.b,$782.d,$783.b,$783.s,$784.b,$784.d,$785.b,$785.s,$786.b,$786.d,$787.b,$787.s,$788.b,$788.d,$789.b,$789.s,$790.b,$790.d,$791.b,$791.s,$792.b,$792.d,$793.b,$793.s,$794.b,$794.d,$795.b,$795.s,$796.b,$796.d,$797.b,$797.s,$798.b,$798.d,$799.b,$799.s,$800.b,$800.d,$801.b,$801.s,$802.b,$802.d,$803.b,$803.s,$804.b,$804.d,$805.b,$805.s,$806.b,$806.d,$807.b,$807.s,$808.b,$808.d,$809.b,$809.s,$810.b,$810.d,$811.b,$811.s,$812.b,$812.d,$813.b,$813.s,$814.b,$814.d,$815.b,$815.s,$816.b,$816.d,$817.b,$817.s,$818.b,$818.d,$819.b,$819.s,$820.b,$820.d,$821.b,$821.s,$822.b,$822.d,$823.b,$823.s,$824.b,$824.d,$825.b,$825.s,$826.b,$826.d,$827.b,$827.s,$828.b,$828.d,$829.b,$829.s,$830.b,$830.d,$831.b,$831.s,$832.b,$832.d,$833.b,$833.s,$834.b,$834.d,$835.b,$835.s,$836.b,$836.d,$837.b,$837.s,$838.b,$838.d,$839.b,$839.s,$840.b,$840.d,$841.b,$841.s,$842.b,$842.d,$843.b,$843.s,$844.b,$844.d,$845.b,$845.s,$846.b,$846.d,$847.b,$847.s,$848.b,$848.d,$849.b,$849.s,$850.b,$850.d,$851.b,$851.s,$852.b,$852.d,$853.b,$853.s,$854.b,$854.d,$855.b,$855.s,$856.b,$856.d,$857.b,$857.s,$858.b,$858.d,$859.b,$859.s",
+      "layout_circuit": "sky130_ioring_vddio",
+      "layout_anchor": {
+        "cell": "sky130_ioring_vddio",
+        "layer": 66,
+        "datatype": 44,
+        "bbox_um": {
+          "left": 0.415,
+          "bottom": 14.915,
+          "right": 0.585,
+          "top": 15.085
+        }
+      },
       "reference": "VSS",
+      "reference_id": 2,
+      "reference_structural_id": "1.1.w,1.1_M0.b,1.1_M1.b,1.2.w,1.CL_M0.b,1.CL_M0.s,1.CL_M1.b,1.CL_M1.s,1.CL_M10.b,1.CL_M10.s,1.CL_M100.b,1.CL_M100.s,1.CL_M101.b,1.CL_M101.s,1.CL_M102.b,1.CL_M102.s,1.CL_M103.b,1.CL_M103.s,1.CL_M104.b,1.CL_M104.s,1.CL_M105.b,1.CL_M105.s,1.CL_M106.b,1.CL_M106.s,1.CL_M107.b,1.CL_M107.s,1.CL_M108.b,1.CL_M108.s,1.CL_M109.b,1.CL_M109.s,1.CL_M11.b,1.CL_M11.s,1.CL_M110.b,1.CL_M110.s,1.CL_M111.b,1.CL_M111.s,1.CL_M112.b,1.CL_M112.s,1.CL_M113.b,1.CL_M113.s,1.CL_M114.b,1.CL_M114.s,1.CL_M115.b,1.CL_M115.s,1.CL_M116.b,1.CL_M116.s,1.CL_M117.b,1.CL_M117.s,1.CL_M118.b,1.CL_M118.s,1.CL_M119.b,1.CL_M119.s,1.CL_M12.b,1.CL_M12.s,1.CL_M120.b,1.CL_M120.s,1.CL_M121.b,1.CL_M121.s,1.CL_M122.b,1.CL_M122.s,1.CL_M123.b,1.CL_M123.s,1.CL_M124.b,1.CL_M124.s,1.CL_M125.b,1.CL_M125.s,1.CL_M126.b,1.CL_M126.s,1.CL_M127.b,1.CL_M127.s,1.CL_M128.b,1.CL_M128.s,1.CL_M129.b,1.CL_M129.s,1.CL_M13.b,1.CL_M13.s,1.CL_M130.b,1.CL_M130.s,1.CL_M131.b,1.CL_M131.s,1.CL_M132.b,1.CL_M132.s,1.CL_M133.b,1.CL_M133.s,1.CL_M134.b,1.CL_M134.s,1.CL_M135.b,1.CL_M135.s,1.CL_M136.b,1.CL_M136.s,1.CL_M137.b,1.CL_M137.s,1.CL_M138.b,1.CL_M138.s,1.CL_M139.b,1.CL_M139.s,1.CL_M14.b,1.CL_M14.s,1.CL_M140.b,1.CL_M140.s,1.CL_M141.b,1.CL_M141.s,1.CL_M142.b,1.CL_M142.s,1.CL_M143.b,1.CL_M143.s,1.CL_M144.b,1.CL_M144.s,1.CL_M145.b,1.CL_M145.s,1.CL_M146.b,1.CL_M146.s,1.CL_M147.b,1.CL_M147.s,1.CL_M148.b,1.CL_M148.s,1.CL_M149.b,1.CL_M149.s,1.CL_M15.b,1.CL_M15.s,1.CL_M150.b,1.CL_M150.s,1.CL_M151.b,1.CL_M151.s,1.CL_M152.b,1.CL_M152.s,1.CL_M153.b,1.CL_M153.s,1.CL_M154.b,1.CL_M154.s,1.CL_M155.b,1.CL_M155.s,1.CL_M156.b,1.CL_M156.s,1.CL_M157.b,1.CL_M157.s,1.CL_M158.b,1.CL_M158.s,1.CL_M159.b,1.CL_M159.s,1.CL_M16.b,1.CL_M16.s,1.CL_M160.b,1.CL_M160.s,1.CL_M161.b,1.CL_M161.s,1.CL_M162.b,1.CL_M162.s,1.CL_M163.b,1.CL_M163.s,1.CL_M164.b,1.CL_M164.s,1.CL_M165.b,1.CL_M165.s,1.CL_M166.b,1.CL_M166.s,1.CL_M167.b,1.CL_M167.s,1.CL_M168.b,1.CL_M168.s,1.CL_M169.b,1.CL_M169.s,1.CL_M17.b,1.CL_M17.s,1.CL_M170.b,1.CL_M170.s,1.CL_M171.b,1.CL_M171.s,1.CL_M172.b,1.CL_M172.s,1.CL_M173.b,1.CL_M173.s,1.CL_M174.b,1.CL_M174.s,1.CL_M175.b,1.CL_M175.s,1.CL_M176.b,1.CL_M176.s,1.CL_M177.b,1.CL_M177.s,1.CL_M178.b,1.CL_M178.s,1.CL_M179.b,1.CL_M179.s,1.CL_M18.b,1.CL_M18.s,1.CL_M180.b,1.CL_M180.s,1.CL_M181.b,1.CL_M181.s,1.CL_M182.b,1.CL_M182.s,1.CL_M183.b,1.CL_M183.s,1.CL_M184.b,1.CL_M184.s,1.CL_M185.b,1.CL_M185.s,1.CL_M186.b,1.CL_M186.s,1.CL_M187.b,1.CL_M187.s,1.CL_M188.b,1.CL_M188.s,1.CL_M189.b,1.CL_M189.s,1.CL_M19.b,1.CL_M19.s,1.CL_M190.b,1.CL_M190.s,1.CL_M191.b,1.CL_M191.s,1.CL_M192.b,1.CL_M192.s,1.CL_M193.b,1.CL_M193.s,1.CL_M194.b,1.CL_M194.s,1.CL_M195.b,1.CL_M195.s,1.CL_M196.b,1.CL_M196.s,1.CL_M197.b,1.CL_M197.s,1.CL_M198.b,1.CL_M198.s,1.CL_M199.b,1.CL_M199.s,1.CL_M2.b,1.CL_M2.s,1.CL_M20.b,1.CL_M20.s,1.CL_M200.b,1.CL_M200.s,1.CL_M201.b,1.CL_M201.s,1.CL_M202.b,1.CL_M202.s,1.CL_M203.b,1.CL_M203.s,1.CL_M204.b,1.CL_M204.s,1.CL_M205.b,1.CL_M205.s,1.CL_M206.b,1.CL_M206.s,1.CL_M207.b,1.CL_M207.s,1.CL_M208.b,1.CL_M208.s,1.CL_M209.b,1.CL_M209.s,1.CL_M21.b,1.CL_M21.s,1.CL_M210.b,1.CL_M210.s,1.CL_M211.b,1.CL_M211.s,1.CL_M212.b,1.CL_M212.s,1.CL_M213.b,1.CL_M213.s,1.CL_M214.b,1.CL_M214.s,1.CL_M215.b,1.CL_M215.s,1.CL_M216.b,1.CL_M216.s,1.CL_M217.b,1.CL_M217.s,1.CL_M218.b,1.CL_M218.s,1.CL_M219.b,1.CL_M219.s,1.CL_M22.b,1.CL_M22.s,1.CL_M220.b,1.CL_M220.s,1.CL_M221.b,1.CL_M221.s,1.CL_M222.b,1.CL_M222.s,1.CL_M223.b,1.CL_M223.s,1.CL_M224.b,1.CL_M224.s,1.CL_M225.b,1.CL_M225.s,1.CL_M226.b,1.CL_M226.s,1.CL_M227.b,1.CL_M227.s,1.CL_M228.b,1.CL_M228.s,1.CL_M229.b,1.CL_M229.s,1.CL_M23.b,1.CL_M23.s,1.CL_M230.b,1.CL_M230.s,1.CL_M231.b,1.CL_M231.s,1.CL_M232.b,1.CL_M232.s,1.CL_M233.b,1.CL_M233.s,1.CL_M234.b,1.CL_M234.s,1.CL_M235.b,1.CL_M235.s,1.CL_M236.b,1.CL_M236.s,1.CL_M237.b,1.CL_M237.s,1.CL_M238.b,1.CL_M238.s,1.CL_M239.b,1.CL_M239.s,1.CL_M24.b,1.CL_M24.s,1.CL_M240.b,1.CL_M240.s,1.CL_M241.b,1.CL_M241.s,1.CL_M242.b,1.CL_M242.s,1.CL_M243.b,1.CL_M243.s,1.CL_M244.b,1.CL_M244.s,1.CL_M245.b,1.CL_M245.s,1.CL_M246.b,1.CL_M246.s,1.CL_M247.b,1.CL_M247.s,1.CL_M248.b,1.CL_M248.s,1.CL_M249.b,1.CL_M249.s,1.CL_M25.b,1.CL_M25.s,1.CL_M250.b,1.CL_M250.s,1.CL_M251.b,1.CL_M251.s,1.CL_M252.b,1.CL_M252.s,1.CL_M253.b,1.CL_M253.s,1.CL_M254.b,1.CL_M254.s,1.CL_M255.b,1.CL_M255.s,1.CL_M256.b,1.CL_M256.s,1.CL_M257.b,1.CL_M257.s,1.CL_M258.b,1.CL_M258.s,1.CL_M259.b,1.CL_M259.s,1.CL_M26.b,1.CL_M26.s,1.CL_M260.b,1.CL_M260.s,1.CL_M261.b,1.CL_M261.s,1.CL_M262.b,1.CL_M262.s,1.CL_M263.b,1.CL_M263.s,1.CL_M264.b,1.CL_M264.s,1.CL_M265.b,1.CL_M265.s,1.CL_M266.b,1.CL_M266.s,1.CL_M267.b,1.CL_M267.s,1.CL_M268.b,1.CL_M268.s,1.CL_M269.b,1.CL_M269.s,1.CL_M27.b,1.CL_M27.s,1.CL_M270.b,1.CL_M270.s,1.CL_M271.b,1.CL_M271.s,1.CL_M272.b,1.CL_M272.s,1.CL_M273.b,1.CL_M273.s,1.CL_M274.b,1.CL_M274.s,1.CL_M275.b,1.CL_M275.s,1.CL_M276.b,1.CL_M276.s,1.CL_M277.b,1.CL_M277.s,1.CL_M278.b,1.CL_M278.s,1.CL_M279.b,1.CL_M279.s,1.CL_M28.b,1.CL_M28.s,1.CL_M280.b,1.CL_M280.s,1.CL_M281.b,1.CL_M281.s,1.CL_M282.b,1.CL_M282.s,1.CL_M283.b,1.CL_M283.s,1.CL_M284.b,1.CL_M284.s,1.CL_M285.b,1.CL_M285.s,1.CL_M286.b,1.CL_M286.s,1.CL_M287.b,1.CL_M287.s,1.CL_M288.b,1.CL_M288.s,1.CL_M289.b,1.CL_M289.s,1.CL_M29.b,1.CL_M29.s,1.CL_M290.b,1.CL_M290.s,1.CL_M291.b,1.CL_M291.s,1.CL_M292.b,1.CL_M292.s,1.CL_M293.b,1.CL_M293.s,1.CL_M294.b,1.CL_M294.s,1.CL_M295.b,1.CL_M295.s,1.CL_M296.b,1.CL_M296.s,1.CL_M297.b,1.CL_M297.s,1.CL_M298.b,1.CL_M298.s,1.CL_M299.b,1.CL_M299.s,1.CL_M3.b,1.CL_M3.s,1.CL_M30.b,1.CL_M30.s,1.CL_M300.b,1.CL_M300.s,1.CL_M301.b,1.CL_M301.s,1.CL_M302.b,1.CL_M302.s,1.CL_M303.b,1.CL_M303.s,1.CL_M304.b,1.CL_M304.s,1.CL_M305.b,1.CL_M305.s,1.CL_M306.b,1.CL_M306.s,1.CL_M307.b,1.CL_M307.s,1.CL_M308.b,1.CL_M308.s,1.CL_M309.b,1.CL_M309.s,1.CL_M31.b,1.CL_M31.s,1.CL_M310.b,1.CL_M310.s,1.CL_M311.b,1.CL_M311.s,1.CL_M312.b,1.CL_M312.s,1.CL_M313.b,1.CL_M313.s,1.CL_M314.b,1.CL_M314.s,1.CL_M315.b,1.CL_M315.s,1.CL_M316.b,1.CL_M316.s,1.CL_M317.b,1.CL_M317.s,1.CL_M318.b,1.CL_M318.s,1.CL_M319.b,1.CL_M319.s,1.CL_M32.b,1.CL_M32.s,1.CL_M320.b,1.CL_M320.s,1.CL_M321.b,1.CL_M321.s,1.CL_M322.b,1.CL_M322.s,1.CL_M323.b,1.CL_M323.s,1.CL_M324.b,1.CL_M324.s,1.CL_M325.b,1.CL_M325.s,1.CL_M326.b,1.CL_M326.s,1.CL_M327.b,1.CL_M327.s,1.CL_M328.b,1.CL_M328.s,1.CL_M329.b,1.CL_M329.s,1.CL_M33.b,1.CL_M33.s,1.CL_M330.b,1.CL_M330.s,1.CL_M331.b,1.CL_M331.s,1.CL_M332.b,1.CL_M332.s,1.CL_M333.b,1.CL_M333.s,1.CL_M334.b,1.CL_M334.s,1.CL_M335.b,1.CL_M335.s,1.CL_M336.b,1.CL_M336.s,1.CL_M337.b,1.CL_M337.s,1.CL_M338.b,1.CL_M338.s,1.CL_M339.b,1.CL_M339.s,1.CL_M34.b,1.CL_M34.s,1.CL_M340.b,1.CL_M340.s,1.CL_M341.b,1.CL_M341.s,1.CL_M342.b,1.CL_M342.s,1.CL_M343.b,1.CL_M343.s,1.CL_M344.b,1.CL_M344.s,1.CL_M345.b,1.CL_M345.s,1.CL_M346.b,1.CL_M346.s,1.CL_M347.b,1.CL_M347.s,1.CL_M348.b,1.CL_M348.s,1.CL_M349.b,1.CL_M349.s,1.CL_M35.b,1.CL_M35.s,1.CL_M350.b,1.CL_M350.s,1.CL_M351.b,1.CL_M351.s,1.CL_M352.b,1.CL_M352.s,1.CL_M353.b,1.CL_M353.s,1.CL_M354.b,1.CL_M354.s,1.CL_M355.b,1.CL_M355.s,1.CL_M356.b,1.CL_M356.s,1.CL_M357.b,1.CL_M357.s,1.CL_M358.b,1.CL_M358.s,1.CL_M359.b,1.CL_M359.s,1.CL_M36.b,1.CL_M36.s,1.CL_M360.b,1.CL_M360.s,1.CL_M361.b,1.CL_M361.s,1.CL_M362.b,1.CL_M362.s,1.CL_M363.b,1.CL_M363.s,1.CL_M364.b,1.CL_M364.s,1.CL_M365.b,1.CL_M365.s,1.CL_M366.b,1.CL_M366.s,1.CL_M367.b,1.CL_M367.s,1.CL_M368.b,1.CL_M368.s,1.CL_M369.b,1.CL_M369.s,1.CL_M37.b,1.CL_M37.s,1.CL_M370.b,1.CL_M370.s,1.CL_M371.b,1.CL_M371.s,1.CL_M372.b,1.CL_M372.s,1.CL_M373.b,1.CL_M373.s,1.CL_M374.b,1.CL_M374.s,1.CL_M375.b,1.CL_M375.s,1.CL_M376.b,1.CL_M376.s,1.CL_M377.b,1.CL_M377.s,1.CL_M378.b,1.CL_M378.s,1.CL_M379.b,1.CL_M379.s,1.CL_M38.b,1.CL_M38.s,1.CL_M380.b,1.CL_M380.s,1.CL_M381.b,1.CL_M381.s,1.CL_M382.b,1.CL_M382.s,1.CL_M383.b,1.CL_M383.s,1.CL_M384.b,1.CL_M384.s,1.CL_M385.b,1.CL_M385.s,1.CL_M386.b,1.CL_M386.s,1.CL_M387.b,1.CL_M387.s,1.CL_M388.b,1.CL_M388.s,1.CL_M389.b,1.CL_M389.s,1.CL_M39.b,1.CL_M39.s,1.CL_M390.b,1.CL_M390.s,1.CL_M391.b,1.CL_M391.s,1.CL_M392.b,1.CL_M392.s,1.CL_M393.b,1.CL_M393.s,1.CL_M394.b,1.CL_M394.s,1.CL_M395.b,1.CL_M395.s,1.CL_M396.b,1.CL_M396.s,1.CL_M397.b,1.CL_M397.s,1.CL_M398.b,1.CL_M398.s,1.CL_M399.b,1.CL_M399.s,1.CL_M4.b,1.CL_M4.s,1.CL_M40.b,1.CL_M40.s,1.CL_M41.b,1.CL_M41.s,1.CL_M42.b,1.CL_M42.s,1.CL_M43.b,1.CL_M43.s,1.CL_M44.b,1.CL_M44.s,1.CL_M45.b,1.CL_M45.s,1.CL_M46.b,1.CL_M46.s,1.CL_M47.b,1.CL_M47.s,1.CL_M48.b,1.CL_M48.s,1.CL_M49.b,1.CL_M49.s,1.CL_M5.b,1.CL_M5.s,1.CL_M50.b,1.CL_M50.s,1.CL_M51.b,1.CL_M51.s,1.CL_M52.b,1.CL_M52.s,1.CL_M53.b,1.CL_M53.s,1.CL_M54.b,1.CL_M54.s,1.CL_M55.b,1.CL_M55.s,1.CL_M56.b,1.CL_M56.s,1.CL_M57.b,1.CL_M57.s,1.CL_M58.b,1.CL_M58.s,1.CL_M59.b,1.CL_M59.s,1.CL_M6.b,1.CL_M6.s,1.CL_M60.b,1.CL_M60.s,1.CL_M61.b,1.CL_M61.s,1.CL_M62.b,1.CL_M62.s,1.CL_M63.b,1.CL_M63.s,1.CL_M64.b,1.CL_M64.s,1.CL_M65.b,1.CL_M65.s,1.CL_M66.b,1.CL_M66.s,1.CL_M67.b,1.CL_M67.s,1.CL_M68.b,1.CL_M68.s,1.CL_M69.b,1.CL_M69.s,1.CL_M7.b,1.CL_M7.s,1.CL_M70.b,1.CL_M70.s,1.CL_M71.b,1.CL_M71.s,1.CL_M72.b,1.CL_M72.s,1.CL_M73.b,1.CL_M73.s,1.CL_M74.b,1.CL_M74.s,1.CL_M75.b,1.CL_M75.s,1.CL_M76.b,1.CL_M76.s,1.CL_M77.b,1.CL_M77.s,1.CL_M78.b,1.CL_M78.s,1.CL_M79.b,1.CL_M79.s,1.CL_M8.b,1.CL_M8.s,1.CL_M80.b,1.CL_M80.s,1.CL_M81.b,1.CL_M81.s,1.CL_M82.b,1.CL_M82.s,1.CL_M83.b,1.CL_M83.s,1.CL_M84.b,1.CL_M84.s,1.CL_M85.b,1.CL_M85.s,1.CL_M86.b,1.CL_M86.s,1.CL_M87.b,1.CL_M87.s,1.CL_M88.b,1.CL_M88.s,1.CL_M89.b,1.CL_M89.s,1.CL_M9.b,1.CL_M9.s,1.CL_M90.b,1.CL_M90.s,1.CL_M91.b,1.CL_M91.s,1.CL_M92.b,1.CL_M92.s,1.CL_M93.b,1.CL_M93.s,1.CL_M94.b,1.CL_M94.s,1.CL_M95.b,1.CL_M95.s,1.CL_M96.b,1.CL_M96.s,1.CL_M97.b,1.CL_M97.s,1.CL_M98.b,1.CL_M98.s,1.CL_M99.b,1.CL_M99.s,1.N1.b,1.N1.s,1.N2_M0.b,1.N2_M0.s,1.N2_M1.b,1.N2_M1.s,1.N2_M2.b,1.N2_M2.s,1.N2_M3.b,1.N2_M3.s,1.N3_M0.b,1.N3_M0.s,1.N3_M1.b,1.N3_M1.s,1.N3_M2.b,1.N3_M2.s,1.N3_M3.b,1.N3_M3.s,1.N3_M4.b,1.N3_M4.s,1.N3_M5.b,1.N3_M5.s,1.N3_M6.b,1.N3_M6.s,1.N3_M7.b,1.N3_M7.s,1.N3_M8.b,1.N3_M8.s,1.N3_M9.b,1.N3_M9.s",
+      "reference_circuit": "SKY130_IORING_VDDIO",
+      "reference_anchor": null,
       "pin": true
     }
   ]

@@ -11,11 +11,13 @@ open-source xschem + ngspice flow.
 and awaiting review and ratification, so every figure in it is a target. The
 cells and the closed ring are drawn and streamed, and the signoff verdict of
 record ([`signoff/signoff-record.json`](signoff/signoff-record.json)) grades
-**7 of 11** T1 items met — design sources, layout, DRC, LVS, testbenches, repo
-hygiene and structural power delivery. The four unmet items — full corner
-verification, Monte Carlo, post-layout verification and characterization — all
-record `no_evidence`: those campaigns have not run, and the spec rows the first
-two would grade against are not ratified yet. There is no PVT simulation and no
+**6 of 11** T1 items met — design sources, layout, LVS, testbenches, repo
+hygiene and structural power delivery. DRC is unmet (`partial_coverage`: the
+ring has no violations of the deck's modeled rules, but the deck records rule
+families it could not run). The other four — full corner verification, Monte
+Carlo, post-layout verification and characterization — record `no_evidence`:
+those campaigns have not run, and the spec rows the first two would grade
+against are not ratified yet. There is no PVT simulation and no
 ESD result.
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -92,11 +94,11 @@ python3 scripts/ci/check_layout_reproducible.py .
 bash sim/pdk-smoke/run.sh /tmp/pdk-smoke-out
 
 # Ring DRC report against the curated sky130 deck: stream and deck hashes still match (DRC is not re-run)
-uvx --from "klayout-tools==0.9.1" klt drc --check signoff/evidence/drc/ring.json
+uvx --with klayout==0.30.14 --from "klayout-tools==0.10.10" klt drc --check signoff/evidence/drc/ring.json
 
 # Signoff verdict of record and the item-10 hygiene attestation, with the pinned grader
-uvx --from "klayout-tools==0.9.1" klt signoff --manifest signoff/block-manifest.json --check signoff/signoff-record.json
-uvx --from "klayout-tools==0.9.1" klt signoff --attest 10 --inventory signoff/attest/item10.json --check signoff/evidence/item10.json
+uvx --with klayout==0.30.14 --from "klayout-tools==0.10.10" klt signoff --manifest signoff/block-manifest.json --check signoff/signoff-record.json
+uvx --with klayout==0.30.14 --from "klayout-tools==0.10.10" klt signoff --attest 10 --inventory signoff/attest/item10.json --check signoff/evidence/item10.json
 ```
 
 How to regenerate the record and the attestation is in
@@ -104,11 +106,11 @@ How to regenerate the record and the attestation is in
 the same commands.
 
 **What exists, and what does not:** DRC of the ring against the curated
-`sky130` deck reports clean on drawing that includes every device of the GPIO
+`sky130` deck reports no violations (`clean_partial`, not `clean`) on drawing that includes every device of the GPIO
 netlists and the two supply clamps in `vddio` / `vdd`; the deck does not
 cover every I/O rule (thick-oxide, latch-up and guard-ring rules among
 them); deck coverage is in
-[`signoff/README.md`](signoff/README.md). LVS has run per cell and on the ring: with klt 0.9.1 the GPIO, the two supply clamps, the ring,
+[`signoff/README.md`](signoff/README.md). LVS has run per cell and on the ring: with klt 0.10.10 the GPIO, the two supply clamps, the ring,
 the corner, fillers and `vss` are `match` against their reference netlists (flat comparison; the
 resistor geometry is not compared). Ring ERC reproduces clean against the
 ring's supply spec ([`signoff/evidence/erc/ring.json`](signoff/evidence/erc/ring.json)):
