@@ -94,7 +94,9 @@ decks and rule ids differ.
 - The native deck was read, not run: layout now exists (`layout/gds/`, ten
   committed streams — one of them, `sky130_ioring_ring.gds`, was the report
   above's input), but every run here used the curated deck; the native
-  engine's rules were never executed.
+  engine's rules were never executed. (As of this survey. The deck has since
+  been run: see the 2026-12-22 cross-check below, and the committed reports in
+  `signoff/evidence/drc-native/`.)
 
 ## Cross-check against Magic and the PDK runset (2026-12-22)
 
@@ -565,7 +567,7 @@ Against the classes above:
 
 | Class | Effect of the clean report |
 |---|---|
-| Thick-oxide / high-voltage layers | **Partly checked.** `nwell.enclosed.hvi.1` ran clean; `hvi.1`, `hvi.2a`, `hvntm.*`, `hvtp.*`, `hvtr.*` are unmodeled, and the marker width / spacing rules exist only in the native engine, never run here. The report's `voltage_domain_warnings` says no rule but `nwell.enclosed.hvi.1` reads `hvi`, so the dimensional rules that ran over the 5 V devices applied the general-case (1.8 V) thresholds — `diff.width.1` checks `difftap.1`'s 0.15 µm where the DRM's medium-voltage column, `difftap.14` (0.29 µm), is not transcribed in this deck. The deck's one `diff.width.1` row therefore does **not** match the 5 V device rule. |
+| Thick-oxide / high-voltage layers | **Partly checked.** `nwell.enclosed.hvi.1` ran clean; `hvi.1`, `hvi.2a`, `hvntm.*`, `hvtp.*`, `hvtr.*` are unmodeled, and the marker width / spacing rules exist only in the native engine; its separate reports (`signoff/evidence/drc-native/`, no items, `coverage_unknown`, not `clean`) are not part of this curated-deck result. The report's `voltage_domain_warnings` says no rule but `nwell.enclosed.hvi.1` reads `hvi`, so the dimensional rules that ran over the 5 V devices applied the general-case (1.8 V) thresholds — `diff.width.1` checks `difftap.1`'s 0.15 µm where the DRM's medium-voltage column, `difftap.14` (0.29 µm), is not transcribed in this deck. The deck's one `diff.width.1` row therefore does **not** match the 5 V device rule. |
 | Latch-up distance | **Still not checked by the deck.** No rule in the deck. SIGN.3 screens distance to drawn taps. Their electrical eligibility remains unchecked. |
 | Guard ring | **Not checked for construction.** Only the metal / diffusion rules in `deck_scope` apply. SIGN.3 checks closure on tap intersected with the corresponding implant. |
 | ESD | **Still not checked.** |

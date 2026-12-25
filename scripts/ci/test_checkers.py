@@ -5,6 +5,7 @@ CI runs this before trusting the checkers' verdicts. Stdlib only.
 """
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import os
@@ -16,6 +17,7 @@ import unittest
 from pathlib import Path
 
 import check_append_only as ao
+import check_drc_native_reports as dn
 import check_evidence_format as ef
 import check_lvs_reports as lr
 from prose_citation_cases import ProseCitations
@@ -730,6 +732,93 @@ class LvsReports(unittest.TestCase):
             errors, n = lr.check_tree(t)
             self.assertEqual(n, 0)
             self.assertEqual(len(errors), len(lr.EXPECTATIONS))
+
+
+class DrcNativeReports(unittest.TestCase):
+    REV = "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+
+    def populate(self, root):
+        root = Path(root)
+        (root / "sim").mkdir()
+        (root / "sim/pdk.json").write_text(json.dumps({"open_pdks_revision": self.REV}))
+        (root / dn.GDS_REL).mkdir(parents=True)
+        out = root / dn.REPORT_REL
+        out.mkdir(parents=True)
+        for name, cell in dn.STREAMS.items():
+            data = f"stream {cell}".encode()
+            (root / dn.GDS_REL / f"{cell}.gds").write_bytes(data)
+            (out / name).write_text(json.dumps(self.good(cell, data)))
+        return out
+
+    def good(self, cell, data):
+        return {
+            "engine": "klayout", "top": cell, "status": "coverage_unknown",
+            "violation_count": 0, "deck": f"$PDK_ROOT/drc/{dn.DECK_NAME}",
+            "provenance": {
+                "klt_version": "0.10.10", "klayout_version": "0.30.12",
+                "input": {"content_hash": "sha256:" + hashlib.sha256(data).hexdigest()},
+                "deck": {"name": dn.DECK_NAME, "content_hash": dn.DECK_HASH,
+                         "options": {k: "true" for k in dn.OPTIONS}},
+                "pdk": {"version": f"open_pdks {self.REV}"},
+            },
+        }
+
+    def errors_after(self, mutate):
+        with tempfile.TemporaryDirectory() as t:
+            out = self.populate(t)
+            mutate(Path(t), out)
+            return dn.check_tree(t)
+
+    def rewrite(self, fn):
+        def mutate(_root, out):
+            rep = json.loads((out / "ring.json").read_text())
+            fn(rep)
+            (out / "ring.json").write_text(json.dumps(rep))
+        return mutate
+
+    def test_good_tree_passes(self):
+        self.assertEqual(self.errors_after(lambda root, out: None), [])
+
+    def test_missing_report_rejected(self):
+        for name in dn.STREAMS:
+            errors = self.errors_after(lambda root, out: (out / name).unlink())
+            self.assertTrue(any("report file absent" in e and name in e for e in errors))
+
+    def test_one_changed_gds_byte_rejected(self):
+        def mutate(root, _out):
+            gds = root / dn.GDS_REL / "sky130_ioring_vdd.gds"
+            data = bytearray(gds.read_bytes())
+            data[0] ^= 1
+            gds.write_bytes(bytes(data))
+        errors = self.errors_after(mutate)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("input SHA-256", errors[0])
+
+    def test_other_deck_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"].update(name="sky130A.lydrc")))
+        self.assertTrue(any("deck name" in e for e in errors), errors)
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"].update(content_hash="sha256:00")))
+        self.assertTrue(any("deck content hash" in e for e in errors), errors)
+
+    def test_disabled_rule_group_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r["provenance"]["deck"]["options"].update(feol="false")))
+        self.assertTrue(any("option feol" in e for e in errors), errors)
+
+    def test_violations_rejected(self):
+        errors = self.errors_after(self.rewrite(
+            lambda r: r.update(status="violations", violation_count=2)))
+        self.assertTrue(any("violation_count" in e for e in errors), errors)
+
+    def test_host_path_rejected(self):
+        errors = self.errors_after(self.rewrite(lambda r: r.update(note="/home/u/x")))
+        self.assertTrue(any("host path" in e for e in errors), errors)
+
+    def test_unexpected_report_rejected(self):
+        errors = self.errors_after(lambda root, out: (out / "extra.json").write_text("{}"))
+        self.assertTrue(any("unexpected report" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

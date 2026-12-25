@@ -8,6 +8,7 @@
 | `attest/item10.json` | Inventory for T1 item 10 (repo hygiene): `README.md`, `LICENSE`, `.github/workflows/ci.yml` must exist, and each listed PDK-free CI command must exit 0. |
 | `evidence/item10.json` | The envelope `klt signoff --attest 10` produced from that inventory. Never hand-written; the grader refuses anything it did not produce. |
 | `gen_drc_reports.py` | Runs `klt drc --deck sky130` on the ring and each cell stream in `layout/gds/` and writes the envelopes under `evidence/drc/`. |
+| `evidence/drc-native/*.json` | `klt drc --engine klayout` envelopes of the PDK's `sky130A_mr.drc` for the ring, `gpio`, `vddio` and `vdd` (see "Regenerate the native-deck DRC reports"). Not cited by the manifest. |
 | `evidence/drc/*.json` | `klt drc` envelopes, never hand-written: `ring.json` (cited for item 3) and one per cell stream beside it. |
 | `gen_lvs_reports.py` | Runs `klt lvs` (sky130 deck, `reference.form: "subckt-call"`) on each stream in `layout/gds/` against `design/netlists/<cell>.spice` and writes the reports under `evidence/lvs/`. |
 | `evidence/lvs/*.json` | `klt lvs --format json` reports, never hand-written. One per stream (table below); `ring.json` is the report cited for item 4. |
@@ -50,6 +51,35 @@ The pinned deck has no `tap.enclosed.nwell.1` (sky130 `difftap.10`, the n-well e
 ```sh
 python3 signoff/gen_drc_reports.py --klt "uvx --with klayout==0.30.13 --from klayout-tools==0.9.1 klt" --tile fill_1=3x1
 ```
+
+## Regenerate the native-deck DRC reports
+
+On a host with the pinned PDK (`sim/pdk.json`) and a standalone `klayout` application:
+
+```sh
+python3 signoff/gen_drc_native_reports.py --klt "uvx --with klayout==0.30.13 --from klayout-tools==0.10.10 klt"
+```
+
+This runs the PDK's own `libs.tech/klayout/drc/sky130A_mr.drc` with `feol`, `beol` and `offgrid` on over the ring, `gpio`, `vddio` and `vdd` streams and writes `evidence/drc-native/*.json`. It names the deck file explicitly: `--pdk sky130A` alone can resolve a different deck. `seal` is left unset, which the deck reads as on, and `thr` unset, which it reads as four threads; `klt` warns about both. A missing PDK, deck or `klayout`, or a failed run, exits 1 and leaves the committed reports untouched. Exit 0 means every report was written with no items, exit 3 that at least one has violations.
+
+These reports use klt 0.10.10, not the signoff pin: 0.9.1 writes an absolute deck path and records the pip `klayout` module's version instead of the application's. They are not cited by `block-manifest.json`, and item 3 still cites the curated-deck ring report.
+
+**Result (2026-12-25).** All four streams: `status: coverage_unknown`, 0 items. That is **not** a `clean` verdict: `klt` cannot measure which rules a native deck executed. Deck `sha256:caf4a6b0…`, open_pdks `f6eeac7d`, KLayout application 0.30.12 (`provenance.klayout_version`). The reports also record `klayout_version_mismatch: true`, because klt 0.10.10 was tested against KLayout 0.30.14. Neither deck has latch-up, guard-ring or ESD rules.
+
+**Negative control.** The 2026-12-22 ring, which had real findings, through the same command:
+
+```sh
+mkdir -p /tmp/drc-neg
+git show 8e0a0f5:layout/gds/sky130_ioring_ring.gds > /tmp/drc-neg/sky130_ioring_ring.gds   # SHA-256 e694e6e9...
+python3 signoff/gen_drc_native_reports.py --klt "uvx --with klayout==0.30.13 --from klayout-tools==0.10.10 klt" \
+    --gds-dir /tmp/drc-neg --out-dir /tmp/drc-neg/out --streams ring
+```
+
+gives exit 3, `violations`, `li.5` 150 and `m1.5` 384.
+
+**Reproducibility.** Two runs of `klt` on the same ring stream differ only in `deck_output`, the deck's log with elapsed times and memory use. The generator removes that field, the only edit it makes, and two regenerations are then byte-identical on one host. On another host `provenance.pdk.install`, `provenance.pdk.source` and `environment.klayout_binary_sha256` may differ. One ring run takes about 6 to 9 s and the four streams about 17 s on an 8-vCPU host.
+
+CI has no PDK and does not rerun the deck. `scripts/ci/check_drc_native_reports.py` checks that each report still names the committed stream's SHA-256, so a stream change fails CI until the reports are regenerated.
 
 ## Regenerate the LVS reports (item 4)
 
@@ -120,6 +150,7 @@ The PDK-free Python and bash gates are one list, `scripts/ci/pdk_free_gates.sh`,
 - `scripts/ci/check_evidence_format.py`: `design/ layout/ sim/ measurements/ spec/` each have a README; every sim record (`sim/<experiment>/record{,s}/*.json`) has `kind`, `pdk_revision` (40-hex), `pdk_variant`, `runs`, and only repo-relative paths (keys such as `log`, `netlist`, `path`, `file`, `dir`), each of which must resolve — relative to the record's own directory — to an existing file or directory. The separator in a path key is load-bearing: the key counts as path-shaped only when the path word is the whole key or follows an underscore (`log`, `log_dir`, `out_file`). A bare-suffix spelling (`logdir`, `logfile`, `basedir`, `netlistdir`) is malformed by convention (2AMLogic/sky130-io-ring#134) and silently unchecked — the checker never inspects such a key's value, so a dangling or absolute path under it passes CI. Passes trivially with no records.
 - `klt signoff --attest 1 --check` on the item-1 envelope (`--attest` needs klt >= 0.8.0, hence the pin): re-hashes every source and netlist in `design/attest-inventory.json`. The re-netlist freshness commands are `local_only`, so CI does not re-run xschem; they run locally via `design/regen.sh --check`.
 - `klt drc --check` on every `evidence/drc/*.json`: the input stream and deck still hash as recorded (cheap mode; the DRC is not re-run, so a stale report after a stream edit fails).
+- `scripts/ci/check_drc_native_reports.py`: each of the four `evidence/drc-native/` reports exists, names the committed stream's SHA-256, the pinned `sky130A_mr.drc` hash and PDK revision, has `feol`, `beol` and `offgrid` on, holds no host path, and reads `coverage_unknown` with 0 items. A binding check only; the deck is not rerun.
 - `klt lvs --check` on every `evidence/lvs/*.json` (cheap mode, like DRC: the input stream and netlist still hash as recorded), then a `--rerun` pass in an isolated venv pinned to the engine the reports record (`environment.engine_version`): each report's contents are re-derived from the committed streams and netlists, so a hand-edited or stale verdict fails.
 - `scripts/ci/check_lvs_reports.py`: every LVS report compares `match`, carries `body_verification.status: "verified"`, and its `counts.devices` / `body_verification.device_count` equal the per-stream expectations pinned in the checker (a silent change in what the compare covered fails); streams whose body check inspects nothing are declared there, not implied.
 - `scripts/ci/check_prose_citations.py`: prose wrapped in `<!-- cite:begin source=... -->` / `<!-- cite:end -->` markers (the "What item 3 claims" paragraph above and `spec/klt-rule-coverage.md`'s "Reconciliation" section) must quote the evidence honestly — every `sha256:` token in a marked region matches a hash in the named source and every `` `field` is N `` / `` `field` (N) `` count equals the source's value. A hash may be pinned to its role, written `` `dotted.path` is `sha256:...` ``: the cited hash must equal the value at that JSON path in the source, so a current hash quoted in the wrong role (the input-stream hash where the deck hash belongs) fails — a bare token only proves set-membership somewhere in the source. Both marked regions pin their deck (and, in the spec, input) hashes this way. A region may also declare `requires=<field>,...`, the coverage fields it must count-cite; closing such a region without asserting each is a hard error, so an omitted citation — the half of #130 set-membership cannot see — fails too. The spec region requires its six asserted coverage fields; this region requires `rules_skipped` and `deck_scope` (`layers_in_stream_without_rules` appears above only as a quoted contents list, deliberately not asserted, so it must not be required). Fenced code blocks (three or more backticks or tildes) are inert: example syntax inside a fence opens no region, and hashes or counts inside a fence are illustrative, never asserted. A deliberate stale reference carries an inline `<!-- cite:historical -->`, which fails the check if the hash it excuses is in fact current. Unmarked prose is never scanned, so the historical pins in the append-only record stay untouched.
