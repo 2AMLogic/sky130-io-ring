@@ -646,13 +646,49 @@ class Resistors(unittest.TestCase):
 
     def test_every_resistor_keeps_its_rules(self):
         _, layout, cells, *_ = build()
+        subckts = T.sb.load_subckts()
+        # one 1.41 um body in the gpio esd block, two 0.69 um bars in each clamp
+        for kind, want in (("gpio", ["rpm"]), ("vddio", ["urpm"] * 2), ("vdd", ["urpm"] * 2)):
+            with self.subTest(cell=kind):
+                self.assertEqual(T.expected_resistors(kind, subckts), want)
         for kind, cell in cells.items():
             with self.subTest(cell=kind):
-                self.assertEqual(T.resistor_findings(layout, cell), {})
-        # one 1.41 um body in the gpio esd block, two 0.69 um bars in each clamp
-        for kind, want in (("gpio", 1), ("vddio", 2), ("vdd", 2)):
-            li = layout.layer(*T.LAYERS["res.mark"])
-            self.assertEqual(db.Region(cells[kind].begin_shapes_rec(li)).merged().count(), want, kind)
+                self.assertEqual(T.resistor_findings(layout, cell, T.expected_resistors(kind, subckts)), {})
+
+    def test_bars_drawn_too_close(self):
+        """licon.2c: the 0.51 um limit does not follow the drawing's pitch."""
+        with mock.patch.object(T.dev, "RES_BAR_PITCH", 0.60):
+            found = check(*build())
+        self.assertIn("RES: gpio licon.2c: 2 regions", found)
+
+    def test_bars_drawn_too_short(self):
+        """licon.1c: nor does the bar's size follow the drawing's."""
+        with mock.patch.object(T.dev, "RES_BAR", (0.19, 1.8)):
+            found = check(*build())
+        for kind in ("gpio", "vddio", "vdd"):
+            self.assertTrue(any(f.startswith(f"RES: {kind} licon.1b/c") for f in found), found)
+
+    def test_missing_marker(self):
+        """rpm.3: a body whose marker is gone is still a body."""
+        def drop(p, layout, *_):
+            return erase(layout, "sky130_ioring_vddio", "urpm", lambda b: False)
+        self.assert_res(drop, "vddio rpm.3")
+
+    def test_wrong_marker(self):
+        """res_xhigh_po takes urpm: the same shapes on rpm are a res_high_po."""
+        def swap(p, layout, *_):
+            cell = layout.cell("sky130_ioring_vddio")
+            old, new = (layout.layer(*T.LAYERS[n]) for n in ("urpm", "rpm"))
+            n = cell.shapes(old).size()
+            cell.shapes(new).insert(cell.shapes(old))
+            cell.shapes(old).clear()
+            return n
+        self.assert_res(swap, "vddio flavour", "vddio rpm.3")
+
+    def test_missing_body(self):
+        def drop(p, layout, *_):
+            return erase(layout, "sky130_ioring_vddio", "res.mark", lambda b: False)
+        self.assert_res(drop, "vddio body count")
 
     def test_body_without_npc(self):
         """rpm.5: npc leaves the body when it covers a head only."""

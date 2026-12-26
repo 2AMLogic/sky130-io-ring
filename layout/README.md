@@ -158,8 +158,8 @@ current-density, electromigration or snapback check was made.
   runset were run once on the fixed streams, and that record is there too.
   Nor does the deck check the HV n-well spacing (`hvnwell.8`); the generator
   checks it on the assembled ring the same way. Nor does it, at the pinned klt,
-  check the precision-resistor construction beyond `rpm.width.1`,
-  `urpm.width.1`, `rpm.separation.poly.1` and `poly_rs.enclosed.rpm.1`
+  check the precision-resistor construction beyond the marker's own width,
+  angle and grid rules (`rpm.width.1`, `urpm.width.1` and their siblings)
   (`licon.1b/c`, `rpm.3`, `rpm.7` and `poly.9`: 2AMLogic/klayout-tools#10367;
   `rpm.4`, `rpm.5`, `rpm.8`, the `urpm` forms and the terminal licon count:
   2AMLogic/klayout-tools#11358); the generator checks those too, and
@@ -211,7 +211,8 @@ finger's kind, oxide, W and L, each diode's kind, marker and area, and the resis
 L, read back from the geometry and compared with `design/netlists/`; and
 every licon and mcon has its host's enclosure on one of two adjacent sides
 (`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule; and
-each precision poly resistor keeps its published construction (`rpm.3`,
+each precision poly resistor the netlists name is drawn under its model's
+marker and keeps its published construction (`rpm.3`,
 `rpm.4`, `rpm.5`, `rpm.7`, `rpm.8`, `poly.9`, a 2.08 um terminal beyond every
 body end, 0.19 x 2.0 um licon bars and at most one per 0.69 um of terminal
 width: `resistor_checks`); and

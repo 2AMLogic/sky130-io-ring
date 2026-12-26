@@ -662,11 +662,11 @@ reproduces the baseline row of #316 (640 rectangles). Rectangles per message:
 | Stream | `licon.1b + 2 * li.5` | `licon.1c` | `rpm.7 + rpm.3` | `poly.9` | `rpm.1` | `capm.8 - via2.4` (< 1 / < 20) |
 |---|---:|---:|---:|---:|---:|---:|
 | GPIO, before `091011fc…a32e0` | 0 | 2 | 8 | 0 | 0 | 0 / 0 |
-| GPIO, after `dc6acd8c…290ebf` | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| GPIO, after `dc6acd8c…c5b72` | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
 | VDD, before `0a55649c…415a` | 12 | 6 | 14 | 0 | 0 | 10 / 10 |
-| VDD, after `1965e3a1…3823ae` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
+| VDD, after `1965e3a1…bf874` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
 | VDDIO, before `00ddb4ff…b989` | 12 | 6 | 14 | 0 | 0 | 10 / 10 |
-| VDDIO, after `5b411c10…591992` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
+| VDDIO, after `5b411c10…c12f9` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
 | Ring, top flattened, before `4b9fc9bc…675bfca` (640) | 80 | 64 | 170 | 4 | 0 | 76 / 100 |
 | Ring, top flattened, after `d474af5d…e37cd5` (346) | 0 | 0 | 0 | 0 | 24 | 76 / 100 |
 
@@ -719,16 +719,19 @@ with the split-ring control still cutting all three supplies
 (`signoff/README.md`). The netlists did not change.
 
 **The generator now checks the construction.** `resistor_checks` in
-`layout/sky130_cells.py` runs on every build: the marker encloses the body by
-0.2 µm, `psdm` and `npc` enclose the resistor poly by 0.11 and 0.095 µm, poly
+`layout/sky130_cells.py` runs on every build: each cell holds the bodies its
+netlist names (found from poly under 66/13, marker or not), the model's own
+marker (`rpm` or `urpm`, not the other) encloses each by 0.2 µm, `psdm` and `npc` enclose the resistor poly by 0.11 and 0.095 µm, poly
 does not straddle the marker, resistor poly keeps 0.48 µm from other poly,
 diffusion and tap and the marker 0.2 µm from other poly, each body end has
 2.08 µm of terminal in line, every licon on a resistor is a 0.19 × 2.0 µm bar
 with 0.51 µm between bars, and no terminal holds more bars than its width
 allows. On the streams before this fix it reports `rpm.5`, `rpm.7`, `poly.9`,
 `rpm.8` and the terminal length in `gpio`, and those and `rpm.4` in `vdd` and
-`vddio`; `layout/tests/test_ring.py` seeds a body without `npc`, a marker off
-the terminals and a square terminal licon. The deck does not check
+`vddio`. Its limits are the rules' numbers, not the drawing's parameters.
+`layout/tests/test_ring.py` seeds a body without `npc`, a marker off the
+terminals, a missing or wrong marker, a missing body, a square terminal licon,
+and bars drawn too close or too short. The deck does not check
 `rpm.4`, `rpm.5`, `rpm.8` or `rpm.1h/i`, nor `rpm.3` / `rpm.7` on `urpm`
 (2AMLogic/klayout-tools#11358), and at the pinned klt 0.10.10 `licon.1b/c`,
 `rpm.3`, `rpm.7` and `poly.9` are still NOT ENFORCED
