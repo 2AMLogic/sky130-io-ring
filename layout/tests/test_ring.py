@@ -634,6 +634,95 @@ class Devices(unittest.TestCase):
         self.assert_flags(drop)
 
 
+class Resistors(unittest.TestCase):
+    """Precision poly resistors: the published rpm / poly.9 / terminal rules Magic checks and the deck lacks."""
+
+    def assert_res(self, mutate, *needles):
+        state = build()
+        self.assertTrue(mutate(*state), "the seeded defect changed nothing")
+        found = [f for f in check(*state) if f.startswith("RES:")]
+        for needle in needles:
+            self.assertTrue(any(needle in f for f in found), f"{needle!r} not in {found}")
+
+    def test_every_resistor_keeps_its_rules(self):
+        _, layout, cells, *_ = build()
+        subckts = T.sb.load_subckts()
+        # one 1.41 um body in the gpio esd block, two 0.69 um bars in each clamp
+        for kind, want in (("gpio", ["rpm"]), ("vddio", ["urpm"] * 2), ("vdd", ["urpm"] * 2)):
+            with self.subTest(cell=kind):
+                self.assertEqual(T.expected_resistors(kind, subckts), want)
+        for kind, cell in cells.items():
+            with self.subTest(cell=kind):
+                self.assertEqual(T.resistor_findings(layout, cell, T.expected_resistors(kind, subckts)), {})
+
+    def test_bars_drawn_too_close(self):
+        """licon.2c: the 0.51 um limit does not follow the drawing's pitch."""
+        with mock.patch.object(T.dev, "RES_BAR_PITCH", 0.60):
+            found = check(*build())
+        self.assertIn("RES: gpio licon.2c: 2 regions", found)
+
+    def test_bars_drawn_too_short(self):
+        """licon.1c: nor does the bar's size follow the drawing's."""
+        with mock.patch.object(T.dev, "RES_BAR", (0.19, 1.8)):
+            found = check(*build())
+        for kind in ("gpio", "vddio", "vdd"):
+            self.assertTrue(any(f.startswith(f"RES: {kind} licon.1b/c") for f in found), found)
+
+    def test_missing_marker(self):
+        """rpm.3: a body whose marker is gone is still a body."""
+        def drop(p, layout, *_):
+            return erase(layout, "sky130_ioring_vddio", "urpm", lambda b: False)
+        self.assert_res(drop, "vddio rpm.3")
+
+    def test_wrong_marker(self):
+        """res_xhigh_po takes urpm: the same shapes on rpm are a res_high_po."""
+        def swap(p, layout, *_):
+            cell = layout.cell("sky130_ioring_vddio")
+            old, new = (layout.layer(*T.LAYERS[n]) for n in ("urpm", "rpm"))
+            n = cell.shapes(old).size()
+            cell.shapes(new).insert(cell.shapes(old))
+            cell.shapes(old).clear()
+            return n
+        self.assert_res(swap, "vddio flavour", "vddio rpm.3")
+
+    def test_missing_body(self):
+        def drop(p, layout, *_):
+            return erase(layout, "sky130_ioring_vddio", "res.mark", lambda b: False)
+        self.assert_res(drop, "vddio body count")
+
+    def test_body_without_npc(self):
+        """rpm.5: npc leaves the body when it covers a head only."""
+        def heads_only(p, layout, *_):
+            return edit_boxes(layout, "sky130_ioring_gpio_esd", "npc", lambda b: True,
+                              lambda b: db.Box(b.left, b.bottom, b.left + g.U(T.dev.RES_HEAD), b.top))
+        self.assert_res(heads_only, "rpm.5")
+
+    def test_marker_off_the_terminals(self):
+        """The clamp's marker on the bodies alone: the heads are no terminals (too short, and unrelated poly)."""
+        def body_only(p, layout, *_):
+            cell = layout.cell("sky130_ioring_vddio")
+            li = layout.layer(*T.LAYERS["urpm"])
+            marks = [s.box for s in cell.shapes(layout.layer(*T.LAYERS["res.mark"])).each()]
+            reg = db.Region()
+            for b in marks:
+                reg.insert(db.Box(b.left - g.U(0.2), b.bottom - g.U(T.clamp.RES_MARK_W),
+                                  b.right + g.U(0.2), b.top + g.U(T.clamp.RES_MARK_W)))
+            n = cell.shapes(li).size()
+            replace(cell, li, reg)
+            return n - reg.count()
+        self.assert_res(body_only, "terminal", "poly.9", "rpm.7")
+
+    def test_terminal_licon_not_a_bar(self):
+        """licon.1b / licon.1c: a terminal licon that is not the 0.19 x 2.0 um bar."""
+        def square(p, layout, *_):
+            def to_square(b):
+                c = b.center()
+                return db.Box(c.x - g.U(0.085), c.y - g.U(0.085), c.x + g.U(0.085), c.y + g.U(0.085))
+            return edit_boxes(layout, "sky130_ioring_gpio_esd", "licon1",
+                              lambda b: b.width() == g.U(2.0) and b.height() == g.U(0.19), to_square)
+        self.assert_res(square, "licon.1b/c")
+
+
 class Contacts(unittest.TestCase):
     """li.5, m1.5, licon.7: a host must pass a cut on one of two adjacent sides of the cut."""
 

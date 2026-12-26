@@ -215,28 +215,45 @@ def diode(kind, area, perim, nets, name="", thick=False):
                 (x0, y0, x0 + dw, y0 + dh), draw, body=body, thick=thick)
 
 
+# Precision poly resistor construction (res_high_po in sky130_devices, res_xhigh_po in
+# sky130_clamp), um. The marker (rpm / urpm) and npc cover the whole resistor, heads
+# included, so Magic types the heads as xpc terminals and the body as a resistor; with
+# npc on the heads alone it recognised no body (issue #316, spec/klt-rule-coverage.md).
+RES_HEAD = 2.2            # terminal length: the xpc terminal is 2.28 >= 2.16 (licon.1c + li.5)
+RES_BAR = (0.19, 2.0)     # terminal licon bar, across the width x along the current (licon.1b, licon.1c)
+RES_BAR_PITCH = 0.70      # bar to bar across a 1.41 um terminal, 0.51 between (rpm.1i, licon.2c)
+RES_MARK_ENC = 0.2        # marker past the resistor poly (rpm.3, rpm.7)
+RES_NPC_ENC = 0.095       # npc past the resistor poly, heads included (rpm.5, licon.15)
+
+
 def res_high_po(length, nets):
     """res_high_po_1p41: 1.41 um wide poly strip of the given length, contacted at both ends.
 
-    nets = (a, b, bulk). The 66/13 marker bounds the body (it sets L); rpm is
-    wider than the body to meet its own minimum width.
+    nets = (a, b, bulk). The 66/13 marker bounds the body (it sets L). Each head is a
+    RES_HEAD terminal with two RES_BAR licons under one npc that also covers the body.
     """
-    w, head = 1.41, 1.0
+    w = 1.41
     y0 = 0.5
     cy = y0 + w / 2
-    xa, xb = head / 2, head + length + head / 2
+    xa, xb = RES_HEAD / 2, RES_HEAD + length + RES_HEAD / 2
     ypad = y0 + w + 0.6
+    total = 2 * RES_HEAD + length
+    bar_w, bar_l = RES_BAR
+    li_hw = bar_w / 2 + LI_ENC
 
     def draw(p):
-        p.box("poly", 0, y0, 2 * head + length, y0 + w)
-        p.box("psdm", -SDM_EXT, y0 - SDM_EXT, 2 * head + length + SDM_EXT, y0 + w + SDM_EXT)
-        p.box("res.mark", head, y0 - 0.1, head + length, y0 + w + 0.1)
-        p.box("rpm", head - 0.3, y0 - 0.2, head + length + 0.3, y0 + w + 0.2)
+        p.box("poly", 0, y0, total, y0 + w)
+        p.box("psdm", -SDM_EXT, y0 - SDM_EXT, total + SDM_EXT, y0 + w + SDM_EXT)
+        p.box("res.mark", RES_HEAD, y0 - 0.1, RES_HEAD + length, y0 + w + 0.1)
+        p.box("rpm", -RES_MARK_ENC, y0 - RES_MARK_ENC, total + RES_MARK_ENC, y0 + w + RES_MARK_ENC)
+        p.box("npc", -RES_NPC_ENC, y0 - RES_NPC_ENC, total + RES_NPC_ENC, y0 + w + RES_NPC_ENC)
         for x in (xa, xb):
-            p.cbox("licon1", x, cy, LICON)
-            p.cbox("npc", x, cy, 0.5)
-            p.box("li1", x - 0.2, cy - 0.2, x + 0.2, ypad)
+            for dy in (-RES_BAR_PITCH / 2, RES_BAR_PITCH / 2):
+                p.box("licon1", x - bar_l / 2, cy + dy - bar_w / 2, x + bar_l / 2, cy + dy + bar_w / 2)
+            p.box("li1", x - bar_l / 2 - LI_ENC, cy - RES_BAR_PITCH / 2 - li_hw,
+                  x + bar_l / 2 + LI_ENC, cy + RES_BAR_PITCH / 2 + li_hw)
+            p.box("li1", x - li_hw, cy, x + li_hw, ypad)
             p.cbox("li1", x, ypad, PAD)
 
-    return Unit("n", 2 * head + length, ypad + PAD / 2, [(nets[0], xa, ypad), (nets[1], xb, ypad)],
-                (0, y0, 2 * head + length, y0 + w), draw, body=nets[2])
+    return Unit("n", total, ypad + PAD / 2, [(nets[0], xa, ypad), (nets[1], xb, ypad)],
+                (0, y0, total, y0 + w), draw, body=nets[2])

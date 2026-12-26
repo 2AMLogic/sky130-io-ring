@@ -457,6 +457,111 @@ def enclosure_checks(layout, cells, params):
     return bad
 
 
+# Precision poly resistor rules: published values the pinned klt deck lacks (Magic's
+# drc(full) checks them; issue #316, spec/klt-rule-coverage.md). rule -> what must hold:
+#   rpm.3  the netlisted model's marker encloses the body   rpm.4  psdm encloses the resistor poly by 0.11
+#          by 0.2 um (rpm: res_high_po, urpm: res_xhigh_po; `flavour`: the other one is not on it)
+#   rpm.5  npc encloses the resistor poly by 0.095          rpm.7  the marker is 0.2 from unrelated poly
+#   rpm.8  poly does not straddle the marker                poly.9 resistor poly is 0.48 from poly, diff, tap
+#   terminal  each body end has 2.08 um of terminal in line (Magic's xpc extends 2.16 = licon.1c + li.5,
+#            0.08 of it into the body); licon.1b/c the terminal licon is a 0.19 x 2.0 um bar; licon.2c
+#            bars sit 0.51 apart; rpm.1h/i at most one bar per 0.69 um of terminal width.
+# These are the rules' own numbers, not the drawing's (dev.RES_*): a changed drawing must fail here.
+RES_ENCLOSURES = (("rpm.3", "marker", "body", 0.2), ("rpm.4", "psdm", "resistor poly", 0.11),
+                  ("rpm.5", "npc", "resistor poly", 0.095))
+RES_SEPARATION = {"poly.9": 0.48, "rpm.7": 0.2}
+RES_TERMINAL = 2.08
+RES_LICON_BAR = (0.19, 2.0)
+RES_LICON_GAP = 0.51
+RES_WIDTH_PER_BAR = 0.69
+# netlist model -> implant marker of its body
+RES_MARKERS = {"sky130_fd_pr__res_high_po_1p41": "rpm", "sky130_fd_pr__res_xhigh_po_0p69": "urpm"}
+
+
+def expected_resistors(kind, subckts):
+    """[marker layer] per precision resistor in the netlist of cell `kind` (empty if it has none)."""
+    if kind == "gpio":
+        devices = sb.flatten(subckts, subckts[PREFIX + kind])
+    elif kind in ("vddio", "vdd"):            # the supply cells' resistors are their clamp's
+        devices = clamp.clamp_netlist(kind == "vdd").devices
+    else:
+        devices = []
+    return [RES_MARKERS[d.model] for d in devices if d.model in RES_MARKERS]
+
+
+def resistor_findings(layout, cell, expected):
+    """{rule: region or edge pairs} on the precision poly resistors of `cell` (hierarchy flattened).
+
+    `expected` is expected_resistors(): the bodies the cell must hold and their marker.
+    Bodies run along x. The body is the poly under 66/13 whether or not a marker covers
+    it, the resistor poly that under rpm / urpm, and a terminal the resistor poly off the
+    body, grown 0.08 um into the body as Magic's xpc.
+    """
+    def region(name):
+        return db.Region(cell.begin_shapes_rec(layout.layer(*LAYERS[name]))).merged()
+
+    body = (region("res.mark") & region("poly")).merged()
+    out = {}
+    # one flavour per cell in these netlists
+    if len(set(expected)) > 1:
+        raise ValueError(f"mixed resistor flavours in one cell: {sorted(set(expected))}")
+    if body.count() != len(expected):
+        out["body count"] = body if body.count() else db.Region(cell.bbox())
+    if body.is_empty() or not expected:
+        return out
+    want = expected[0]
+    wanted = region(want)
+    marker = (region("rpm") | region("urpm")).merged()
+    rpoly = (region("poly") & marker).merged()
+
+    def bad(rule, found):
+        if found is not None and found.count():
+            out[rule] = found
+
+    bad("flavour", body & region({"rpm": "urpm", "urpm": "rpm"}[want]))
+    around = {"marker": wanted, "body": body, "resistor poly": rpoly}
+    for rule, host, what, need in RES_ENCLOSURES:
+        host_region = wanted if host == "marker" else region(host)
+        bad(rule, around[what].sized(g.U(need)) - host_region)
+    bad("rpm.8", rpoly.sized(1) & (region("poly") - rpoly))
+    unrelated = region("poly") - rpoly
+    near = RES_SEPARATION
+    bad("poly.9", rpoly.separation_check(unrelated | region("diff") | region("tap"), g.U(near["poly.9"])))
+    bad("rpm.7", marker.separation_check(unrelated, g.U(near["rpm.7"])))
+    xpc = ((rpoly - region("res.mark")).sized(g.U(0.08)) & rpoly).merged()
+    short = db.Region()
+    for q in body.each():
+        r = q.bbox()
+        for probe in (db.Box(r.right, r.bottom, r.right + g.U(RES_TERMINAL), r.top),
+                      db.Box(r.left - g.U(RES_TERMINAL), r.bottom, r.left, r.top)):
+            short += db.Region(probe) - rpoly
+    bad("terminal", short)
+    bars = (region("licon1") & rpoly).merged()
+    wrong = db.Region()
+    for q in bars.each():
+        wh = sorted((q.bbox().width(), q.bbox().height()))
+        if not (q.is_box() and wh == sorted(g.U(v) for v in RES_LICON_BAR)):
+            wrong += db.Region(q)
+    bad("licon.1b/c", wrong)
+    bad("licon.2c", bars.space_check(g.U(RES_LICON_GAP), False, db.Region.Euclidian))
+    crowded = db.Region()
+    for t in xpc.each():
+        width = t.bbox().height() * g.DBU
+        if (bars & db.Region(t)).merged().count() > max(1, int(width / RES_WIDTH_PER_BAR + 0.5)):
+            crowded += db.Region(t)
+    bad("rpm.1h/i", crowded)
+    return out
+
+
+def resistor_checks(layout, cells, params):
+    """Findings (strings) where a precision poly resistor breaks a rule the pinned klt deck lacks."""
+    bad, subckts = [], sb.load_subckts()
+    for kind, cell in cells.items():
+        for rule, found in sorted(resistor_findings(layout, cell, expected_resistors(kind, subckts)).items()):
+            bad.append(f"RES: {kind} {rule}: {found.count()} regions")
+    return bad
+
+
 def ring_wells(layout, top):
     """[(net, polygon)] for every n-well drawn under `top`, in top's frame, as drawn.
 

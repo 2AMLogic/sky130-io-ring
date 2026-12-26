@@ -270,7 +270,7 @@
     {
       "layer": 95,
       "datatype": 20,
-      "shapes": 54
+      "shapes": 53
     },
     {
       "layer": 235,
@@ -299,7 +299,7 @@
     "engine": "klayout",
     "engine_version": "0.30.14",
     "netgen_binary": null,
-    "layout_sha256": "091011fcefd251c5e1b08069500b1b40df3486b1bd9c3d3d17b1ddb6a5ea32e0",
+    "layout_sha256": "dc6acd8c32290ebfe8794c23cbecbdba4d6a410fd1d2bd785f12bab60d9c5b72",
     "reference_sha256": "83b19922815ff24f968ef2511041aa46e90d122347b46115ca43d74535853c2a",
     "reference_netlist_closure": [
       {
@@ -322,7 +322,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:091011fcefd251c5e1b08069500b1b40df3486b1bd9c3d3d17b1ddb6a5ea32e0",
+      "content_hash": "sha256:dc6acd8c32290ebfe8794c23cbecbdba4d6a410fd1d2bd785f12bab60d9c5b72",
       "role": "layout"
     },
     "klayout_version_mismatch": false
@@ -1090,9 +1090,9 @@
         "layer": 66,
         "datatype": 20,
         "bbox_um": {
-          "left": 67.65,
+          "left": 68.85,
           "bottom": 121.28,
-          "right": 68.65,
+          "right": 71.05,
           "top": 122.69
         }
       },

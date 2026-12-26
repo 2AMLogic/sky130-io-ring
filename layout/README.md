@@ -76,7 +76,7 @@ Each sub-block is its own cell (`gpio_logic`, `gpio_ls`, `gpio_drv`,
 |---|---|
 | `nfet_01v8`, `pfet_01v8`, `nfet_g5v0d10v5`, `pfet_g5v0d10v5` (`m` = `m` fingers) | one poly gate per finger at the netlist W and L over shared diffusion strips; 52 n + 54 p fingers, of which 31 n + 33 p are thick-oxide (`hvi`) |
 | `diode_pd2nw_11v0`, `diode_pw2nd_05v5` | rectangular diff under the diode marker (p+ in an n-well under `hvi`, n+ in the substrate). The drawn rectangles are 200 um2 / 60 um (pad pair) and 10 um2 / 14 um (local pair) — the netlist `area` / `perim` values themselves: `sim/diode-unit-probe/` (#107) measured the instance unit as um2 / um, and since #116 the generator carries the values unscaled (`sky130_devices.py` takes `area` in um2 and `perim` in um), so the drawn and netlisted figures agree. The magnitudes remain placeholders pending gate G1 sizing |
-| `res_high_po_1p41` | 1.41 um poly strip, L = 1.0 um under the resistor marker and `rpm`, contacted at both ends |
+| `res_high_po_1p41` | 1.41 um poly strip, L = 1.0 um under the resistor marker, in a 2.2 um terminal at each end (`RES_HEAD`: Magic's terminal must run 2.16 um from the body): `rpm` and one `npc` shape cover heads and body, and each terminal holds two 0.19 x 2.0 um licon bars (`rpm.1i`, `licon.1b/c`) under one li1 plate. Since #316 Magic types the body `ppolyres`; see below |
 
 - Every p group sits in its own n-well, tied by n+ taps; a well holding
   thick-oxide devices, and the ESD diodes' well, is enclosed by `hvi`, and the
@@ -123,7 +123,11 @@ Drawn from `design/netlists/sky130_ioring_clamp_{io,core}.spice` at netlist
 W / L / m, one finger per `m`: the big NMOS (400 fingers W=5 L=0.5 thick-oxide in
 `vddio`; 800 fingers W=5 L=0.15 in `vdd`), the three-stage inverter chain, two
 xhigh-poly 43 um resistors in series (`R1`, `R2`; the joint is an unrouted poly
-head) and the 2 x (30 x 33 um) MIM capacitor as two `capm` plates. Poly, hvi
+head, 2.2 um like the two contacted heads) and the 2 x (30 x 33 um) MIM
+capacitor as two `capm` plates. The bars are precision resistors as the GPIO's
+series resistor is (#316): `urpm` and one `npc` shape cover heads, bodies and
+joint, each head holds one 0.19 x 2.0 um licon bar (`rpm.1h`), and Magic types
+each bar `xpolyres`. Poly, hvi
 (thick-oxide cell only), diffusion, li1 and met1 build the devices; vertical
 met2 straps at the left of the cell carry `VSS`, `VDDIO`/`VDD`, the three gate
 nets and the RC node, and tie into the cell's own rail band. The MIM sits over
@@ -153,7 +157,15 @@ current-density, electromigration or snapback check was made.
   The generator checks those three itself on every build; Magic and the PDK
   runset were run once on the fixed streams, and that record is there too.
   Nor does the deck check the HV n-well spacing (`hvnwell.8`); the generator
-  checks it on the assembled ring the same way. No run here checks `nwell.11`
+  checks it on the assembled ring the same way. Nor does it, at the pinned klt,
+  check the precision-resistor construction beyond the marker's own width,
+  angle and grid rules (`rpm.width.1`, `urpm.width.1` and their siblings)
+  (`licon.1b/c`, `rpm.3`, `rpm.7` and `poly.9`: 2AMLogic/klayout-tools#10367;
+  `rpm.4`, `rpm.5`, `rpm.8`, the `urpm` forms and the terminal licon count:
+  2AMLogic/klayout-tools#11358); the generator checks those too, and
+  the Magic `drc(full)` reading of both sites is in `spec/klt-rule-coverage.md`
+  ("The precision resistors"): no terminal finding since #316, one tech
+  artifact (`rpm.1`) on the 0.69 um bars. No run here checks `nwell.11`
   (an n-well on an HV net under `hvi`): the ESD diodes' well carries the marker
   since #340, the VDDIO guard band's well does not.
   `klt tap-distance` is the check for LU.2, run on
@@ -199,6 +211,11 @@ finger's kind, oxide, W and L, each diode's kind, marker and area, and the resis
 L, read back from the geometry and compared with `design/netlists/`; and
 every licon and mcon has its host's enclosure on one of two adjacent sides
 (`li.5`, `m1.5`, `licon.7`), in the PDK runset's formulation of the rule; and
+each precision poly resistor the netlists name is drawn under its model's
+marker and keeps its published construction (`rpm.3`,
+`rpm.4`, `rpm.5`, `rpm.7`, `rpm.8`, `poly.9`, a 2.08 um terminal beyond every
+body end, 0.19 x 2.0 um licon bars and at most one per 0.69 um of terminal
+width: `resistor_checks`); and
 on the assembled ring every n-well overlaps a record naming its net
 (`sky130_blocks.WELLS`, `sky130_cells.CELL_WELLS`) while a well under `hvi`
 keeps 2.0 um from every other well (`hvnwell.8`).

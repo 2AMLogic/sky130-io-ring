@@ -98,7 +98,7 @@ This runs the PDK's own `libs.tech/klayout/drc/sky130A_mr.drc` with `feol`, `beo
 
 These reports use the signoff pin. They are not cited by `block-manifest.json`, and item 3 still cites the curated-deck ring report.
 
-**Result (2026-12-25).** All four streams: `status: coverage_unknown`, 0 items. That is **not** a `clean` verdict: `klt` cannot measure which rules a native deck executed. Deck `sha256:caf4a6b0…`, open_pdks `f6eeac7d`, KLayout application 0.30.12 (`provenance.klayout_version`). The reports also record `klayout_version_mismatch: true`, because klt 0.10.10 was tested against KLayout 0.30.14 and this engine is the host's `klayout` application, not the pip module (`klayout_module_version`, 0.30.14). Neither deck has latch-up, guard-ring or ESD rules.
+**Result (2026-12-25).** All four streams: `status: coverage_unknown`, 0 items (regenerated 2026-12-26 on the streams after #316, whose resistor terminals changed: same result). That is **not** a `clean` verdict: `klt` cannot measure which rules a native deck executed. Deck `sha256:caf4a6b0…`, open_pdks `f6eeac7d`, KLayout application 0.30.12 (`provenance.klayout_version`). The reports also record `klayout_version_mismatch: true`, because klt 0.10.10 was tested against KLayout 0.30.14 and this engine is the host's `klayout` application, not the pip module (`klayout_module_version`, 0.30.14). Neither deck has latch-up, guard-ring or ESD rules.
 
 **Negative control.** The 2026-12-22 ring, which had real findings, through the same command:
 
