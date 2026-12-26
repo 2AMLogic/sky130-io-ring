@@ -229,6 +229,8 @@ def self_check(tech, params, layout, cells, top, size, placed):
         bad += tech.device_checks(layout, cells, params)
     if hasattr(tech, "enclosure_checks"):       # contact enclosures on two adjacent sides
         bad += tech.enclosure_checks(layout, cells, params)
+    if hasattr(tech, "resistor_checks"):        # precision poly resistor construction (rpm, poly.9)
+        bad += tech.resistor_checks(layout, cells, params)
     if hasattr(tech, "well_checks"):            # HV n-well spacing (hvnwell.8) on the assembled ring
         bad += tech.well_checks(layout, top)
 

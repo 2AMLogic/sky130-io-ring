@@ -41,8 +41,8 @@ class ProseCitations(unittest.TestCase):
     # are spelled out here, never read back from it.
     DECK_HASH = ("293a797ec83ffe99843aefb706a2af00"
                  "6bb4a99ebb918687cc7f4ada0c7fa257")
-    INPUT_HASH = ("4b9fc9bc73ad6d9c21ca8c6d"
-                  "14aecba07d1dad5adc3e0ad9b079a94cd675bfca")
+    INPUT_HASH = ("d474af5d330b35c540485a"
+                  "4686e80a4b03718dcedc6f758c9ec12187a7e37cd5")
     DECK_PIN = ("`provenance.deck.content_hash` is `sha256:"
                 + DECK_HASH + "`")
 

@@ -225,7 +225,7 @@
     {
       "layer": 95,
       "datatype": 20,
-      "shapes": 14
+      "shapes": 15
     },
     {
       "layer": 235,
@@ -254,7 +254,7 @@
     "engine": "klayout",
     "engine_version": "0.30.14",
     "netgen_binary": null,
-    "layout_sha256": "0a55649c2d0203de135bafcb56b89ac2072fbe9e5737432b9b098af0bb1b415a",
+    "layout_sha256": "1965e3a1043823ae36f29702f756289105e5497213befe269a247314df9bf874",
     "reference_sha256": "abe1be7186650fa548fa62bab02fe290ebba478aac1197f9c5929555d34057f7",
     "reference_netlist_closure": [
       {
@@ -277,7 +277,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:0a55649c2d0203de135bafcb56b89ac2072fbe9e5737432b9b098af0bb1b415a",
+      "content_hash": "sha256:1965e3a1043823ae36f29702f756289105e5497213befe269a247314df9bf874",
       "role": "layout"
     },
     "klayout_version_mismatch": false
@@ -521,9 +521,9 @@
         "layer": 66,
         "datatype": 20,
         "bbox_um": {
-          "left": 51.4,
+          "left": 52.2,
           "bottom": 149.75,
-          "right": 52.8,
+          "right": 54.4,
           "top": 153.64
         }
       },
@@ -546,7 +546,7 @@
         "bbox_um": {
           "left": 7.0,
           "bottom": 149.75,
-          "right": 8.4,
+          "right": 9.2,
           "top": 150.44
         }
       },

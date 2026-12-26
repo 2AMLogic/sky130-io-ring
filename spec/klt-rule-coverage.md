@@ -342,8 +342,9 @@ was not read here.
   evidence. The contact enclosures (`li.5`, `m1.5`, `licon.7`) are since
   corrected on the stream (#339, 2026-12-23; "After the fix" below), and so is
   the HV n-well spacing (#340, 2026-12-24; the second "After the fix" section)
-   and the ESD diodes' well marker (#340, 2026-12-25; "The ESD marker" below);
-  every other class stands.
+   and the ESD diodes' well marker (#340, 2026-12-25; "The ESD marker" below),
+   and so are both precision-resistor sites (#316, 2026-12-26; "The precision
+   resistors" below); every other class stands.
 - The deck side is 2AMLogic/klayout-tools#10366: the two-adjacent-edges rules
   (the `enclosing_adjacent` primitive from klayout-tools#3316 covers
   `via.5a` / `m2.5` / `via2.5` / `via3.5` but not these three) and the
@@ -592,12 +593,159 @@ the ESD.2 peak puts XDP outside its 5.0 V validity range on either card
 (5.17 V with the 11 V card, 5.08 V with the 5.5 V; `sim/diode-probe/`): that
 excursion belongs to the unsized area (gate G1), and is reported, not tuned.
 
-## Reconciliation with the committed DRC report (regenerated 2026-12-25)
+### The precision resistors (#316, 2026-12-26)
+
+**Rule basis.** The published periphery table for the resistor implant marker
+(SkyWater `docs/rules/periphery/p029-rpm_dotdash.csv` at `7198cf64711`) and its
+derived layers (`docs/rules/layers/table-c3-device-lvs-other.csv`, lines 37–38)
+settle the question the #308 record left open: a foundry rule does require
+`npc` over the body. `prec_resistor` is `rpm AND (poly overlapping poly.rs) AND
+psdm` and `prec_resistor_terminal` is `prec_resistor AND li`; `rpm.5` asks
+0.095 µm of `npc` enclosure of `prec_resistor`, `rpm.3` 0.200 µm of `rpm`
+enclosure, `rpm.4` 0.110 µm of `psdm` enclosure, `rpm.7` 0.200 µm from `rpm` to
+poly, `rpm.8` that poly does not straddle `rpm`, `rpm.1a` a 1.270 µm minimum
+`rpm` width, and `rpm.1h` / `rpm.1i` one licon in a `xhrpoly_0p69` terminal and
+two in a `xhrpoly_1p41` one. The rows select `rpm`, not `urpm`; the PDK's own
+runset extends them to the clamp bars, since its `prec_resistor` is
+`(rpm | urpm) & psdm & (poly.interacting(poly_rs))` (`sky130A_mr.drc` line 748).
+The same runset and the PDK's full deck (`sky130A.lydrc`) draw the terminal
+contact: `licon.1b/c` a licon on the resistor is 0.19 µm wide or 2.0 µm long,
+`licon.2b/c` the 0.19 µm edges 0.35 µm and the 2.0 µm edges 0.51 µm apart,
+`licon.15` 0.1 µm of `npc` around a poly licon, `licon.18` every `npc` shape on
+a poly licon, and `poly.9` resistor poly 0.48 µm from poly, diffusion and tap.
+Magic's tech file asks the same construction in its own terms: a body is
+recognised only under `npc` (`xhrpoly`, `uhrpoly`, `sky130A.tech` 3116–3131),
+the terminal is the marker's poly outside 66/13 grown 0.08 µm (`xpc`,
+3074–3081) and must be 0.35 µm wide, 0.7 µm² in area and 2.16 µm long from the
+body (`width xpc/li 350`, `area xpc/li 700000`, `extend xpc/a xhrpoly,uhrpoly
+2160`, 4350 and 4450–4451). On a probe resistor the last rule passes at a
+2.08 µm head and fails at 2.07 µm, as 2AMLogic/klayout-tools#5704 measured on
+its generator.
+
+**Drawing.** `res_high_po` (`layout/sky130_devices.py`) and `resistor_chain`
+/ `_head` (`layout/sky130_clamp.py`) now draw that construction; the shared
+values are `RES_HEAD`, `RES_BAR`, `RES_BAR_PITCH`, `RES_MARK_ENC` and
+`RES_NPC_ENC` in `sky130_devices.py`.
+
+- GPIO (`sky130_ioring_gpio_esd`, cell frame): poly (24.0, 3.7)–(29.4, 5.11)
+  µm, 5.40 × 1.41 (was 3.0 × 1.41), in `rpm` grown 0.2 µm and `psdm` grown
+  0.125 µm; 66/13 on the body at (26.2, 3.6)–(27.2, 5.21), L = 1.0 µm as before;
+  one `npc` shape over heads and body, poly grown 0.095 µm (was two 0.5 µm
+  squares on the heads); in each 2.2 µm head two 0.19 × 2.0 µm licon bars at
+  y = 3.96–4.15 and 4.66–4.85 µm under one 2.16 × 1.05 µm li1 plate and a
+  0.35 µm li1 strip to the port (was one 0.17 µm licon per head under a 0.4 µm
+  strip). The n row and the `gpio_esd` cell grew 2.4 µm (35.625 → 38.025 µm) and
+  `gpio_asm_b` with them (63.875 → 66.275 µm); `gpio_asm_a` at 66.35 µm is still
+  the wider assembly, so the core still ends at x = 79.85 µm of the 80 µm cell
+  and y = 174.8 µm of 195.
+- Clamp (`vddio` frame; `vdd` is the same 1.70 µm higher): chain poly
+  (7.0, 148.05)–(54.4, 151.94) µm, heads 7.0–9.2 and the T1 joint 52.2–54.4
+  (were 1.4 µm each), bodies (9.2, 148.05)–(52.2, 148.74) and (9.2,
+  151.25)–(52.2, 151.94), 43.0 × 0.69 µm as before; `urpm` and `psdm` from 6.8
+  to 54.6 µm, 0.355 µm beyond each bar across its width (1.40 µm wide, as
+  before; they covered the bodies only); one `npc` shape over both bars and the
+  joint (was a box over each head); one 0.19 × 2.0 µm bar per head at x =
+  7.1–9.1 µm (was two 0.17 µm licons), its mcon and met1 pad at x = 8.1 µm (was
+  7.7). The joint stays an unrouted poly head: T1 is still internal to the pair.
+
+Flavours, body W and L, the three GPIO terminals and the clamp's nets are as
+the netlists have them; `vss`, `corner` and `fill_*` are byte-identical.
+
+**Magic.** Same tools as above (Magic 8.3 revision 683, open_pdks `f6eeac7d`,
+`drc style drc(full)`), two listings per stream. Standalone: the PDK's
+`run_standard_drc.py` sequence (`snap internal`, `gds flatten true`). Ring: the
+top cell flattened at every level by KLayout 0.30.14 first, then `gds read`,
+`load`, `select top cell`, `expand`, `drc catchup`, `drc listall why` without
+`gds flatten true`; that is the listing that reaches every instance, and it
+reproduces the baseline row of #316 (640 rectangles). Rectangles per message:
+
+| Stream | `licon.1b + 2 * li.5` | `licon.1c` | `rpm.7 + rpm.3` | `poly.9` | `rpm.1` | `capm.8 - via2.4` (< 1 / < 20) |
+|---|---:|---:|---:|---:|---:|---:|
+| GPIO, before `091011fc…a32e0` | 0 | 2 | 8 | 0 | 0 | 0 / 0 |
+| GPIO, after `dc6acd8c…290ebf` | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| VDD, before `0a55649c…415a` | 12 | 6 | 14 | 0 | 0 | 10 / 10 |
+| VDD, after `1965e3a1…3823ae` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
+| VDDIO, before `00ddb4ff…b989` | 12 | 6 | 14 | 0 | 0 | 10 / 10 |
+| VDDIO, after `5b411c10…591992` | 0 | 0 | 0 | 0 | 3 | 10 / 10 |
+| Ring, top flattened, before `4b9fc9bc…675bfca` (640) | 80 | 64 | 170 | 4 | 0 | 76 / 100 |
+| Ring, top flattened, after `d474af5d…e37cd5` (346) | 0 | 0 | 0 | 0 | 24 | 76 / 100 |
+
+Before the fix every rectangle of the three classes on a standalone stream lies
+in a resistor: in `gpio` (cell frame) `licon.1c` at (66.35, 121.28)–(66.73,
+122.69) and (67.57, 121.28)–(67.95, 122.69) µm, the two stubs of the resistor
+at x = 65.65–68.65 µm, and `rpm.7 + rpm.3` in the same two stubs and the heads
+they touch; in `vddio` all three within x = 8.20–52.00 and y = 148.05–151.94
+µm, the stubs at both ends of each bar and the T1 limb. The four terminal
+classes are gone at both sites, and `licon.1c + li.5`, the terminal-extension
+message the #308 control produced, appears in none of the eight runs. The two `x.2` messages keep 53 and 93 and the two `capm.8`
+messages their counts. Bodies read back with `writeall force`: the flattened
+ring held 64 `xpolycontact` stubs, no `ppolyres` and no `xpolyres` before; it
+now holds 8 `ppolyres` (one per GPIO) and 16 `xpolyres` (both bars of every
+clamp) under 56 `xpolycontact` rectangles. Standalone, `gpio_esd` holds one
+`ppolyres` of 0.84 × 1.41 µm under two 2.28 µm `xpolycontact` heads, and each
+supply cell two `xpolyres` of 42.84 × 0.69 µm.
+
+**`rpm.1` is a Magic read artifact on the 0.69 µm bars, not a geometry
+violation.** The message is `cifwidth rpm_generate 1270` (published `rpm.1a`,
+1.270 µm), and Magic measures it on a marker it derives itself from the
+recognised resistor, not on the drawn one: `rpm_generate` is the body and its
+terminals bloated, grown 0.62 µm and shrunk 0.42 µm (`sky130A.tech` 1745–1750),
+so a 0.69 µm bar gives a 1.09 µm marker and the band 0.18 µm wide beyond it is
+flagged. Its rectangles are that band: in `vddio` x = 6.80–52.00 and
+52.00–53.27 µm at y = 152.14–152.32 µm (bar 2) and x = 6.80–52.00 µm at
+y = 148.94–149.12 µm (bar 1); in `vdd` the same at y = 153.84–154.02 and
+150.64–150.82 µm; 3 per cell, 24 on the ring, 8 cells. Controls: a standalone
+probe of the chain with the drawn `urpm` at 0.35 or 0.70 µm beyond the bar
+gives the same three rectangles, and a 1.41 µm-wide resistor probe gives
+none. The drawn `urpm` is 1.40 µm wide, meets the published value on the mask
+as drawn, and passes `urpm.width.1` (1.27 µm) in the pinned deck. No 0.69 µm
+bar can satisfy the rule as Magic evaluates it, and the 1.41 µm GPIO resistor
+never triggers it (1.81 µm derived, 0 before and after);
+2AMLogic/klayout-tools#5659 and #5704 record the same rule on their generator's
+resistors. It stays reported here as a Magic tech artifact, not a violation:
+the mask as drawn passes the published rule, and no drawing can satisfy a rule
+evaluated on a derived marker.
+
+**Pinned klt.** `klt drc` (0.10.10, curated `sky130` deck) reports no violation
+on all ten streams, with the statuses above (`clean_partial` for `ring`,
+`gpio`, `vddio` and `vdd`). Its `li1.enclosing.licon1.1` caught the first
+redraw, whose li1 covered the middle 0.35 µm of each GPIO bar but not its ends
+(8 per GPIO, 64 on the ring), before any report was written; the li1 plate is
+2.16 × 1.05 µm. The PDK runset (`klt drc --engine klayout`, `sky130A_mr.drc`)
+reports 0 items on the four streams, `coverage_unknown` as before. `klt lvs`
+compares `match` on all ten streams with unchanged device counts (`gpio` 111,
+`ring` 6040) and bodies verified (106 and 5968), and ERC on the ring is `clean`
+with the split-ring control still cutting all three supplies
+(`signoff/README.md`). The netlists did not change.
+
+**The generator now checks the construction.** `resistor_checks` in
+`layout/sky130_cells.py` runs on every build: the marker encloses the body by
+0.2 µm, `psdm` and `npc` enclose the resistor poly by 0.11 and 0.095 µm, poly
+does not straddle the marker, resistor poly keeps 0.48 µm from other poly,
+diffusion and tap and the marker 0.2 µm from other poly, each body end has
+2.08 µm of terminal in line, every licon on a resistor is a 0.19 × 2.0 µm bar
+with 0.51 µm between bars, and no terminal holds more bars than its width
+allows. On the streams before this fix it reports `rpm.5`, `rpm.7`, `poly.9`,
+`rpm.8` and the terminal length in `gpio`, and those and `rpm.4` in `vdd` and
+`vddio`; `layout/tests/test_ring.py` seeds a body without `npc`, a marker off
+the terminals and a square terminal licon. The deck does not check
+`rpm.4`, `rpm.5`, `rpm.8` or `rpm.1h/i`, nor `rpm.3` / `rpm.7` on `urpm`
+(2AMLogic/klayout-tools#11358), and at the pinned klt 0.10.10 `licon.1b/c`,
+`rpm.3`, `rpm.7` and `poly.9` are still NOT ENFORCED
+(2AMLogic/klayout-tools#10367), so these Magic runs are one-off readings and
+the classes stay on SIGN.1's "not checked" list.
+
+**What this does not close.** The terminal contact changed from 0.17 µm squares
+to 0.19 × 2.0 µm bars at both sites; the bodies, and so the resistors' W and L,
+did not, and no probe simulates the terminal resistance. Nothing here is an ESD
+or matching claim. `capm.8`, the `x.2` classes and `nwell.11` are as above.
+
+## Reconciliation with the committed DRC report (regenerated 2026-12-26)
 
 <!-- cite:begin source=signoff/evidence/drc/ring.json requires=rules_checked,rules_skipped,layers_in_stream_without_rules,deck_scope,unmodeled_rules,voltage_domain_warnings -->
 Source: `signoff/evidence/drc/ring.json`, `klt drc --deck sky130` by `klt`
 0.10.10 on `layout/gds/sky130_ioring_ring.gds` (input stream hash
-`provenance.input.content_hash` is `sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca`,
+`provenance.input.content_hash` is `sha256:d474af5d330b35c540485a4686e80a4b03718dcedc6f758c9ec12187a7e37cd5`,
 the item-2 layout hash). Deck `sky130`,
 `provenance.deck.content_hash` is `sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257`,
 `released: true` (newer content than the `ba0f9788…` pinned above, which the <!-- cite:historical -->

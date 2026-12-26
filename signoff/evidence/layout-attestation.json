@@ -3,7 +3,7 @@
   "provenance": {
     "deck": null,
     "input": {
-      "content_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca",
+      "content_hash": "sha256:d474af5d330b35c540485a4686e80a4b03718dcedc6f758c9ec12187a7e37cd5",
       "path": {
         "path": "layout/gds/sky130_ioring_ring.gds",
         "scope": "repo"
@@ -14,7 +14,7 @@
     "pdk": null,
     "regeneration": {
       "generator": "python3 layout/gen_ring.py --out layout/gds",
-      "regenerated_hash": "sha256:4b9fc9bc73ad6d9c21ca8c6d14aecba07d1dad5adc3e0ad9b079a94cd675bfca"
+      "regenerated_hash": "sha256:d474af5d330b35c540485a4686e80a4b03718dcedc6f758c9ec12187a7e37cd5"
     }
   },
   "schema_version": 1,

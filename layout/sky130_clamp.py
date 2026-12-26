@@ -130,39 +130,54 @@ def mos_row(d, x0, ry, nf, W, L, kind, hv, s_net, d_net, g_net):
 # ----------------------------------------------------------- resistors ----
 RES_W = 0.69        # xhigh poly resistor width (res_xhigh_po_0p69)
 RES_PITCH = 3.2     # bar to bar
+RES_MARK_W = 0.355  # marker past a bar across its width: 1.4 um wide, its own minimum (urpm.1a)
 
 
 def _head(d, x, y):
-    """Poly head contact: licon pair, npc, li1, mcon, met1 pad centred near x."""
-    for dx in (0.4, 1.0):
-        d("licon1", g.cbox(x + dx, y, dev.LICON))
-    d("npc", g.box(x - 0.1, y - 0.3, x + 1.4, y + 0.3))
-    d("li1", g.box(x + 0.235, y - LI_W / 2, x + 1.165, y + LI_W / 2))
-    d("mcon", g.cbox(x + 0.7, y, dev.LICON))
-    d("met1", g.cbox(x + 0.7, y, 0.3))
+    """Poly head contact at (x, y): one licon bar centred in the head (rpm.1h), li1, mcon, met1 pad.
+
+    Returns the head's centre x. The head is the first dev.RES_HEAD of the bar; its
+    npc is the chain's.
+    """
+    xc = x + dev.RES_HEAD / 2
+    bar_w, bar_l = dev.RES_BAR
+    d("licon1", g.box(xc - bar_l / 2, y - bar_w / 2, xc + bar_l / 2, y + bar_w / 2))
+    d("li1", g.box(xc - bar_l / 2 - dev.LI_ENC, y - bar_w / 2 - dev.LI_ENC,
+                   xc + bar_l / 2 + dev.LI_ENC, y + bar_w / 2 + dev.LI_ENC))
+    d("mcon", g.cbox(xc, y, dev.LICON))
+    d("met1", g.cbox(xc, y, 0.3))
+    return xc
 
 
 def resistor_chain(d, x0, ya, length, a_net, b_net):
     """Two series xhigh poly bars, a_net - R1 - T1 - R2 - b_net, joined at the
     far end by an unrouted poly head (the T1 node). Returns the a and b head
-    y centres."""
+    y centres.
+
+    The urpm marker and psdm cover both bars and the joint; one npc per chain
+    covers them too, so Magic types the heads and the joint as xpc terminals
+    and each bar as a body.
+    """
     yb = ya + RES_PITCH
-    hl = 1.4
+    hl = dev.RES_HEAD
     xb0, xb1 = x0 + hl, x0 + hl + length
     for y in (ya, yb):
-        yc = y + RES_W / 2
         d("poly", g.box(x0, y, xb1 + hl, y + RES_W))
         d("res.mark", g.box(xb0, y, xb1, y + RES_W))
-        d("urpm", g.box(xb0 - 0.2, yc - 0.7, xb1 + 0.2, yc + 0.7))
-        d("psdm", g.box(xb0 - 0.2, yc - 0.7, xb1 + 0.2, yc + 0.7))
+        for layer in ("urpm", "psdm"):
+            d(layer, g.box(x0 - dev.RES_MARK_ENC, y - RES_MARK_W,
+                           xb1 + hl + dev.RES_MARK_ENC, y + RES_W + RES_MARK_W))
+        d("npc", g.box(x0 - dev.RES_NPC_ENC, y - dev.RES_NPC_ENC,
+                       xb1 + hl + dev.RES_NPC_ENC, y + RES_W + dev.RES_NPC_ENC))
     d("poly", g.box(xb1, ya, xb1 + hl, yb + RES_W))      # T1 node, no contact
+    for layer in ("urpm", "psdm"):
+        d(layer, g.box(xb1 - dev.RES_MARK_ENC, ya, xb1 + hl + dev.RES_MARK_ENC, yb + RES_W))
+    d("npc", g.box(xb1 - dev.RES_NPC_ENC, ya, xb1 + hl + dev.RES_NPC_ENC, yb + RES_W))
     ca, cb = ya + RES_W / 2, yb + RES_W / 2
-    _head(d, x0, ca)
-    _head(d, x0, cb)
-    d("met1", g.box(STRAP_X[a_net] - 0.2, ca - BUS_H / 2, x0 + 0.85, ca + BUS_H / 2))
-    d("met1", g.box(STRAP_X[b_net] - 0.2, cb - BUS_H / 2, x0 + 0.85, cb + BUS_H / 2))
-    _via1(d, STRAP_X[a_net], ca)
-    _via1(d, STRAP_X[b_net], cb)
+    for net, y in ((a_net, ca), (b_net, cb)):
+        xc = _head(d, x0, y)
+        d("met1", g.box(STRAP_X[net] - 0.2, y - BUS_H / 2, xc + 0.15, y + BUS_H / 2))
+        _via1(d, STRAP_X[net], y)
     return {"a": ca, "b": cb}
 
 
