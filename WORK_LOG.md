@@ -9,6 +9,15 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-29
+
+- **PR #379**: chore(loom): resync installed Loom to v0.20.200
+- **PR #378**: chore(loom): resync installed Loom to v0.20.199
+
+### 2026-12-28
+
+- **PR #377**: chore(loom): resync installed Loom to v0.20.196
+
 ### 2026-12-26
 
 - **PR #371**: fix(layout): draw the precision-resistor terminals and bodies Magic recognises
@@ -321,9 +330,4 @@ triage role. Newest first.
 
 - **PR #66**: feat: check fill_1 DRC in abutment context with klt --tile
 - **Issue #32** (closed): T1 item 3 (DRC clean): klt drc clean on every cell and the assembled ring, coverage quoted against spec/klt-rule-coverage.md
-
-### 2026-10-29
-
-- **PR #57**: fix(signoff): model VDD-bodied GPIO wells and label internal nets for clean ring ERC
-- **Issue #56** (closed): ERC: 56 missing_tie + 1 unlabelled_conductor on the ring with GPIO devices (PR #54)
 
