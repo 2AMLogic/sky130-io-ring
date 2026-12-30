@@ -9,6 +9,10 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-30
+
+- **Issue #373**: Consolidate CI LVS freshness checks into the pinned report rerun
+
 ### 2026-12-29
 
 - **PR #381**: chore(loom): resync installed Loom to v0.20.203
