@@ -11,6 +11,7 @@ triage role. Newest first.
 
 ### 2026-12-29
 
+- **PR #381**: chore(loom): resync installed Loom to v0.20.203
 - **PR #379**: chore(loom): resync installed Loom to v0.20.200
 - **PR #378**: chore(loom): resync installed Loom to v0.20.199
 
@@ -325,9 +326,4 @@ triage role. Newest first.
 ### 2026-10-31
 
 - **PR #68**: Bump Repo Skills 0.24.7 -> 0.25.1
-
-### 2026-10-30
-
-- **PR #66**: feat: check fill_1 DRC in abutment context with klt --tile
-- **Issue #32** (closed): T1 item 3 (DRC clean): klt drc clean on every cell and the assembled ring, coverage quoted against spec/klt-rule-coverage.md
 
