@@ -467,8 +467,6 @@ def enclosure_checks(layout, cells, params):
 #            0.08 of it into the body); licon.1b/c the terminal licon is a 0.19 x 2.0 um bar; licon.2c
 #            bars sit 0.51 apart; rpm.1h/i at most one bar per 0.69 um of terminal width.
 # These are the rules' own numbers, not the drawing's (dev.RES_*): a changed drawing must fail here.
-RES_ENCLOSURES = (("rpm.3", "marker", "body", 0.2), ("rpm.4", "psdm", "resistor poly", 0.11),
-                  ("rpm.5", "npc", "resistor poly", 0.095))
 RES_SEPARATION = {"poly.9": 0.48, "rpm.7": 0.2}
 RES_TERMINAL = 2.08
 RES_LICON_BAR = (0.19, 2.0)
@@ -500,7 +498,8 @@ def resistor_findings(layout, cell, expected):
     def region(name):
         return db.Region(cell.begin_shapes_rec(layout.layer(*LAYERS[name]))).merged()
 
-    body = (region("res.mark") & region("poly")).merged()
+    poly, mark = region("poly"), region("res.mark")
+    body = (mark & poly).merged()
     out = {}
     # one flavour per cell in these netlists
     if len(set(expected)) > 1:
@@ -510,25 +509,24 @@ def resistor_findings(layout, cell, expected):
     if body.is_empty() or not expected:
         return out
     want = expected[0]
-    wanted = region(want)
-    marker = (region("rpm") | region("urpm")).merged()
-    rpoly = (region("poly") & marker).merged()
+    implants = {name: region(name) for name in ("rpm", "urpm")}
+    marker = (implants["rpm"] | implants["urpm"]).merged()
+    rpoly = (poly & marker).merged()
 
     def bad(rule, found):
         if found is not None and found.count():
             out[rule] = found
 
-    bad("flavour", body & region({"rpm": "urpm", "urpm": "rpm"}[want]))
-    around = {"marker": wanted, "body": body, "resistor poly": rpoly}
-    for rule, host, what, need in RES_ENCLOSURES:
-        host_region = wanted if host == "marker" else region(host)
-        bad(rule, around[what].sized(g.U(need)) - host_region)
-    bad("rpm.8", rpoly.sized(1) & (region("poly") - rpoly))
-    unrelated = region("poly") - rpoly
+    bad("flavour", body & implants[{"rpm": "urpm", "urpm": "rpm"}[want]])
+    bad("rpm.3", body.sized(g.U(0.2)) - implants[want])
+    bad("rpm.4", rpoly.sized(g.U(0.11)) - region("psdm"))
+    bad("rpm.5", rpoly.sized(g.U(0.095)) - region("npc"))
+    unrelated = poly - rpoly
+    bad("rpm.8", rpoly.sized(1) & unrelated)
     near = RES_SEPARATION
     bad("poly.9", rpoly.separation_check(unrelated | region("diff") | region("tap"), g.U(near["poly.9"])))
     bad("rpm.7", marker.separation_check(unrelated, g.U(near["rpm.7"])))
-    xpc = ((rpoly - region("res.mark")).sized(g.U(0.08)) & rpoly).merged()
+    xpc = ((rpoly - mark).sized(g.U(0.08)) & rpoly).merged()
     short = db.Region()
     for q in body.each():
         r = q.bbox()
