@@ -254,20 +254,6 @@ class Good(unittest.TestCase):
                 self.assertTrue((region ^ bare[name]).is_empty())
 
 
-class Router(unittest.TestCase):
-    def test_same_net_columns_across_the_channel(self):
-        """A low and a high port of one net land vias on the same track: 0.34 um apart
-        their landings neither merge nor clear met1.2, so the router must treat the pair
-        like two ports of one row."""
-        low = [cr.Port("A", 10.0, 1.0, "li"), cr.Port("B", 12.0, 1.0, "li")]
-        same = (sb.DROP_W, sb.VIA_PAD + sb.M1_SPACE)
-        for x, conflict in ((10.25, False), (10.35, True), (10.47, True), (10.48, False)):
-            with self.subTest(high_x=x):
-                high = [cr.Port("A", x, 9.0, "li")]
-                self.assertEqual(bool(cr.same_net_column_conflicts(low, high, same)), conflict)
-        self.assertEqual(cr.same_net_column_conflicts(low, [cr.Port("C", 10.35, 9.0, "li")], same), [])
-
-
 class RowWells(unittest.TestCase):
     """hvnwell.8 between two neighbours of a row is asked of the wells' reach from the row's outer edge."""
 
@@ -879,6 +865,18 @@ class Router(unittest.TestCase):
         self.assertTrue(cr.column_conflicts([a, near], 0.85, (0.4, 0.7)))
         self.assertFalse(cr.column_conflicts([a, cr.Port("a", 1.2, 9, "m3")], 0.85, (0.4, 0.7)))
         self.assertFalse(cr.column_conflicts([a, cr.Port("a", 1.8, 9, "m3")], 0.85, (0.4, 0.7)))
+
+    def test_same_net_columns_across_the_channel(self):
+        """A low and a high port of one net land vias on the same track: 0.34 um apart
+        their landings neither merge nor clear met1.2, so the router must treat the pair
+        like two ports of one row."""
+        low = [cr.Port("A", 10.0, 1.0, "li"), cr.Port("B", 12.0, 1.0, "li")]
+        same = (sb.DROP_W, sb.VIA_PAD + sb.M1_SPACE)
+        for x, conflict in ((10.25, False), (10.35, True), (10.47, True), (10.48, False)):
+            with self.subTest(high_x=x):
+                high = [cr.Port("A", x, 9.0, "li")]
+                self.assertEqual(bool(cr.same_net_column_conflicts(low, high, same)), conflict)
+        self.assertEqual(cr.same_net_column_conflicts(low, [cr.Port("C", 10.35, 9.0, "li")], same), [])
 
     def test_tracks_keep_required_distance(self):
         ys = cr.track_layout(["a", "b", "c"], {"a", "b", "c"}, 10.0, 0.5, {("a", "c"): 1.2})
