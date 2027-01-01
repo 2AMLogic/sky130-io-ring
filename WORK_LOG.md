@@ -9,9 +9,16 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-31
+
+- **PR #388**: refactor(layout): reuse merged layer regions in the precision-resistor checker
+- **PR #387**: Restore the opposite-row spacing regression to the Router suite
+- **Issue #386** (closed): Reuse merged layer regions in the precision-resistor checker
+- **Issue #383** (closed): Consolidate Router tests to restore the shadowed spacing regression
+
 ### 2026-12-30
 
-- **Issue #373**: Consolidate CI LVS freshness checks into the pinned report rerun
+- **Issue #373** (closed): Consolidate CI LVS freshness checks into the pinned report rerun
 
 ### 2026-12-29
 
@@ -326,8 +333,4 @@ triage role. Newest first.
 - **PR #73**: feat(signoff): bump klt to 0.9.1 and cite ring LVS match for item 4
 - **PR #70**: chore(signoff): bump klt to 0.9.0 and regenerate evidence; gpio LVS matches
 - **Issue #44** (closed): Draw device-bearing GPIO and clamp layout so klt lvs can match the cells and the ring
-
-### 2026-10-31
-
-- **PR #68**: Bump Repo Skills 0.24.7 -> 0.25.1
 
